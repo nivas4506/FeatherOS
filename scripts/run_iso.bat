@@ -20,7 +20,7 @@ echo ----------------------------------------------------------
 set DATA_DISK=build\featheros-data.img
 set EXTRA_ARGS=
 if exist "%DATA_DISK%" (
-    echo Attaching persistent VirtIO data & AI model disk: %DATA_DISK%
+    echo Attaching persistent VirtIO data and AI model disk: %DATA_DISK%
     set EXTRA_ARGS=-drive file=%DATA_DISK%,format=raw,if=virtio
 )
 

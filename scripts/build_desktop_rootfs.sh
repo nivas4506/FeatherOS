@@ -233,9 +233,10 @@ if ip link show eth0 >/dev/null 2>&1; then
 fi
 [ -s /etc/resolv.conf ] || echo "nameserver 1.1.1.1" > /etc/resolv.conf
 
-# Start udev, seatd, and FeatherOS AI Daemon (featherd)
+# Start udev, seatd, D-Bus machine-id, and FeatherOS AI Daemon (featherd)
 /sbin/udevd --daemon 2>/dev/null || true
 udevadm trigger 2>/dev/null || true
+dbus-uuidgen --ensure 2>/dev/null || true
 if [ -x /usr/bin/seatd ]; then
     /usr/bin/seatd -g root -u root >/var/log/seatd.log 2>&1 &
     sleep 1
@@ -250,7 +251,7 @@ echo "=========================================================="
 echo "  FeatherOS v0.2: Wayland Desktop + Neural AI (llama.cpp)"
 echo "=========================================================="
 
-/usr/bin/weston --backend=drm-backend.so --use-pixman --log=/var/log/weston.log
+dbus-run-session -- /usr/bin/weston --backend=drm-backend.so --use-pixman --log=/var/log/weston.log
 echo "Weston exited with status $?. Log:"
 cat /var/log/weston.log 2>/dev/null || true
 echo "Dropping to rescue shell..."
