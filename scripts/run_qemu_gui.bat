@@ -32,7 +32,8 @@ echo ----------------------------------------------------------
     -initrd %INITRAMFS% ^
     -m 2048M ^
     -smp 2 ^
-    -vga std ^
+    -vga virtio ^
+    -display sdl ^
     -serial mon:stdio ^
     -append "console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic"
 
