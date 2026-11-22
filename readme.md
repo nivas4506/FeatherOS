@@ -10,7 +10,7 @@
 
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](https://opensource.org/licenses/GPL-2.0)
 [![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](https://kernel.org)
-[![Status: Bootable v0.1](https://img.shields.io/badge/Status-Bootable%20v0.1-brightgreen.svg)](#)
+[![Status: Bootable v0.3](https://img.shields.io/badge/Status-Bootable%20v0.3-brightgreen.svg)](#)
 [![Arch: x86__64](https://img.shields.io/badge/Arch-x86__64-orange.svg)](#)
 
 </div>
@@ -152,8 +152,61 @@ flowchart LR
     M4 --> M5["Milestone 5:<br/>Bootable ISO & TUI"]
 ```
 
-1. **Milestone 1 — Kernel Foundation:** Configure and compile Linux 7.3.4 into a lean `bzImage` with zRAM, DRM, and VirtIO support.
-2. **Milestone 2 — Featherweight Base:** Build a Musl + BusyBox rootfs with our custom `/init` script, tested in QEMU.
-3. **Milestone 3 — AI Daemon & CLI:** Implement `featherd` and the `feather-ai` client using quantized GGUF models.
-4. **Milestone 4 — VLM & Vision Pipeline:** Add framebuffer visual capture and multimodal reasoning.
-5. **Milestone 5 — Full Packaging:** Produce a bootable hybrid ISO with an installer and FeatherOS TUI dashboard.
+1. ✅ **Milestone 1 — Kernel Foundation:** Linux 7.3.4 `bzImage` with zRAM (LZ4), DRM/VirtIO-GPU, VirtIO-BLK/NET, and cgroups.
+2. ✅ **Milestone 2 — Featherweight Base & Wayland Desktop:** Alpine Musl + Weston 14 Wayland desktop (`dbus-run-session`, `seatd`, custom wallpaper, Thunar, Mousepad, VirtIO DHCP networking).
+3. ✅ **Milestone 3 — AI Daemon & CLI:** `featherd` (`/run/feather/ai.sock`) + `feather-ai` CLI with local `llama.cpp` (`llama-cli` + `SmolLM2-135M-Instruct` Q4_K_M) inference.
+4. ✅ **Milestone 4 — Multimodal VLM & Vision Pipeline:** `feather-capture` framebuffer/DRM snapshot pipeline + `llama-mtmd-cli` (`SmolVLM-256M-Instruct` Q8_0 + `mmproj`) integrated into `feather-ai inspect`.
+5. ✅ **Milestone 5 — Full Packaging & OS Installer:** Interactive `feather-tui` dashboard, `feather-install` interactive disk installer (MBR + `ext4` + GRUB), persistent 1 GB `ext4` VirtIO data/model disk (`featheros-data.img`), and hybrid BIOS+UEFI bootable ISO (`featheros.iso`).
+
+---
+
+## 6. Quick Start (Build, Boot & Install)
+
+### Build (WSL Ubuntu / Linux)
+```bash
+# 1. Build persistent 1 GB ext4 VirtIO disk with SmolLM2-135M (SLM) + SmolVLM-256M (VLM)
+sudo bash scripts/build_data_disk.sh
+
+# 2. Build Wayland desktop rootfs (featherd, feather-ai, feather-capture, feather-install, llama-cli, llama-mtmd-cli)
+sudo bash scripts/build_desktop_rootfs.sh
+
+# 3. Package bootable hybrid ISO (build/featheros.iso)
+sudo bash scripts/build_iso.sh
+```
+
+### Boot on Windows (QEMU)
+- **Direct Kernel Boot (Fastest):** `.\scripts\run_qemu_gui.bat`
+- **Boot from Hybrid ISO (Live + Installer):** `.\scripts\run_iso.bat`
+- **Boot from Installed Virtual Hard Drive:** `.\scripts\run_installed_disk.bat`
+
+### Inside FeatherOS
+- Click the **top-left panel icons** to open Terminal, **FeatherOS TUI Dashboard** (`feather-tui`), Thunar File Manager, or Mousepad Editor.
+- Run AI & vision commands from any terminal:
+  ```sh
+  feather-ai status
+  feather-ai ask "Explain Linux zRAM in one sentence"
+  feather-ai run "show free disk space"
+  feather-ai diagnose
+  feather-ai inspect "Describe what is visible on this screen"
+  ```
+- Install FeatherOS onto a target disk from the live ISO:
+  ```sh
+  feather-install /dev/vdb
+  ```
+
+---
+
+## 7. Repository Structure
+
+| Path | Description |
+| :--- | :--- |
+| `configs/kernel-featheros.config` | Linux 7.3.4 kernel config fragment (VirtIO GPU/BLK/NET, DRM, zRAM LZ4, cgroups) |
+| `src/ai-daemon/featherd.c` | System AI daemon listening on `/run/feather/ai.sock` (SLM + VLM dispatch) |
+| `src/tools/feather-ai.c` | Streaming JSON-RPC CLI client (`status`, `ask`, `run`, `diagnose`, `inspect`) |
+| `src/tools/feather-capture.c` | Framebuffer (`/dev/fb0`) & DRM/KMS screen capture tool |
+| `src/tools/feather-install` | Interactive OS disk installer (MBR partitioning, `ext4`, GRUB BIOS) |
+| `src/desktop/feather-tui` | Interactive FeatherOS System & AI TUI dashboard |
+| `scripts/build_data_disk.sh` | Builds `build/featheros-data.img` (1 GB `ext4` with SmolLM2 + SmolVLM) |
+| `scripts/build_desktop_rootfs.sh` | Builds `build/desktop_initramfs.cpio.gz` (Alpine Musl + Weston + AI Core) |
+| `scripts/build_iso.sh` | Builds `build/featheros.iso` (hybrid BIOS+UEFI GRUB ISO) |
+| `scripts/run_qemu_gui.bat` / `run_iso.bat` / `run_installed_disk.bat` | Windows QEMU launchers for direct boot, live ISO, and installed HDD |
