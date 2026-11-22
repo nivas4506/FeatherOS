@@ -27,13 +27,24 @@ echo Starting FeatherOS in high-res graphical display window...
 echo (Press Ctrl+Alt+G to release mouse cursor, or close the window to exit)
 echo ----------------------------------------------------------
 
+set DATA_DISK=build\featheros-data.img
+set EXTRA_ARGS=
+if exist "%DATA_DISK%" (
+    echo Attaching persistent VirtIO data & AI model disk: %DATA_DISK%
+    set EXTRA_ARGS=-drive file=%DATA_DISK%,format=raw,if=virtio
+)
+
 %QEMU% ^
+    -cpu max ^
     -kernel %KERNEL% ^
     -initrd %INITRAMFS% ^
     -m 2048M ^
     -smp 2 ^
     -vga virtio ^
     -display sdl ^
+    -netdev user,id=net0 ^
+    -device virtio-net-pci,netdev=net0 ^
+    %EXTRA_ARGS% ^
     -serial mon:stdio ^
     -append "console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic"
 

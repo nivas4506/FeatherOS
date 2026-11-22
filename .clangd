@@ -1,0 +1,10 @@
+CompileFlags:
+  Remove:
+    - "-target"
+    - "--target=*"
+  Add:
+    - "--target=x86_64-pc-linux-gnu"
+    - "--sysroot=//wsl.localhost/Ubuntu"
+    - "-isystem//wsl.localhost/Ubuntu/usr/include"
+    - "-isystem//wsl.localhost/Ubuntu/usr/include/x86_64-linux-gnu"
+    - "-D__linux__"

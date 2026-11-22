@@ -6,7 +6,9 @@
  * is not exposed.
  */
 
+#ifndef _GNU_SOURCE
 #define _GNU_SOURCE
+#endif
 #include <fcntl.h>
 #include <linux/fb.h>
 #include <stdint.h>

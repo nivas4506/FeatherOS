@@ -36,29 +36,108 @@ https://dl-cdn.alpinelinux.org/alpine/v3.21/main
 https://dl-cdn.alpinelinux.org/alpine/v3.21/community
 EOF
 
-# 3. Chroot and install Weston Wayland desktop packages + build FeatherOS AI binaries
-echo " [*] Installing Weston, Wayland, cursor theme, and GPU drivers..."
+# 3. Chroot and install Weston Wayland desktop packages + apps
+echo " [*] Installing Weston, Wayland, cursor theme, desktop apps, and networking..."
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
-apk add --no-cache weston weston-backend-drm weston-terminal weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme shadow
+apk add --no-cache weston weston-backend-drm weston-terminal weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme thunar mousepad curl htop iproute2 ca-certificates shadow
 "
 
-# 3b. Compile FeatherOS AI Daemon (featherd), CLI (feather-ai), and Vision Capture (feather-capture)
+# 3b. Compile FeatherOS AI Core (featherd, feather-ai, feather-capture) & llama-cli
 echo " [*] Compiling FeatherOS AI Core (featherd, feather-ai, feather-capture)..."
 mkdir -p "${DESKTOP_STAGE}/tmp/feather-src" "${DESKTOP_STAGE}/usr/share/feather/models"
 cp "${ROOT_DIR}/src/ai-daemon/featherd.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-ai.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-capture.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
+LLAMA_CACHE="${BUILD_DIR}/llama-cli"
+if [ -x "${LLAMA_CACHE}" ]; then
+    echo " [*] Using cached musl llama-cli from ${LLAMA_CACHE}"
+    cp "${LLAMA_CACHE}" "${DESKTOP_STAGE}/usr/bin/llama-cli"
+    chmod +x "${DESKTOP_STAGE}/usr/bin/llama-cli"
+else
+    echo " [*] Fetching llama.cpp source on host..."
+    if [ ! -d "/tmp/llama.cpp" ]; then
+        git clone --depth 1 https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
+    fi
+    rm -rf "${DESKTOP_STAGE}/tmp/llama.cpp"
+    cp -a /tmp/llama.cpp "${DESKTOP_STAGE}/tmp/llama.cpp"
+fi
+
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
-apk add --no-cache --virtual .feather-build gcc musl-dev linux-headers
+set -e
+apk add --no-cache --virtual .feather-build gcc g++ musl-dev linux-headers
 gcc -O2 -Wall -s /tmp/feather-src/featherd.c -o /usr/bin/featherd
 gcc -O2 -Wall -s /tmp/feather-src/feather-ai.c -o /usr/bin/feather-ai
 gcc -O2 -Wall -s /tmp/feather-src/feather-capture.c -o /usr/bin/feather-capture
 chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture
+
+if [ ! -x /usr/bin/llama-cli ]; then
+    echo ' [*] Building llama-cli (llama.cpp CPU/musl) for local SLM inference...'
+    apk add --no-cache --virtual .llama-build cmake make
+    cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DGGML_NATIVE=OFF \
+        -DGGML_OPENMP=OFF \
+        -DLLAMA_CURL=OFF \
+        -DLLAMA_BUILD_TESTS=OFF \
+        -DLLAMA_BUILD_TOOLS=ON
+    cmake --build /tmp/llama.cpp/build --target llama-cli -j\$(nproc) || cmake --build /tmp/llama.cpp/build --target llama-completion -j\$(nproc)
+    if [ -x /tmp/llama.cpp/build/bin/llama-cli ]; then
+        cp /tmp/llama.cpp/build/bin/llama-cli /usr/bin/llama-cli
+    elif [ -x /tmp/llama.cpp/build/bin/llama-completion ]; then
+        cp /tmp/llama.cpp/build/bin/llama-completion /usr/bin/llama-cli
+    fi
+    strip /usr/bin/llama-cli 2>/dev/null || true
+    chmod +x /usr/bin/llama-cli
+    rm -rf /tmp/llama.cpp
+    apk del .llama-build
+fi
+
 apk del .feather-build
 rm -rf /tmp/feather-src
 "
+
+# Cache compiled llama-cli so future rebuilds are instant
+if [ -x "${DESKTOP_STAGE}/usr/bin/llama-cli" ] && [ ! -f "${LLAMA_CACHE}" ]; then
+    cp "${DESKTOP_STAGE}/usr/bin/llama-cli" "${LLAMA_CACHE}"
+fi
+
+# Generate sleek 1280x720 FeatherOS dark midnight-gradient wallpaper
+echo " [*] Generating FeatherOS desktop wallpaper..."
+python3 - "${DESKTOP_STAGE}/usr/share/feather/wallpaper.png" << 'PYEOF'
+import struct, sys, zlib
+out_path = sys.argv[1]
+w, h = 1280, 720
+rows = []
+for y in range(h):
+    t = y / float(h - 1)
+    r = int(11 + 14 * t)
+    g = int(14 + 22 * t)
+    b = int(26 + 38 * t)
+    row = bytearray([0])
+    # Subtle horizontal accent glow band near center
+    glow = max(0.0, 1.0 - abs(t - 0.45) * 6.0)
+    gr = min(255, int(r + 18 * glow))
+    gg = min(255, int(g + 42 * glow))
+    gb = min(255, int(b + 65 * glow))
+    row.extend(bytes([gr, gg, gb]) * w)
+    rows.append(bytes(row))
+
+def chunk(tag, data):
+    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+
+raw = b"".join(rows)
+png = (
+    b"\x89PNG\r\n\x1a\n"
+    + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+    + chunk(b"IDAT", zlib.compress(raw, 6))
+    + chunk(b"IEND", b"")
+)
+with open(out_path, "wb") as f:
+    f.write(png)
+PYEOF
 
 # Install FeatherOS TUI Dashboard & branding
 cp "${ROOT_DIR}/src/desktop/feather-tui" "${DESKTOP_STAGE}/usr/bin/feather-tui"
@@ -82,9 +161,11 @@ idle-time=0
 
 [shell]
 panel-position=top
-panel-color=0xdd1a1a24
+panel-color=0xdd121624
 clock-format=24h
-background-color=0xff0f0f17
+background-image=/usr/share/feather/wallpaper.png
+background-type=scale-crop
+background-color=0xff0b0e1a
 locking=false
 animation=zoom
 cursor-theme=Adwaita
@@ -97,6 +178,14 @@ path=/usr/bin/weston-terminal
 [launcher]
 icon=/usr/share/weston/icon_flower.png
 path=/usr/bin/weston-terminal --shell=/usr/bin/feather-tui
+
+[launcher]
+icon=/usr/share/weston/icon_window.png
+path=/usr/bin/thunar
+
+[launcher]
+icon=/usr/share/weston/icon_editor.png
+path=/usr/bin/mousepad
 EOF
 
 # 5. Create Desktop /init
@@ -105,11 +194,12 @@ cat << 'EOF' > "${DESKTOP_STAGE}/init"
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export HOME=/root
 export XDG_RUNTIME_DIR=/run/user/0
+export GDK_BACKEND=wayland
 
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev
-mkdir -p /dev/pts /dev/shm /run /tmp /var/log
+mkdir -p /dev/pts /dev/shm /run /tmp /var/log /mnt/feather
 mount -t devpts devpts /dev/pts
 mount -t tmpfs tmpfs /dev/shm
 mount -t tmpfs tmpfs /run
@@ -123,6 +213,25 @@ if [ -e /sys/block/zram0/disksize ]; then
     echo 536870912 > /sys/block/zram0/disksize 2>/dev/null || true
     mkswap /dev/zram0 >/dev/null 2>&1 && swapon /dev/zram0 2>/dev/null || true
 fi
+
+# Mount persistent VirtIO data & AI model disk (/dev/vda) if attached
+if [ -b /dev/vda ]; then
+    if mount -t ext4 /dev/vda /mnt/feather 2>/dev/null; then
+        mkdir -p /mnt/feather/models /mnt/feather/home
+        rm -rf /usr/share/feather/models
+        ln -sf /mnt/feather/models /usr/share/feather/models
+        ln -sf /mnt/feather/home /root/persistent
+        echo " [*] Mounted persistent VirtIO disk (/dev/vda -> /mnt/feather)"
+    fi
+fi
+
+# Bring up VirtIO networking (loopback + DHCP on eth0)
+ip link set lo up 2>/dev/null || true
+if ip link show eth0 >/dev/null 2>&1; then
+    ip link set eth0 up 2>/dev/null || true
+    udhcpc -i eth0 -b -q >/var/log/udhcpc.log 2>&1 &
+fi
+[ -s /etc/resolv.conf ] || echo "nameserver 1.1.1.1" > /etc/resolv.conf
 
 # Start udev, seatd, and FeatherOS AI Daemon (featherd)
 /sbin/udevd --daemon 2>/dev/null || true
@@ -138,7 +247,7 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "   Starting FeatherOS Wayland Desktop + AI Core (featherd)"
+echo "  FeatherOS v0.2: Wayland Desktop + Neural AI (llama.cpp)"
 echo "=========================================================="
 
 /usr/bin/weston --backend=drm-backend.so --use-pixman --log=/var/log/weston.log
