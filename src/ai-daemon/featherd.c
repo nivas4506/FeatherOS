@@ -374,15 +374,75 @@ static void handle_diagnose(int fd) {
   send_stream_text(fd, report);
 }
 
+static int find_vlm_models(char *model_out, size_t msz, char *mmproj_out,
+                           size_t psz) {
+  FILE *fp = popen("ls " MODEL_DIR "/vlm/*SmolVLM*.gguf /mnt/feather/models/vlm/*SmolVLM*.gguf 2>/dev/null | grep -v mmproj | head -n 1",
+                   "r");
+  if (!fp)
+    return 0;
+  model_out[0] = '\0';
+  if (fgets(model_out, (int)msz, fp))
+    model_out[strcspn(model_out, "\r\n")] = '\0';
+  pclose(fp);
+
+  fp = popen("ls " MODEL_DIR "/vlm/*mmproj*.gguf /mnt/feather/models/vlm/*mmproj*.gguf 2>/dev/null | head -n 1",
+             "r");
+  if (!fp)
+    return 0;
+  mmproj_out[0] = '\0';
+  if (fgets(mmproj_out, (int)psz, fp))
+    mmproj_out[strcspn(mmproj_out, "\r\n")] = '\0';
+  pclose(fp);
+
+  return (model_out[0] != '\0' && mmproj_out[0] != '\0' &&
+          access(model_out, R_OK) == 0 && access(mmproj_out, R_OK) == 0);
+}
+
 static void handle_inspect(int fd, const char *question) {
   char capture_out[1024] = {0};
   FILE *fp =
       popen("/usr/bin/feather-capture /tmp/feather_screen.ppm 2>&1", "r");
   if (fp) {
-    (void)fread(capture_out, 1, sizeof(capture_out) - 1, fp);
+    size_t n = fread(capture_out, 1, sizeof(capture_out) - 1, fp);
+    capture_out[n] = '\0';
     pclose(fp);
   } else {
     snprintf(capture_out, sizeof(capture_out), "feather-capture unavailable\n");
+  }
+
+  const char *q =
+      question[0] ? question : "Describe what is visible on this screen.";
+  char vlm_model[512], mmproj[512];
+  if (access("/usr/bin/llama-mtmd-cli", X_OK) == 0 &&
+      find_vlm_models(vlm_model, sizeof(vlm_model), mmproj, sizeof(mmproj))) {
+    char safe_q[512];
+    size_t j = 0;
+    for (size_t i = 0; q[i] && j + 1 < sizeof(safe_q); i++) {
+      safe_q[j++] = (q[i] == '\'' || q[i] == '\n' || q[i] == '\r') ? ' ' : q[i];
+    }
+    safe_q[j] = '\0';
+
+    char header[1024];
+    snprintf(header, sizeof(header),
+             "=== FeatherOS Multimodal VLM (SmolVLM-256M) ===\n%s\nVLM Analysis:\n",
+             capture_out);
+    send_stream_text(fd, header);
+
+    char cmd[2048];
+    snprintf(cmd, sizeof(cmd),
+             "/usr/bin/llama-mtmd-cli -m '%s' --mmproj '%s' --image /tmp/feather_screen.ppm "
+             "-t 2 -n 96 --temp 0.2 -p '%s' </dev/null 2>/dev/null",
+             vlm_model, mmproj, safe_q);
+    FILE *vfp = popen(cmd, "r");
+    if (vfp) {
+      char buf[256];
+      while (fgets(buf, sizeof(buf), vfp)) {
+        send_token(fd, buf, 0);
+      }
+      pclose(vfp);
+      send_token(fd, "", 1);
+      return;
+    }
   }
 
   char report[2048];
@@ -392,10 +452,9 @@ static void handle_inspect(int fd, const char *question) {
       "Query: %s\n"
       "Capture Pipeline:\n%s\n"
       "VLM Status: Framebuffer/DRM snapshot saved at /tmp/feather_screen.ppm.\n"
-      "Tip: Mount SmolVLM-500M GGUF + mmproj in %s/vlm/ for multimodal vision "
+      "Tip: Mount SmolVLM-256M GGUF + mmproj in %s/vlm/ for multimodal vision "
       "reasoning.\n",
-      question[0] ? question : "Describe current display state", capture_out,
-      MODEL_DIR);
+      q, capture_out, MODEL_DIR);
   send_stream_text(fd, report);
 }
 

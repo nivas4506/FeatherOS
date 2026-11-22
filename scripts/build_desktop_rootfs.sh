@@ -36,14 +36,14 @@ https://dl-cdn.alpinelinux.org/alpine/v3.21/main
 https://dl-cdn.alpinelinux.org/alpine/v3.21/community
 EOF
 
-# 3. Chroot and install Weston Wayland desktop packages + apps
-echo " [*] Installing Weston, Wayland, cursor theme, desktop apps, and networking..."
+# 3. Chroot and install Weston Wayland desktop packages + apps + installer tools
+echo " [*] Installing Weston, Wayland, cursor theme, desktop apps, installer & networking..."
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
-apk add --no-cache weston weston-backend-drm weston-terminal weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme thunar mousepad curl htop iproute2 ca-certificates shadow
+apk add --no-cache weston weston-backend-drm weston-terminal weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme thunar mousepad curl htop iproute2 ca-certificates e2fsprogs sfdisk lsblk grub grub-bios shadow
 "
 
-# 3b. Compile FeatherOS AI Core (featherd, feather-ai, feather-capture) & llama-cli
+# 3b. Compile FeatherOS AI Core (featherd, feather-ai, feather-capture) & llama.cpp (SLM + VLM)
 echo " [*] Compiling FeatherOS AI Core (featherd, feather-ai, feather-capture)..."
 mkdir -p "${DESKTOP_STAGE}/tmp/feather-src" "${DESKTOP_STAGE}/usr/share/feather/models"
 cp "${ROOT_DIR}/src/ai-daemon/featherd.c" "${DESKTOP_STAGE}/tmp/feather-src/"
@@ -51,11 +51,19 @@ cp "${ROOT_DIR}/src/tools/feather-ai.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-capture.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
+MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
 if [ -x "${LLAMA_CACHE}" ]; then
     echo " [*] Using cached musl llama-cli from ${LLAMA_CACHE}"
     cp "${LLAMA_CACHE}" "${DESKTOP_STAGE}/usr/bin/llama-cli"
     chmod +x "${DESKTOP_STAGE}/usr/bin/llama-cli"
-else
+fi
+if [ -x "${MTMD_CACHE}" ]; then
+    echo " [*] Using cached musl llama-mtmd-cli from ${MTMD_CACHE}"
+    cp "${MTMD_CACHE}" "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli"
+    chmod +x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli"
+fi
+
+if [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-cli" ] || [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" ]; then
     echo " [*] Fetching llama.cpp source on host..."
     if [ ! -d "/tmp/llama.cpp" ]; then
         git clone --depth 1 https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
@@ -72,8 +80,8 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-ai.c -o /usr/bin/feather-ai
 gcc -O2 -Wall -s /tmp/feather-src/feather-capture.c -o /usr/bin/feather-capture
 chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture
 
-if [ ! -x /usr/bin/llama-cli ]; then
-    echo ' [*] Building llama-cli (llama.cpp CPU/musl) for local SLM inference...'
+if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ]; then
+    echo ' [*] Building llama-cli + llama-mtmd-cli (llama.cpp CPU/musl) for SLM & VLM...'
     apk add --no-cache --virtual .llama-build cmake make
     cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build \
         -DCMAKE_BUILD_TYPE=Release \
@@ -83,14 +91,18 @@ if [ ! -x /usr/bin/llama-cli ]; then
         -DLLAMA_CURL=OFF \
         -DLLAMA_BUILD_TESTS=OFF \
         -DLLAMA_BUILD_TOOLS=ON
-    cmake --build /tmp/llama.cpp/build --target llama-cli -j\$(nproc) || cmake --build /tmp/llama.cpp/build --target llama-completion -j\$(nproc)
-    if [ -x /tmp/llama.cpp/build/bin/llama-cli ]; then
+    if [ ! -x /usr/bin/llama-cli ]; then
+        cmake --build /tmp/llama.cpp/build --target llama-cli -j\$(nproc)
         cp /tmp/llama.cpp/build/bin/llama-cli /usr/bin/llama-cli
-    elif [ -x /tmp/llama.cpp/build/bin/llama-completion ]; then
-        cp /tmp/llama.cpp/build/bin/llama-completion /usr/bin/llama-cli
+        strip /usr/bin/llama-cli 2>/dev/null || true
+        chmod +x /usr/bin/llama-cli
     fi
-    strip /usr/bin/llama-cli 2>/dev/null || true
-    chmod +x /usr/bin/llama-cli
+    if [ ! -x /usr/bin/llama-mtmd-cli ]; then
+        cmake --build /tmp/llama.cpp/build --target llama-mtmd-cli -j\$(nproc)
+        cp /tmp/llama.cpp/build/bin/llama-mtmd-cli /usr/bin/llama-mtmd-cli
+        strip /usr/bin/llama-mtmd-cli 2>/dev/null || true
+        chmod +x /usr/bin/llama-mtmd-cli
+    fi
     rm -rf /tmp/llama.cpp
     apk del .llama-build
 fi
@@ -99,9 +111,12 @@ apk del .feather-build
 rm -rf /tmp/feather-src
 "
 
-# Cache compiled llama-cli so future rebuilds are instant
+# Cache compiled llama binaries so future rebuilds are instant
 if [ -x "${DESKTOP_STAGE}/usr/bin/llama-cli" ] && [ ! -f "${LLAMA_CACHE}" ]; then
     cp "${DESKTOP_STAGE}/usr/bin/llama-cli" "${LLAMA_CACHE}"
+fi
+if [ -x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" ] && [ ! -f "${MTMD_CACHE}" ]; then
+    cp "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" "${MTMD_CACHE}"
 fi
 
 # Generate sleek 1280x720 FeatherOS dark midnight-gradient wallpaper
@@ -139,10 +154,14 @@ with open(out_path, "wb") as f:
     f.write(png)
 PYEOF
 
-# Install FeatherOS TUI Dashboard & branding
+# Install FeatherOS TUI Dashboard, OS Installer & branding
 cp "${ROOT_DIR}/src/desktop/feather-tui" "${DESKTOP_STAGE}/usr/bin/feather-tui"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-tui"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-tui"
+
+cp "${ROOT_DIR}/src/tools/feather-install" "${DESKTOP_STAGE}/usr/bin/feather-install"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-install"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-install"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
@@ -214,16 +233,17 @@ if [ -e /sys/block/zram0/disksize ]; then
     mkswap /dev/zram0 >/dev/null 2>&1 && swapon /dev/zram0 2>/dev/null || true
 fi
 
-# Mount persistent VirtIO data & AI model disk (/dev/vda) if attached
-if [ -b /dev/vda ]; then
-    if mount -t ext4 /dev/vda /mnt/feather 2>/dev/null; then
+# Mount persistent VirtIO data / installed disk (/dev/vda1 or /dev/vda) if attached
+for dev in /dev/vda1 /dev/vda; do
+    if [ -b "$dev" ] && mount -t ext4 "$dev" /mnt/feather 2>/dev/null; then
         mkdir -p /mnt/feather/models /mnt/feather/home
         rm -rf /usr/share/feather/models
         ln -sf /mnt/feather/models /usr/share/feather/models
         ln -sf /mnt/feather/home /root/persistent
-        echo " [*] Mounted persistent VirtIO disk (/dev/vda -> /mnt/feather)"
+        echo " [*] Mounted persistent VirtIO disk ($dev -> /mnt/feather)"
+        break
     fi
-fi
+done
 
 # Bring up VirtIO networking (loopback + DHCP on eth0)
 ip link set lo up 2>/dev/null || true

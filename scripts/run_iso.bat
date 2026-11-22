@@ -18,10 +18,15 @@ echo (Press Ctrl+Alt+G to release mouse cursor, or close the window to exit)
 echo ----------------------------------------------------------
 
 set DATA_DISK=build\featheros-data.img
+set HDD_DISK=build\featheros-hdd.img
 set EXTRA_ARGS=
 if exist "%DATA_DISK%" (
     echo Attaching persistent VirtIO data and AI model disk: %DATA_DISK%
-    set EXTRA_ARGS=-drive file=%DATA_DISK%,format=raw,if=virtio
+    set EXTRA_ARGS=%EXTRA_ARGS% -drive file=%DATA_DISK%,format=raw,if=virtio
+)
+if exist "%HDD_DISK%" (
+    echo Attaching target installation HDD: %HDD_DISK%
+    set EXTRA_ARGS=%EXTRA_ARGS% -drive file=%HDD_DISK%,format=raw,if=virtio
 )
 
 %QEMU% ^

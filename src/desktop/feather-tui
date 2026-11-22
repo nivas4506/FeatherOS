@@ -43,7 +43,8 @@ draw_dashboard() {
     [2] System Health Diagnosis (feather-ai diagnose)
     [3] VLM Screen Context Capture (feather-ai inspect)
     [4] Ask Feather AI (natural language -> command)
-    [5] Refresh Telemetry
+    [5] Install FeatherOS to Disk (feather-install)
+    [6] Refresh Telemetry
     [q] Exit to Shell
 ====================================================================
 EOF
@@ -51,7 +52,7 @@ EOF
 
 while true; do
     draw_dashboard
-    printf "Select option [1-5, q]: "
+    printf "Select option [1-6, q]: "
     read -r choice
     echo ""
     case "$choice" in
@@ -79,6 +80,11 @@ while true; do
             read -r _
             ;;
         5)
+            feather-install
+            printf "\nPress Enter to continue..."
+            read -r _
+            ;;
+        6)
             ;;
         q|Q)
             echo "Returning to shell."

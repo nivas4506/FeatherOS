@@ -1,0 +1,120 @@
+#!/bin/sh
+# FeatherOS Interactive Disk Installer (v0.3)
+# Installs FeatherOS (Linux 7.3.4 + Wayland Desktop + AI Core + Models + GRUB)
+# onto a target block device (e.g., /dev/vdb or /dev/sda).
+set -e
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "[ERROR] feather-install must be run as root."
+    exit 1
+fi
+
+echo "=========================================================="
+echo "          FeatherOS v0.3 Interactive OS Installer         "
+echo "=========================================================="
+echo ""
+echo "Available block devices:"
+if command -v lsblk >/dev/null 2>&1; then
+    lsblk -d -o NAME,SIZE,MODEL,TRAN | grep -v loop || true
+else
+    ls -l /dev/sd* /dev/vd* 2>/dev/null || true
+fi
+echo ""
+
+TARGET="$1"
+if [ -z "$TARGET" ]; then
+    printf "Enter target disk to install FeatherOS onto (e.g. /dev/vdb): "
+    read -r TARGET
+fi
+
+if [ ! -b "$TARGET" ]; then
+    echo "[ERROR] '$TARGET' is not a valid block device."
+    exit 1
+fi
+
+echo ""
+echo "WARNING: ALL DATA ON $TARGET WILL BE ERASED!"
+printf "Type YES to confirm installation onto %s: " "$TARGET"
+read -r CONFIRM
+if [ "$CONFIRM" != "YES" ]; then
+    echo "Installation cancelled."
+    exit 0
+fi
+
+# Locate bootable kernel & initramfs (ISO CD-ROM or /boot)
+BOOT_SRC=""
+mkdir -p /mnt/iso /mnt/target
+if [ -b /dev/sr0 ] && mount -o ro /dev/sr0 /mnt/iso 2>/dev/null; then
+    if [ -f /mnt/iso/boot/bzImage ] && [ -f /mnt/iso/boot/desktop_initramfs.cpio.gz ]; then
+        BOOT_SRC="/mnt/iso/boot"
+    fi
+fi
+if [ -z "$BOOT_SRC" ] && [ -f /boot/bzImage ] && [ -f /boot/desktop_initramfs.cpio.gz ]; then
+    BOOT_SRC="/boot"
+fi
+if [ -z "$BOOT_SRC" ]; then
+    echo "[ERROR] Could not locate bzImage & desktop_initramfs.cpio.gz."
+    echo "        Boot from featheros.iso (scripts\\run_iso.bat) to install to disk."
+    umount /mnt/iso 2>/dev/null || true
+    exit 1
+fi
+
+echo ""
+echo " [*] Partitioning $TARGET (MBR, single bootable Linux partition)..."
+echo "type=83, bootable" | sfdisk --wipe always "$TARGET" >/dev/null
+sleep 1
+
+# Determine first partition path (/dev/vdb1 vs /dev/nvme0n1p1)
+PART="${TARGET}1"
+[ -b "${TARGET}p1" ] && PART="${TARGET}p1"
+
+echo " [*] Formatting $PART as ext4 (label: FEATHEROS)..."
+mkfs.ext4 -F -L FEATHEROS "$PART" >/dev/null
+
+echo " [*] Mounting $PART at /mnt/target..."
+mount "$PART" /mnt/target
+mkdir -p /mnt/target/boot/grub /mnt/target/models /mnt/target/home
+
+echo " [*] Copying FeatherOS kernel and Wayland+AI initramfs..."
+cp "${BOOT_SRC}/bzImage" /mnt/target/boot/bzImage
+cp "${BOOT_SRC}/desktop_initramfs.cpio.gz" /mnt/target/boot/desktop_initramfs.cpio.gz
+if [ -f "${BOOT_SRC}/initramfs.cpio.gz" ]; then
+    cp "${BOOT_SRC}/initramfs.cpio.gz" /mnt/target/boot/initramfs.cpio.gz
+fi
+
+if [ -d /mnt/feather/models ]; then
+    echo " [*] Copying AI SLM/VLM models to installed disk..."
+    cp -r /mnt/feather/models/* /mnt/target/models/ 2>/dev/null || true
+fi
+if [ -d /mnt/feather/home ]; then
+    cp -r /mnt/feather/home/* /mnt/target/home/ 2>/dev/null || true
+fi
+
+echo " [*] Writing GRUB bootloader configuration..."
+cat << 'EOF' > /mnt/target/boot/grub/grub.cfg
+set timeout=3
+set default=0
+
+menuentry "FeatherOS v0.3 Desktop (Wayland + Neural AI)" {
+    linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic
+    initrd /boot/desktop_initramfs.cpio.gz
+}
+
+menuentry "FeatherOS Recovery Shell" {
+    linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/bin/sh noapic
+    initrd /boot/desktop_initramfs.cpio.gz
+}
+EOF
+
+echo " [*] Installing GRUB BIOS bootloader to $TARGET..."
+grub-install --target=i386-pc --boot-directory=/mnt/target/boot "$TARGET"
+
+sync
+umount /mnt/target
+umount /mnt/iso 2>/dev/null || true
+
+echo ""
+echo "=========================================================="
+echo " [✓] FeatherOS v0.3 successfully installed to $TARGET!"
+echo "     You can now reboot directly from the hard drive."
+echo "=========================================================="
