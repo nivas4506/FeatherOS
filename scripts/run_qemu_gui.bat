@@ -1,54 +1,82 @@
 @echo off
-setlocal
+setlocal EnableDelayedExpansion
 
-set QEMU="C:\MinGW\ucrt64\bin\qemu-system-x86_64.exe"
-set KERNEL="build\bzImage"
-set INITRAMFS="build\desktop_initramfs.cpio.gz"
+:: Always run relative to the FeatherOS repository root (works even if double-clicked)
+pushd "%~dp0\.." >nul
 
-if not exist %INITRAMFS% (
-    set INITRAMFS="build\initramfs.cpio.gz"
+:: Locate QEMU binary (MinGW UCRT64, Program Files, or PATH)
+set "QEMU="
+if exist "C:\MinGW\ucrt64\bin\qemu-system-x86_64.exe" (
+    set "QEMU=C:\MinGW\ucrt64\bin\qemu-system-x86_64.exe"
+) else if exist "C:\Program Files\qemu\qemu-system-x86_64.exe" (
+    set "QEMU=C:\Program Files\qemu\qemu-system-x86_64.exe"
+) else (
+    for /f "delims=" %%I in ('where qemu-system-x86_64.exe 2^>nul') do set "QEMU=%%I"
 )
 
-echo ==========================================================
-echo          Launching FeatherOS in Graphical Window          
-echo ==========================================================
-
-if not exist %KERNEL% (
-    echo [ERROR] Kernel binary %KERNEL% not found!
+if not defined QEMU (
+    echo [ERROR] qemu-system-x86_64.exe not found in MinGW, Program Files, or PATH.
+    popd >nul
     exit /b 1
 )
 
-if not exist %INITRAMFS% (
-    echo [ERROR] Rootfs %INITRAMFS% not found!
+:: Configurable VM resources (override via environment variables if desired)
+if not defined FEATHER_RAM set "FEATHER_RAM=3072M"
+if not defined FEATHER_CPUS set "FEATHER_CPUS=4"
+
+set "KERNEL=build\bzImage"
+set "INITRAMFS=build\desktop_initramfs.cpio.gz"
+if not exist "%INITRAMFS%" set "INITRAMFS=build\initramfs.cpio.gz"
+
+echo ==========================================================
+echo        Launching FeatherOS v0.3 Graphical Desktop         
+echo ==========================================================
+
+if not exist "%KERNEL%" (
+    echo [ERROR] Kernel binary "%KERNEL%" not found!
+    popd >nul
     exit /b 1
 )
 
-echo Starting FeatherOS in high-res graphical display window...
-echo (Press Ctrl+Alt+G to release mouse cursor, or close the window to exit)
+if not exist "%INITRAMFS%" (
+    echo [ERROR] Rootfs "%INITRAMFS%" not found!
+    popd >nul
+    exit /b 1
+)
+
+set "DATA_DISK=build\featheros-data.img"
+set "HDD_DISK=build\featheros-hdd.img"
+set "EXTRA_ARGS="
+
+if exist "%DATA_DISK%" (
+    echo  [*] Persistent Data + SLM/VLM Disk : %DATA_DISK%
+    set "EXTRA_ARGS=!EXTRA_ARGS! -drive file=%DATA_DISK%,format=raw,if=virtio"
+)
+if exist "%HDD_DISK%" (
+    echo  [*] Secondary Target HDD           : %HDD_DISK%
+    set "EXTRA_ARGS=!EXTRA_ARGS! -drive file=%HDD_DISK%,format=raw,if=virtio"
+)
+
+echo  [*] Resources : %FEATHER_RAM% RAM ^| %FEATHER_CPUS% vCPUs ^| VirtIO-GPU + VirtIO-Net
+echo  [*] Controls  : Close window to exit (Ctrl+Alt+G releases cursor if grabbed)
 echo ----------------------------------------------------------
 
-set DATA_DISK=build\featheros-data.img
-set EXTRA_ARGS=
-if exist "%DATA_DISK%" (
-    echo Attaching persistent VirtIO data and AI model disk: %DATA_DISK%
-    set EXTRA_ARGS=-drive file=%DATA_DISK%,format=raw,if=virtio
-)
-
-%QEMU% ^
+"%QEMU%" ^
+    -name "FeatherOS v0.3" ^
     -cpu max ^
-    -kernel %KERNEL% ^
-    -initrd %INITRAMFS% ^
-    -m 2048M ^
-    -smp 2 ^
+    -kernel "%KERNEL%" ^
+    -initrd "%INITRAMFS%" ^
+    -m %FEATHER_RAM% ^
+    -smp %FEATHER_CPUS% ^
     -vga virtio ^
     -display sdl ^
-    -audiodev sdl,id=snd0 ^
-    -device intel-hda ^
-    -device hda-duplex,audiodev=snd0 ^
+    -usb -device usb-tablet ^
+    -device virtio-rng-pci ^
     -netdev user,id=net0 ^
     -device virtio-net-pci,netdev=net0 ^
     %EXTRA_ARGS% ^
     -serial mon:stdio ^
     -append "console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic"
 
+popd >nul
 endlocal

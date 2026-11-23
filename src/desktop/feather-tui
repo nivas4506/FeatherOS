@@ -1,6 +1,7 @@
 #!/bin/sh
 # FeatherOS TUI Dashboard (Milestone 5)
 # Live system telemetry (RAM/zRAM/DRM/Weston) + interactive feather-ai prompt
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 clear_screen() {
     printf '\033[2J\033[H'
@@ -12,7 +13,7 @@ draw_dashboard() {
     UPTIME="$(cut -d' ' -f1 /proc/uptime 2>/dev/null || echo 0)"
     MEM_TOTAL="$(awk '/MemTotal:/ {printf "%d", $2/1024}' /proc/meminfo 2>/dev/null)"
     MEM_AVAIL="$(awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo 2>/dev/null)"
-    MEM_USED=$((MEM_TOTAL - MEM_AVAIL))
+    MEM_USED=$(( ${MEM_TOTAL:-0} - ${MEM_AVAIL:-0} ))
     SWAP_TOTAL="$(awk '/SwapTotal:/ {printf "%d", $2/1024}' /proc/meminfo 2>/dev/null)"
 
     if [ -S /run/feather/ai.sock ]; then

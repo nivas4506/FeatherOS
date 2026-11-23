@@ -65,7 +65,7 @@ case "${MODE}" in
         ;;
     build)
         check_dependencies
-        if [ ! -f .config ]; then
+        if [ ! -f .config ] || [ "${CONFIG_FILE}" -nt .config ]; then
             configure_kernel
         fi
         echo " [*] Compiling FeatherOS kernel using ${NPROC} parallel jobs..."

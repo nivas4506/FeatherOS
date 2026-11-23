@@ -1,24 +1,28 @@
-# FeatherOS Top-Level Orchestrator Makefile (v0.4)
+# FeatherOS Top-Level Orchestrator Makefile
 
-BUILD_DIR   := build
-SCRIPTS_DIR := scripts
+KERNEL_SRC := src/kernel
+BUILD_DIR  := build
+CONFIG_DIR := configs
+SCRIPTS_DIR:= scripts
 
-.PHONY: all help kernel-defconfig kernel-menuconfig kernel rootfs desktop data-disk iso clean
+KERNEL_CONFIG := $(CONFIG_DIR)/kernel-featheros.config
+BZIMAGE       := $(BUILD_DIR)/bzImage
+INITRAMFS     := $(BUILD_DIR)/initramfs.cpio.gz
+
+.PHONY: all help kernel-defconfig kernel-menuconfig kernel rootfs run clean
 
 all: help
 
 help:
 	@echo "=========================================================="
-	@echo "                 FeatherOS v0.4 Build System              "
+	@echo "                     FeatherOS Build System               "
 	@echo "=========================================================="
 	@echo "Available targets:"
-	@echo "  make kernel-defconfig   - Apply baseline FeatherOS kernel config"
+	@echo "  make kernel-defconfig   - Apply baseline minimal FeatherOS config"
 	@echo "  make kernel-menuconfig  - Open interactive kernel menuconfig"
-	@echo "  make kernel             - Compile Linux 7.3.4 kernel (build/bzImage)"
-	@echo "  make rootfs             - Build minimal BusyBox initramfs"
-	@echo "  make data-disk          - Build 1 GB ext4 VirtIO disk (SmolLM2 + SmolVLM)"
-	@echo "  make desktop            - Build Wayland + AI desktop initramfs"
-	@echo "  make iso                - Build bootable hybrid ISO (build/featheros.iso)"
+	@echo "  make kernel             - Compile Linux kernel (outputs to build/bzImage)"
+	@echo "  make rootfs             - Assemble FeatherOS initramfs with BusyBox & /init"
+	@echo "  make run                - Launch FeatherOS in QEMU virtual machine"
 	@echo "  make clean              - Clean build artifacts"
 	@echo "=========================================================="
 
@@ -34,16 +38,11 @@ kernel:
 rootfs:
 	@bash $(SCRIPTS_DIR)/build_rootfs.sh
 
-data-disk:
-	@bash $(SCRIPTS_DIR)/build_data_disk.sh
-
-desktop:
-	@bash $(SCRIPTS_DIR)/build_desktop_rootfs.sh
-
-iso:
-	@bash $(SCRIPTS_DIR)/build_iso.sh
+run:
+	@bash $(SCRIPTS_DIR)/run_qemu.sh
 
 clean:
 	@rm -rf $(BUILD_DIR)/*
 	@touch $(BUILD_DIR)/.gitkeep
 	@echo "Build directory cleaned."
+

@@ -30,38 +30,26 @@ tar -xzf "/tmp/${TARBALL}" -C "${DESKTOP_STAGE}"
 
 # 2. Setup DNS and Repositories for Chroot
 mkdir -p "${DESKTOP_STAGE}/etc/apk"
-echo "nameserver 1.1.1.1" > "${DESKTOP_STAGE}/etc/resolv.conf"
+cp /etc/resolv.conf "${DESKTOP_STAGE}/etc/resolv.conf" 2>/dev/null || echo "nameserver 1.1.1.1" > "${DESKTOP_STAGE}/etc/resolv.conf"
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/apk/repositories"
 https://dl-cdn.alpinelinux.org/alpine/v3.21/main
 https://dl-cdn.alpinelinux.org/alpine/v3.21/community
 EOF
 
-# 3. Chroot and install Weston Wayland desktop packages + apps + browser + audio + login + installer tools
-echo " [*] Installing Weston, Wayland, browser, audio, greetd login, desktop apps & installer..."
+# 3. Chroot and install Linux Wayland Desktop (labwc + waybar + wofi + foot + weston login) + apps + installer
+echo " [*] Installing Linux Wayland Desktop (labwc, waybar, wofi, swaybg, foot, thunar, mousepad)..."
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
-apk add --no-cache weston weston-backend-drm weston-terminal weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme thunar mousepad badwolf alsa-utils greetd greetd-tuigreet curl htop iproute2 ca-certificates e2fsprogs sfdisk lsblk grub grub-bios shadow
+apk add --no-cache labwc waybar swaybg wofi foot weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme thunar mousepad curl htop iproute2 ca-certificates e2fsprogs sfdisk lsblk grub grub-bios shadow
 "
 
-# 3a. Configure default users (root & feather, password: feather) and groups
-chroot "${DESKTOP_STAGE}" /bin/sh -c "
-addgroup -S seat 2>/dev/null || true
-id -u feather >/dev/null 2>&1 || adduser -D -s /bin/sh feather
-adduser feather root 2>/dev/null || true
-adduser feather video 2>/dev/null || true
-adduser feather audio 2>/dev/null || true
-adduser feather input 2>/dev/null || true
-adduser feather seat 2>/dev/null || true
-echo 'root:feather' | chpasswd
-echo 'feather:feather' | chpasswd
-"
-
-# 3b. Compile FeatherOS AI Core (featherd, feather-ai, feather-capture) & llama.cpp (SLM + VLM)
-echo " [*] Compiling FeatherOS AI Core (featherd, feather-ai, feather-capture)..."
+# 3b. Compile FeatherOS AI Core (featherd, feather-ai, feather-capture), Login Manager (feather-login) & llama.cpp (SLM + VLM)
+echo " [*] Compiling FeatherOS AI Core & Graphical Login Manager (feather-login)..."
 mkdir -p "${DESKTOP_STAGE}/tmp/feather-src" "${DESKTOP_STAGE}/usr/share/feather/models"
 cp "${ROOT_DIR}/src/ai-daemon/featherd.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-ai.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-capture.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-login.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
@@ -87,11 +75,17 @@ fi
 
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 set -e
-apk add --no-cache --virtual .feather-build gcc g++ musl-dev linux-headers
+apk add --no-cache --virtual .feather-build gcc g++ musl-dev linux-headers gtk+3.0-dev pkgconf
 gcc -O2 -Wall -s /tmp/feather-src/featherd.c -o /usr/bin/featherd
 gcc -O2 -Wall -s /tmp/feather-src/feather-ai.c -o /usr/bin/feather-ai
 gcc -O2 -Wall -s /tmp/feather-src/feather-capture.c -o /usr/bin/feather-capture
-chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture
+gcc -O2 -Wall -s /tmp/feather-src/feather-login.c -o /usr/bin/feather-login \$(pkg-config --cflags --libs gtk+-3.0)
+chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login
+
+# Configure default FeatherOS accounts (feather / feather, root / feather)
+id feather >/dev/null 2>&1 || adduser -D -s /bin/sh feather
+echo 'root:feather' | chpasswd
+echo 'feather:feather' | chpasswd
 
 if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ]; then
     echo ' [*] Building llama-cli + llama-mtmd-cli (llama.cpp CPU/musl) for SLM & VLM...'
@@ -183,105 +177,353 @@ if [ -f "${ROOT_DIR}/src/userspace/etc/motd" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/motd" "${DESKTOP_STAGE}/etc/motd"
 fi
 
-# 3c. Create FeatherOS Browser Start Page, Session Wrapper, and greetd Login Config
-cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/feather/start.html"
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>FeatherOS v0.4 Start Portal</title>
-  <style>
-    body { background: #0f1322; color: #e2e8f0; font-family: sans-serif; margin: 40px auto; max-width: 720px; line-height: 1.6; }
-    h1 { color: #38bdf8; margin-bottom: 4px; }
-    .card { background: #1a2035; border: 1px solid #2d3756; border-radius: 8px; padding: 16px 20px; margin: 16px 0; }
-    code { background: #0b0e1a; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
-    a { color: #38bdf8; text-decoration: none; margin-right: 16px; }
-  </style>
-</head>
-<body>
-  <h1>FeatherOS v0.4</h1>
-  <p>AI-Native, Hyper-Efficient Wayland Linux Distribution (Linux 7.3.4 + Alpine Musl)</p>
-  <div class="card">
-    <h3>Quick Web Links</h3>
-    <a href="https://lite.duckduckgo.com/lite/">DuckDuckGo Lite</a>
-    <a href="https://en.wikipedia.org">Wikipedia</a>
-    <a href="https://news.ycombinator.com">Hacker News</a>
-    <a href="https://github.com/nivas4506/FeatherOS">FeatherOS GitHub</a>
-  </div>
-  <div class="card">
-    <h3>Local Neural AI Commands (Terminal)</h3>
-    <p><code>feather-ai status</code> &mdash; Daemon &amp; model telemetry</p>
-    <p><code>feather-ai ask "Explain Linux zRAM"</code> &mdash; Local SmolLM2-135M inference</p>
-    <p><code>feather-ai inspect "Describe this screen"</code> &mdash; Local SmolVLM-256M vision</p>
-    <p><code>speaker-test -c 2 -t sine -l 1</code> &mdash; Test Intel HDA audio</p>
-  </div>
-</body>
-</html>
+# 4. Configure Dark Linux GTK3 Theme, Desktop Apps, labwc WM, waybar Panel, wofi Launcher & foot Terminal
+mkdir -p "${DESKTOP_STAGE}/etc/gtk-3.0" \
+         "${DESKTOP_STAGE}/etc/profile.d" \
+         "${DESKTOP_STAGE}/etc/xdg/labwc" \
+         "${DESKTOP_STAGE}/etc/xdg/waybar" \
+         "${DESKTOP_STAGE}/etc/xdg/foot" \
+         "${DESKTOP_STAGE}/etc/xdg/wofi" \
+         "${DESKTOP_STAGE}/etc/xdg/weston" \
+         "${DESKTOP_STAGE}/usr/share/applications"
+
+# Dark Linux GTK3 defaults (makes Thunar & Mousepad dark-themed)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/gtk-3.0/settings.ini"
+[Settings]
+gtk-theme-name=Adwaita
+gtk-icon-theme-name=Adwaita
+gtk-application-prefer-dark-theme=1
+gtk-font-name=DejaVu Sans 10
+gtk-cursor-theme-name=Adwaita
+gtk-cursor-theme-size=24
 EOF
 
-cat << 'EOF' > "${DESKTOP_STAGE}/usr/bin/feather-session"
-#!/bin/sh
-export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-export GDK_BACKEND=wayland
-export XDG_RUNTIME_DIR="/run/user/$(id -u)"
-mkdir -p "${XDG_RUNTIME_DIR}"
-chmod 0700 "${XDG_RUNTIME_DIR}"
-exec dbus-run-session -- /usr/bin/weston --backend=drm-backend.so --use-pixman --log=/var/log/weston.log
-EOF
-chmod +x "${DESKTOP_STAGE}/usr/bin/feather-session"
-
-mkdir -p "${DESKTOP_STAGE}/etc/greetd"
-cat << 'EOF' > "${DESKTOP_STAGE}/etc/greetd/config.toml"
-[terminal]
-vt = 1
-
-[default_session]
-command = "tuigreet --time --remember --greeting 'FeatherOS v0.4  |  Login: root or feather  |  Password: feather' --cmd /usr/bin/feather-session"
-user = "root"
+# Linux shell prompt
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/profile.d/featheros.sh"
+export PS1='\[\e[1;36m\]${USER:-feather}@featheros\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
 EOF
 
-# 4. Configure Weston desktop shell & FeatherOS theme
-mkdir -p "${DESKTOP_STAGE}/etc/xdg/weston"
-cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/weston/weston.ini"
+# foot Terminal dark Linux theme
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/foot/foot.ini"
+[main]
+font=DejaVu Sans Mono:size=10
+pad=10x10
+
+[colors]
+background=0d111d
+foreground=e6edf7
+regular0=1c2336
+regular1=ff7b72
+regular2=3fb950
+regular3=d29922
+regular4=58a6ff
+regular5=bc8cff
+regular6=39c5cf
+regular7=b1bac4
+EOF
+
+# .desktop launchers for wofi Applications Menu
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-ai-dashboard.desktop"
+[Desktop Entry]
+Type=Application
+Name=Feather AI Dashboard
+Comment=FeatherOS System & Neural AI TUI
+Exec=/usr/bin/foot -T "FeatherOS AI Dashboard" /usr/bin/feather-tui
+Icon=utilities-terminal
+Categories=System;Utility;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-htop.desktop"
+[Desktop Entry]
+Type=Application
+Name=System Monitor (htop)
+Comment=Interactive Process & Memory Viewer
+Exec=/usr/bin/foot -T "System Monitor" /usr/bin/htop
+Icon=utilities-system-monitor
+Categories=System;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-installer.desktop"
+[Desktop Entry]
+Type=Application
+Name=Install FeatherOS to Disk
+Comment=Install FeatherOS onto a hard drive
+Exec=/usr/bin/foot -T "FeatherOS Installer" /usr/bin/feather-install
+Icon=drive-harddisk
+Categories=System;
+EOF
+
+# labwc autostart (wallpaper + waybar top taskbar)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
+swaybg -i /usr/share/feather/wallpaper.png -m fill >/dev/null 2>&1 &
+waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
+EOF
+chmod +x "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
+
+# labwc rc.xml (classic Linux window decorations, Alt+Tab, Super shortcuts)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
+<?xml version="1.0"?>
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+  </core>
+  <theme>
+    <name>FeatherDark</name>
+    <cornerRadius>6</cornerRadius>
+    <font name="DejaVu Sans" size="10" />
+  </theme>
+  <keyboard>
+    <default />
+    <keybind key="W-Return">
+      <action name="Execute" command="foot" />
+    </keybind>
+    <keybind key="W-d">
+      <action name="Execute" command="wofi --show drun" />
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute" command="thunar" />
+    </keybind>
+    <keybind key="A-F4">
+      <action name="Close" />
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="NextWindow" />
+    </keybind>
+  </keyboard>
+</labwc_config>
+EOF
+
+# labwc right-click desktop menu (classic Openbox / XFCE Linux menu)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/menu.xml"
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <menu id="root-menu" label="FeatherOS">
+    <item label="Applications Menu">
+      <action name="Execute" command="wofi --show drun" />
+    </item>
+    <separator />
+    <item label="Terminal">
+      <action name="Execute" command="foot" />
+    </item>
+    <item label="File Manager (Thunar)">
+      <action name="Execute" command="thunar" />
+    </item>
+    <item label="Text Editor (Mousepad)">
+      <action name="Execute" command="mousepad" />
+    </item>
+    <separator />
+    <item label="Feather AI Dashboard">
+      <action name="Execute" command="foot -T 'Feather AI' /usr/bin/feather-tui" />
+    </item>
+    <item label="System Monitor (htop)">
+      <action name="Execute" command="foot -T 'System Monitor' /usr/bin/htop" />
+    </item>
+    <item label="Install FeatherOS to Disk">
+      <action name="Execute" command="foot -T 'Install FeatherOS' /usr/bin/feather-install" />
+    </item>
+    <separator />
+    <item label="Log Out">
+      <action name="Exit" />
+    </item>
+    <item label="Restart">
+      <action name="Execute" command="reboot -f" />
+    </item>
+    <item label="Shut Down">
+      <action name="Execute" command="poweroff -f" />
+    </item>
+  </menu>
+</openbox_menu>
+EOF
+
+# labwc dark window titlebar theme
+mkdir -p "${DESKTOP_STAGE}/usr/share/themes/FeatherDark/openbox-3"
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/themes/FeatherDark/openbox-3/themerc"
+border.width: 1
+padding.height: 5
+window.active.title.bg.color: #161d31
+window.active.label.text.color: #eaf1ff
+window.active.button.unpressed.image.color: #b8c7e6
+window.active.border.color: #3b5280
+window.inactive.title.bg.color: #0f1423
+window.inactive.label.text.color: #7d8ba8
+window.inactive.button.unpressed.image.color: #6c7996
+window.inactive.border.color: #202a42
+menu.items.bg.color: #141a2c
+menu.items.text.color: #e6edf7
+menu.items.active.bg.color: #283a63
+menu.items.active.text.color: #ffffff
+menu.separator.color: #283452
+EOF
+
+# wofi dark Linux launcher style
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/wofi/style.css"
+window {
+    background-color: #121728;
+    border: 1px solid #354770;
+    border-radius: 10px;
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 13px;
+}
+#input {
+    margin: 10px;
+    padding: 8px 12px;
+    background-color: #0b0f1c;
+    color: #f0f4ff;
+    border: 1px solid #2e3e63;
+    border-radius: 6px;
+}
+#outer-box { margin: 6px; }
+#entry { padding: 8px 12px; border-radius: 6px; color: #dbe5f7; }
+#entry:selected { background-color: #264378; color: #ffffff; }
+EOF
+
+# waybar Linux top desktop panel
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "modules-left": ["custom/apps", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "network", "custom/logout"],
+
+  "custom/apps": {
+    "format": " ❖ Apps ",
+    "tooltip": false,
+    "on-click": "wofi --show drun"
+  },
+  "custom/term": {
+    "format": " >_ Term ",
+    "tooltip": false,
+    "on-click": "foot"
+  },
+  "custom/files": {
+    "format": " Files ",
+    "tooltip": false,
+    "on-click": "thunar"
+  },
+  "custom/ai": {
+    "format": " ✦ AI ",
+    "tooltip": false,
+    "on-click": "foot -T 'Feather AI' /usr/bin/feather-tui"
+  },
+  "wlr/taskbar": {
+    "format": "{name}",
+    "max-length": 22,
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  "clock": {
+    "format": "{:%a %b %d   %H:%M}"
+  },
+  "cpu": {
+    "format": "CPU {usage}%",
+    "interval": 2
+  },
+  "memory": {
+    "format": "RAM {percentage}%",
+    "interval": 3
+  },
+  "network": {
+    "format-ethernet": "NET {ipaddr}",
+    "format-disconnected": "NET off"
+  },
+  "custom/logout": {
+    "format": " ⏻ Out ",
+    "tooltip": false,
+    "on-click": "labwc --exit"
+  }
+}
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/style.css"
+* {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 12px;
+    border: none;
+    min-height: 0;
+}
+window#waybar {
+    background-color: rgba(11, 15, 28, 0.92);
+    color: #e6edf7;
+    border-bottom: 1px solid rgba(124, 196, 255, 0.18);
+}
+#custom-apps {
+    background-color: #255299;
+    color: #ffffff;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 4px 4px 4px 8px;
+    padding: 0 8px;
+}
+#custom-term, #custom-files, #custom-ai {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #d7e3f8;
+    border-radius: 5px;
+    margin: 4px 2px;
+    padding: 0 8px;
+}
+#custom-ai {
+    color: #7cc4ff;
+    font-weight: bold;
+}
+#custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover {
+    background-color: rgba(124, 196, 255, 0.25);
+}
+#taskbar button {
+    padding: 0 10px;
+    margin: 4px 2px;
+    color: #b7c4e0;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 5px;
+}
+#taskbar button.active {
+    background-color: rgba(88, 166, 255, 0.28);
+    color: #ffffff;
+    font-weight: bold;
+}
+#clock {
+    font-weight: bold;
+    color: #f2f6ff;
+    padding: 0 12px;
+}
+#cpu, #memory, #network {
+    padding: 0 8px;
+    color: #b8c6e0;
+}
+#custom-logout {
+    background-color: rgba(255, 107, 107, 0.16);
+    color: #ff9c94;
+    border-radius: 5px;
+    margin: 4px 8px 4px 4px;
+    padding: 0 8px;
+    font-weight: bold;
+}
+#custom-logout:hover {
+    background-color: rgba(255, 107, 107, 0.35);
+    color: #ffffff;
+}
+EOF
+
+# 4b. Minimal Weston config for the Graphical Login Manager screen
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/weston/login.ini"
 [core]
 backend=drm-backend.so
 shell=desktop-shell.so
 idle-time=0
 
 [shell]
-panel-position=top
-panel-color=0xdd121624
-clock-format=24h
+panel-position=none
 background-image=/usr/share/feather/wallpaper.png
 background-type=scale-crop
 background-color=0xff0b0e1a
 locking=false
-animation=zoom
+animation=none
 cursor-theme=Adwaita
 cursor-size=24
-
-[launcher]
-icon=/usr/share/weston/icon_terminal.png
-path=/usr/bin/weston-terminal
-
-[launcher]
-icon=/usr/share/weston/icon_flower.png
-path=/usr/bin/weston-terminal --shell=/usr/bin/feather-tui
-
-[launcher]
-icon=/usr/share/weston/icon_window.png
-path=/usr/bin/thunar
-
-[launcher]
-icon=/usr/share/weston/icon_editor.png
-path=/usr/bin/mousepad
-
-[launcher]
-icon=/usr/share/weston/icon_ivi_clickdot.png
-path=/usr/bin/badwolf file:///usr/share/feather/start.html
 EOF
 
-# 5. Create Desktop /init
+# 5. Create Desktop /init (with Graphical Login Manager loop)
 cat << 'EOF' > "${DESKTOP_STAGE}/init"
 #!/bin/sh
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -299,7 +541,6 @@ mount -t tmpfs tmpfs /run
 mount -t tmpfs tmpfs /tmp
 mkdir -p /run/user/0 /run/feather
 chmod 0700 /run/user/0
-chmod 1777 /var/log /run/user
 
 # Configure zRAM compressed swap (512 MB LZ4) if available
 if [ -e /sys/block/zram0/disksize ]; then
@@ -328,14 +569,10 @@ if ip link show eth0 >/dev/null 2>&1; then
 fi
 [ -s /etc/resolv.conf ] || echo "nameserver 1.1.1.1" > /etc/resolv.conf
 
-# Start udev, seatd, D-Bus machine-id, ALSA audio mixer, and FeatherOS AI Daemon
+# Start udev, seatd, D-Bus machine-id, and FeatherOS AI Daemon (featherd)
 /sbin/udevd --daemon 2>/dev/null || true
 udevadm trigger 2>/dev/null || true
 dbus-uuidgen --ensure 2>/dev/null || true
-if command -v amixer >/dev/null 2>&1; then
-    amixer sset Master 85% unmute >/dev/null 2>&1 || true
-    amixer sset PCM 85% unmute >/dev/null 2>&1 || true
-fi
 if [ -x /usr/bin/seatd ]; then
     /usr/bin/seatd -g root -u root >/var/log/seatd.log 2>&1 &
     sleep 1
@@ -347,26 +584,72 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.4: Login + Wayland Desktop + Audio + AI"
+echo "  FeatherOS v0.3: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
-if [ -x /usr/sbin/greetd ] && [ -f /etc/greetd/config.toml ]; then
-    /usr/sbin/greetd --config /etc/greetd/config.toml
-fi
+# Login Manager -> Desktop Session loop
+while true; do
+    rm -f /run/feather/session
 
-# Fallback to direct Weston session if greetd exits or is unavailable
-/usr/bin/feather-session
-echo "Desktop session exited with status $?. Log:"
-cat /var/log/weston.log 2>/dev/null || true
-echo "Dropping to rescue shell..."
-exec /bin/sh
+    # Phase 1: Graphical Wayland Login Screen (feather-login)
+    /usr/bin/weston --config=/etc/xdg/weston/login.ini --backend=drm-backend.so --use-pixman --socket=feather-login --log=/var/log/weston-login.log &
+    LOGIN_WPID=$!
+
+    i=0
+    while [ ! -S /run/user/0/feather-login ] && [ $i -lt 50 ]; do
+        sleep 0.1
+        i=$((i + 1))
+    done
+
+    if [ -S /run/user/0/feather-login ]; then
+        WAYLAND_DISPLAY=feather-login GDK_BACKEND=wayland /usr/bin/feather-login
+    fi
+
+    kill $LOGIN_WPID 2>/dev/null || true
+    wait $LOGIN_WPID 2>/dev/null || true
+
+    # Phase 2: Handle authenticated session
+    if [ ! -f /run/feather/session ]; then
+        echo "Login screen exited without session. Dropping to rescue shell..."
+        /bin/sh
+        continue
+    fi
+
+    . /run/feather/session
+    echo " [*] Authenticated as '${FEATHER_USER}' (session: ${FEATHER_SESSION})"
+
+    case "${FEATHER_SESSION}" in
+        reboot)
+            sync
+            reboot -f
+            ;;
+        poweroff)
+            sync
+            poweroff -f
+            ;;
+        console)
+            /bin/sh
+            ;;
+        *)
+            export USER="${FEATHER_USER}"
+            export LOGNAME="${FEATHER_USER}"
+            export WLR_RENDERER=pixman
+            export WLR_NO_HARDWARE_CURSORS=1
+            export XCURSOR_THEME=Adwaita
+            export XCURSOR_SIZE=24
+            dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/var/log/labwc.log 2>&1
+            ;;
+    esac
+done
 EOF
 chmod +x "${DESKTOP_STAGE}/init"
 
 # 6. Compress rootfs into initramfs
 echo " [*] Compressing desktop rootfs into ${INITRAMFS_OUT}..."
 cd "${DESKTOP_STAGE}"
-find . -print0 | cpio --null -ov --format=newc 2>/dev/null | gzip -1 > "${INITRAMFS_OUT}"
+find . -print0 | cpio --null -ov --format=newc 2>/dev/null | gzip -1 > /tmp/desktop_initramfs.cpio.gz
+cp -f /tmp/desktop_initramfs.cpio.gz "${INITRAMFS_OUT}"
+rm -f /tmp/desktop_initramfs.cpio.gz
 cd "${ROOT_DIR}"
 
 SIZE_MB=$(du -m "${INITRAMFS_OUT}" | cut -f1)
