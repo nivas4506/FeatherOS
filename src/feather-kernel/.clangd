@@ -1,0 +1,9 @@
+CompileFlags:
+  Remove:
+    - "-target"
+    - "--target=*"
+  Add:
+    - "--target=i686-pc-linux-gnu"
+    - "-ffreestanding"
+    - "-IC:/Users/A/OneDrive/Documents/FeatherOS/src/feather-kernel/include"
+    - "-isystem//wsl.localhost/Ubuntu/usr/include"

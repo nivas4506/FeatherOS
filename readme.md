@@ -176,8 +176,9 @@ sudo bash scripts/build_iso.sh
 
 ### Boot on Windows (QEMU)
 - **Direct Kernel Boot (Fastest):** `.\scripts\run_qemu_gui.bat`
-- **Boot from Hybrid ISO (Live + Installer):** `.\scripts\run_iso.bat`
+- **Boot from Hybrid ISO (Live + Installer + Bare-Metal):** `.\scripts\run_iso.bat`
 - **Boot from Installed Virtual Hard Drive:** `.\scripts\run_installed_disk.bat`
+- **Boot Bare-Metal FeatherKernel (OSDev Microkernel):** `.\scripts\run_featherkernel.bat`
 
 ### Inside FeatherOS
 - **Login (`greetd` + `tuigreet`):** User `root` or `feather`, Password `feather`.
@@ -211,4 +212,6 @@ sudo bash scripts/build_iso.sh
 | `scripts/build_data_disk.sh` | Builds `build/featheros-data.img` (1 GB `ext4` with SmolLM2 + SmolVLM) |
 | `scripts/build_desktop_rootfs.sh` | Builds `build/desktop_initramfs.cpio.gz` (Alpine Musl + Weston + AI Core) |
 | `scripts/build_iso.sh` | Builds `build/featheros.iso` (hybrid BIOS+UEFI GRUB ISO) |
+| `src/feather-kernel/` | From-scratch bare-metal OSDev Meaty Skeleton microkernel (Multiboot1, GDT, IDT/PIC/PIT, PS/2 keyboard, VGA+COM1, PMM, Ring-0 shell) |
+| `scripts/build_featherkernel.sh` / `run_featherkernel.bat` | Compiles `build/featherkernel.elf` (20 KB) and boots it directly in QEMU |
 | `scripts/run_qemu_gui.bat` / `run_iso.bat` / `run_installed_disk.bat` | Windows QEMU launchers for direct boot, live ISO, and installed HDD |
