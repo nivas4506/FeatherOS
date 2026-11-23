@@ -12,7 +12,6 @@ ISO_OUT="${BUILD_DIR}/featheros.iso"
 KERNEL="${BUILD_DIR}/bzImage"
 DESKTOP_INITRD="${BUILD_DIR}/desktop_initramfs.cpio.gz"
 MINIMAL_INITRD="${BUILD_DIR}/initramfs.cpio.gz"
-BAREMETAL_KERNEL="${BUILD_DIR}/featherkernel.elf"
 
 echo "=========================================================="
 echo "        Building FeatherOS Bootable Hybrid ISO            "
@@ -44,9 +43,6 @@ cp "${DESKTOP_INITRD}" "${ISO_STAGE}/boot/desktop_initramfs.cpio.gz"
 if [ -f "${MINIMAL_INITRD}" ]; then
     cp "${MINIMAL_INITRD}" "${ISO_STAGE}/boot/initramfs.cpio.gz"
 fi
-if [ -f "${BAREMETAL_KERNEL}" ]; then
-    cp "${BAREMETAL_KERNEL}" "${ISO_STAGE}/boot/featherkernel.elf"
-fi
 
 cat << 'EOF' > "${ISO_STAGE}/boot/grub/grub.cfg"
 set timeout=5
@@ -55,10 +51,6 @@ set default=0
 menuentry "FeatherOS Desktop (Wayland + AI Daemon)" {
     linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic
     initrd /boot/desktop_initramfs.cpio.gz
-}
-
-menuentry "FeatherKernel Bare-Metal Microkernel (OSDev)" {
-    multiboot /boot/featherkernel.elf
 }
 
 menuentry "FeatherOS Minimal Console (Sub-Second Boot)" {
