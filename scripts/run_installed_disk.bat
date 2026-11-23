@@ -27,6 +27,9 @@ echo ----------------------------------------------------------
     -smp 2 ^
     -vga virtio ^
     -display sdl ^
+    -audiodev sdl,id=snd0 ^
+    -device intel-hda ^
+    -device hda-duplex,audiodev=snd0 ^
     -netdev user,id=net0 ^
     -device virtio-net-pci,netdev=net0 ^
     -serial mon:stdio

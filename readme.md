@@ -10,7 +10,7 @@
 
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](https://opensource.org/licenses/GPL-2.0)
 [![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](https://kernel.org)
-[![Status: Bootable v0.3](https://img.shields.io/badge/Status-Bootable%20v0.3-brightgreen.svg)](#)
+[![Status: Bootable v0.4](https://img.shields.io/badge/Status-Bootable%20v0.4-brightgreen.svg)](#)
 [![Arch: x86__64](https://img.shields.io/badge/Arch-x86__64-orange.svg)](#)
 
 </div>
@@ -153,7 +153,7 @@ flowchart LR
 ```
 
 1. ✅ **Milestone 1 — Kernel Foundation:** Linux 7.3.4 `bzImage` with zRAM (LZ4), DRM/VirtIO-GPU, VirtIO-BLK/NET, and cgroups.
-2. ✅ **Milestone 2 — Featherweight Base & Wayland Desktop:** Alpine Musl + Weston 14 Wayland desktop (`dbus-run-session`, `seatd`, custom wallpaper, Thunar, Mousepad, VirtIO DHCP networking).
+2. ✅ **Milestone 2 — Featherweight Base & Wayland Desktop:** Alpine Musl + Weston 14 Wayland desktop (`greetd` + `tuigreet` login, `dbus-run-session`, `seatd`, custom wallpaper, BadWolf browser, Thunar, Mousepad, Intel HDA ALSA audio, VirtIO DHCP networking).
 3. ✅ **Milestone 3 — AI Daemon & CLI:** `featherd` (`/run/feather/ai.sock`) + `feather-ai` CLI with local `llama.cpp` (`llama-cli` + `SmolLM2-135M-Instruct` Q4_K_M) inference.
 4. ✅ **Milestone 4 — Multimodal VLM & Vision Pipeline:** `feather-capture` framebuffer/DRM snapshot pipeline + `llama-mtmd-cli` (`SmolVLM-256M-Instruct` Q8_0 + `mmproj`) integrated into `feather-ai inspect`.
 5. ✅ **Milestone 5 — Full Packaging & OS Installer:** Interactive `feather-tui` dashboard, `feather-install` interactive disk installer (MBR + `ext4` + GRUB), persistent 1 GB `ext4` VirtIO data/model disk (`featheros-data.img`), and hybrid BIOS+UEFI bootable ISO (`featheros.iso`).
@@ -180,7 +180,9 @@ sudo bash scripts/build_iso.sh
 - **Boot from Installed Virtual Hard Drive:** `.\scripts\run_installed_disk.bat`
 
 ### Inside FeatherOS
-- Click the **top-left panel icons** to open Terminal, **FeatherOS TUI Dashboard** (`feather-tui`), Thunar File Manager, or Mousepad Editor.
+- **Login (`greetd` + `tuigreet`):** User `root` or `feather`, Password `feather`.
+- Click the **top-left panel icons** to open Terminal, **FeatherOS TUI Dashboard** (`feather-tui`), Thunar File Manager, Mousepad Editor, or **BadWolf Web Browser** (opens FeatherOS Start Portal).
+- Test Intel HDA audio: `speaker-test -c 2 -t sine -l 1`
 - Run AI & vision commands from any terminal:
   ```sh
   feather-ai status
