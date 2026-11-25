@@ -36,20 +36,31 @@ https://dl-cdn.alpinelinux.org/alpine/v3.21/main
 https://dl-cdn.alpinelinux.org/alpine/v3.21/community
 EOF
 
-# 3. Chroot and install Linux Wayland Desktop (labwc + waybar + wofi + foot + weston login) + apps + installer
-echo " [*] Installing Linux Wayland Desktop (labwc, waybar, wofi, swaybg, foot, thunar, mousepad)..."
+# 3. Chroot and install Linux Wayland Desktop + Open-Source Productivity Software Suite
+echo " [*] Installing Linux Wayland Desktop + Open-Source Productivity Software Suite..."
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
-apk add --no-cache labwc waybar swaybg wofi foot weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus font-dejavu adwaita-icon-theme thunar mousepad curl htop iproute2 ca-certificates e2fsprogs sfdisk lsblk grub grub-bios shadow
+apk add --no-cache \
+    labwc waybar swaybg wofi foot mako libnotify swaylock grim slurp wlr-randr \
+    papirus-icon-theme font-jetbrains-mono font-dejavu adwaita-icon-theme \
+    epiphany abiword gnumeric evince geany xfce4-taskmanager mpv \
+    thunar mousepad galculator ristretto xarchiver \
+    git python3 nano vim curl htop iproute2 ca-certificates \
+    weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus \
+    e2fsprogs sfdisk lsblk grub grub-bios shadow
 "
 
-# 3b. Compile FeatherOS AI Core (featherd, feather-ai, feather-capture), Login Manager (feather-login) & llama.cpp (SLM + VLM)
-echo " [*] Compiling FeatherOS AI Core & Graphical Login Manager (feather-login)..."
+# 3b. Compile FeatherOS AI Core & Native GTK3 Desktop Apps (feather-login, feather-assistant, feather-settings, feather-power, feather-store)
+echo " [*] Compiling FeatherOS AI Core & Native GTK3 Desktop Suite..."
 mkdir -p "${DESKTOP_STAGE}/tmp/feather-src" "${DESKTOP_STAGE}/usr/share/feather/models"
 cp "${ROOT_DIR}/src/ai-daemon/featherd.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-ai.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-capture.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-login.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-assistant.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-settings.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-power.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-store.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
@@ -76,11 +87,16 @@ fi
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 set -e
 apk add --no-cache --virtual .feather-build gcc g++ musl-dev linux-headers gtk+3.0-dev pkgconf
+GTK_FLAGS=\$(pkg-config --cflags --libs gtk+-3.0)
 gcc -O2 -Wall -s /tmp/feather-src/featherd.c -o /usr/bin/featherd
 gcc -O2 -Wall -s /tmp/feather-src/feather-ai.c -o /usr/bin/feather-ai
 gcc -O2 -Wall -s /tmp/feather-src/feather-capture.c -o /usr/bin/feather-capture
-gcc -O2 -Wall -s /tmp/feather-src/feather-login.c -o /usr/bin/feather-login \$(pkg-config --cflags --libs gtk+-3.0)
-chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login
+gcc -O2 -Wall -s /tmp/feather-src/feather-login.c -o /usr/bin/feather-login \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-assistant.c -o /usr/bin/feather-assistant \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-settings.c -o /usr/bin/feather-settings \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-power.c -o /usr/bin/feather-power \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-store.c -o /usr/bin/feather-store \$GTK_FLAGS
+chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login /usr/bin/feather-assistant /usr/bin/feather-settings /usr/bin/feather-power /usr/bin/feather-store
 
 # Configure default FeatherOS accounts (feather / feather, root / feather)
 id feather >/dev/null 2>&1 || adduser -D -s /bin/sh feather
@@ -126,42 +142,46 @@ if [ -x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" ] && [ ! -f "${MTMD_CACHE}" ];
     cp "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" "${MTMD_CACHE}"
 fi
 
-# Generate sleek 1280x720 FeatherOS dark midnight-gradient wallpaper
-echo " [*] Generating FeatherOS desktop wallpaper..."
-python3 - "${DESKTOP_STAGE}/usr/share/feather/wallpaper.png" << 'PYEOF'
-import struct, sys, zlib
-out_path = sys.argv[1]
+# Generate 3 sleek 1280x720 FeatherOS dark wallpapers (Midnight Blue, Aurora Teal, Obsidian Slate)
+echo " [*] Generating FeatherOS desktop wallpapers..."
+python3 - "${DESKTOP_STAGE}/usr/share/feather" << 'PYEOF'
+import os, struct, sys, zlib
+out_dir = sys.argv[1]
 w, h = 1280, 720
-rows = []
-for y in range(h):
-    t = y / float(h - 1)
-    r = int(11 + 14 * t)
-    g = int(14 + 22 * t)
-    b = int(26 + 38 * t)
-    row = bytearray([0])
-    # Subtle horizontal accent glow band near center
-    glow = max(0.0, 1.0 - abs(t - 0.45) * 6.0)
-    gr = min(255, int(r + 18 * glow))
-    gg = min(255, int(g + 42 * glow))
-    gb = min(255, int(b + 65 * glow))
-    row.extend(bytes([gr, gg, gb]) * w)
-    rows.append(bytes(row))
 
 def chunk(tag, data):
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
 
-raw = b"".join(rows)
-png = (
-    b"\x89PNG\r\n\x1a\n"
-    + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
-    + chunk(b"IDAT", zlib.compress(raw, 6))
-    + chunk(b"IEND", b"")
-)
-with open(out_path, "wb") as f:
-    f.write(png)
+def make_wp(filename, base_rgb, delta_rgb, glow_rgb, glow_pos):
+    rows = []
+    for y in range(h):
+        t = y / float(h - 1)
+        r = int(base_rgb[0] + delta_rgb[0] * t)
+        g = int(base_rgb[1] + delta_rgb[1] * t)
+        b = int(base_rgb[2] + delta_rgb[2] * t)
+        glow = max(0.0, 1.0 - abs(t - glow_pos) * 5.5)
+        gr = min(255, int(r + glow_rgb[0] * glow))
+        gg = min(255, int(g + glow_rgb[1] * glow))
+        gb = min(255, int(b + glow_rgb[2] * glow))
+        row = bytearray([0])
+        row.extend(bytes([gr, gg, gb]) * w)
+        rows.append(bytes(row))
+    raw = b"".join(rows)
+    png = (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(raw, 6))
+        + chunk(b"IEND", b"")
+    )
+    with open(os.path.join(out_dir, filename), "wb") as f:
+        f.write(png)
+
+make_wp("wallpaper.png",          (11, 14, 26), (14, 22, 38), (18, 42, 65), 0.45)
+make_wp("wallpaper-aurora.png",   (8,  20, 26), (10, 32, 36), (16, 64, 58), 0.40)
+make_wp("wallpaper-obsidian.png", (14, 15, 20), (16, 17, 24), (36, 28, 52), 0.50)
 PYEOF
 
-# Install FeatherOS TUI Dashboard, OS Installer & branding
+# Install FeatherOS TUI Dashboard, OS Installer, Screenshot tool & branding
 cp "${ROOT_DIR}/src/desktop/feather-tui" "${DESKTOP_STAGE}/usr/bin/feather-tui"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-tui"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-tui"
@@ -170,6 +190,10 @@ cp "${ROOT_DIR}/src/tools/feather-install" "${DESKTOP_STAGE}/usr/bin/feather-ins
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-install"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-install"
 
+cp "${ROOT_DIR}/src/tools/feather-screenshot" "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
+
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
 fi
@@ -177,25 +201,39 @@ if [ -f "${ROOT_DIR}/src/userspace/etc/motd" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/motd" "${DESKTOP_STAGE}/etc/motd"
 fi
 
-# 4. Configure Dark Linux GTK3 Theme, Desktop Apps, labwc WM, waybar Panel, wofi Launcher & foot Terminal
+# 4. Configure Dark Linux GTK3 Theme (Papirus-Dark), mako, labwc, waybar, wofi & foot
 mkdir -p "${DESKTOP_STAGE}/etc/gtk-3.0" \
          "${DESKTOP_STAGE}/etc/profile.d" \
          "${DESKTOP_STAGE}/etc/xdg/labwc" \
          "${DESKTOP_STAGE}/etc/xdg/waybar" \
          "${DESKTOP_STAGE}/etc/xdg/foot" \
          "${DESKTOP_STAGE}/etc/xdg/wofi" \
+         "${DESKTOP_STAGE}/etc/xdg/mako" \
          "${DESKTOP_STAGE}/etc/xdg/weston" \
          "${DESKTOP_STAGE}/usr/share/applications"
 
-# Dark Linux GTK3 defaults (makes Thunar & Mousepad dark-themed)
+# Dark Linux GTK3 defaults (Papirus-Dark icons + Adwaita Dark theme)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/gtk-3.0/settings.ini"
 [Settings]
 gtk-theme-name=Adwaita
-gtk-icon-theme-name=Adwaita
+gtk-icon-theme-name=Papirus-Dark
 gtk-application-prefer-dark-theme=1
 gtk-font-name=DejaVu Sans 10
 gtk-cursor-theme-name=Adwaita
 gtk-cursor-theme-size=24
+EOF
+
+# mako dark notification daemon config
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/mako/config"
+font=DejaVu Sans 10
+background-color=#141a2ce6
+text-color=#e6edf7
+border-color=#58a6ff
+border-size=1
+border-radius=8
+padding=10,14
+margin=12
+default-timeout=4000
 EOF
 
 # Linux shell prompt
@@ -203,10 +241,10 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/profile.d/featheros.sh"
 export PS1='\[\e[1;36m\]${USER:-feather}@featheros\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
 EOF
 
-# foot Terminal dark Linux theme
+# foot Terminal dark Linux theme (JetBrains Mono)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/foot/foot.ini"
 [main]
-font=DejaVu Sans Mono:size=10
+font=JetBrains Mono:size=10
 pad=10x10
 
 [colors]
@@ -222,12 +260,52 @@ regular6=39c5cf
 regular7=b1bac4
 EOF
 
-# .desktop launchers for wofi Applications Menu
+# .desktop launchers for wofi Applications Menu (with Papirus icons)
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-assistant.desktop"
+[Desktop Entry]
+Type=Application
+Name=Feather AI Assistant
+Comment=Local Neural SLM + Live VLM Screen Inspector
+Exec=/usr/bin/feather-assistant
+Icon=applications-science
+Categories=Utility;System;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-store.desktop"
+[Desktop Entry]
+Type=Application
+Name=FeatherOS Software Center
+Comment=Browse and install open-source Linux applications
+Exec=/usr/bin/feather-store
+Icon=system-software-install
+Categories=System;PackageManager;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-settings.desktop"
+[Desktop Entry]
+Type=Application
+Name=FeatherOS Settings
+Comment=Appearance, Display Resolution, AI & About
+Exec=/usr/bin/feather-settings
+Icon=preferences-system
+Categories=Settings;System;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-screenshot.desktop"
+[Desktop Entry]
+Type=Application
+Name=Screenshot (Select Region)
+Comment=Capture a screen region with grim + slurp
+Exec=/usr/bin/feather-screenshot region
+Icon=applets-screenshooter
+Categories=Utility;Graphics;
+EOF
+
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-ai-dashboard.desktop"
 [Desktop Entry]
 Type=Application
-Name=Feather AI Dashboard
-Comment=FeatherOS System & Neural AI TUI
+Name=Feather AI TUI Dashboard
+Comment=FeatherOS System & Neural AI Terminal Dashboard
 Exec=/usr/bin/foot -T "FeatherOS AI Dashboard" /usr/bin/feather-tui
 Icon=utilities-terminal
 Categories=System;Utility;
@@ -253,14 +331,15 @@ Icon=drive-harddisk
 Categories=System;
 EOF
 
-# labwc autostart (wallpaper + waybar top taskbar)
+# labwc autostart (wallpaper + mako notifications + waybar top taskbar)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
 swaybg -i /usr/share/feather/wallpaper.png -m fill >/dev/null 2>&1 &
+mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
 EOF
 chmod +x "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
 
-# labwc rc.xml (classic Linux window decorations, Alt+Tab, Super shortcuts)
+# labwc rc.xml (classic Linux window decorations, Alt+Tab, Super shortcuts, Lock, Screenshots)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
 <?xml version="1.0"?>
 <labwc_config>
@@ -274,14 +353,26 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
   </theme>
   <keyboard>
     <default />
+    <keybind key="W-space">
+      <action name="Execute" command="feather-assistant" />
+    </keybind>
     <keybind key="W-Return">
       <action name="Execute" command="foot" />
     </keybind>
     <keybind key="W-d">
-      <action name="Execute" command="wofi --show drun" />
+      <action name="Execute" command="sh -c 'pkill wofi || wofi --show drun'" />
     </keybind>
     <keybind key="W-e">
       <action name="Execute" command="thunar" />
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="swaylock -f -c 0b0f1c -i /usr/share/feather/wallpaper.png" />
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="feather-screenshot full" />
+    </keybind>
+    <keybind key="S-Print">
+      <action name="Execute" command="feather-screenshot region" />
     </keybind>
     <keybind key="A-F4">
       <action name="Close" />
@@ -293,43 +384,93 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
 </labwc_config>
 EOF
 
-# labwc right-click desktop menu (classic Openbox / XFCE Linux menu)
+# labwc right-click desktop menu (categorized open-source Linux desktop menu)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/menu.xml"
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu>
   <menu id="root-menu" label="FeatherOS">
-    <item label="Applications Menu">
-      <action name="Execute" command="wofi --show drun" />
+    <item label="Applications Menu (Super+D)">
+      <action name="Execute" command="sh -c 'pkill wofi || wofi --show drun'" />
+    </item>
+    <item label="Feather AI Assistant (Super+Space)">
+      <action name="Execute" command="feather-assistant" />
+    </item>
+    <item label="Software Center (feather-store)">
+      <action name="Execute" command="feather-store" />
     </item>
     <separator />
-    <item label="Terminal">
+    <item label="Web Browser (Epiphany)">
+      <action name="Execute" command="epiphany" />
+    </item>
+    <item label="Terminal (foot)">
       <action name="Execute" command="foot" />
     </item>
     <item label="File Manager (Thunar)">
       <action name="Execute" command="thunar" />
     </item>
-    <item label="Text Editor (Mousepad)">
-      <action name="Execute" command="mousepad" />
-    </item>
     <separator />
-    <item label="Feather AI Dashboard">
-      <action name="Execute" command="foot -T 'Feather AI' /usr/bin/feather-tui" />
-    </item>
-    <item label="System Monitor (htop)">
-      <action name="Execute" command="foot -T 'System Monitor' /usr/bin/htop" />
-    </item>
-    <item label="Install FeatherOS to Disk">
-      <action name="Execute" command="foot -T 'Install FeatherOS' /usr/bin/feather-install" />
-    </item>
+    <menu id="office-menu" label="Office &amp; Documents">
+      <item label="Word Processor (AbiWord)">
+        <action name="Execute" command="abiword" />
+      </item>
+      <item label="Spreadsheet (Gnumeric)">
+        <action name="Execute" command="gnumeric" />
+      </item>
+      <item label="PDF Viewer (Evince)">
+        <action name="Execute" command="evince" />
+      </item>
+      <item label="Text Editor (Mousepad)">
+        <action name="Execute" command="mousepad" />
+      </item>
+      <item label="Calculator (Galculator)">
+        <action name="Execute" command="galculator" />
+      </item>
+    </menu>
+    <menu id="dev-menu" label="Development">
+      <item label="Geany IDE">
+        <action name="Execute" command="geany" />
+      </item>
+      <item label="Terminal (foot)">
+        <action name="Execute" command="foot" />
+      </item>
+      <item label="Python 3 REPL">
+        <action name="Execute" command="foot -T 'Python 3' /usr/bin/python3" />
+      </item>
+    </menu>
+    <menu id="media-menu" label="Media &amp; Graphics">
+      <item label="Media Player (MPV)">
+        <action name="Execute" command="mpv --player-operation-mode=pseudo-gui" />
+      </item>
+      <item label="Image Viewer (Ristretto)">
+        <action name="Execute" command="ristretto" />
+      </item>
+      <item label="Screenshot (Region)">
+        <action name="Execute" command="feather-screenshot region" />
+      </item>
+      <item label="Archive Manager (Xarchiver)">
+        <action name="Execute" command="xarchiver" />
+      </item>
+    </menu>
+    <menu id="sys-menu" label="System">
+      <item label="Task Manager">
+        <action name="Execute" command="xfce4-taskmanager" />
+      </item>
+      <item label="System Monitor (htop)">
+        <action name="Execute" command="foot -T 'System Monitor' /usr/bin/htop" />
+      </item>
+      <item label="FeatherOS Settings">
+        <action name="Execute" command="feather-settings" />
+      </item>
+      <item label="Install FeatherOS to Disk">
+        <action name="Execute" command="foot -T 'Install FeatherOS' /usr/bin/feather-install" />
+      </item>
+    </menu>
     <separator />
-    <item label="Log Out">
-      <action name="Exit" />
+    <item label="Lock Screen (Super+L)">
+      <action name="Execute" command="swaylock -f -c 0b0f1c -i /usr/share/feather/wallpaper.png" />
     </item>
-    <item label="Restart">
-      <action name="Execute" command="reboot -f" />
-    </item>
-    <item label="Shut Down">
-      <action name="Execute" command="poweroff -f" />
+    <item label="Power &amp; Session...">
+      <action name="Execute" command="feather-power" />
     </item>
   </menu>
 </openbox_menu>
@@ -355,7 +496,17 @@ menu.items.active.text.color: #ffffff
 menu.separator.color: #283452
 EOF
 
-# wofi dark Linux launcher style
+# wofi dark Linux launcher config + style (with Papirus app icons, Esc & toggle close)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/wofi/config"
+width=520
+height=420
+allow_images=true
+image_size=24
+insensitive=true
+key_exit=Escape
+prompt=Search applications... (Esc to close)
+EOF
+
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/wofi/style.css"
 window {
     background-color: #121728;
@@ -375,22 +526,28 @@ window {
 #outer-box { margin: 6px; }
 #entry { padding: 8px 12px; border-radius: 6px; color: #dbe5f7; }
 #entry:selected { background-color: #264378; color: #ffffff; }
+#img { margin-right: 10px; }
 EOF
 
-# waybar Linux top desktop panel
+# waybar Linux top desktop panel (with calendar tooltip, AI Assistant, Screenshot, Settings & Power modal)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
 {
   "layer": "top",
   "position": "top",
   "height": 34,
-  "modules-left": ["custom/apps", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
+  "modules-left": ["custom/apps", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "custom/logout"],
+  "modules-right": ["cpu", "memory", "network", "custom/shot", "custom/settings", "custom/power"],
 
   "custom/apps": {
     "format": " ❖ Apps ",
-    "tooltip": false,
-    "on-click": "wofi --show drun"
+    "tooltip-format": "Applications Menu (Click again or press Esc to close)",
+    "on-click": "sh -c 'pkill wofi || wofi --show drun'"
+  },
+  "custom/web": {
+    "format": " Web ",
+    "tooltip-format": "GNOME Web Browser (Epiphany)",
+    "on-click": "epiphany"
   },
   "custom/term": {
     "format": " >_ Term ",
@@ -404,17 +561,19 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   },
   "custom/ai": {
     "format": " ✦ AI ",
-    "tooltip": false,
-    "on-click": "foot -T 'Feather AI' /usr/bin/feather-tui"
+    "tooltip-format": "Feather AI Assistant (Super+Space)",
+    "on-click": "feather-assistant"
   },
   "wlr/taskbar": {
-    "format": "{name}",
-    "max-length": 22,
+    "format": "{icon} {name}",
+    "icon-size": 16,
+    "max-length": 20,
     "on-click": "activate",
     "on-click-middle": "close"
   },
   "clock": {
-    "format": "{:%a %b %d   %H:%M}"
+    "format": "{:%a %b %d   %H:%M}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>"
   },
   "cpu": {
     "format": "CPU {usage}%",
@@ -428,10 +587,20 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "format-ethernet": "NET {ipaddr}",
     "format-disconnected": "NET off"
   },
-  "custom/logout": {
-    "format": " ⏻ Out ",
-    "tooltip": false,
-    "on-click": "labwc --exit"
+  "custom/shot": {
+    "format": " 📷 ",
+    "tooltip-format": "Screenshot Region (Shift+Print)",
+    "on-click": "feather-screenshot region"
+  },
+  "custom/settings": {
+    "format": " ⚙ ",
+    "tooltip-format": "FeatherOS Settings",
+    "on-click": "feather-settings"
+  },
+  "custom/power": {
+    "format": " ⏻ ",
+    "tooltip-format": "Power & Session",
+    "on-click": "feather-power"
   }
 }
 EOF
@@ -456,18 +625,18 @@ window#waybar {
     margin: 4px 4px 4px 8px;
     padding: 0 8px;
 }
-#custom-term, #custom-files, #custom-ai {
+#custom-web, #custom-term, #custom-files, #custom-ai, #custom-shot, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #d7e3f8;
     border-radius: 5px;
     margin: 4px 2px;
-    padding: 0 8px;
+    padding: 0 7px;
 }
 #custom-ai {
     color: #7cc4ff;
     font-weight: bold;
 }
-#custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover {
+#custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-shot:hover, #custom-settings:hover {
     background-color: rgba(124, 196, 255, 0.25);
 }
 #taskbar button {
@@ -491,7 +660,7 @@ window#waybar {
     padding: 0 8px;
     color: #b8c6e0;
 }
-#custom-logout {
+#custom-power {
     background-color: rgba(255, 107, 107, 0.16);
     color: #ff9c94;
     border-radius: 5px;
@@ -499,7 +668,7 @@ window#waybar {
     padding: 0 8px;
     font-weight: bold;
 }
-#custom-logout:hover {
+#custom-power:hover {
     background-color: rgba(255, 107, 107, 0.35);
     color: #ffffff;
 }

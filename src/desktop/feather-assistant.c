@@ -1,0 +1,301 @@
+/*
+ * feather-assistant - FeatherOS Native GTK3/Wayland AI Assistant (Super+Space)
+ *
+ * Floating Spotlight-style GUI for:
+ *   - Chatting with local SLM (SmolLM2-135M via featherd)
+ *   - One-click Live Screen Inspection (grim + SmolVLM-256M via feather-ai inspect)
+ *   - One-click System Health Diagnosis (feather-ai diagnose)
+ *   - Viewing AI Daemon & Memory Status (feather-ai status)
+ */
+
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
+
+#include <gdk/gdkkeysyms.h>
+#include <gtk/gtk.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+  GtkWidget *window;
+  GtkWidget *text_view;
+  GtkTextBuffer *buffer;
+  GtkWidget *entry;
+  GtkWidget *send_btn;
+  GtkWidget *status_lbl;
+  gboolean busy;
+} AssistantApp;
+
+typedef struct {
+  AssistantApp *app;
+  char *cmd;
+  char *header;
+} WorkerJob;
+
+typedef struct {
+  AssistantApp *app;
+  char *text;
+  gboolean done;
+} UiUpdate;
+
+static void append_text(AssistantApp *app, const char *text) {
+  GtkTextIter end;
+  gtk_text_buffer_get_end_iter(app->buffer, &end);
+  gtk_text_buffer_insert(app->buffer, &end, text, -1);
+  GtkTextMark *mark = gtk_text_buffer_create_mark(app->buffer, NULL, &end, FALSE);
+  gtk_text_view_scroll_to_mark(GTK_TEXT_VIEW(app->text_view), mark, 0.0, FALSE,
+                               0.0, 1.0);
+  gtk_text_buffer_delete_mark(app->buffer, mark);
+}
+
+static gboolean apply_ui_update(gpointer data) {
+  UiUpdate *u = (UiUpdate *)data;
+  if (u->text) {
+    append_text(u->app, u->text);
+    g_free(u->text);
+  }
+  if (u->done) {
+    append_text(u->app, "\n");
+    u->app->busy = FALSE;
+    gtk_widget_set_sensitive(u->app->send_btn, TRUE);
+    gtk_widget_set_sensitive(u->app->entry, TRUE);
+    gtk_label_set_text(GTK_LABEL(u->app->status_lbl), "Ready  •  featherd (/run/feather/ai.sock)");
+    gtk_widget_grab_focus(u->app->entry);
+  }
+  g_free(u);
+  return G_SOURCE_REMOVE;
+}
+
+static gpointer worker_thread(gpointer data) {
+  WorkerJob *job = (WorkerJob *)data;
+  FILE *fp = popen(job->cmd, "r");
+  if (!fp) {
+    UiUpdate *u = g_new0(UiUpdate, 1);
+    u->app = job->app;
+    u->text = g_strdup("[Error] Could not invoke feather-ai.\n");
+    u->done = TRUE;
+    g_idle_add(apply_ui_update, u);
+  } else {
+    char buf[256];
+    while (fgets(buf, sizeof(buf), fp)) {
+      UiUpdate *u = g_new0(UiUpdate, 1);
+      u->app = job->app;
+      u->text = g_strdup(buf);
+      u->done = FALSE;
+      g_idle_add(apply_ui_update, u);
+    }
+    pclose(fp);
+    UiUpdate *done = g_new0(UiUpdate, 1);
+    done->app = job->app;
+    done->text = NULL;
+    done->done = TRUE;
+    g_idle_add(apply_ui_update, done);
+  }
+  g_free(job->cmd);
+  g_free(job->header);
+  g_free(job);
+  return NULL;
+}
+
+static void launch_command(AssistantApp *app, const char *header,
+                           const char *cmd, const char *status_msg) {
+  if (app->busy)
+    return;
+  app->busy = TRUE;
+  gtk_widget_set_sensitive(app->send_btn, FALSE);
+  gtk_widget_set_sensitive(app->entry, FALSE);
+  gtk_label_set_text(GTK_LABEL(app->status_lbl), status_msg);
+  append_text(app, header);
+
+  WorkerJob *job = g_new0(WorkerJob, 1);
+  job->app = app;
+  job->header = g_strdup(header);
+  job->cmd = g_strdup(cmd);
+  g_thread_new("feather-ai-worker", worker_thread, job);
+}
+
+static void on_send(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  const char *prompt = gtk_entry_get_text(GTK_ENTRY(app->entry));
+  if (!prompt || !prompt[0])
+    return;
+
+  /* Sanitize single quotes for shell */
+  GString *safe = g_string_new("");
+  for (const char *p = prompt; *p; p++) {
+    if (*p == '\'')
+      g_string_append(safe, "'\\''");
+    else
+      g_string_append_c(safe, *p);
+  }
+
+  char *header = g_strdup_printf("\n▸ You: %s\n", prompt);
+  char *cmd = g_strdup_printf("/usr/bin/feather-ai ask '%s' 2>&1", safe->str);
+  gtk_entry_set_text(GTK_ENTRY(app->entry), "");
+  launch_command(app, header, cmd, "Thinking with local SLM (SmolLM2-135M)...");
+  g_free(header);
+  g_free(cmd);
+  g_string_free(safe, TRUE);
+}
+
+static void on_status_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  launch_command((AssistantApp *)data, "\n▸ AI Status:\n",
+                 "/usr/bin/feather-ai status 2>&1",
+                 "Querying featherd status...");
+}
+
+static void on_diagnose_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  launch_command((AssistantApp *)data, "\n▸ System Diagnosis:\n",
+                 "/usr/bin/feather-ai diagnose 2>&1",
+                 "Analyzing kernel, DRM, and memory...");
+}
+
+static void on_inspect_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  launch_command(
+      (AssistantApp *)data, "\n▸ Live Screen Inspection (VLM):\n",
+      "/usr/bin/feather-ai inspect 'Describe what is visible on this screen' 2>&1",
+      "Capturing Wayland screen & running SmolVLM-256M...");
+}
+
+static void on_clear_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  gtk_text_buffer_set_text(app->buffer,
+                           "FeatherOS AI Assistant ready. Ask anything or pick a quick action above.\n",
+                           -1);
+}
+
+static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
+  (void)w;
+  (void)data;
+  if (ev->keyval == GDK_KEY_Escape) {
+    gtk_main_quit();
+    return TRUE;
+  }
+  return FALSE;
+}
+
+static void apply_css(void) {
+  const char *css =
+      "window { background-color: #101524; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; }"
+      ".hdr { padding: 12px 16px 8px 16px; border-bottom: 1px solid #24304d; }"
+      ".hdr-title { font-size: 16px; font-weight: bold; color: #7cc4ff; }"
+      ".chip { background-image: none; background-color: #1a233a; color: #d5e2fa; border: 1px solid #2d3d63; border-radius: 6px; padding: 5px 10px; font-size: 12px; }"
+      ".chip:hover { background-color: #263861; color: #ffffff; }"
+      "textview, textview text { background-color: #0b0f1b; color: #e2eaf7; font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 12px; }"
+      "entry { background-color: #0b0f1b; color: #ffffff; border: 1px solid #32446e; border-radius: 8px; padding: 8px 12px; font-size: 13px; }"
+      "entry:focus { border-color: #58a6ff; }"
+      ".send-btn { background-image: none; background-color: #2f81f7; color: #ffffff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; }"
+      ".send-btn:hover { background-color: #4b94ff; }"
+      ".status-bar { font-size: 11px; color: #8c9cb8; padding: 4px 14px 8px 14px; }";
+
+  GtkCssProvider *p = gtk_css_provider_new();
+  gtk_css_provider_load_from_data(p, css, -1, NULL);
+  gtk_style_context_add_provider_for_screen(
+      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
+      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+  g_object_unref(p);
+}
+
+int main(int argc, char **argv) {
+  gtk_init(&argc, &argv);
+  apply_css();
+
+  AssistantApp app;
+  memset(&app, 0, sizeof(app));
+
+  app.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+  gtk_window_set_title(GTK_WINDOW(app.window), "Feather AI Assistant");
+  gtk_window_set_default_size(GTK_WINDOW(app.window), 680, 480);
+  gtk_window_set_position(GTK_WINDOW(app.window), GTK_WIN_POS_CENTER);
+  g_signal_connect(app.window, "destroy", G_CALLBACK(gtk_main_quit), NULL);
+  g_signal_connect(app.window, "key-press-event", G_CALLBACK(on_key_press),
+                   &app);
+
+  GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 0);
+  gtk_container_add(GTK_CONTAINER(app.window), vbox);
+
+  /* Header + Quick Actions */
+  GtkWidget *hdr = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+  gtk_style_context_add_class(gtk_widget_get_style_context(hdr), "hdr");
+  gtk_box_pack_start(GTK_BOX(vbox), hdr, FALSE, FALSE, 0);
+
+  GtkWidget *title = gtk_label_new("✦ Feather AI");
+  gtk_style_context_add_class(gtk_widget_get_style_context(title), "hdr-title");
+  gtk_box_pack_start(GTK_BOX(hdr), title, FALSE, FALSE, 4);
+
+  GtkWidget *b_status = gtk_button_new_with_label("Status");
+  GtkWidget *b_diag = gtk_button_new_with_label("Diagnose");
+  GtkWidget *b_insp = gtk_button_new_with_label("Inspect Screen");
+  GtkWidget *b_clr = gtk_button_new_with_label("Clear");
+  GtkWidget *chips[] = {b_status, b_diag, b_insp, b_clr};
+  for (int i = 0; i < 4; i++) {
+    gtk_style_context_add_class(gtk_widget_get_style_context(chips[i]), "chip");
+  }
+  g_signal_connect(b_status, "clicked", G_CALLBACK(on_status_btn), &app);
+  g_signal_connect(b_diag, "clicked", G_CALLBACK(on_diagnose_btn), &app);
+  g_signal_connect(b_insp, "clicked", G_CALLBACK(on_inspect_btn), &app);
+  g_signal_connect(b_clr, "clicked", G_CALLBACK(on_clear_btn), &app);
+
+  gtk_box_pack_end(GTK_BOX(hdr), b_clr, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_insp, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_diag, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_status, FALSE, FALSE, 0);
+
+  /* Output scroll area */
+  GtkWidget *scroll = gtk_scrolled_window_new(NULL, NULL);
+  gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scroll),
+                                 GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+  gtk_box_pack_start(GTK_BOX(vbox), scroll, TRUE, TRUE, 8);
+
+  app.text_view = gtk_text_view_new();
+  gtk_text_view_set_editable(GTK_TEXT_VIEW(app.text_view), FALSE);
+  gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(app.text_view), GTK_WRAP_WORD_CHAR);
+  gtk_text_view_set_left_margin(GTK_TEXT_VIEW(app.text_view), 14);
+  gtk_text_view_set_right_margin(GTK_TEXT_VIEW(app.text_view), 14);
+  gtk_text_view_set_top_margin(GTK_TEXT_VIEW(app.text_view), 10);
+  app.buffer = gtk_text_view_get_buffer(GTK_TEXT_VIEW(app.text_view));
+  gtk_text_buffer_set_text(
+      app.buffer,
+      "FeatherOS AI Assistant (SmolLM2-135M + SmolVLM-256M)\n"
+      "Ask any question below, or click 'Inspect Screen' / 'Diagnose' above. (Esc to close)\n",
+      -1);
+  gtk_container_add(GTK_CONTAINER(scroll), app.text_view);
+
+  /* Input bar */
+  GtkWidget *inp_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+  gtk_widget_set_margin_start(inp_box, 12);
+  gtk_widget_set_margin_end(inp_box, 12);
+  gtk_widget_set_margin_bottom(inp_box, 6);
+  gtk_box_pack_start(GTK_BOX(vbox), inp_box, FALSE, FALSE, 0);
+
+  app.entry = gtk_entry_new();
+  gtk_entry_set_placeholder_text(
+      GTK_ENTRY(app.entry), "Ask Feather AI (e.g. 'Explain Linux zRAM' or 'show disk space')...");
+  g_signal_connect(app.entry, "activate", G_CALLBACK(on_send), &app);
+  gtk_box_pack_start(GTK_BOX(inp_box), app.entry, TRUE, TRUE, 0);
+
+  app.send_btn = gtk_button_new_with_label("Ask");
+  gtk_style_context_add_class(gtk_widget_get_style_context(app.send_btn),
+                              "send-btn");
+  g_signal_connect(app.send_btn, "clicked", G_CALLBACK(on_send), &app);
+  gtk_box_pack_start(GTK_BOX(inp_box), app.send_btn, FALSE, FALSE, 0);
+
+  /* Status bar */
+  app.status_lbl = gtk_label_new("Ready  •  featherd (/run/feather/ai.sock)");
+  gtk_widget_set_halign(app.status_lbl, GTK_ALIGN_START);
+  gtk_style_context_add_class(gtk_widget_get_style_context(app.status_lbl),
+                              "status-bar");
+  gtk_box_pack_start(GTK_BOX(vbox), app.status_lbl, FALSE, FALSE, 0);
+
+  gtk_widget_show_all(app.window);
+  gtk_widget_grab_focus(app.entry);
+  gtk_main();
+  return 0;
+}

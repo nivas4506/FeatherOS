@@ -92,6 +92,21 @@ static void write_placeholder_ppm(const char *out_path) {
 int main(int argc, char **argv) {
     const char *out_path = (argc >= 2) ? argv[1] : "/tmp/feather_screen.ppm";
 
+    /* 1. Prefer live Wayland compositor capture (labwc / wlroots via grim) */
+    if (access("/usr/bin/grim", X_OK) == 0 &&
+        (getenv("WAYLAND_DISPLAY") || access("/run/user/0/wayland-0", F_OK) == 0)) {
+        char cmd[512];
+        snprintf(cmd, sizeof(cmd),
+                 "XDG_RUNTIME_DIR=/run/user/0 WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0} "
+                 "/usr/bin/grim -t ppm '%s' 2>/dev/null",
+                 out_path);
+        if (system(cmd) == 0 && access(out_path, R_OK) == 0) {
+            printf("Captured live Wayland desktop via grim -> %s\n", out_path);
+            return 0;
+        }
+    }
+
+    /* 2. Fallback to Linux framebuffer (/dev/fb0) */
     if (capture_fb0(out_path) == 0) {
         return 0;
     }
