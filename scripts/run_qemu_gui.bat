@@ -22,11 +22,21 @@ if not defined QEMU (
 
 :: Configurable VM resources (override via environment variables if desired)
 if not defined FEATHER_RAM set "FEATHER_RAM=3072M"
-if not defined FEATHER_CPUS set "FEATHER_CPUS=4"
+if not defined FEATHER_CPUS set "FEATHER_CPUS=2"
 
 set "KERNEL=build\bzImage"
+set "BOOT_INITRD=build\boot_initramfs.cpio.gz"
+set "SQUASHFS=build\featheros-root.squashfs"
 set "INITRAMFS=build\desktop_initramfs.cpio.gz"
-if not exist "%INITRAMFS%" set "INITRAMFS=build\initramfs.cpio.gz"
+set "EXTRA_ARGS="
+
+if exist "%BOOT_INITRD%" if exist "%SQUASHFS%" (
+    set "INITRAMFS=%BOOT_INITRD%"
+    set "EXTRA_ARGS=-drive file=%SQUASHFS%,format=raw,if=virtio,readonly=on"
+    echo  [*] Fast Boot Mode                 : SquashFS + Persistent OverlayFS
+) else if not exist "%INITRAMFS%" (
+    set "INITRAMFS=build\initramfs.cpio.gz"
+)
 
 echo ==========================================================
 echo        Launching FeatherOS v0.3 Graphical Desktop         
@@ -46,7 +56,6 @@ if not exist "%INITRAMFS%" (
 
 set "DATA_DISK=build\featheros-data.img"
 set "HDD_DISK=build\featheros-hdd.img"
-set "EXTRA_ARGS="
 
 if exist "%DATA_DISK%" (
     echo  [*] Persistent Data + SLM/VLM Disk : %DATA_DISK%
@@ -63,15 +72,13 @@ echo ----------------------------------------------------------
 
 "%QEMU%" ^
     -name "FeatherOS v0.3" ^
-    -cpu max ^
+    -accel whpx,kernel-irqchip=off -accel tcg ^
     -kernel "%KERNEL%" ^
     -initrd "%INITRAMFS%" ^
     -m %FEATHER_RAM% ^
     -smp %FEATHER_CPUS% ^
     -vga virtio ^
     -display sdl ^
-    -usb -device usb-tablet ^
-    -device virtio-rng-pci ^
     -netdev user,id=net0 ^
     -device virtio-net-pci,netdev=net0 ^
     %EXTRA_ARGS% ^

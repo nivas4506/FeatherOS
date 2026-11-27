@@ -10,6 +10,8 @@ ISO_STAGE="/tmp/featheros_iso_stage"
 ISO_OUT="${BUILD_DIR}/featheros.iso"
 
 KERNEL="${BUILD_DIR}/bzImage"
+BOOT_INITRD="${BUILD_DIR}/boot_initramfs.cpio.gz"
+SQUASHFS_IMG="${BUILD_DIR}/featheros-root.squashfs"
 DESKTOP_INITRD="${BUILD_DIR}/desktop_initramfs.cpio.gz"
 MINIMAL_INITRD="${BUILD_DIR}/initramfs.cpio.gz"
 
@@ -19,11 +21,6 @@ echo "=========================================================="
 
 if [ ! -f "${KERNEL}" ]; then
     echo " [✗] Error: ${KERNEL} not found!"
-    exit 1
-fi
-
-if [ ! -f "${DESKTOP_INITRD}" ]; then
-    echo " [✗] Error: ${DESKTOP_INITRD} not found!"
     exit 1
 fi
 
@@ -37,20 +34,28 @@ fi
 rm -rf "${ISO_STAGE}"
 mkdir -p "${ISO_STAGE}/boot/grub"
 
-echo " [*] Copying kernel and initramfs images..."
+echo " [*] Copying kernel and SquashFS/initramfs images..."
 cp "${KERNEL}" "${ISO_STAGE}/boot/bzImage"
-cp "${DESKTOP_INITRD}" "${ISO_STAGE}/boot/desktop_initramfs.cpio.gz"
+
+if [ -f "${BOOT_INITRD}" ] && [ -f "${SQUASHFS_IMG}" ]; then
+    cp "${BOOT_INITRD}" "${ISO_STAGE}/boot/boot_initramfs.cpio.gz"
+    cp "${SQUASHFS_IMG}" "${ISO_STAGE}/boot/featheros-root.squashfs"
+    GRUB_DESKTOP_INITRD="/boot/boot_initramfs.cpio.gz"
+else
+    cp "${DESKTOP_INITRD}" "${ISO_STAGE}/boot/desktop_initramfs.cpio.gz"
+    GRUB_DESKTOP_INITRD="/boot/desktop_initramfs.cpio.gz"
+fi
 if [ -f "${MINIMAL_INITRD}" ]; then
     cp "${MINIMAL_INITRD}" "${ISO_STAGE}/boot/initramfs.cpio.gz"
 fi
 
-cat << 'EOF' > "${ISO_STAGE}/boot/grub/grub.cfg"
-set timeout=5
+cat << EOF > "${ISO_STAGE}/boot/grub/grub.cfg"
+set timeout=3
 set default=0
 
-menuentry "FeatherOS Desktop (Wayland + AI Daemon)" {
+menuentry "FeatherOS Desktop (Fast SquashFS + OverlayFS + AI)" {
     linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic
-    initrd /boot/desktop_initramfs.cpio.gz
+    initrd ${GRUB_DESKTOP_INITRD}
 }
 
 menuentry "FeatherOS Minimal Console (Sub-Second Boot)" {
@@ -60,7 +65,7 @@ menuentry "FeatherOS Minimal Console (Sub-Second Boot)" {
 
 menuentry "FeatherOS Recovery Shell" {
     linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/bin/sh noapic
-    initrd /boot/desktop_initramfs.cpio.gz
+    initrd ${GRUB_DESKTOP_INITRD}
 }
 EOF
 

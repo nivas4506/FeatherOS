@@ -30,7 +30,7 @@ if exist "%HDD_DISK%" (
 )
 
 %QEMU% ^
-    -cpu max ^
+    -accel whpx,kernel-irqchip=off -accel tcg ^
     -cdrom %ISO% ^
     -boot d ^
     -m 2048M ^

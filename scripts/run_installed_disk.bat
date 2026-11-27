@@ -20,7 +20,7 @@ echo (Press Ctrl+Alt+G to release mouse cursor, or close the window to exit)
 echo ----------------------------------------------------------
 
 %QEMU% ^
-    -cpu max ^
+    -accel whpx,kernel-irqchip=off -accel tcg ^
     -drive file=%HDD%,format=raw,if=virtio ^
     -boot c ^
     -m 2048M ^

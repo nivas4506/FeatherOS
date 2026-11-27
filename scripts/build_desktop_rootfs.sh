@@ -36,16 +36,16 @@ https://dl-cdn.alpinelinux.org/alpine/v3.21/main
 https://dl-cdn.alpinelinux.org/alpine/v3.21/community
 EOF
 
-# 3. Chroot and install Linux Wayland Desktop + Open-Source Productivity Software Suite
-echo " [*] Installing Linux Wayland Desktop + Open-Source Productivity Software Suite..."
+# 3. Chroot and install Lean Linux Wayland Desktop + Fast Productivity Suite
+# (Heavy apps like epiphany, abiword, gnumeric, evince, mpv, gimp, vlc are 1-click installable via feather-store)
+echo " [*] Installing Lean Linux Wayland Desktop + Fast Productivity Suite..."
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
 apk add --no-cache \
     labwc waybar swaybg wofi foot mako libnotify swaylock grim slurp wlr-randr \
     papirus-icon-theme font-jetbrains-mono font-dejavu adwaita-icon-theme \
-    epiphany abiword gnumeric evince geany xfce4-taskmanager mpv \
-    thunar mousepad galculator ristretto xarchiver \
-    git python3 nano vim curl htop iproute2 ca-certificates \
+    geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
+    git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus \
     e2fsprogs sfdisk lsblk grub grub-bios shadow
 "
@@ -545,9 +545,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "on-click": "sh -c 'pkill wofi || wofi --show drun'"
   },
   "custom/web": {
-    "format": " Web ",
-    "tooltip-format": "GNOME Web Browser (Epiphany)",
-    "on-click": "epiphany"
+    "format": " Store ",
+    "tooltip-format": "FeatherOS Software Center (Install Browser, Office, Media & more)",
+    "on-click": "feather-store"
   },
   "custom/term": {
     "format": " >_ Term ",
@@ -718,17 +718,25 @@ if [ -e /sys/block/zram0/disksize ]; then
     mkswap /dev/zram0 >/dev/null 2>&1 && swapon /dev/zram0 2>/dev/null || true
 fi
 
-# Mount persistent VirtIO data / installed disk (/dev/vda1 or /dev/vda) if attached
-for dev in /dev/vda1 /dev/vda; do
-    if [ -b "$dev" ] && mount -t ext4 "$dev" /mnt/feather 2>/dev/null; then
-        mkdir -p /mnt/feather/models /mnt/feather/home
-        rm -rf /usr/share/feather/models
-        ln -sf /mnt/feather/models /usr/share/feather/models
-        ln -sf /mnt/feather/home /root/persistent
-        echo " [*] Mounted persistent VirtIO disk ($dev -> /mnt/feather)"
-        break
-    fi
-done
+# Mount persistent VirtIO data / installed disk if not already mounted by SquashFS boot initramfs
+if [ -d /mnt/feather/models ] || [ -d /mnt/feather/home ]; then
+    mkdir -p /mnt/feather/models /mnt/feather/home
+    rm -rf /usr/share/feather/models
+    ln -sf /mnt/feather/models /usr/share/feather/models
+    ln -sf /mnt/feather/home /root/persistent
+    echo " [*] Persistent VirtIO storage active at /mnt/feather (OverlayFS)"
+else
+    for dev in /dev/vda1 /dev/vdb1 /dev/vda /dev/vdb; do
+        if [ -b "$dev" ] && mount -t ext4 "$dev" /mnt/feather 2>/dev/null; then
+            mkdir -p /mnt/feather/models /mnt/feather/home
+            rm -rf /usr/share/feather/models
+            ln -sf /mnt/feather/models /usr/share/feather/models
+            ln -sf /mnt/feather/home /root/persistent
+            echo " [*] Mounted persistent VirtIO disk ($dev -> /mnt/feather)"
+            break
+        fi
+    done
+fi
 
 # Bring up VirtIO networking (loopback + DHCP on eth0)
 ip link set lo up 2>/dev/null || true
@@ -765,13 +773,14 @@ while true; do
     LOGIN_WPID=$!
 
     i=0
-    while [ ! -S /run/user/0/feather-login ] && [ $i -lt 50 ]; do
+    while [ ! -S /run/user/0/feather-login ] && [ $i -lt 300 ] && kill -0 $LOGIN_WPID 2>/dev/null; do
         sleep 0.1
         i=$((i + 1))
     done
 
     if [ -S /run/user/0/feather-login ]; then
-        WAYLAND_DISPLAY=feather-login GDK_BACKEND=wayland /usr/bin/feather-login
+        sleep 0.5
+        WAYLAND_DISPLAY=feather-login GDK_BACKEND=wayland dbus-run-session -- /usr/bin/feather-login
     fi
 
     kill $LOGIN_WPID 2>/dev/null || true
@@ -813,16 +822,24 @@ done
 EOF
 chmod +x "${DESKTOP_STAGE}/init"
 
-# 6. Compress rootfs into initramfs
-echo " [*] Compressing desktop rootfs into ${INITRAMFS_OUT}..."
-cd "${DESKTOP_STAGE}"
-find . -print0 | cpio --null -ov --format=newc 2>/dev/null | gzip -1 > /tmp/desktop_initramfs.cpio.gz
-cp -f /tmp/desktop_initramfs.cpio.gz "${INITRAMFS_OUT}"
-rm -f /tmp/desktop_initramfs.cpio.gz
-cd "${ROOT_DIR}"
+# 6. Build LZ4 SquashFS Rootfs + Tiny Boot Initramfs (~1 MB, boots in ~5-10s!)
+SQUASH_OUT="${BUILD_DIR}/featheros-root.squashfs"
+if ! command -v mksquashfs >/dev/null 2>&1; then
+    echo " [*] Installing squashfs-tools..."
+    apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq squashfs-tools >/dev/null
+fi
 
-SIZE_MB=$(du -m "${INITRAMFS_OUT}" | cut -f1)
+echo " [*] Packing LZ4 SquashFS rootfs into ${SQUASH_OUT}..."
+mksquashfs "${DESKTOP_STAGE}" /tmp/featheros-root.squashfs -comp lz4 -b 256K -noappend -no-progress >/dev/null
+cp -f /tmp/featheros-root.squashfs "${SQUASH_OUT}"
+rm -f /tmp/featheros-root.squashfs
+
+# Build tiny ~1 MB SquashFS+OverlayFS boot initramfs
+bash "${SCRIPT_DIR}/build_boot_initramfs.sh"
+
+SIZE_MB=$(du -m "${SQUASH_OUT}" | cut -f1)
 echo "=========================================================="
-echo " [✓] FeatherOS Desktop Rootfs successfully built!"
-echo " [✓] Output: ${INITRAMFS_OUT} (${SIZE_MB} MB)"
+echo " [✓] FeatherOS SquashFS Rootfs successfully built!"
+echo " [✓] SquashFS : ${SQUASH_OUT} (${SIZE_MB} MB)"
+echo " [✓] Boot RD  : ${BUILD_DIR}/boot_initramfs.cpio.gz"
 echo "=========================================================="
