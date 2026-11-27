@@ -43,6 +43,7 @@ chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
 apk add --no-cache \
     labwc waybar swaybg wofi foot mako libnotify swaylock grim slurp wlr-randr \
+    wl-clipboard pipewire wireplumber pipewire-pulse pipewire-alsa pamixer pavucontrol \
     papirus-icon-theme font-jetbrains-mono font-dejavu adwaita-icon-theme \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
@@ -64,6 +65,7 @@ cp "${ROOT_DIR}/src/desktop/feather-store.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
+SERVER_CACHE="${BUILD_DIR}/llama-server"
 if [ -x "${LLAMA_CACHE}" ]; then
     echo " [*] Using cached musl llama-cli from ${LLAMA_CACHE}"
     cp "${LLAMA_CACHE}" "${DESKTOP_STAGE}/usr/bin/llama-cli"
@@ -74,8 +76,13 @@ if [ -x "${MTMD_CACHE}" ]; then
     cp "${MTMD_CACHE}" "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli"
     chmod +x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli"
 fi
+if [ -x "${SERVER_CACHE}" ]; then
+    echo " [*] Using cached musl llama-server from ${SERVER_CACHE}"
+    cp "${SERVER_CACHE}" "${DESKTOP_STAGE}/usr/bin/llama-server"
+    chmod +x "${DESKTOP_STAGE}/usr/bin/llama-server"
+fi
 
-if [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-cli" ] || [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" ]; then
+if [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-cli" ] || [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" ] || [ ! -x "${DESKTOP_STAGE}/usr/bin/llama-server" ]; then
     echo " [*] Fetching llama.cpp source on host..."
     if [ ! -d "/tmp/llama.cpp" ]; then
         git clone --depth 1 https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
@@ -103,8 +110,8 @@ id feather >/dev/null 2>&1 || adduser -D -s /bin/sh feather
 echo 'root:feather' | chpasswd
 echo 'feather:feather' | chpasswd
 
-if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ]; then
-    echo ' [*] Building llama-cli + llama-mtmd-cli (llama.cpp CPU/musl) for SLM & VLM...'
+if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ] || [ ! -x /usr/bin/llama-server ]; then
+    echo ' [*] Building llama-cli + llama-mtmd-cli + llama-server (llama.cpp CPU/musl)...'
     apk add --no-cache --virtual .llama-build cmake make
     cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build \
         -DCMAKE_BUILD_TYPE=Release \
@@ -126,6 +133,12 @@ if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ]; then
         strip /usr/bin/llama-mtmd-cli 2>/dev/null || true
         chmod +x /usr/bin/llama-mtmd-cli
     fi
+    if [ ! -x /usr/bin/llama-server ]; then
+        cmake --build /tmp/llama.cpp/build --target llama-server -j\$(nproc)
+        cp /tmp/llama.cpp/build/bin/llama-server /usr/bin/llama-server
+        strip /usr/bin/llama-server 2>/dev/null || true
+        chmod +x /usr/bin/llama-server
+    fi
     rm -rf /tmp/llama.cpp
     apk del .llama-build
 fi
@@ -140,6 +153,9 @@ if [ -x "${DESKTOP_STAGE}/usr/bin/llama-cli" ] && [ ! -f "${LLAMA_CACHE}" ]; the
 fi
 if [ -x "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" ] && [ ! -f "${MTMD_CACHE}" ]; then
     cp "${DESKTOP_STAGE}/usr/bin/llama-mtmd-cli" "${MTMD_CACHE}"
+fi
+if [ -x "${DESKTOP_STAGE}/usr/bin/llama-server" ] && [ ! -f "${SERVER_CACHE}" ]; then
+    cp "${DESKTOP_STAGE}/usr/bin/llama-server" "${SERVER_CACHE}"
 fi
 
 # Generate 3 sleek 1280x720 FeatherOS dark wallpapers (Midnight Blue, Aurora Teal, Obsidian Slate)
@@ -193,6 +209,10 @@ chmod +x "${DESKTOP_STAGE}/usr/bin/feather-install"
 cp "${ROOT_DIR}/src/tools/feather-screenshot" "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
+
+cp "${ROOT_DIR}/src/tools/feather-clip" "${DESKTOP_STAGE}/usr/bin/feather-clip"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-clip"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-clip"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
@@ -331,9 +351,14 @@ Icon=drive-harddisk
 Categories=System;
 EOF
 
-# labwc autostart (wallpaper + mako notifications + waybar top taskbar)
+# labwc autostart (wallpaper + PipeWire audio + clipboard watcher + mako + waybar)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
 swaybg -i /usr/share/feather/wallpaper.png -m fill >/dev/null 2>&1 &
+pipewire >/var/log/pipewire.log 2>&1 &
+sleep 0.3
+pipewire-pulse >/dev/null 2>&1 &
+wireplumber >/dev/null 2>&1 &
+wl-paste --type text --watch /usr/bin/feather-clip watch >/dev/null 2>&1 &
 mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
 EOF
@@ -367,6 +392,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
     </keybind>
     <keybind key="W-l">
       <action name="Execute" command="swaylock -f -c 0b0f1c -i /usr/share/feather/wallpaper.png" />
+    </keybind>
+    <keybind key="W-v">
+      <action name="Execute" command="feather-clip" />
     </keybind>
     <keybind key="Print">
       <action name="Execute" command="feather-screenshot full" />
@@ -537,7 +565,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "height": 34,
   "modules-left": ["custom/apps", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "custom/shot", "custom/settings", "custom/power"],
+  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/clip", "custom/shot", "custom/settings", "custom/power"],
 
   "custom/apps": {
     "format": " ❖ Apps ",
@@ -587,6 +615,18 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "format-ethernet": "NET {ipaddr}",
     "format-disconnected": "NET off"
   },
+  "custom/volume": {
+    "exec": "pamixer --get-volume-human 2>/dev/null | sed 's/^/Vol /' || echo 'Vol --'",
+    "interval": 2,
+    "tooltip-format": "Click: Mute/Unmute | Right-Click: Audio Mixer",
+    "on-click": "pamixer -t",
+    "on-click-right": "pavucontrol"
+  },
+  "custom/clip": {
+    "format": " Clip ",
+    "tooltip-format": "Clipboard History (Super+V)",
+    "on-click": "feather-clip"
+  },
   "custom/shot": {
     "format": " 📷 ",
     "tooltip-format": "Screenshot Region (Shift+Print)",
@@ -625,7 +665,7 @@ window#waybar {
     margin: 4px 4px 4px 8px;
     padding: 0 8px;
 }
-#custom-web, #custom-term, #custom-files, #custom-ai, #custom-shot, #custom-settings {
+#custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-shot, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #d7e3f8;
     border-radius: 5px;
@@ -636,7 +676,7 @@ window#waybar {
     color: #7cc4ff;
     font-weight: bold;
 }
-#custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-shot:hover, #custom-settings:hover {
+#custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-volume:hover, #custom-clip:hover, #custom-shot:hover, #custom-settings:hover {
     background-color: rgba(124, 196, 255, 0.25);
 }
 #taskbar button {

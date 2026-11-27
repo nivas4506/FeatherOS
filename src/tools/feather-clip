@@ -1,0 +1,17 @@
+#!/bin/sh
+# FeatherOS Wayland Clipboard History (wl-clipboard + wofi)
+HIST="/tmp/feather_clip_history"
+touch "$HIST"
+
+if [ "$1" = "watch" ]; then
+    ENTRY="$(cat)"
+    [ -z "$ENTRY" ] && exit 0
+    ONE_LINE="$(printf '%s' "$ENTRY" | tr '\n' ' ' | cut -c1-120)"
+    grep -Fxv "$ONE_LINE" "$HIST" > "${HIST}.tmp" 2>/dev/null || true
+    { printf '%s\n' "$ONE_LINE"; head -n 29 "${HIST}.tmp" 2>/dev/null; } > "$HIST"
+    rm -f "${HIST}.tmp"
+    exit 0
+fi
+
+CHOICE="$(wofi --dmenu --prompt 'Clipboard History (Esc to close)' < "$HIST")"
+[ -n "$CHOICE" ] && printf '%s' "$CHOICE" | wl-copy

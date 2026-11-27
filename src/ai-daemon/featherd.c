@@ -13,8 +13,10 @@
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
 #endif
+#include <arpa/inet.h>
 #include <ctype.h>
 #include <errno.h>
+#include <netinet/in.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,16 +25,22 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/un.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
 #define SOCKET_DIR "/run/feather"
 #define SOCKET_PATH "/run/feather/ai.sock"
 #define MODEL_DIR "/usr/share/feather/models"
+#define LLAMA_SERVER_PORT 8089
+#define LLAMA_IDLE_SECS 300
 #define BUF_SIZE 8192
 
 static volatile sig_atomic_t g_running = 1;
 static time_t g_start_time = 0;
+static pid_t g_server_pid = -1;
+static time_t g_last_infer_time = 0;
+static char g_server_model[512] = {0};
 
 static void handle_signal(int sig) {
   (void)sig;
@@ -167,6 +175,156 @@ static int find_gguf_model(char *path_out, size_t sz) {
   return found;
 }
 
+static int connect_llama_server(void) {
+  int sock = socket(AF_INET, SOCK_STREAM, 0);
+  if (sock < 0)
+    return -1;
+  struct sockaddr_in addr;
+  memset(&addr, 0, sizeof(addr));
+  addr.sin_family = AF_INET;
+  addr.sin_port = htons(LLAMA_SERVER_PORT);
+  addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+  if (connect(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+    close(sock);
+    return -1;
+  }
+  return sock;
+}
+
+static void stop_llama_server(void) {
+  if (g_server_pid > 0) {
+    kill(g_server_pid, SIGTERM);
+    waitpid(g_server_pid, NULL, 0);
+    g_server_pid = -1;
+    g_server_model[0] = '\0';
+    fprintf(stderr, "[featherd] Unloaded idle llama-server to free RAM\n");
+  }
+}
+
+static int ensure_llama_server(const char *model_path) {
+  if (access("/usr/bin/llama-server", X_OK) != 0)
+    return 0;
+
+  if (g_server_pid > 0) {
+    if (kill(g_server_pid, 0) == 0 && strcmp(g_server_model, model_path) == 0) {
+      int probe = connect_llama_server();
+      if (probe >= 0) {
+        close(probe);
+        return 1;
+      }
+    } else {
+      stop_llama_server();
+    }
+  }
+
+  pid_t pid = fork();
+  if (pid == 0) {
+    char port_str[16];
+    snprintf(port_str, sizeof(port_str), "%d", LLAMA_SERVER_PORT);
+    execl("/usr/bin/llama-server", "llama-server", "-m", model_path,
+          "--host", "127.0.0.1", "--port", port_str, "-t", "2", "-c", "512",
+          "--log-disable", (char *)NULL);
+    _exit(127);
+  }
+  if (pid < 0)
+    return 0;
+
+  g_server_pid = pid;
+  snprintf(g_server_model, sizeof(g_server_model), "%s", model_path);
+
+  /* Wait up to 8s for llama-server TCP port to accept connections */
+  for (int i = 0; i < 80; i++) {
+    usleep(100000);
+    if (waitpid(g_server_pid, NULL, WNOHANG) != 0) {
+      g_server_pid = -1;
+      return 0;
+    }
+    int probe = connect_llama_server();
+    if (probe >= 0) {
+      close(probe);
+      g_last_infer_time = time(NULL);
+      fprintf(stderr, "[featherd] Warm llama-server ready (PID %d)\n",
+              (int)g_server_pid);
+      return 1;
+    }
+  }
+  return 0;
+}
+
+static int run_llama_server_stream(int client_fd, const char *model_path,
+                                   const char *prompt, int command_only) {
+  if (!ensure_llama_server(model_path))
+    return 0;
+
+  int sock = connect_llama_server();
+  if (sock < 0)
+    return 0;
+
+  char esc_prompt[2048];
+  json_escape(prompt, esc_prompt, sizeof(esc_prompt));
+
+  const char *sys_msg =
+      command_only
+          ? "Output ONLY a single POSIX shell command with no explanation or backticks."
+          : "You are FeatherOS AI assistant. Be concise and helpful.";
+
+  char body[4096];
+  int blen = snprintf(
+      body, sizeof(body),
+      "{\"messages\":[{\"role\":\"system\",\"content\":\"%s\"},"
+      "{\"role\":\"user\",\"content\":\"%s\"}],"
+      "\"max_tokens\":%d,\"temperature\":%.1f,\"stream\":true}",
+      sys_msg, esc_prompt, command_only ? 32 : 128, command_only ? 0.1 : 0.3);
+
+  char req[4608];
+  int rlen = snprintf(
+      req, sizeof(req),
+      "POST /v1/chat/completions HTTP/1.1\r\n"
+      "Host: 127.0.0.1:%d\r\n"
+      "Content-Type: application/json\r\n"
+      "Content-Length: %d\r\n"
+      "Connection: close\r\n\r\n%s",
+      LLAMA_SERVER_PORT, blen, body);
+
+  if (write(sock, req, (size_t)rlen) < 0) {
+    close(sock);
+    return 0;
+  }
+
+  FILE *fp = fdopen(sock, "r");
+  if (!fp) {
+    close(sock);
+    return 0;
+  }
+
+  char line[BUF_SIZE];
+  int got_output = 0;
+  int in_body = 0;
+  while (fgets(line, sizeof(line), fp)) {
+    if (!in_body) {
+      if (strcmp(line, "\r\n") == 0 || strcmp(line, "\n") == 0)
+        in_body = 1;
+      continue;
+    }
+    if (strncmp(line, "data: [DONE]", 12) == 0)
+      break;
+    if (strncmp(line, "data: ", 6) == 0) {
+      char tok[1024];
+      if (extract_json_string(line + 6, "content", tok, sizeof(tok)) &&
+          tok[0] != '\0') {
+        got_output = 1;
+        send_token(client_fd, tok, 0);
+      }
+    }
+  }
+  fclose(fp);
+  g_last_infer_time = time(NULL);
+  if (got_output) {
+    send_token(client_fd, "", 1);
+  }
+  return got_output;
+}
+
 static int run_llama_cli(int client_fd, const char *model_path,
                          const char *prompt, int command_only) {
   const char *bin = NULL;
@@ -240,7 +398,8 @@ static void to_lower_copy(const char *src, char *dst, size_t sz) {
 static void handle_infer(int fd, const char *prompt, int command_only) {
   char model_path[512];
   if (find_gguf_model(model_path, sizeof(model_path))) {
-    if (run_llama_cli(fd, model_path, prompt, command_only)) {
+    if (run_llama_server_stream(fd, model_path, prompt, command_only) ||
+        run_llama_cli(fd, model_path, prompt, command_only)) {
       return;
     }
   }
@@ -528,6 +687,24 @@ int main(void) {
           (int)getpid());
 
   while (g_running) {
+    /* Periodically reap idle llama-server to reclaim RAM */
+    if (g_server_pid > 0 && (time(NULL) - g_last_infer_time) > LLAMA_IDLE_SECS) {
+      stop_llama_server();
+    }
+
+    fd_set rfds;
+    FD_ZERO(&rfds);
+    FD_SET(server_fd, &rfds);
+    struct timeval tv = {5, 0};
+    int sel = select(server_fd + 1, &rfds, NULL, NULL, &tv);
+    if (sel < 0) {
+      if (errno == EINTR)
+        continue;
+      break;
+    }
+    if (sel == 0)
+      continue;
+
     int client_fd = accept(server_fd, NULL, NULL);
     if (client_fd < 0) {
       if (errno == EINTR)
@@ -538,6 +715,7 @@ int main(void) {
     close(client_fd);
   }
 
+  stop_llama_server();
   close(server_fd);
   unlink(SOCKET_PATH);
   return 0;

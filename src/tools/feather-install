@@ -41,19 +41,28 @@ if [ "$CONFIRM" != "YES" ]; then
     exit 0
 fi
 
-# Locate bootable kernel & initramfs (ISO CD-ROM or /boot)
+# Locate bootable kernel & SquashFS/initramfs (ISO CD-ROM or /boot)
 BOOT_SRC=""
+USE_SQUASHFS=0
 mkdir -p /mnt/iso /mnt/target
 if [ -b /dev/sr0 ] && mount -o ro /dev/sr0 /mnt/iso 2>/dev/null; then
-    if [ -f /mnt/iso/boot/bzImage ] && [ -f /mnt/iso/boot/desktop_initramfs.cpio.gz ]; then
+    if [ -f /mnt/iso/boot/bzImage ] && [ -f /mnt/iso/boot/boot_initramfs.cpio.gz ] && [ -f /mnt/iso/boot/featheros-root.squashfs ]; then
+        BOOT_SRC="/mnt/iso/boot"
+        USE_SQUASHFS=1
+    elif [ -f /mnt/iso/boot/bzImage ] && [ -f /mnt/iso/boot/desktop_initramfs.cpio.gz ]; then
         BOOT_SRC="/mnt/iso/boot"
     fi
 fi
-if [ -z "$BOOT_SRC" ] && [ -f /boot/bzImage ] && [ -f /boot/desktop_initramfs.cpio.gz ]; then
-    BOOT_SRC="/boot"
+if [ -z "$BOOT_SRC" ] && [ -f /boot/bzImage ]; then
+    if [ -f /boot/boot_initramfs.cpio.gz ] && [ -f /boot/featheros-root.squashfs ]; then
+        BOOT_SRC="/boot"
+        USE_SQUASHFS=1
+    elif [ -f /boot/desktop_initramfs.cpio.gz ]; then
+        BOOT_SRC="/boot"
+    fi
 fi
 if [ -z "$BOOT_SRC" ]; then
-    echo "[ERROR] Could not locate bzImage & desktop_initramfs.cpio.gz."
+    echo "[ERROR] Could not locate bootable FeatherOS images (bzImage + SquashFS/initramfs)."
     echo "        Boot from featheros.iso (scripts\\run_iso.bat) to install to disk."
     umount /mnt/iso 2>/dev/null || true
     exit 1
@@ -73,11 +82,18 @@ mkfs.ext4 -F -L FEATHEROS "$PART" >/dev/null
 
 echo " [*] Mounting $PART at /mnt/target..."
 mount "$PART" /mnt/target
-mkdir -p /mnt/target/boot/grub /mnt/target/models /mnt/target/home
+mkdir -p /mnt/target/boot/grub /mnt/target/models /mnt/target/home /mnt/target/overlay/upper /mnt/target/overlay/work
 
-echo " [*] Copying FeatherOS kernel and Wayland+AI initramfs..."
+echo " [*] Copying FeatherOS kernel and rootfs images..."
 cp "${BOOT_SRC}/bzImage" /mnt/target/boot/bzImage
-cp "${BOOT_SRC}/desktop_initramfs.cpio.gz" /mnt/target/boot/desktop_initramfs.cpio.gz
+if [ "$USE_SQUASHFS" -eq 1 ]; then
+    cp "${BOOT_SRC}/boot_initramfs.cpio.gz" /mnt/target/boot/boot_initramfs.cpio.gz
+    cp "${BOOT_SRC}/featheros-root.squashfs" /mnt/target/boot/featheros-root.squashfs
+    GRUB_INITRD="/boot/boot_initramfs.cpio.gz"
+else
+    cp "${BOOT_SRC}/desktop_initramfs.cpio.gz" /mnt/target/boot/desktop_initramfs.cpio.gz
+    GRUB_INITRD="/boot/desktop_initramfs.cpio.gz"
+fi
 if [ -f "${BOOT_SRC}/initramfs.cpio.gz" ]; then
     cp "${BOOT_SRC}/initramfs.cpio.gz" /mnt/target/boot/initramfs.cpio.gz
 fi
@@ -91,18 +107,18 @@ if [ -d /mnt/feather/home ]; then
 fi
 
 echo " [*] Writing GRUB bootloader configuration..."
-cat << 'EOF' > /mnt/target/boot/grub/grub.cfg
+cat << EOF > /mnt/target/boot/grub/grub.cfg
 set timeout=3
 set default=0
 
-menuentry "FeatherOS v0.3 Desktop (Wayland + Neural AI)" {
+menuentry "FeatherOS v0.3 Desktop (Fast SquashFS + OverlayFS + AI)" {
     linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic
-    initrd /boot/desktop_initramfs.cpio.gz
+    initrd ${GRUB_INITRD}
 }
 
 menuentry "FeatherOS Recovery Shell" {
     linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/bin/sh noapic
-    initrd /boot/desktop_initramfs.cpio.gz
+    initrd ${GRUB_INITRD}
 }
 EOF
 

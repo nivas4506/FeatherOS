@@ -37,6 +37,7 @@ if exist "%HDD_DISK%" (
     -smp 2 ^
     -vga virtio ^
     -display sdl ^
+    -device intel-hda -device hda-duplex ^
     -netdev user,id=net0 ^
     -device virtio-net-pci,netdev=net0 ^
     %EXTRA_ARGS% ^
