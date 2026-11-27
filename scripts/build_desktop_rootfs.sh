@@ -216,6 +216,7 @@ chmod +x "${DESKTOP_STAGE}/usr/bin/feather-clip"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
+    cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/os-release"
 fi
 if [ -f "${ROOT_DIR}/src/userspace/etc/motd" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/motd" "${DESKTOP_STAGE}/etc/motd"
@@ -280,12 +281,12 @@ regular6=39c5cf
 regular7=b1bac4
 EOF
 
-# .desktop launchers for wofi Applications Menu (with Papirus icons)
+# .desktop launchers for wofi Applications Menu (standard Linux distro naming + Papirus icons)
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-assistant.desktop"
 [Desktop Entry]
 Type=Application
-Name=Feather AI Assistant
-Comment=Local Neural SLM + Live VLM Screen Inspector
+Name=Feather AI
+Comment=Local Neural Assistant & Screen Inspector
 Exec=/usr/bin/feather-assistant
 Icon=applications-science
 Categories=Utility;System;
@@ -294,8 +295,8 @@ EOF
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-store.desktop"
 [Desktop Entry]
 Type=Application
-Name=FeatherOS Software Center
-Comment=Browse and install open-source Linux applications
+Name=Software
+Comment=Install and manage Linux applications
 Exec=/usr/bin/feather-store
 Icon=system-software-install
 Categories=System;PackageManager;
@@ -304,8 +305,8 @@ EOF
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-settings.desktop"
 [Desktop Entry]
 Type=Application
-Name=FeatherOS Settings
-Comment=Appearance, Display Resolution, AI & About
+Name=Settings
+Comment=Appearance, Display, Users, Network & System Info
 Exec=/usr/bin/feather-settings
 Icon=preferences-system
 Categories=Settings;System;
@@ -314,42 +315,67 @@ EOF
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-screenshot.desktop"
 [Desktop Entry]
 Type=Application
-Name=Screenshot (Select Region)
-Comment=Capture a screen region with grim + slurp
+Name=Screenshot
+Comment=Capture screen or selected region
 Exec=/usr/bin/feather-screenshot region
 Icon=applets-screenshooter
 Categories=Utility;Graphics;
 EOF
 
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-clip.desktop"
+[Desktop Entry]
+Type=Application
+Name=Clipboard
+Comment=View and paste clipboard history
+Exec=/usr/bin/feather-clip
+Icon=edit-paste
+Categories=Utility;
+EOF
+
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-ai-dashboard.desktop"
 [Desktop Entry]
 Type=Application
-Name=Feather AI TUI Dashboard
-Comment=FeatherOS System & Neural AI Terminal Dashboard
+Name=AI Dashboard
+Comment=System & Neural AI Terminal Dashboard
 Exec=/usr/bin/foot -T "FeatherOS AI Dashboard" /usr/bin/feather-tui
 Icon=utilities-terminal
 Categories=System;Utility;
 EOF
 
-cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-htop.desktop"
-[Desktop Entry]
-Type=Application
-Name=System Monitor (htop)
-Comment=Interactive Process & Memory Viewer
-Exec=/usr/bin/foot -T "System Monitor" /usr/bin/htop
-Icon=utilities-system-monitor
-Categories=System;
-EOF
-
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-installer.desktop"
 [Desktop Entry]
 Type=Application
-Name=Install FeatherOS to Disk
+Name=Install FeatherOS
 Comment=Install FeatherOS onto a hard drive
-Exec=/usr/bin/foot -T "FeatherOS Installer" /usr/bin/feather-install
+Exec=/usr/bin/foot -T "Install FeatherOS" /usr/bin/feather-install
 Icon=drive-harddisk
 Categories=System;
 EOF
+
+# Standardize upstream .desktop names to clean Linux distribution names
+rename_desktop() {
+    local file="${DESKTOP_STAGE}/usr/share/applications/$1"
+    local new_name="$2"
+    if [ -f "$file" ]; then
+        sed -i "s/^Name=.*/Name=${new_name}/" "$file"
+    fi
+}
+rename_desktop "foot.desktop" "Terminal"
+rename_desktop "thunar.desktop" "Files"
+rename_desktop "org.xfce.mousepad.desktop" "Text Editor"
+rename_desktop "geany.desktop" "Code Editor"
+rename_desktop "galculator.desktop" "Calculator"
+rename_desktop "org.xfce.ristretto.desktop" "Image Viewer"
+rename_desktop "xarchiver.desktop" "Archive Manager"
+rename_desktop "xfce4-taskmanager.desktop" "System Monitor"
+rename_desktop "org.pulseaudio.pavucontrol.desktop" "Sound Settings"
+
+# Hide technical/duplicate entries from the main app launcher
+for hidden in foot-server.desktop footclient.desktop thunar-bulk-rename.desktop thunar-settings.desktop; do
+    if [ -f "${DESKTOP_STAGE}/usr/share/applications/${hidden}" ]; then
+        echo "NoDisplay=true" >> "${DESKTOP_STAGE}/usr/share/applications/${hidden}"
+    fi
+done
 
 # labwc autostart (wallpaper + PipeWire audio + clipboard watcher + mako + waybar)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
@@ -412,84 +438,65 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
 </labwc_config>
 EOF
 
-# labwc right-click desktop menu (categorized open-source Linux desktop menu)
+# labwc right-click desktop menu (standard Linux distribution naming)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/menu.xml"
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu>
   <menu id="root-menu" label="FeatherOS">
-    <item label="Applications Menu (Super+D)">
+    <item label="Applications (Super+D)">
       <action name="Execute" command="sh -c 'pkill wofi || wofi --show drun'" />
     </item>
-    <item label="Feather AI Assistant (Super+Space)">
+    <item label="Feather AI (Super+Space)">
       <action name="Execute" command="feather-assistant" />
     </item>
-    <item label="Software Center (feather-store)">
+    <item label="Software">
       <action name="Execute" command="feather-store" />
     </item>
     <separator />
-    <item label="Web Browser (Epiphany)">
-      <action name="Execute" command="epiphany" />
-    </item>
-    <item label="Terminal (foot)">
+    <item label="Terminal">
       <action name="Execute" command="foot" />
     </item>
-    <item label="File Manager (Thunar)">
+    <item label="Files">
       <action name="Execute" command="thunar" />
     </item>
+    <item label="Text Editor">
+      <action name="Execute" command="mousepad" />
+    </item>
+    <item label="Code Editor">
+      <action name="Execute" command="geany" />
+    </item>
     <separator />
-    <menu id="office-menu" label="Office &amp; Documents">
-      <item label="Word Processor (AbiWord)">
-        <action name="Execute" command="abiword" />
-      </item>
-      <item label="Spreadsheet (Gnumeric)">
-        <action name="Execute" command="gnumeric" />
-      </item>
-      <item label="PDF Viewer (Evince)">
-        <action name="Execute" command="evince" />
-      </item>
-      <item label="Text Editor (Mousepad)">
-        <action name="Execute" command="mousepad" />
-      </item>
-      <item label="Calculator (Galculator)">
+    <menu id="util-menu" label="Accessories &amp; Media">
+      <item label="Calculator">
         <action name="Execute" command="galculator" />
       </item>
-    </menu>
-    <menu id="dev-menu" label="Development">
-      <item label="Geany IDE">
-        <action name="Execute" command="geany" />
-      </item>
-      <item label="Terminal (foot)">
-        <action name="Execute" command="foot" />
-      </item>
-      <item label="Python 3 REPL">
-        <action name="Execute" command="foot -T 'Python 3' /usr/bin/python3" />
-      </item>
-    </menu>
-    <menu id="media-menu" label="Media &amp; Graphics">
-      <item label="Media Player (MPV)">
-        <action name="Execute" command="mpv --player-operation-mode=pseudo-gui" />
-      </item>
-      <item label="Image Viewer (Ristretto)">
+      <item label="Image Viewer">
         <action name="Execute" command="ristretto" />
       </item>
-      <item label="Screenshot (Region)">
+      <item label="Archive Manager">
+        <action name="Execute" command="xarchiver" />
+      </item>
+      <item label="Screenshot">
         <action name="Execute" command="feather-screenshot region" />
       </item>
-      <item label="Archive Manager (Xarchiver)">
-        <action name="Execute" command="xarchiver" />
+      <item label="Clipboard (Super+V)">
+        <action name="Execute" command="feather-clip" />
       </item>
     </menu>
     <menu id="sys-menu" label="System">
-      <item label="Task Manager">
-        <action name="Execute" command="xfce4-taskmanager" />
-      </item>
-      <item label="System Monitor (htop)">
-        <action name="Execute" command="foot -T 'System Monitor' /usr/bin/htop" />
-      </item>
-      <item label="FeatherOS Settings">
+      <item label="Settings">
         <action name="Execute" command="feather-settings" />
       </item>
-      <item label="Install FeatherOS to Disk">
+      <item label="System Monitor">
+        <action name="Execute" command="xfce4-taskmanager" />
+      </item>
+      <item label="Sound Settings">
+        <action name="Execute" command="pavucontrol" />
+      </item>
+      <item label="AI Dashboard">
+        <action name="Execute" command="foot -T 'FeatherOS AI Dashboard' /usr/bin/feather-tui" />
+      </item>
+      <item label="Install FeatherOS">
         <action name="Execute" command="foot -T 'Install FeatherOS' /usr/bin/feather-install" />
       </item>
     </menu>
