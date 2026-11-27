@@ -287,7 +287,7 @@ int main(int argc, char **argv) {
   uname(&u);
   char about_buf[1024];
   snprintf(about_buf, sizeof(about_buf),
-           "OS:          FeatherOS v0.3 (AI-Native Wayland Linux)\n"
+           "OS:          FeatherOS v0.4 (AI-Native Wayland Linux)\n"
            "Kernel:      %s %s (%s)\n"
            "Compositor:  labwc (wlroots Wayland) + waybar + wofi\n"
            "AI Engine:   featherd + llama.cpp (SmolLM2-135M + SmolVLM-256M)\n"

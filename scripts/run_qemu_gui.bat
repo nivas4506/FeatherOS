@@ -39,7 +39,7 @@ if exist "%BOOT_INITRD%" if exist "%SQUASHFS%" (
 )
 
 echo ==========================================================
-echo        Launching FeatherOS v0.3 Graphical Desktop         
+echo        Launching FeatherOS v0.4 Graphical Desktop         
 echo ==========================================================
 
 if not exist "%KERNEL%" (
@@ -71,7 +71,7 @@ echo  [*] Controls  : Close window to exit (Ctrl+Alt+G releases cursor if grabbe
 echo ----------------------------------------------------------
 
 "%QEMU%" ^
-    -name "FeatherOS v0.3" ^
+    -name "FeatherOS v0.4" ^
     -accel whpx,kernel-irqchip=off -accel tcg ^
     -kernel "%KERNEL%" ^
     -initrd "%INITRAMFS%" ^

@@ -808,7 +808,7 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.3: Graphical Login Manager + Wayland AI   "
+echo "  FeatherOS v0.4: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
 # Login Manager -> Desktop Session loop

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FeatherOS Persistent Data & AI Model Disk Builder (v0.3)
+# FeatherOS Persistent Data & AI Model Disk Builder (v0.4)
 # Creates build/featheros-data.img (1 GB ext4) with:
 #   - SLM: SmolLM2-135M-Instruct-Q4_K_M.gguf (~105 MB)
 #   - VLM: SmolVLM-256M-Instruct-Q8_0.gguf (~175 MB) + mmproj (~190 MB)
@@ -21,7 +21,7 @@ MMPROJ_CACHE="/tmp/mmproj-SmolVLM-256M-Instruct-f16.gguf"
 MMPROJ_URL="https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/main/mmproj-SmolVLM-256M-Instruct-f16.gguf"
 
 echo "=========================================================="
-echo "   Building FeatherOS v0.3 Persistent Data & AI Disk      "
+echo "   Building FeatherOS v0.4 Persistent Data & AI Disk      "
 echo "=========================================================="
 
 mkdir -p "${BUILD_DIR}"
@@ -54,7 +54,7 @@ cp "${VLM_CACHE}" "${STAGE_DIR}/models/vlm/SmolVLM-256M-Instruct-Q8_0.gguf"
 cp "${MMPROJ_CACHE}" "${STAGE_DIR}/models/vlm/mmproj-SmolVLM-256M-Instruct-f16.gguf"
 
 cat << 'EOF' > "${STAGE_DIR}/home/WELCOME.txt"
-Welcome to FeatherOS v0.3!
+Welcome to FeatherOS v0.4!
 --------------------------
 Persistent directory: /root/persistent -> /mnt/feather/home
 
