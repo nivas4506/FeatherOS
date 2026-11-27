@@ -11,7 +11,7 @@
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](https://opensource.org/licenses/GPL-2.0)
 [![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](https://kernel.org)
 [![Status: Bootable v0.4](https://img.shields.io/badge/Status-Bootable%20v0.4-brightgreen.svg)](#)
-[![Arch: x86__64](https://img.shields.io/badge/Arch-x86__64-orange.svg)](#)
+[![Arch: x86__64][def]](#)
 
 </div>
 
@@ -163,6 +163,7 @@ flowchart LR
 ## 6. Quick Start (Build, Boot & Install)
 
 ### Build (WSL Ubuntu / Linux)
+
 ```bash
 # 1. Build persistent 1 GB ext4 VirtIO disk with SmolLM2-135M (SLM) + SmolVLM-256M (VLM)
 sudo bash scripts/build_data_disk.sh
@@ -175,13 +176,16 @@ sudo bash scripts/build_iso.sh
 ```
 
 ### Boot on Windows (QEMU)
+
 - **Direct Kernel Boot (Fastest):** `.\scripts\run_qemu_gui.bat`
 - **Boot from Hybrid ISO (Live + Installer):** `.\scripts\run_iso.bat`
 - **Boot from Installed Virtual Hard Drive:** `.\scripts\run_installed_disk.bat`
 
 ### Inside FeatherOS
+
 - Click the **top-left panel icons** to open Terminal, **FeatherOS TUI Dashboard** (`feather-tui`), Thunar File Manager, or Mousepad Editor.
 - Run AI & vision commands from any terminal:
+
   ```sh
   feather-ai status
   feather-ai ask "Explain Linux zRAM in one sentence"
@@ -189,7 +193,9 @@ sudo bash scripts/build_iso.sh
   feather-ai diagnose
   feather-ai inspect "Describe what is visible on this screen"
   ```
+
 - Install FeatherOS onto a target disk from the live ISO:
+
   ```sh
   feather-install /dev/vdb
   ```
@@ -210,3 +216,5 @@ sudo bash scripts/build_iso.sh
 | `scripts/build_desktop_rootfs.sh` | Builds `build/desktop_initramfs.cpio.gz` (Alpine Musl + Weston + AI Core) |
 | `scripts/build_iso.sh` | Builds `build/featheros.iso` (hybrid BIOS+UEFI GRUB ISO) |
 | `scripts/run_qemu_gui.bat` / `run_iso.bat` / `run_installed_disk.bat` | Windows QEMU launchers for direct boot, live ISO, and installed HDD |
+
+[def]: https://img.shields.io/badge/Arch-x86__64-orange.svg
