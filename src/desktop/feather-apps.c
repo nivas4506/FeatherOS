@@ -215,6 +215,7 @@ static void populate_grid(LauncherState *st) {
 
   const char *q = gtk_entry_get_text(GTK_ENTRY(st->search_entry));
   gboolean has_q = (q && q[0] != '\0');
+  int shown = 0;
 
   for (guint i = 0; i < st->apps->len; i++) {
     DesktopApp *app = g_ptr_array_index(st->apps, i);
@@ -222,6 +223,7 @@ static void populate_grid(LauncherState *st) {
       continue;
     if (has_q && !strcasestr(app->name, q) && !strcasestr(app->comment, q))
       continue;
+    shown++;
 
     GtkWidget *btn = gtk_button_new();
     gtk_style_context_add_class(gtk_widget_get_style_context(btn), "app-tile");
@@ -244,6 +246,13 @@ static void populate_grid(LauncherState *st) {
     gtk_box_pack_start(GTK_BOX(vbox), lbl, FALSE, FALSE, 0);
     gtk_container_add(GTK_CONTAINER(btn), vbox);
     gtk_container_add(GTK_CONTAINER(st->flow_box), btn);
+  }
+  if (shown == 0) {
+    GtkWidget *empty = gtk_label_new(
+        "No matching applications — press Esc to clear search");
+    gtk_style_context_add_class(gtk_widget_get_style_context(empty), "sub-lbl");
+    gtk_widget_set_margin_top(empty, 36);
+    gtk_container_add(GTK_CONTAINER(st->flow_box), empty);
   }
   gtk_widget_show_all(st->flow_box);
 }

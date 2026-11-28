@@ -76,7 +76,7 @@ int main(int argc, char **argv) {
 
   g_signal_connect(
       b_lock, "clicked", G_CALLBACK(run_action),
-      "swaylock -f -c 0b0f1c -i /usr/share/feather/wallpaper.png >/dev/null 2>&1 &");
+      "swaylock -f >/dev/null 2>&1 &");
   g_signal_connect(b_out, "clicked", G_CALLBACK(run_action), "labwc --exit");
   g_signal_connect(b_reb, "clicked", G_CALLBACK(run_action), "sync; reboot -f");
   g_signal_connect(b_off, "clicked", G_CALLBACK(run_action),

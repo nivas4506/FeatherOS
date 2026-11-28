@@ -65,7 +65,10 @@ cp "${ROOT_DIR}/src/desktop/feather-store.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-apps.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-install-gui.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-welcome.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-net.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-monitor.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-theme.h" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-ui.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
@@ -110,7 +113,9 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-store.c -o /usr/bin/feather-store \$GT
 gcc -O2 -Wall -s /tmp/feather-src/feather-apps.c -o /usr/bin/feather-apps \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-install-gui.c -o /usr/bin/feather-install-gui \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-welcome.c -o /usr/bin/feather-welcome \$GTK_FLAGS
-chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login /usr/bin/feather-assistant /usr/bin/feather-settings /usr/bin/feather-power /usr/bin/feather-store /usr/bin/feather-apps /usr/bin/feather-install-gui /usr/bin/feather-welcome
+gcc -O2 -Wall -s /tmp/feather-src/feather-net.c -o /usr/bin/feather-net \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-monitor.c -o /usr/bin/feather-monitor \$GTK_FLAGS
+chmod +x /usr/bin/feather*
 
 # Configure default FeatherOS accounts (feather / feather, root / feather)
 id feather >/dev/null 2>&1 || useradd -m -s /bin/sh feather || adduser -D -s /bin/sh feathe
@@ -398,14 +403,87 @@ Icon=help-about
 Categories=System;
 EOF
 
-cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-welcome.desktop"
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-net.desktop"
 [Desktop Entry]
 Type=Application
-Name=Welcome
-Comment=FeatherOS 0.4 Welcome & Quick Tou
-Exec=/usr/bin/feather-welcome
-Icon=help-about
+Name=Network Manage
+Comment=View interfaces, renew DHCP, and test connectivity
+Exec=/usr/bin/feather-net
+Icon=network-wired
+Categories=System;Network;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-monitor.desktop"
+[Desktop Entry]
+Type=Application
+Name=AI & Resource Monito
+Comment=Live CPU, RAM, zRAM, and featherd AI telemetry
+Exec=/usr/bin/feather-monito
+Icon=utilities-system-monito
 Categories=System;
+EOF
+
+# Themed swaylock configuration (matches FeatherDark & wallpaper.png)
+mkdir -p "${DESKTOP_STAGE}/etc/xdg/swaylock"
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/swaylock/config"
+image=/usr/share/feather/wallpaper.png
+scaling=fill
+color=080c16
+inside-color=0b101dCC
+inside-clear-color=162038CC
+inside-ver-color=1d4ed8CC
+inside-wrong-color=7f293fCC
+ring-color=3b82f6
+ring-clear-color=38bdf8
+ring-ver-color=60a5fa
+ring-wrong-color=fb7185
+key-hl-color=38bdf8
+bs-hl-color=fb7185
+text-color=f1f5f9
+text-clear-color=7cc4ff
+text-ver-color=ffffff
+text-wrong-color=fda4af
+separator-color=00000000
+indicator-radius=88
+indicator-thickness=8
+EOF
+
+# Thunar Custom Actions: Right-Click Feather AI & SmolVLM integration
+mkdir -p "${DESKTOP_STAGE}/etc/xdg/Thunar"
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/Thunar/uca.xml"
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+  <icon>utilities-terminal</icon>
+  <name>Ask Feather AI (Explain / Summarize)</name>
+  <command>foot -T "Feather AI" sh -c 'echo "=== Feather AI Analysis: %n ==="; feather-ai "Summarize and explain this file:" &lt; %f; echo ""; printf "Press Enter to close..."; read _'</command>
+  <description>Summarize or explain the selected file with local SLM</description>
+  <patterns>*</patterns>
+  <text-files/>
+  <other-files/>
+</action>
+<action>
+  <icon>image-x-generic</icon>
+  <name>Inspect Image with SmolVLM</name>
+  <command>foot -T "Feather AI Vision" sh -c 'echo "=== SmolVLM Inspection: %n ==="; feather-ai inspect %f; echo ""; printf "Press Enter to close..."; read _'</command>
+  <description>Describe or inspect this image using local VLM</description>
+  <patterns>*</patterns>
+  <image-files/>
+</action>
+</actions>
+EOF
+
+# Shell AI helper (/etc/profile.d/feather-ai-hook.sh)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/profile.d/feather-ai-hook.sh"
+# FeatherOS AI Terminal Helpers
+why() {
+  if [ "$#" -gt 0 ]; then
+    /usr/bin/feather-ai "Explain why this command failed or what it means: $*"
+  else
+    /usr/bin/feather-ai "Diagnose recent system/shell errors"
+  fi
+}
+alias ai-explain='why'
 EOF
 
 # Standardize upstream .desktop names to clean Linux distribution names
@@ -454,6 +532,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
   <core>
     <decoration>server</decoration>
   </core>
+  <desktops>
+    <number>4</number>
+  </desktops>
   <theme>
     <name>FeatherDark</name>
     <cornerRadius>6</cornerRadius>
@@ -474,7 +555,19 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
       <action name="Execute" command="thunar" />
     </keybind>
     <keybind key="W-l">
-      <action name="Execute" command="swaylock -f -c 0b0f1c -i /usr/share/feather/wallpaper.png" />
+      <action name="Execute" command="swaylock -f" />
+    </keybind>
+    <keybind key="W-1">
+      <action name="GoToDesktop" to="1" />
+    </keybind>
+    <keybind key="W-2">
+      <action name="GoToDesktop" to="2" />
+    </keybind>
+    <keybind key="W-3">
+      <action name="GoToDesktop" to="3" />
+    </keybind>
+    <keybind key="W-4">
+      <action name="GoToDesktop" to="4" />
     </keybind>
     <keybind key="W-v">
       <action name="Execute" command="feather-clip" />
@@ -629,7 +722,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "height": 34,
   "modules-left": ["custom/apps", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/clip", "custom/shot", "custom/settings", "custom/power"],
+  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/settings", "custom/power"],
 
   "custom/apps": {
     "format": " ❖ Apps ",
@@ -669,15 +762,27 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   },
   "cpu": {
     "format": "CPU {usage}%",
-    "interval": 2
+    "interval": 2,
+    "tooltip-format": "Click to open AI & Resource Monitor",
+    "on-click": "feather-monitor"
   },
   "memory": {
     "format": "RAM {percentage}%",
-    "interval": 3
+    "interval": 3,
+    "tooltip-format": "Click to open AI & Resource Monitor",
+    "on-click": "feather-monitor"
   },
   "network": {
     "format-ethernet": "NET {ipaddr}",
-    "format-disconnected": "NET off"
+    "format-disconnected": "NET off",
+    "tooltip-format": "Click to open Network Manager",
+    "on-click": "feather-net"
+  },
+  "custom/dnd": {
+    "exec": "makoctl mode 2>/dev/null | grep -q do-not-disturb && echo 'DND' || echo 'Bell'",
+    "interval": 2,
+    "tooltip-format": "Toggle Do Not Disturb (mako)",
+    "on-click": "makoctl mode -t do-not-disturb"
   },
   "custom/volume": {
     "exec": "pamixer --get-volume-human 2>/dev/null | sed 's/^/Vol /' || echo 'Vol --'",
@@ -729,7 +834,7 @@ window#waybar {
     margin: 4px 4px 4px 8px;
     padding: 0 10px;
 }
-#custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-shot, #custom-settings {
+#custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #dbe6f7;
     border-radius: 7px;
@@ -740,7 +845,7 @@ window#waybar {
     color: #38bdf8;
     font-weight: bold;
 }
-#custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-volume:hover, #custom-clip:hover, #custom-shot:hover, #custom-settings:hover {
+#custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-volume:hover, #custom-clip:hover, #custom-dnd:hover, #custom-shot:hover, #custom-settings:hover {
     background-color: rgba(56, 189, 248, 0.22);
 }
 #taskbar button {
