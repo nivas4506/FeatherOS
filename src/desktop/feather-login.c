@@ -16,6 +16,7 @@
 
 #include <crypt.h>
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <pwd.h>
 #include <shadow.h>
 #include <stdio.h>
@@ -144,20 +145,25 @@ static gboolean on_delete_event(GtkWidget *widget, GdkEvent *event,
 
 static void apply_linux_dm_css(void) {
   const char *css = "window {"
-                    "  background-image: linear-gradient(180deg, #0b0f1c 0%, "
-                    "#111b30 48%, #0a0e1a 100%);"
-                    "  color: #e6edf7;"
-                    "  font-family: 'DejaVu Sans', sans-serif;"
+                    "  background-image: url('/usr/share/feather/wallpaper.png');"
+                    "  background-size: cover;"
+                    "  background-position: center;"
+                    "}"
+                    ".login-card {"
+                    "  background-color: rgba(8, 12, 22, 0.72);"
+                    "  border: 1px solid rgba(124, 196, 255, 0.22);"
+                    "  border-radius: 18px;"
+                    "  padding: 30px 38px;"
                     "}"
                     ".top-bar {"
-                    "  background-color: rgba(8, 11, 20, 0.82);"
-                    "  border-bottom: 1px solid rgba(255, 255, 255, 0.08);"
+                    "  background-color: rgba(8, 12, 22, 0.78);"
+                    "  border-bottom: 1px solid rgba(148, 163, 184, 0.16);"
                     "  padding: 6px 18px;"
                     "}"
                     ".bar-host {"
                     "  font-size: 12px;"
                     "  font-weight: bold;"
-                    "  color: #a9b8d4;"
+                    "  color: #94a3b8;"
                     "}"
                     ".bar-clock {"
                     "  font-size: 13px;"
@@ -254,12 +260,7 @@ static void apply_linux_dm_css(void) {
                     "  padding: 4px 10px;"
                     "}";
 
-  GtkCssProvider *provider = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(provider, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(provider);
+  feather_apply_theme(css);
 }
 
 int main(int argc, char **argv) {
@@ -308,10 +309,12 @@ int main(int argc, char **argv) {
   g_signal_connect(reboot_btn, "clicked", G_CALLBACK(on_reboot_clicked), &dm);
   gtk_box_pack_end(GTK_BOX(top_bar), reboot_btn, FALSE, FALSE, 0);
 
-  /* 2. Center Full-Bleed Linux User Prompt (no card box) */
+  /* 2. Center Frosted-Glass Login Card */
   GtkWidget *center_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 14);
   gtk_widget_set_halign(center_box, GTK_ALIGN_CENTER);
   gtk_widget_set_valign(center_box, GTK_ALIGN_CENTER);
+  gtk_style_context_add_class(gtk_widget_get_style_context(center_box),
+                              "login-card");
   gtk_box_pack_start(GTK_BOX(root_box), center_box, TRUE, TRUE, 0);
 
   dm.avatar_label = gtk_label_new("F");

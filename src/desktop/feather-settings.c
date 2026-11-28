@@ -14,6 +14,7 @@
 
 #include <dirent.h>
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -256,22 +257,11 @@ static GtkWidget *make_section_label(const char *text) {
 
 static void apply_css(void) {
   const char *css =
-      "window { background-color: #101524; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; }"
-      "stacksidebar list { background-color: #0b0f1b; border-right: 1px solid #222d4a; min-width: 160px; }"
-      "stacksidebar row { padding: 10px 14px; color: #b9c7e2; }"
-      "stacksidebar row:selected { background-color: #213763; color: #ffffff; font-weight: bold; }"
-      ".sec-title { font-size: 16px; font-weight: bold; color: #7cc4ff; margin-bottom: 6px; }"
-      ".card { background-color: #151c30; border: 1px solid #263456; border-radius: 8px; padding: 14px; }"
-      ".act-btn { background-image: none; background-color: #1e2b4a; color: #e8f0ff; border: 1px solid #344875; border-radius: 7px; padding: 8px 14px; }"
-      ".act-btn:hover { background-color: #2c4375; }"
-      ".mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 12px; color: #c7d5f0; }";
+      "stacksidebar list { background-color: #0b101d; border-right: 1px solid rgba(148, 163, 184, 0.14); min-width: 160px; }"
+      "stacksidebar row { padding: 10px 14px; color: #94a3b8; }"
+      "stacksidebar row:selected { background-color: #1d4ed8; color: #ffffff; font-weight: bold; }";
 
-  GtkCssProvider *p = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(p, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(p);
+  feather_apply_theme(css);
 }
 
 int main(int argc, char **argv) {

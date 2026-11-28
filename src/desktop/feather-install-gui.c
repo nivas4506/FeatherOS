@@ -13,6 +13,7 @@
 #endif
 
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,26 +36,11 @@ typedef struct {
 
 static void apply_css(void) {
   const char *css =
-      "window { background-color: #0e1320; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; }"
-      ".title-lbl { font-size: 20px; font-weight: bold; color: #ffffff; }"
-      ".sub-lbl { font-size: 12px; color: #8da2c9; }"
-      ".card { background-color: #151c30; border: 1px solid #263456; border-radius: 10px; padding: 14px; }"
       ".warn-box { background-color: #291820; border: 1px solid #6b293e; border-radius: 8px; padding: 10px 12px; color: #ffadc2; }"
-      ".ok-badge { color: #7ee787; font-weight: bold; }"
-      ".err-badge { color: #ff7b72; font-weight: bold; }"
-      ".primary-btn { background-image: none; background-color: #2563eb; color: #ffffff; border: 1px solid #3b82f6; border-radius: 8px; padding: 9px 18px; font-weight: bold; }"
-      ".primary-btn:hover { background-color: #1d4ed8; }"
-      ".primary-btn:disabled { background-color: #1c253d; color: #5d6f94; border-color: #263352; }"
-      ".sec-btn { background-image: none; background-color: #1b243c; color: #dce7fa; border: 1px solid #2e3e66; border-radius: 8px; padding: 7px 14px; }"
-      ".sec-btn:hover { background-color: #273456; }"
-      "textview, textview text { background-color: #090d16; color: #c7d5f0; font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 11px; }";
+      ".ok-badge { color: #4ade80; font-weight: bold; }"
+      ".err-badge { color: #fb7185; font-weight: bold; }";
 
-  GtkCssProvider *p = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(p, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(p);
+  feather_apply_theme(css);
 }
 
 static void append_log(InstallerState *st, const char *text) {

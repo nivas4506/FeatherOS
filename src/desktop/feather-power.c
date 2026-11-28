@@ -10,6 +10,7 @@
 
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <stdlib.h>
 
 static void run_action(GtkWidget *w, gpointer data) {
@@ -31,20 +32,13 @@ static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
 
 static void apply_css(void) {
   const char *css =
-      "window { background-color: #111627; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; border: 1px solid #32446e; border-radius: 12px; }"
-      ".title { font-size: 16px; font-weight: bold; color: #eef3fc; margin-bottom: 6px; }"
-      ".pbtn { background-image: none; background-color: #1b243d; color: #e6edf7; border: 1px solid #30426b; border-radius: 8px; padding: 14px 18px; font-weight: bold; min-width: 105px; }"
-      ".pbtn:hover { background-color: #293b66; color: #ffffff; }"
-      ".danger { background-color: #3a1d26; border-color: #703344; color: #ffb4bc; }"
-      ".danger:hover { background-color: #5c2736; color: #ffffff; }"
-      ".cancel { background-image: none; background-color: transparent; color: #8c9cb8; border: none; padding: 6px; }";
+      "window { border: 1px solid rgba(124, 196, 255, 0.24); border-radius: 14px; }"
+      ".title { font-size: 16px; font-weight: bold; color: #f8fafc; margin-bottom: 6px; }"
+      ".pbtn { background-image: none; background-color: #162038; color: #e6edf7; border: 1px solid rgba(124, 196, 255, 0.22); border-radius: 10px; padding: 14px 18px; font-weight: bold; min-width: 105px; }"
+      ".pbtn:hover { background-color: #23355b; color: #ffffff; }"
+      ".cancel { background-image: none; background-color: transparent; color: #94a3b8; border: none; padding: 6px; }";
 
-  GtkCssProvider *p = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(p, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(p);
+  feather_apply_theme(css);
 }
 
 int main(int argc, char **argv) {

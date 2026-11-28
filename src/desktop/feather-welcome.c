@@ -13,6 +13,7 @@
 #endif
 
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -68,25 +69,15 @@ static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
 
 static void apply_css(void) {
   const char *css =
-      "window { background-color: #0e1320; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; }"
-      ".hero { background-color: #141d34; border: 1px solid #283a66; border-radius: 12px; padding: 18px; }"
-      ".hero-title { font-size: 22px; font-weight: bold; color: #ffffff; }"
-      ".hero-sub { font-size: 13px; color: #8ec5ff; }"
-      ".sys-pill { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 11px; color: #b7c8e8; margin-top: 6px; }"
-      ".tile-btn { background-image: none; background-color: #151c30; border: 1px solid #263456; border-radius: 10px; padding: 14px; color: #e6edf7; }"
-      ".tile-btn:hover { background-color: #1e2a48; border-color: #4f7cff; }"
+      ".hero { background-color: #11192e; border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 14px; padding: 18px; }"
+      ".hero-sub { font-size: 13px; color: #7cc4ff; }"
+      ".sys-pill { margin-top: 6px; color: #94a3b8; }"
+      ".tile-btn { background-image: none; background-color: #11192c; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; color: #e6edf7; }"
+      ".tile-btn:hover { background-color: #1a2642; border-color: #3b82f6; }"
       ".tile-title { font-size: 14px; font-weight: bold; color: #ffffff; }"
-      ".tile-desc { font-size: 11px; color: #9db0d4; }"
-      ".tips-box { background-color: #111829; border: 1px solid #222e4d; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #b9c8e6; }"
-      ".close-btn { background-image: none; background-color: #2563eb; color: #ffffff; border: 1px solid #3b82f6; border-radius: 8px; padding: 8px 18px; font-weight: bold; }"
-      ".close-btn:hover { background-color: #1d4ed8; }";
+      ".tips-box { background-color: #0d1424; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #94a3b8; }";
 
-  GtkCssProvider *p = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(p, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(p);
+  feather_apply_theme(css);
 }
 
 static GtkWidget *make_tile(const char *icon_name, const char *title,

@@ -14,6 +14,7 @@
 
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -183,24 +184,15 @@ static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
 
 static void apply_css(void) {
   const char *css =
-      "window { background-color: #101524; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; }"
-      ".hdr { padding: 12px 16px 8px 16px; border-bottom: 1px solid #24304d; }"
+      ".hdr { padding: 12px 16px 8px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }"
       ".hdr-title { font-size: 16px; font-weight: bold; color: #7cc4ff; }"
-      ".chip { background-image: none; background-color: #1a233a; color: #d5e2fa; border: 1px solid #2d3d63; border-radius: 6px; padding: 5px 10px; font-size: 12px; }"
-      ".chip:hover { background-color: #263861; color: #ffffff; }"
-      "textview, textview text { background-color: #0b0f1b; color: #e2eaf7; font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-size: 12px; }"
-      "entry { background-color: #0b0f1b; color: #ffffff; border: 1px solid #32446e; border-radius: 8px; padding: 8px 12px; font-size: 13px; }"
-      "entry:focus { border-color: #58a6ff; }"
-      ".send-btn { background-image: none; background-color: #2f81f7; color: #ffffff; border: none; border-radius: 8px; padding: 8px 16px; font-weight: bold; }"
-      ".send-btn:hover { background-color: #4b94ff; }"
-      ".status-bar { font-size: 11px; color: #8c9cb8; padding: 4px 14px 8px 14px; }";
+      ".chip { background-image: none; background-color: #162038; color: #dbe7fa; border: 1px solid rgba(124, 196, 255, 0.22); border-radius: 7px; padding: 5px 10px; font-size: 12px; }"
+      ".chip:hover { background-color: #23355b; color: #ffffff; }"
+      ".send-btn { background-image: none; background-color: #2563eb; color: #ffffff; border: 1px solid #3b82f6; border-radius: 8px; padding: 8px 16px; font-weight: bold; }"
+      ".send-btn:hover { background-color: #1d4ed8; }"
+      ".status-bar { font-size: 11px; color: #94a3b8; padding: 4px 14px 8px 14px; }";
 
-  GtkCssProvider *p = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(p, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(p);
+  feather_apply_theme(css);
 }
 
 int main(int argc, char **argv) {

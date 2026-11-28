@@ -65,6 +65,7 @@ cp "${ROOT_DIR}/src/desktop/feather-store.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-apps.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-install-gui.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-welcome.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-theme.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
@@ -164,30 +165,59 @@ if [ -x "${DESKTOP_STAGE}/usr/bin/llama-server" ] && [ ! -f "${SERVER_CACHE}" ];
     cp "${DESKTOP_STAGE}/usr/bin/llama-server" "${SERVER_CACHE}"
 fi
 
-# Generate 3 sleek 1280x720 FeatherOS dark wallpapers (Midnight Blue, Aurora Teal, Obsidian Slate)
-echo " [*] Generating FeatherOS desktop wallpapers..."
+# Generate 3 layered 1280x720 FeatherOS mesh-aurora + geometric wave wallpapers
+echo " [*] Generating FeatherOS layered mesh-aurora wallpapers..."
 python3 - "${DESKTOP_STAGE}/usr/share/feather" << 'PYEOF'
-import os, struct, sys, zlib
+import math, os, struct, sys, zlib
 out_dir = sys.argv[1]
 w, h = 1280, 720
 
 def chunk(tag, data):
     return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
 
-def make_wp(filename, base_rgb, delta_rgb, glow_rgb, glow_pos):
+def make_wp(filename, base_top, base_bot, orb1, orb2, ribbon_rgb):
+    # Precompute 1D coordinate arrays for fast vectorized-like Python rendering
+    xs = [x / float(w - 1) for x in range(w)]
+    sin_wave1 = [math.sin(x * 4.5 + 0.4) * 0.085 for x in xs]
+    sin_wave2 = [math.cos(x * 3.1 - 0.8) * 0.065 for x in xs]
+    dx1_sq = [(x - 0.78) ** 2 for x in xs]
+    dx2_sq = [(x - 0.20) ** 2 for x in xs]
+    dot_x = [1 if (x % 32 == 0) else 0 for x in range(w)]
+
     rows = []
     for y in range(h):
-        t = y / float(h - 1)
-        r = int(base_rgb[0] + delta_rgb[0] * t)
-        g = int(base_rgb[1] + delta_rgb[1] * t)
-        b = int(base_rgb[2] + delta_rgb[2] * t)
-        glow = max(0.0, 1.0 - abs(t - glow_pos) * 5.5)
-        gr = min(255, int(r + glow_rgb[0] * glow))
-        gg = min(255, int(g + glow_rgb[1] * glow))
-        gb = min(255, int(b + glow_rgb[2] * glow))
-        row = bytearray([0])
-        row.extend(bytes([gr, gg, gb]) * w)
+        ny = y / float(h - 1)
+        br0 = base_top[0] + (base_bot[0] - base_top[0]) * ny
+        bg0 = base_top[1] + (base_bot[1] - base_top[1]) * ny
+        bb0 = base_top[2] + (base_bot[2] - base_top[2]) * ny
+        dy1_sq = ((ny - 0.24) * 0.65) ** 2
+        dy2_sq = ((ny - 0.80) * 0.65) ** 2
+        dot_y = (y % 32 == 0)
+
+        row = bytearray(1 + w * 3)
+        idx = 1
+        for x in range(w):
+            g1 = math.exp(-(dx1_sq[x] + dy1_sq) * 6.5)
+            g2 = math.exp(-(dx2_sq[x] + dy2_sq) * 5.2)
+
+            # Layered aurora wave ribbons across the mid-lower canvas
+            w1_dist = abs(ny - (0.56 + sin_wave1[x]))
+            w2_dist = abs(ny - (0.64 + sin_wave2[x]))
+            rib = math.exp(-(w1_dist * 26.0) ** 2) * 0.55 + math.exp(-(w2_dist * 34.0) ** 2) * 0.38
+
+            # Subtle architectural dot-grid + fine diagonal sheen
+            grid = 5.0 if (dot_y and dot_x[x]) else 0.0
+
+            r = br0 + orb1[0] * g1 + orb2[0] * g2 + ribbon_rgb[0] * rib + grid
+            g = bg0 + orb1[1] * g1 + orb2[1] * g2 + ribbon_rgb[1] * rib + grid
+            b = bb0 + orb1[2] * g1 + orb2[2] * g2 + ribbon_rgb[2] * rib + grid * 1.4
+
+            row[idx]     = 255 if r > 255 else (0 if r < 0 else int(r))
+            row[idx + 1] = 255 if g > 255 else (0 if g < 0 else int(g))
+            row[idx + 2] = 255 if b > 255 else (0 if b < 0 else int(b))
+            idx += 3
         rows.append(bytes(row))
+
     raw = b"".join(rows)
     png = (
         b"\x89PNG\r\n\x1a\n"
@@ -198,9 +228,9 @@ def make_wp(filename, base_rgb, delta_rgb, glow_rgb, glow_pos):
     with open(os.path.join(out_dir, filename), "wb") as f:
         f.write(png)
 
-make_wp("wallpaper.png",          (11, 14, 26), (14, 22, 38), (18, 42, 65), 0.45)
-make_wp("wallpaper-aurora.png",   (8,  20, 26), (10, 32, 36), (16, 64, 58), 0.40)
-make_wp("wallpaper-obsidian.png", (14, 15, 20), (16, 17, 24), (36, 28, 52), 0.50)
+make_wp("wallpaper.png",          (7, 11, 22),  (11, 17, 34), (24, 92, 195), (68, 36, 138), (56, 152, 245))
+make_wp("wallpaper-aurora.png",   (6, 16, 22),  (8, 24, 30),  (14, 138, 128), (18, 86, 168), (45, 212, 191))
+make_wp("wallpaper-obsidian.png", (10, 10, 18), (15, 13, 26), (112, 52, 214), (168, 42, 116), (167, 139, 250))
 PYEOF
 
 # Install FeatherOS TUI Dashboard, OS Installer, Screenshot tool & branding
@@ -372,7 +402,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-welcome.desktop"
 [Desktop Entry]
 Type=Application
 Name=Welcome
-Comment=FeatherOS 0.4 Welcome & Quick Tour
+Comment=FeatherOS 0.4 Welcome & Quick Tou
 Exec=/usr/bin/feather-welcome
 Icon=help-about
 Categories=System;
@@ -542,20 +572,20 @@ EOF
 mkdir -p "${DESKTOP_STAGE}/usr/share/themes/FeatherDark/openbox-3"
 cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/themes/FeatherDark/openbox-3/themerc"
 border.width: 1
-padding.height: 5
-window.active.title.bg.color: #161d31
-window.active.label.text.color: #eaf1ff
-window.active.button.unpressed.image.color: #b8c7e6
-window.active.border.color: #3b5280
-window.inactive.title.bg.color: #0f1423
-window.inactive.label.text.color: #7d8ba8
-window.inactive.button.unpressed.image.color: #6c7996
-window.inactive.border.color: #202a42
-menu.items.bg.color: #141a2c
-menu.items.text.color: #e6edf7
-menu.items.active.bg.color: #283a63
+padding.height: 6
+window.active.title.bg.color: #0e1424
+window.active.label.text.color: #f1f5f9
+window.active.button.unpressed.image.color: #94a3b8
+window.active.border.color: #3b82f6
+window.inactive.title.bg.color: #080c16
+window.inactive.label.text.color: #64748b
+window.inactive.button.unpressed.image.color: #475569
+window.inactive.border.color: #1e293b
+menu.items.bg.color: #0f172a
+menu.items.text.color: #e2e8f0
+menu.items.active.bg.color: #2563eb
 menu.items.active.text.color: #ffffff
-menu.separator.color: #283452
+menu.separator.color: #1e293b
 EOF
 
 # wofi dark Linux launcher config + style (with Papirus app icons, Esc & toggle close)
@@ -607,7 +637,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'"
   },
   "custom/web": {
-    "format": " Store ",
+    "format": " Software ",
     "tooltip-format": "FeatherOS Software Center (Install Browser, Office, Media & more)",
     "on-click": "feather-store"
   },
@@ -681,58 +711,60 @@ EOF
 
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/style.css"
 * {
-    font-family: "DejaVu Sans", sans-serif;
+    font-family: "Inter", "DejaVu Sans", sans-serif;
     font-size: 12px;
     border: none;
     min-height: 0;
 }
 window#waybar {
-    background-color: rgba(11, 15, 28, 0.92);
+    background-color: rgba(8, 12, 22, 0.84);
     color: #e6edf7;
-    border-bottom: 1px solid rgba(124, 196, 255, 0.18);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
 #custom-apps {
-    background-color: #255299;
+    background-color: #2563eb;
     color: #ffffff;
     font-weight: bold;
-    border-radius: 5px;
+    border-radius: 7px;
     margin: 4px 4px 4px 8px;
-    padding: 0 8px;
+    padding: 0 10px;
 }
 #custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-shot, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
-    color: #d7e3f8;
-    border-radius: 5px;
+    color: #dbe6f7;
+    border-radius: 7px;
     margin: 4px 2px;
-    padding: 0 7px;
+    padding: 0 8px;
 }
 #custom-ai {
-    color: #7cc4ff;
+    color: #38bdf8;
     font-weight: bold;
 }
 #custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-volume:hover, #custom-clip:hover, #custom-shot:hover, #custom-settings:hover {
-    background-color: rgba(124, 196, 255, 0.25);
+    background-color: rgba(56, 189, 248, 0.22);
 }
 #taskbar button {
     padding: 0 10px;
     margin: 4px 2px;
-    color: #b7c4e0;
+    color: #94a3b8;
     background-color: rgba(255, 255, 255, 0.04);
-    border-radius: 5px;
+    border-radius: 7px;
 }
 #taskbar button.active {
-    background-color: rgba(88, 166, 255, 0.28);
+    background-color: rgba(37, 99, 235, 0.34);
     color: #ffffff;
     font-weight: bold;
 }
 #clock {
     font-weight: bold;
-    color: #f2f6ff;
+    color: #f8fafc;
     padding: 0 12px;
 }
 #cpu, #memory, #network {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 11px;
     padding: 0 8px;
-    color: #b8c6e0;
+    color: #94a3b8;
 }
 #custom-power {
     background-color: rgba(255, 107, 107, 0.16);

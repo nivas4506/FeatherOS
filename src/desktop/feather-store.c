@@ -11,6 +11,7 @@
 
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
+#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -285,30 +286,22 @@ static GtkWidget *build_category_page(StoreApp *app, const char *cat_filter) {
 
 static void apply_css(void) {
   const char *css =
-      "window { background-color: #101524; color: #e6edf7; font-family: 'DejaVu Sans', sans-serif; }"
-      ".hdr { padding: 12px 16px; border-bottom: 1px solid #24304d; }"
+      ".hdr { padding: 12px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }"
       ".title { font-size: 16px; font-weight: bold; color: #7cc4ff; }"
-      "notebook header { background-color: #0b0f1b; border-bottom: 1px solid #24304d; }"
-      "notebook tab { padding: 7px 14px; color: #9ab0d4; }"
-      "notebook tab:checked { color: #ffffff; border-bottom: 2px solid #58a6ff; }"
-      ".row-card { background-color: #151c30; border: 1px solid #243152; border-radius: 8px; padding: 10px 14px; }"
-      ".app-name { font-size: 13px; font-weight: bold; color: #f0f5ff; }"
-      ".app-desc { font-size: 11px; color: #95a5c4; }"
-      ".badge-inst { background-color: #173b2b; color: #56d364; border-radius: 4px; padding: 1px 6px; font-size: 10px; font-weight: bold; }"
-      ".badge-cat { background-color: #1e2942; color: #8cb4f5; border-radius: 4px; padding: 1px 6px; font-size: 10px; }"
-      ".btn-inst { background-image: none; background-color: #2359a8; color: #ffffff; border: none; border-radius: 6px; padding: 5px 12px; font-weight: bold; }"
-      ".btn-inst:hover { background-color: #2f72d4; }"
-      ".btn-open { background-image: none; background-color: #1e6b45; color: #ffffff; border: none; border-radius: 6px; padding: 5px 12px; font-weight: bold; }"
-      ".btn-rem { background-image: none; background-color: #2a2030; color: #f0a8b0; border: 1px solid #593241; border-radius: 6px; padding: 5px 10px; }"
-      "entry { background-color: #0b0f1b; color: #ffffff; border: 1px solid #32446e; border-radius: 6px; padding: 6px 10px; }"
-      "textview, textview text { background-color: #0b0f1b; color: #c7d5f0; font-family: 'JetBrains Mono', monospace; font-size: 11px; }";
+      "notebook header { background-color: #0b101d; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }"
+      "notebook tab { padding: 7px 14px; color: #94a3b8; }"
+      "notebook tab:checked { color: #ffffff; border-bottom: 2px solid #3b82f6; }"
+      ".row-card { background-color: #11192c; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 10px; padding: 10px 14px; }"
+      ".app-name { font-size: 13px; font-weight: bold; color: #f8fafc; }"
+      ".app-desc { font-size: 11px; color: #94a3b8; }"
+      ".badge-inst { background-color: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 999px; padding: 1px 8px; font-size: 10px; font-weight: bold; }"
+      ".badge-cat { background-color: rgba(56, 189, 248, 0.14); color: #7cc4ff; border-radius: 999px; padding: 1px 8px; font-size: 10px; }"
+      ".btn-inst { background-image: none; background-color: #2563eb; color: #ffffff; border: 1px solid #3b82f6; border-radius: 7px; padding: 5px 12px; font-weight: bold; }"
+      ".btn-inst:hover { background-color: #1d4ed8; }"
+      ".btn-open { background-image: none; background-color: #16a34a; color: #ffffff; border: none; border-radius: 7px; padding: 5px 12px; font-weight: bold; }"
+      ".btn-rem { background-image: none; background-color: #2a1a24; color: #fda4af; border: 1px solid #7f293f; border-radius: 7px; padding: 5px 10px; }";
 
-  GtkCssProvider *p = gtk_css_provider_new();
-  gtk_css_provider_load_from_data(p, css, -1, NULL);
-  gtk_style_context_add_provider_for_screen(
-      gdk_screen_get_default(), GTK_STYLE_PROVIDER(p),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-  g_object_unref(p);
+  feather_apply_theme(css);
 }
 
 int main(int argc, char **argv) {
