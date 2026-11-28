@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FeatherOS Wayland Graphical Desktop Rootfs Assembler
+# FeatherOS Wayland Graphical Desktop Rootfs Assemble
 set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -62,6 +62,7 @@ cp "${ROOT_DIR}/src/desktop/feather-assistant.c" "${DESKTOP_STAGE}/tmp/feather-s
 cp "${ROOT_DIR}/src/desktop/feather-settings.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-power.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-store.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-apps.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
@@ -103,12 +104,13 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-assistant.c -o /usr/bin/feather-assist
 gcc -O2 -Wall -s /tmp/feather-src/feather-settings.c -o /usr/bin/feather-settings \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-power.c -o /usr/bin/feather-power \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-store.c -o /usr/bin/feather-store \$GTK_FLAGS
-chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login /usr/bin/feather-assistant /usr/bin/feather-settings /usr/bin/feather-power /usr/bin/feather-store
+gcc -O2 -Wall -s /tmp/feather-src/feather-apps.c -o /usr/bin/feather-apps \$GTK_FLAGS
+chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login /usr/bin/feather-assistant /usr/bin/feather-settings /usr/bin/feather-power /usr/bin/feather-store /usr/bin/feather-apps
 
 # Configure default FeatherOS accounts (feather / feather, root / feather)
-id feather >/dev/null 2>&1 || adduser -D -s /bin/sh feather
-echo 'root:feather' | chpasswd
-echo 'feather:feather' | chpasswd
+id feather >/dev/null 2>&1 || useradd -m -s /bin/sh feather || adduser -D -s /bin/sh feathe
+echo 'root:feather' | busybox chpasswd
+echo 'feather:feather' | busybox chpasswd
 
 if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ] || [ ! -x /usr/bin/llama-server ]; then
     echo ' [*] Building llama-cli + llama-mtmd-cli + llama-server (llama.cpp CPU/musl)...'
@@ -135,9 +137,9 @@ if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ] || [ ! -x /us
     fi
     if [ ! -x /usr/bin/llama-server ]; then
         cmake --build /tmp/llama.cpp/build --target llama-server -j\$(nproc)
-        cp /tmp/llama.cpp/build/bin/llama-server /usr/bin/llama-server
+        cp /tmp/llama.cpp/build/bin/llama-server /usr/bin/llama-serve
         strip /usr/bin/llama-server 2>/dev/null || true
-        chmod +x /usr/bin/llama-server
+        chmod +x /usr/bin/llama-serve
     fi
     rm -rf /tmp/llama.cpp
     apk del .llama-build
@@ -286,7 +288,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-assistant.deskto
 [Desktop Entry]
 Type=Application
 Name=Feather AI
-Comment=Local Neural Assistant & Screen Inspector
+Comment=Local Neural Assistant & Screen Inspecto
 Exec=/usr/bin/feather-assistant
 Icon=applications-science
 Categories=Utility;System;
@@ -318,7 +320,7 @@ Type=Application
 Name=Screenshot
 Comment=Capture screen or selected region
 Exec=/usr/bin/feather-screenshot region
-Icon=applets-screenshooter
+Icon=applets-screenshoote
 Categories=Utility;Graphics;
 EOF
 
@@ -370,7 +372,7 @@ rename_desktop "xarchiver.desktop" "Archive Manager"
 rename_desktop "xfce4-taskmanager.desktop" "System Monitor"
 rename_desktop "org.pulseaudio.pavucontrol.desktop" "Sound Settings"
 
-# Hide technical/duplicate entries from the main app launcher
+# Hide technical/duplicate entries from the main app launche
 for hidden in foot-server.desktop footclient.desktop thunar-bulk-rename.desktop thunar-settings.desktop; do
     if [ -f "${DESKTOP_STAGE}/usr/share/applications/${hidden}" ]; then
         echo "NoDisplay=true" >> "${DESKTOP_STAGE}/usr/share/applications/${hidden}"
@@ -411,7 +413,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
       <action name="Execute" command="foot" />
     </keybind>
     <keybind key="W-d">
-      <action name="Execute" command="sh -c 'pkill wofi || wofi --show drun'" />
+      <action name="Execute" command="sh -c 'pkill -x feather-apps || feather-apps'" />
     </keybind>
     <keybind key="W-e">
       <action name="Execute" command="thunar" />
@@ -444,7 +446,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/menu.xml"
 <openbox_menu>
   <menu id="root-menu" label="FeatherOS">
     <item label="Applications (Super+D)">
-      <action name="Execute" command="sh -c 'pkill wofi || wofi --show drun'" />
+      <action name="Execute" command="sh -c 'pkill -x feather-apps || feather-apps'" />
     </item>
     <item label="Feather AI (Super+Space)">
       <action name="Execute" command="feather-assistant" />
@@ -577,7 +579,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "custom/apps": {
     "format": " ❖ Apps ",
     "tooltip-format": "Applications Menu (Click again or press Esc to close)",
-    "on-click": "sh -c 'pkill wofi || wofi --show drun'"
+    "on-click": "sh -c 'pkill -x feather-apps || feather-apps'"
   },
   "custom/web": {
     "format": " Store ",
@@ -750,12 +752,12 @@ export GDK_BACKEND=wayland
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 mount -t devtmpfs devtmpfs /dev
-mkdir -p /dev/pts /dev/shm /run /tmp /var/log /mnt/feather
+mkdir -p /dev/pts /dev/shm /run /tmp /var/log /mnt/feathe
 mount -t devpts devpts /dev/pts
 mount -t tmpfs tmpfs /dev/shm
 mount -t tmpfs tmpfs /run
 mount -t tmpfs tmpfs /tmp
-mkdir -p /run/user/0 /run/feather
+mkdir -p /run/user/0 /run/feathe
 chmod 0700 /run/user/0
 
 # Configure zRAM compressed swap (512 MB LZ4) if available

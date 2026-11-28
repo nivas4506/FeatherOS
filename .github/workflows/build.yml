@@ -32,3 +32,4 @@ jobs:
           gcc -O2 -Wall -Wextra -s src/desktop/feather-settings.c -o /tmp/feather-ci-bin/feather-settings $GTK_FLAGS
           gcc -O2 -Wall -Wextra -s src/desktop/feather-power.c -o /tmp/feather-ci-bin/feather-power $GTK_FLAGS
           gcc -O2 -Wall -Wextra -s src/desktop/feather-store.c -o /tmp/feather-ci-bin/feather-store $GTK_FLAGS
+          gcc -O2 -Wall -Wextra -s src/desktop/feather-apps.c -o /tmp/feather-ci-bin/feather-apps $GTK_FLAGS
