@@ -63,6 +63,8 @@ cp "${ROOT_DIR}/src/desktop/feather-settings.c" "${DESKTOP_STAGE}/tmp/feather-sr
 cp "${ROOT_DIR}/src/desktop/feather-power.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-store.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-apps.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-install-gui.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-welcome.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 
 LLAMA_CACHE="${BUILD_DIR}/llama-cli"
 MTMD_CACHE="${BUILD_DIR}/llama-mtmd-cli"
@@ -105,7 +107,9 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-settings.c -o /usr/bin/feather-setting
 gcc -O2 -Wall -s /tmp/feather-src/feather-power.c -o /usr/bin/feather-power \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-store.c -o /usr/bin/feather-store \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-apps.c -o /usr/bin/feather-apps \$GTK_FLAGS
-chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login /usr/bin/feather-assistant /usr/bin/feather-settings /usr/bin/feather-power /usr/bin/feather-store /usr/bin/feather-apps
+gcc -O2 -Wall -s /tmp/feather-src/feather-install-gui.c -o /usr/bin/feather-install-gui \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-welcome.c -o /usr/bin/feather-welcome \$GTK_FLAGS
+chmod +x /usr/bin/featherd /usr/bin/feather-ai /usr/bin/feather-capture /usr/bin/feather-login /usr/bin/feather-assistant /usr/bin/feather-settings /usr/bin/feather-power /usr/bin/feather-store /usr/bin/feather-apps /usr/bin/feather-install-gui /usr/bin/feather-welcome
 
 # Configure default FeatherOS accounts (feather / feather, root / feather)
 id feather >/dev/null 2>&1 || useradd -m -s /bin/sh feather || adduser -D -s /bin/sh feathe
@@ -349,8 +353,28 @@ cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-installer.deskto
 Type=Application
 Name=Install FeatherOS
 Comment=Install FeatherOS onto a hard drive
-Exec=/usr/bin/foot -T "Install FeatherOS" /usr/bin/feather-install
+Exec=/usr/bin/feather-install-gui
 Icon=drive-harddisk
+Categories=System;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-welcome.desktop"
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Comment=FeatherOS 0.4 Welcome & Quick Tou
+Exec=/usr/bin/feather-welcome
+Icon=help-about
+Categories=System;
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-welcome.desktop"
+[Desktop Entry]
+Type=Application
+Name=Welcome
+Comment=FeatherOS 0.4 Welcome & Quick Tour
+Exec=/usr/bin/feather-welcome
+Icon=help-about
 Categories=System;
 EOF
 
@@ -389,6 +413,7 @@ wireplumber >/dev/null 2>&1 &
 wl-paste --type text --watch /usr/bin/feather-clip watch >/dev/null 2>&1 &
 mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
+[ ! -f "$HOME/.config/featheros/no-welcome" ] && /usr/bin/feather-welcome >/dev/null 2>&1 &
 EOF
 chmod +x "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
 

@@ -12,10 +12,14 @@
 #define _GNU_SOURCE
 #endif
 
+#include <dirent.h>
 #include <gtk/gtk.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
 #include <sys/utsname.h>
+#include <unistd.h>
 
 static void run_bg(const char *cmd) {
   (void)system(cmd);
@@ -47,7 +51,7 @@ static void on_resolution_clicked(GtkWidget *w, gpointer data) {
 static void on_open_installer(GtkWidget *w, gpointer data) {
   (void)w;
   (void)data;
-  run_bg("foot -T 'FeatherOS Disk Installer' /usr/bin/feather-install >/dev/null 2>&1 &");
+  run_bg("/usr/bin/feather-install-gui >/dev/null 2>&1 &");
 }
 
 typedef struct {
@@ -55,7 +59,149 @@ typedef struct {
   GtkWidget *pass_entry;
   GtkWidget *user_status;
   GtkWidget *net_lbl;
+  GtkWidget *models_box;
+  GtkWidget *model_status_lbl;
+  gboolean downloading;
 } SettingsState;
+
+typedef struct {
+  const char *name;
+  const char *desc;
+  const char *filename;
+  const char *url;
+} ModelEntry;
+
+static const ModelEntry kCatalogModels[] = {
+    {"SmolLM2-135M-Instruct (Q4_K_M, ~105 MB)",
+     "Ultra-fast resident SLM for shell commands and instant Q&A",
+     "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+     "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf"},
+    {"SmolLM2-360M-Instruct (Q4_K_M, ~271 MB)",
+     "Balanced compact SLM for reasoning, summaries, and code",
+     "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+     "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_K_M.gguf"},
+    {"Qwen2.5-0.5B-Instruct (Q4_K_M, ~398 MB)",
+     "High-accuracy 0.5B SLM for multilingual chat and scripting",
+     "Qwen2.5-0.5B-Instruct-Q4_K_M.gguf",
+     "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"},
+    {"SmolVLM-256M-Instruct (Q8_0, ~275 MB)",
+     "Lightweight Vision-Language Model for screen inspection",
+     "SmolVLM-256M-Instruct-Q8_0.gguf",
+     "https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/main/SmolVLM-256M-Instruct-Q8_0.gguf"},
+};
+
+static void refresh_installed_models(SettingsState *st);
+
+static void on_delete_model(GtkWidget *w, gpointer data) {
+  SettingsState *st = (SettingsState *)data;
+  const char *path = (const char *)g_object_get_data(G_OBJECT(w), "model-path");
+  if (path && unlink(path) == 0) {
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl), "Model removed.");
+  } else {
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl), "Failed to remove model.");
+  }
+  refresh_installed_models(st);
+}
+
+static void refresh_installed_models(SettingsState *st) {
+  GList *children = gtk_container_get_children(GTK_CONTAINER(st->models_box));
+  for (GList *l = children; l != NULL; l = l->next)
+    gtk_widget_destroy(GTK_WIDGET(l->data));
+  g_list_free(children);
+
+  int found = 0;
+  DIR *d = opendir("/usr/share/feather/models");
+  if (d) {
+    struct dirent *ent;
+    while ((ent = readdir(d)) != NULL) {
+      size_t len = strlen(ent->d_name);
+      if (len < 6 || strcmp(ent->d_name + len - 5, ".gguf") != 0)
+        continue;
+      char full[512];
+      snprintf(full, sizeof(full), "/usr/share/feather/models/%s", ent->d_name);
+      struct stat sb;
+      double mb = (stat(full, &sb) == 0) ? (double)sb.st_size / (1024.0 * 1024.0) : 0.0;
+
+      GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+      char txt[384];
+      snprintf(txt, sizeof(txt), "%s  (%.1f MB)", ent->d_name, mb);
+      GtkWidget *lbl = gtk_label_new(txt);
+      gtk_widget_set_halign(lbl, GTK_ALIGN_START);
+      gtk_box_pack_start(GTK_BOX(row), lbl, TRUE, TRUE, 0);
+
+      GtkWidget *del = gtk_button_new_with_label("Delete");
+      gtk_style_context_add_class(gtk_widget_get_style_context(del), "act-btn");
+      g_object_set_data_full(G_OBJECT(del), "model-path", g_strdup(full), g_free);
+      g_signal_connect(del, "clicked", G_CALLBACK(on_delete_model), st);
+      gtk_box_pack_start(GTK_BOX(row), del, FALSE, FALSE, 0);
+
+      gtk_box_pack_start(GTK_BOX(st->models_box), row, FALSE, FALSE, 0);
+      found++;
+    }
+    closedir(d);
+  }
+
+  if (found == 0) {
+    GtkWidget *empty = gtk_label_new(
+        "No GGUF models installed in /usr/share/feather/models yet.");
+    gtk_widget_set_halign(empty, GTK_ALIGN_START);
+    gtk_box_pack_start(GTK_BOX(st->models_box), empty, FALSE, FALSE, 0);
+  }
+  gtk_widget_show_all(st->models_box);
+}
+
+static void on_download_done(GPid pid, gint status, gpointer data) {
+  SettingsState *st = (SettingsState *)data;
+  g_spawn_close_pid(pid);
+  st->downloading = FALSE;
+  if (g_spawn_check_wait_status(status, NULL)) {
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
+                       "Model downloaded! Click 'Restart featherd' to activate.");
+    run_bg("notify-send 'FeatherOS AI Models' 'Model download complete' 2>/dev/null &");
+  } else {
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
+                       "Download failed. Check network connection in Network tab.");
+  }
+  refresh_installed_models(st);
+}
+
+static void on_download_model(GtkWidget *w, gpointer data) {
+  SettingsState *st = (SettingsState *)data;
+  if (st->downloading) {
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
+                       "A model download is already in progress...");
+    return;
+  }
+  int idx = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(w), "model-idx"));
+  const ModelEntry *m = &kCatalogModels[idx];
+
+  char cmd[1024];
+  snprintf(cmd, sizeof(cmd),
+           "mkdir -p /usr/share/feather/models && curl -fL -sS '%s' -o '/usr/share/feather/models/%s.part' && mv '/usr/share/feather/models/%s.part' '/usr/share/feather/models/%s'",
+           m->url, m->filename, m->filename, m->filename);
+
+  gchar *argv[] = {"/bin/sh", "-c", cmd, NULL};
+  GPid pid = 0;
+  if (g_spawn_async(NULL, argv, NULL, G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL,
+                    &pid, NULL)) {
+    st->downloading = TRUE;
+    char msg[256];
+    snprintf(msg, sizeof(msg), "Downloading %s...", m->filename);
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl), msg);
+    g_child_watch_add(pid, on_download_done, st);
+  } else {
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
+                       "Failed to start download.");
+  }
+}
+
+static void on_restart_featherd(GtkWidget *w, gpointer data) {
+  (void)w;
+  SettingsState *st = (SettingsState *)data;
+  run_bg("pkill featherd 2>/dev/null; sleep 0.2; /usr/bin/featherd >/var/log/featherd.log 2>&1 &");
+  gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
+                     "featherd restarted with updated models.");
+}
 
 static void on_change_password(GtkWidget *w, gpointer data) {
   (void)w;
@@ -222,14 +368,69 @@ int main(int argc, char **argv) {
   g_free(ai_status);
 
   GtkWidget *inst_btn =
-      gtk_button_new_with_label("Launch FeatherOS Disk Installer (feather-install)");
+      gtk_button_new_with_label("Launch FeatherOS Graphical Installer");
   gtk_style_context_add_class(gtk_widget_get_style_context(inst_btn), "act-btn");
   g_signal_connect(inst_btn, "clicked", G_CALLBACK(on_open_installer), NULL);
   gtk_box_pack_start(GTK_BOX(p_ai), inst_btn, FALSE, FALSE, 4);
   gtk_stack_add_titled(GTK_STACK(stack), p_ai, "ai", "AI & Storage");
 
-  /* --- Tab 4: Users & Password --- */
+  /* --- Tab 4: AI Models (SLM & VLM) --- */
   SettingsState *st = g_new0(SettingsState, 1);
+  GtkWidget *p_models_scroll = gtk_scrolled_window_new(NULL, NULL);
+  gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(p_models_scroll),
+                                 GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+  GtkWidget *p_models = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+  gtk_container_set_border_width(GTK_CONTAINER(p_models), 20);
+  gtk_container_add(GTK_CONTAINER(p_models_scroll), p_models);
+
+  gtk_box_pack_start(GTK_BOX(p_models), make_section_label("AI Model Manager (SLM & VLM)"),
+                     FALSE, FALSE, 0);
+
+  st->models_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->models_box), "card");
+  gtk_box_pack_start(GTK_BOX(p_models), st->models_box, FALSE, FALSE, 2);
+  refresh_installed_models(st);
+
+  GtkWidget *m_ctrl = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+  gtk_box_pack_start(GTK_BOX(p_models), m_ctrl, FALSE, FALSE, 2);
+
+  GtkWidget *rst_btn = gtk_button_new_with_label("Restart featherd");
+  gtk_style_context_add_class(gtk_widget_get_style_context(rst_btn), "act-btn");
+  g_signal_connect(rst_btn, "clicked", G_CALLBACK(on_restart_featherd), st);
+  gtk_box_pack_start(GTK_BOX(m_ctrl), rst_btn, FALSE, FALSE, 0);
+
+  st->model_status_lbl = gtk_label_new("Models stored in /usr/share/feather/models");
+  gtk_widget_set_halign(st->model_status_lbl, GTK_ALIGN_START);
+  gtk_box_pack_start(GTK_BOX(m_ctrl), st->model_status_lbl, TRUE, TRUE, 4);
+
+  GtkWidget *cat_lbl = gtk_label_new("Curated Hugging Face Models (1-Click Download):");
+  gtk_widget_set_halign(cat_lbl, GTK_ALIGN_START);
+  gtk_box_pack_start(GTK_BOX(p_models), cat_lbl, FALSE, FALSE, 4);
+
+  for (int i = 0; i < (int)(sizeof(kCatalogModels) / sizeof(kCatalogModels[0])); i++) {
+    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+    gtk_style_context_add_class(gtk_widget_get_style_context(row), "card");
+
+    GtkWidget *info = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
+    GtkWidget *t = gtk_label_new(kCatalogModels[i].name);
+    gtk_widget_set_halign(t, GTK_ALIGN_START);
+    GtkWidget *d = gtk_label_new(kCatalogModels[i].desc);
+    gtk_widget_set_halign(d, GTK_ALIGN_START);
+    gtk_box_pack_start(GTK_BOX(info), t, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(info), d, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(row), info, TRUE, TRUE, 0);
+
+    GtkWidget *dl = gtk_button_new_with_label("Download");
+    gtk_style_context_add_class(gtk_widget_get_style_context(dl), "act-btn");
+    g_object_set_data(G_OBJECT(dl), "model-idx", GINT_TO_POINTER(i));
+    g_signal_connect(dl, "clicked", G_CALLBACK(on_download_model), st);
+    gtk_box_pack_start(GTK_BOX(row), dl, FALSE, FALSE, 0);
+
+    gtk_box_pack_start(GTK_BOX(p_models), row, FALSE, FALSE, 0);
+  }
+  gtk_stack_add_titled(GTK_STACK(stack), p_models_scroll, "models", "AI Models");
+
+  /* --- Tab 5: Users & Password --- */
   GtkWidget *p_users = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
   gtk_container_set_border_width(GTK_CONTAINER(p_users), 20);
   gtk_box_pack_start(GTK_BOX(p_users), make_section_label("Users & Password"),
@@ -288,7 +489,7 @@ int main(int argc, char **argv) {
   snprintf(about_buf, sizeof(about_buf),
            "OS:          FeatherOS v0.4 (AI-Native Wayland Linux)\n"
            "Kernel:      %s %s (%s)\n"
-           "Compositor:  labwc (wlroots Wayland) + waybar + wofi\n"
+           "Compositor:  labwc (wlroots Wayland) + waybar + feather-apps\n"
            "AI Engine:   featherd + llama.cpp (SmolLM2-135M + SmolVLM-256M)\n"
            "Base:        Alpine Linux 3.21 (musl libc) + LZ4 zRAM\n",
            u.sysname, u.release, u.machine);
