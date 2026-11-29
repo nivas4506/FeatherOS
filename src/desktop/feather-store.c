@@ -298,6 +298,62 @@ static GtkWidget *build_category_page(StoreApp *app, const char *cat_filter) {
   return scroll;
 }
 
+static void on_install_bundle(GtkWidget *w, gpointer data) {
+  StoreApp *app = (StoreApp *)g_object_get_data(G_OBJECT(w), "app");
+  const char *pkgs = (const char *)data;
+  char *cmd = g_strdup_printf("apk add --no-cache %s 2>&1", pkgs);
+  char *st = g_strdup_printf("Installing bundle (%s)...", pkgs);
+  run_apk_cmd(app, st, cmd);
+  g_free(cmd);
+  g_free(st);
+}
+
+static GtkWidget *build_profiles_page(StoreApp *app) {
+  GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+  gtk_container_set_border_width(GTK_CONTAINER(box), 14);
+
+  const struct {
+    const char *title;
+    const char *desc;
+    const char *pkgs;
+  } bundles[] = {
+      {"Essential Desktop Pack",
+       "GNOME Web Browser (epiphany) + PDF Viewer (evince) + Media Player (mpv)",
+       "epiphany evince mpv"},
+      {"Developer Workstation Pack",
+       "Git, GCC toolchain, Python 3, Neovim, and tmux",
+       "git gcc musl-dev python3 neovim tmux"},
+      {"Media & Creative Pack",
+       "GIMP image editor, VLC media player, and Ristretto",
+       "gimp vlc ristretto"},
+  };
+
+  for (size_t i = 0; i < sizeof(bundles) / sizeof(bundles[0]); i++) {
+    GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+    gtk_style_context_add_class(gtk_widget_get_style_context(row), "row-card");
+    gtk_box_pack_start(GTK_BOX(box), row, FALSE, FALSE, 0);
+
+    GtkWidget *info = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
+    GtkWidget *t = gtk_label_new(bundles[i].title);
+    gtk_widget_set_halign(t, GTK_ALIGN_START);
+    gtk_style_context_add_class(gtk_widget_get_style_context(t), "app-name");
+    GtkWidget *d = gtk_label_new(bundles[i].desc);
+    gtk_widget_set_halign(d, GTK_ALIGN_START);
+    gtk_style_context_add_class(gtk_widget_get_style_context(d), "app-desc");
+    gtk_box_pack_start(GTK_BOX(info), t, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(info), d, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(row), info, TRUE, TRUE, 0);
+
+    GtkWidget *b = gtk_button_new_with_label("Install Pack");
+    gtk_style_context_add_class(gtk_widget_get_style_context(b), "btn-inst");
+    g_object_set_data(G_OBJECT(b), "app", app);
+    g_signal_connect(b, "clicked", G_CALLBACK(on_install_bundle),
+                     (gpointer)bundles[i].pkgs);
+    gtk_box_pack_start(GTK_BOX(row), b, FALSE, FALSE, 0);
+  }
+  return box;
+}
+
 static void apply_css(void) {
   const char *css =
       ".hdr { padding: 12px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }"
@@ -389,6 +445,8 @@ int main(int argc, char **argv) {
                              build_category_page(&app, tabs[i].filter),
                              gtk_label_new(tabs[i].tab));
   }
+  gtk_notebook_append_page(GTK_NOTEBOOK(notebook), build_profiles_page(&app),
+                           gtk_label_new("Profiles"));
 
   /* Live apk output log */
   GtkWidget *log_scroll = gtk_scrolled_window_new(NULL, NULL);

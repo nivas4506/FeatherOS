@@ -62,6 +62,9 @@ typedef struct {
   GtkWidget *net_lbl;
   GtkWidget *models_box;
   GtkWidget *model_status_lbl;
+  GtkWidget *snap_combo;
+  GtkWidget *snap_status_lbl;
+  GtkWidget *bt_lbl;
   gboolean downloading;
 } SettingsState;
 
@@ -208,6 +211,85 @@ static void on_restart_featherd(GtkWidget *w, gpointer data) {
   run_bg("pkill featherd 2>/dev/null; sleep 0.2; /usr/bin/featherd >/var/log/featherd.log 2>&1 &");
   gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
                      "featherd restarted with updated models.");
+}
+
+static void refresh_snapshots(SettingsState *st) {
+  gtk_combo_box_text_remove_all(GTK_COMBO_BOX_TEXT(st->snap_combo));
+  FILE *fp = popen("/usr/bin/feather-snapshot list 2>/dev/null", "r");
+  int count = 0;
+  if (fp) {
+    char line[256];
+    while (fgets(line, sizeof(line), fp)) {
+      size_t l = strlen(line);
+      while (l > 0 && (line[l - 1] == '\n' || line[l - 1] == '\r'))
+        line[--l] = '\0';
+      if (!l || line[0] == '(')
+        continue;
+      gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(st->snap_combo), line, line);
+      count++;
+    }
+    pclose(fp);
+  }
+  if (count > 0)
+    gtk_combo_box_set_active(GTK_COMBO_BOX(st->snap_combo), 0);
+  else {
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(st->snap_combo), "",
+                              "(no snapshots yet)");
+    gtk_combo_box_set_active(GTK_COMBO_BOX(st->snap_combo), 0);
+  }
+}
+
+static void on_snap_create(GtkWidget *w, gpointer data) {
+  (void)w;
+  SettingsState *st = (SettingsState *)data;
+  int rc = system("/usr/bin/feather-snapshot create >/dev/null 2>&1");
+  refresh_snapshots(st);
+  gtk_label_set_text(
+      GTK_LABEL(st->snap_status_lbl),
+      rc == 0 ? "Snapshot created in /mnt/feather/snapshots."
+              : "Snapshot failed (check persistent storage).");
+}
+
+static void on_snap_restore(GtkWidget *w, gpointer data) {
+  (void)w;
+  SettingsState *st = (SettingsState *)data;
+  const char *name = gtk_combo_box_get_active_id(GTK_COMBO_BOX(st->snap_combo));
+  if (!name || !name[0]) {
+    gtk_label_set_text(GTK_LABEL(st->snap_status_lbl),
+                       "Select a snapshot to restore.");
+    return;
+  }
+  char cmd[512];
+  snprintf(cmd, sizeof(cmd), "/usr/bin/feather-snapshot restore '%s' >/dev/null 2>&1",
+           name);
+  int rc = system(cmd);
+  gtk_label_set_text(
+      GTK_LABEL(st->snap_status_lbl),
+      rc == 0 ? "Snapshot restored! Reboot to apply cleanly."
+              : "Restore failed.");
+}
+
+static void on_factory_reset(GtkWidget *w, gpointer data) {
+  (void)w;
+  SettingsState *st = (SettingsState *)data;
+  int rc = system("/usr/bin/feather-snapshot factory-reset >/dev/null 2>&1");
+  gtk_label_set_text(
+      GTK_LABEL(st->snap_status_lbl),
+      rc == 0 ? "OverlayFS reset to factory defaults. Reboot to apply."
+              : "Factory reset failed.");
+}
+
+static char *read_cmd_output(const char *cmd);
+
+static void on_bt_cmd(GtkWidget *w, gpointer data) {
+  SettingsState *st = (SettingsState *)data;
+  const char *bt_cmd = (const char *)g_object_get_data(G_OBJECT(w), "bt-cmd");
+  if (bt_cmd)
+    (void)system(bt_cmd);
+  char *out = read_cmd_output(
+      "bluetoothctl show 2>/dev/null || echo 'No Bluetooth adapter detected (bluez ready on hardware)'");
+  gtk_label_set_text(GTK_LABEL(st->bt_lbl), out);
+  g_free(out);
 }
 
 static void on_change_password(GtkWidget *w, gpointer data) {
@@ -431,7 +513,80 @@ int main(int argc, char **argv) {
   }
   gtk_stack_add_titled(GTK_STACK(stack), p_models_scroll, "models", "AI Models");
 
-  /* --- Tab 5: Users & Password --- */
+  /* --- Tab 5: Snapshots & Reset --- */
+  GtkWidget *p_snap = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+  gtk_container_set_border_width(GTK_CONTAINER(p_snap), 20);
+  gtk_box_pack_start(GTK_BOX(p_snap),
+                     make_section_label("System Snapshots & Factory Reset"),
+                     FALSE, FALSE, 0);
+
+  st->snap_combo = gtk_combo_box_text_new();
+  gtk_box_pack_start(GTK_BOX(p_snap), st->snap_combo, FALSE, FALSE, 0);
+  refresh_snapshots(st);
+
+  GtkWidget *s_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+  gtk_box_pack_start(GTK_BOX(p_snap), s_row, FALSE, FALSE, 0);
+
+  GtkWidget *b_sc = gtk_button_new_with_label("Create Snapshot");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_sc), "primary-btn");
+  g_signal_connect(b_sc, "clicked", G_CALLBACK(on_snap_create), st);
+  gtk_box_pack_start(GTK_BOX(s_row), b_sc, FALSE, FALSE, 0);
+
+  GtkWidget *b_sr = gtk_button_new_with_label("Restore Selected");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_sr), "act-btn");
+  g_signal_connect(b_sr, "clicked", G_CALLBACK(on_snap_restore), st);
+  gtk_box_pack_start(GTK_BOX(s_row), b_sr, FALSE, FALSE, 0);
+
+  GtkWidget *b_fr = gtk_button_new_with_label("Factory Reset");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_fr), "danger-btn");
+  g_signal_connect(b_fr, "clicked", G_CALLBACK(on_factory_reset), st);
+  gtk_box_pack_start(GTK_BOX(s_row), b_fr, FALSE, FALSE, 0);
+
+  st->snap_status_lbl = gtk_label_new(
+      "Snapshots back up /mnt/feather/overlay/upper (apps, settings & files).");
+  gtk_widget_set_halign(st->snap_status_lbl, GTK_ALIGN_START);
+  gtk_box_pack_start(GTK_BOX(p_snap), st->snap_status_lbl, FALSE, FALSE, 2);
+  gtk_stack_add_titled(GTK_STACK(stack), p_snap, "snapshots", "Snapshots");
+
+  /* --- Tab 6: Bluetooth --- */
+  GtkWidget *p_bt = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+  gtk_container_set_border_width(GTK_CONTAINER(p_bt), 20);
+  gtk_box_pack_start(GTK_BOX(p_bt), make_section_label("Bluetooth (BlueZ)"),
+                     FALSE, FALSE, 0);
+
+  char *bt_init = read_cmd_output(
+      "bluetoothctl show 2>/dev/null || echo 'No Bluetooth adapter detected (bluez ready on hardware)'");
+  st->bt_lbl = gtk_label_new(bt_init);
+  gtk_widget_set_halign(st->bt_lbl, GTK_ALIGN_START);
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->bt_lbl), "card");
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->bt_lbl), "mono");
+  gtk_box_pack_start(GTK_BOX(p_bt), st->bt_lbl, FALSE, FALSE, 2);
+  g_free(bt_init);
+
+  GtkWidget *bt_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+  gtk_box_pack_start(GTK_BOX(p_bt), bt_row, FALSE, FALSE, 0);
+
+  GtkWidget *b_bon = gtk_button_new_with_label("Power On");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_bon), "act-btn");
+  g_object_set_data(G_OBJECT(b_bon), "bt-cmd", "bluetoothctl power on >/dev/null 2>&1");
+  g_signal_connect(b_bon, "clicked", G_CALLBACK(on_bt_cmd), st);
+  gtk_box_pack_start(GTK_BOX(bt_row), b_bon, FALSE, FALSE, 0);
+
+  GtkWidget *b_boff = gtk_button_new_with_label("Power Off");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_boff), "act-btn");
+  g_object_set_data(G_OBJECT(b_boff), "bt-cmd", "bluetoothctl power off >/dev/null 2>&1");
+  g_signal_connect(b_boff, "clicked", G_CALLBACK(on_bt_cmd), st);
+  gtk_box_pack_start(GTK_BOX(bt_row), b_boff, FALSE, FALSE, 0);
+
+  GtkWidget *b_bscan = gtk_button_new_with_label("Open bluetoothctl");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_bscan), "act-btn");
+  g_object_set_data(G_OBJECT(b_bscan), "bt-cmd", "foot -T 'Bluetooth' bluetoothctl >/dev/null 2>&1 &");
+  g_signal_connect(b_bscan, "clicked", G_CALLBACK(on_bt_cmd), st);
+  gtk_box_pack_start(GTK_BOX(bt_row), b_bscan, FALSE, FALSE, 0);
+
+  gtk_stack_add_titled(GTK_STACK(stack), p_bt, "bluetooth", "Bluetooth");
+
+  /* --- Tab 7: Users & Password --- */
   GtkWidget *p_users = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
   gtk_container_set_border_width(GTK_CONTAINER(p_users), 20);
   gtk_box_pack_start(GTK_BOX(p_users), make_section_label("Users & Password"),

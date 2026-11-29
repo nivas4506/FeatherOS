@@ -48,7 +48,7 @@ apk add --no-cache \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus \
-    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd shadow
+    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez shadow
 "
 
 # 3b. Compile FeatherOS AI Core & Native GTK3 Desktop Apps (feather-login, feather-assistant, feather-settings, feather-power, feather-store)
@@ -263,6 +263,10 @@ chmod +x "${DESKTOP_STAGE}/usr/bin/feather-screenshot"
 cp "${ROOT_DIR}/src/tools/feather-clip" "${DESKTOP_STAGE}/usr/bin/feather-clip"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-clip"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-clip"
+
+cp "${ROOT_DIR}/src/tools/feather-snapshot" "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
@@ -560,6 +564,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
     <keybind key="W-d">
       <action name="Execute" command="sh -c 'pkill -x feather-apps || feather-apps'" />
     </keybind>
+    <keybind key="W-k">
+      <action name="Execute" command="sh -c 'pkill -x feather-apps || feather-apps'" />
+    </keybind>
     <keybind key="W-e">
       <action name="Execute" command="thunar" />
     </keybind>
@@ -731,7 +738,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "height": 34,
   "modules-left": ["custom/apps", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/settings", "custom/power"],
+  "modules-right": ["cpu", "memory", "battery", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/settings", "custom/power"],
 
   "custom/apps": {
     "format": " ❖ Apps ",
@@ -780,6 +787,11 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "interval": 3,
     "tooltip-format": "Click to open AI & Resource Monitor",
     "on-click": "feather-monitor"
+  },
+  "battery": {
+    "format": "BAT {capacity}%",
+    "format-charging": "CHG {capacity}%",
+    "interval": 15
   },
   "network": {
     "format-ethernet": "NET {ipaddr}",

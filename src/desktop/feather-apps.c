@@ -183,6 +183,42 @@ static void on_quick_cmd(GtkWidget *w, gpointer data) {
   launch_and_exit((const char *)data);
 }
 
+static void on_dyn_cmd(GtkWidget *w, gpointer data) {
+  (void)data;
+  const char *cmd = (const char *)g_object_get_data(G_OBJECT(w), "dyn-cmd");
+  if (cmd && cmd[0])
+    launch_and_exit(cmd);
+}
+
+static GtkWidget *make_icon_widget(const char *icon_name);
+
+static void add_special_tile(LauncherState *st, const char *icon_name,
+                             const char *title, const char *tip,
+                             const char *cmd) {
+  GtkWidget *btn = gtk_button_new();
+  gtk_style_context_add_class(gtk_widget_get_style_context(btn), "app-tile");
+  gtk_widget_set_size_request(btn, 134, 96);
+  gtk_widget_set_tooltip_text(btn, tip);
+  g_object_set_data_full(G_OBJECT(btn), "dyn-cmd", g_strdup(cmd), g_free);
+  g_signal_connect(btn, "clicked", G_CALLBACK(on_dyn_cmd), NULL);
+
+  GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+  gtk_widget_set_halign(vbox, GTK_ALIGN_CENTER);
+  gtk_widget_set_valign(vbox, GTK_ALIGN_CENTER);
+
+  GtkWidget *img = make_icon_widget(icon_name);
+  GtkWidget *lbl = gtk_label_new(title);
+  gtk_label_set_line_wrap(GTK_LABEL(lbl), TRUE);
+  gtk_label_set_max_width_chars(GTK_LABEL(lbl), 16);
+  gtk_label_set_justify(GTK_LABEL(lbl), GTK_JUSTIFY_CENTER);
+  gtk_style_context_add_class(gtk_widget_get_style_context(lbl), "tile-lbl");
+
+  gtk_box_pack_start(GTK_BOX(vbox), img, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(vbox), lbl, FALSE, FALSE, 0);
+  gtk_container_add(GTK_CONTAINER(btn), vbox);
+  gtk_container_add(GTK_CONTAINER(st->flow_box), btn);
+}
+
 static GtkWidget *make_icon_widget(const char *icon_name) {
   GtkIconTheme *theme = gtk_icon_theme_get_default();
   GdkPixbuf *pb = NULL;
@@ -217,7 +253,63 @@ static void populate_grid(LauncherState *st) {
   gboolean has_q = (q && q[0] != '\0');
   int shown = 0;
 
+  if (has_q && q[0] == '>' && q[1] != '\0') {
+    const char *raw = q + 1;
+    while (*raw == ' ') raw++;
+    gchar *quoted = g_shell_quote(raw);
+    char term_cmd[1024];
+    snprintf(term_cmd, sizeof(term_cmd),
+             "foot -T 'FeatherOS Command' sh -c %s", quoted);
+    g_free(quoted);
+    add_special_tile(st, "utilities-terminal", raw, "Run command in Terminal",
+                     term_cmd);
+    shown++;
+  } else if (has_q && q[0] == '?' && q[1] != '\0') {
+    const char *raw = q + 1;
+    while (*raw == ' ') raw++;
+    gchar *quoted = g_shell_quote(raw);
+    char ai_cmd[1024];
+    snprintf(ai_cmd, sizeof(ai_cmd),
+             "foot -T 'Feather AI' sh -c \"feather-ai %s; echo ''; printf 'Press Enter...'; read _\"",
+             quoted);
+    g_free(quoted);
+    add_special_tile(st, "system-search", raw, "Ask Feather AI (featherd)",
+                     ai_cmd);
+    shown++;
+  } else if (has_q && q[0] == '=' && q[1] != '\0') {
+    const char *expr = q + 1;
+    while (*expr == ' ') expr++;
+    /* Evaluate numeric expression safely (digits, operators, parens, spaces) */
+    gboolean safe = TRUE;
+    for (const char *p = expr; *p; p++) {
+      if (!isdigit((unsigned char)*p) && !strchr("+-*/().% ", *p)) {
+        safe = FALSE;
+        break;
+      }
+    }
+    if (safe && expr[0]) {
+      char calc_cmd[512];
+      snprintf(calc_cmd, sizeof(calc_cmd),
+               "awk 'BEGIN { printf \"%%g\", (%s) }' 2>/dev/null", expr);
+      FILE *fp = popen(calc_cmd, "r");
+      char res[128] = {0};
+      if (fp) {
+        if (fgets(res, sizeof(res), fp)) {
+          char lbl[160], cp[256];
+          snprintf(lbl, sizeof(lbl), "= %s", res);
+          snprintf(cp, sizeof(cp), "printf '%%s' '%s' | wl-copy", res);
+          add_special_tile(st, "accessories-calculator", lbl,
+                           "Click to copy result to clipboard", cp);
+          shown++;
+        }
+        pclose(fp);
+      }
+    }
+  }
+
   for (guint i = 0; i < st->apps->len; i++) {
+    if (has_q && (q[0] == '>' || q[0] == '?' || q[0] == '='))
+      break;
     DesktopApp *app = g_ptr_array_index(st->apps, i);
     if (!has_q && st->active_cat != CAT_ALL && app->cat != st->active_cat)
       continue;
@@ -246,6 +338,38 @@ static void populate_grid(LauncherState *st) {
     gtk_box_pack_start(GTK_BOX(vbox), lbl, FALSE, FALSE, 0);
     gtk_container_add(GTK_CONTAINER(btn), vbox);
     gtk_container_add(GTK_CONTAINER(st->flow_box), btn);
+  }
+  if (has_q && q[0] != '>' && q[0] != '?' && q[0] != '=' && strlen(q) >= 2) {
+    gchar *pat = g_strdup_printf("*%s*", q);
+    gchar *qpat = g_shell_quote(pat);
+    char fcmd[512];
+    snprintf(fcmd, sizeof(fcmd),
+             "find /root/persistent \"$HOME\" -maxdepth 2 -iname %s 2>/dev/null | head -n 4",
+             qpat);
+    g_free(pat);
+    g_free(qpat);
+    FILE *fp = popen(fcmd, "r");
+    if (fp) {
+      char fpath[512];
+      while (fgets(fpath, sizeof(fpath), fp)) {
+        size_t flen = strlen(fpath);
+        while (flen > 0 && (fpath[flen - 1] == '\n' || fpath[flen - 1] == '\r'))
+          fpath[--flen] = '\0';
+        if (!fpath[0])
+          continue;
+        const char *base = strrchr(fpath, '/');
+        base = base ? base + 1 : fpath;
+        gchar *qpath = g_shell_quote(fpath);
+        char open_cmd[640];
+        snprintf(open_cmd, sizeof(open_cmd),
+                 "sh -c 'if [ -d %s ]; then thunar %s; else mousepad %s; fi'",
+                 qpath, qpath, qpath);
+        g_free(qpath);
+        add_special_tile(st, "text-x-generic", base, fpath, open_cmd);
+        shown++;
+      }
+      pclose(fp);
+    }
   }
   if (shown == 0) {
     GtkWidget *empty = gtk_label_new(
@@ -343,7 +467,7 @@ int main(int argc, char **argv) {
   st.search_entry = gtk_entry_new();
   gtk_entry_set_placeholder_text(
       GTK_ENTRY(st.search_entry),
-      "Search Linux applications... (Esc to clear / close)");
+      "Search apps & files... (> cmd, ? ask AI, = math, Esc close)");
   gtk_entry_set_icon_from_icon_name(GTK_ENTRY(st.search_entry),
                                     GTK_ENTRY_ICON_PRIMARY,
                                     "system-search-symbolic");
