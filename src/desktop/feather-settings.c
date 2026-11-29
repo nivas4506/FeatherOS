@@ -196,6 +196,12 @@ static void on_download_model(GtkWidget *w, gpointer data) {
   }
 }
 
+static void on_open_net_mgr(GtkWidget *w, gpointer data) {
+  (void)w;
+  (void)data;
+  run_bg("/usr/bin/feather-net >/dev/null 2>&1 &");
+}
+
 static void on_restart_featherd(GtkWidget *w, gpointer data) {
   (void)w;
   SettingsState *st = (SettingsState *)data;
@@ -388,6 +394,11 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(rst_btn), "act-btn");
   g_signal_connect(rst_btn, "clicked", G_CALLBACK(on_restart_featherd), st);
   gtk_box_pack_start(GTK_BOX(m_ctrl), rst_btn, FALSE, FALSE, 0);
+
+  GtkWidget *net_btn = gtk_button_new_with_label("Network Manager");
+  gtk_style_context_add_class(gtk_widget_get_style_context(net_btn), "act-btn");
+  g_signal_connect(net_btn, "clicked", G_CALLBACK(on_open_net_mgr), NULL);
+  gtk_box_pack_start(GTK_BOX(m_ctrl), net_btn, FALSE, FALSE, 0);
 
   st->model_status_lbl = gtk_label_new("Models stored in /usr/share/feather/models");
   gtk_widget_set_halign(st->model_status_lbl, GTK_ALIGN_START);

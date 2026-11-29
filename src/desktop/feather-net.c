@@ -1,8 +1,8 @@
 /*
- * feather-net - FeatherOS Network & Connectivity Manager (GTK3/Wayland)
+ * feather-net - FeatherOS Network & Wi-Fi Manager (GTK3/Wayland)
  *
  * Waybar NET popup for interface status, routing/DNS inspection,
- * DHCP lease renewal, and live internet connectivity testing.
+ * DHCP lease renewal, connectivity testing, and iwctl Wi-Fi connect.
  */
 
 #ifndef _GNU_SOURCE
@@ -17,6 +17,9 @@
 
 typedef struct {
   GtkWidget *info_lbl;
+  GtkWidget *wifi_lbl;
+  GtkWidget *ssid_entry;
+  GtkWidget *psk_entry;
   GtkWidget *status_lbl;
 } NetState;
 
@@ -41,6 +44,13 @@ static void refresh_net(NetState *st) {
       "echo ''; echo 'DNS (/etc/resolv.conf):'; cat /etc/resolv.conf 2>/dev/null");
   gtk_label_set_text(GTK_LABEL(st->info_lbl), info);
   g_free(info);
+
+  char *wifi = read_cmd(
+      "if [ -d /sys/class/net/wlan0 ]; then "
+      "iwctl station wlan0 get-networks 2>/dev/null | head -n 12 || echo 'iwd ready (wlan0)'; "
+      "else echo 'No Wi-Fi adapter detected (QEMU uses wired VirtIO-Net eth0)'; fi");
+  gtk_label_set_text(GTK_LABEL(st->wifi_lbl), wifi);
+  g_free(wifi);
 }
 
 static void on_refresh(GtkWidget *w, gpointer data) {
@@ -71,6 +81,40 @@ static void on_ping_test(GtkWidget *w, gpointer data) {
               : "No route to 1.1.1.1 (offline or firewall blocked).");
 }
 
+static void on_wifi_scan(GtkWidget *w, gpointer data) {
+  (void)w;
+  NetState *st = (NetState *)data;
+  (void)system("iwctl station wlan0 scan >/dev/null 2>&1");
+  refresh_net(st);
+  gtk_label_set_text(GTK_LABEL(st->status_lbl), "Wi-Fi scan completed.");
+}
+
+static void on_wifi_connect(GtkWidget *w, gpointer data) {
+  (void)w;
+  NetState *st = (NetState *)data;
+  const char *ssid = gtk_entry_get_text(GTK_ENTRY(st->ssid_entry));
+  const char *psk = gtk_entry_get_text(GTK_ENTRY(st->psk_entry));
+  if (!ssid || !ssid[0]) {
+    gtk_label_set_text(GTK_LABEL(st->status_lbl), "Enter a Wi-Fi SSID.");
+    return;
+  }
+  char cmd[512];
+  if (psk && psk[0]) {
+    snprintf(cmd, sizeof(cmd),
+             "iwctl --passphrase '%s' station wlan0 connect '%s' >/dev/null 2>&1",
+             psk, ssid);
+  } else {
+    snprintf(cmd, sizeof(cmd),
+             "iwctl station wlan0 connect '%s' >/dev/null 2>&1", ssid);
+  }
+  int rc = system(cmd);
+  refresh_net(st);
+  gtk_label_set_text(
+      GTK_LABEL(st->status_lbl),
+      rc == 0 ? "Connected to Wi-Fi network."
+              : "Wi-Fi connect failed (check SSID/passphrase or adapter).");
+}
+
 static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
   (void)w;
   (void)data;
@@ -88,20 +132,20 @@ int main(int argc, char **argv) {
   NetState *st = g_new0(NetState, 1);
 
   GtkWidget *win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(win), "Network Manager");
-  gtk_window_set_default_size(GTK_WINDOW(win), 560, 420);
+  gtk_window_set_title(GTK_WINDOW(win), "Network & Wi-Fi Manager");
+  gtk_window_set_default_size(GTK_WINDOW(win), 600, 520);
   gtk_window_set_position(GTK_WINDOW(win), GTK_WIN_POS_CENTER);
   g_signal_connect(win, "destroy", G_CALLBACK(gtk_main_quit), NULL);
   g_signal_connect(win, "key-press-event", G_CALLBACK(on_key_press), NULL);
 
-  GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
+  GtkWidget *root = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
   gtk_container_set_border_width(GTK_CONTAINER(root), 18);
   gtk_container_add(GTK_CONTAINER(win), root);
 
   gtk_box_pack_start(
       GTK_BOX(root),
-      feather_ui_header("network-wired", "Network & Connectivity",
-                        "Live interfaces, routing, DNS, and DHCP controls"),
+      feather_ui_header("network-wired", "Network & Wi-Fi Manager",
+                        "Live interfaces, routing, DNS, DHCP, and iwctl Wi-Fi"),
       FALSE, FALSE, 0);
 
   GtkWidget *card = feather_ui_card(6);
@@ -115,6 +159,45 @@ int main(int argc, char **argv) {
                               "mono");
   gtk_box_pack_start(GTK_BOX(card), st->info_lbl, TRUE, TRUE, 0);
 
+  /* Wi-Fi Section */
+  GtkWidget *wcard = feather_ui_card(8);
+  gtk_box_pack_start(GTK_BOX(root), wcard, FALSE, FALSE, 0);
+
+  GtkWidget *wt = gtk_label_new("Wi-Fi (iwd / iwctl)");
+  gtk_widget_set_halign(wt, GTK_ALIGN_START);
+  gtk_style_context_add_class(gtk_widget_get_style_context(wt), "sec-title");
+  gtk_box_pack_start(GTK_BOX(wcard), wt, FALSE, FALSE, 0);
+
+  st->wifi_lbl = gtk_label_new("");
+  gtk_widget_set_halign(st->wifi_lbl, GTK_ALIGN_START);
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->wifi_lbl),
+                              "mono");
+  gtk_box_pack_start(GTK_BOX(wcard), st->wifi_lbl, FALSE, FALSE, 0);
+
+  GtkWidget *wrow = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
+  gtk_box_pack_start(GTK_BOX(wcard), wrow, FALSE, FALSE, 0);
+
+  st->ssid_entry = gtk_entry_new();
+  gtk_entry_set_placeholder_text(GTK_ENTRY(st->ssid_entry), "SSID...");
+  gtk_box_pack_start(GTK_BOX(wrow), st->ssid_entry, TRUE, TRUE, 0);
+
+  st->psk_entry = gtk_entry_new();
+  gtk_entry_set_visibility(GTK_ENTRY(st->psk_entry), FALSE);
+  gtk_entry_set_placeholder_text(GTK_ENTRY(st->psk_entry), "Passphrase...");
+  gtk_box_pack_start(GTK_BOX(wrow), st->psk_entry, TRUE, TRUE, 0);
+
+  GtkWidget *b_scan = gtk_button_new_with_label("Scan");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_scan), "act-btn");
+  g_signal_connect(b_scan, "clicked", G_CALLBACK(on_wifi_scan), st);
+  gtk_box_pack_start(GTK_BOX(wrow), b_scan, FALSE, FALSE, 0);
+
+  GtkWidget *b_conn = gtk_button_new_with_label("Connect");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_conn),
+                              "primary-btn");
+  g_signal_connect(b_conn, "clicked", G_CALLBACK(on_wifi_connect), st);
+  gtk_box_pack_start(GTK_BOX(wrow), b_conn, FALSE, FALSE, 0);
+
+  /* Wired & Action Row */
   GtkWidget *btn_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
   gtk_box_pack_start(GTK_BOX(root), btn_row, FALSE, FALSE, 0);
 

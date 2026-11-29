@@ -48,12 +48,21 @@ apk add --no-cache \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus \
-    e2fsprogs sfdisk lsblk grub grub-bios shadow
+    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd shadow
 "
 
 # 3b. Compile FeatherOS AI Core & Native GTK3 Desktop Apps (feather-login, feather-assistant, feather-settings, feather-power, feather-store)
 echo " [*] Compiling FeatherOS AI Core & Native GTK3 Desktop Suite..."
 mkdir -p "${DESKTOP_STAGE}/tmp/feather-src" "${DESKTOP_STAGE}/usr/share/feather/models"
+if [ "${WITH_DEFAULT_SLM:-0}" = "1" ]; then
+    SLM_CACHE="/tmp/SmolLM2-135M-Instruct-Q4_K_M.gguf"
+    SLM_URL="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf"
+    if [ ! -s "${SLM_CACHE}" ]; then
+        echo " [*] Downloading default offline SLM (SmolLM2-135M-Instruct-Q4_K_M.gguf)..."
+        curl -fL --progress-bar "${SLM_URL}" -o "${SLM_CACHE}"
+    fi
+    cp "${SLM_CACHE}" "${DESKTOP_STAGE}/usr/share/feather/models/SmolLM2-135M-Instruct-Q4_K_M.gguf"
+fi
 cp "${ROOT_DIR}/src/ai-daemon/featherd.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-ai.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/tools/feather-capture.c" "${DESKTOP_STAGE}/tmp/feather-src/"

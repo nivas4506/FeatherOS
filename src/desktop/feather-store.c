@@ -126,9 +126,23 @@ static gpointer store_worker(gpointer data) {
   return NULL;
 }
 
+static void on_open_net(GtkWidget *w, gpointer data) {
+  (void)w;
+  (void)data;
+  (void)system("/usr/bin/feather-net >/dev/null 2>&1 &");
+}
+
 static void run_apk_cmd(StoreApp *app, const char *status, const char *cmd) {
   if (app->busy)
     return;
+  if (system("ip route show default 2>/dev/null | grep -q default") != 0) {
+    gtk_label_set_text(
+        GTK_LABEL(app->status_lbl),
+        "Offline: no default route. Click 'Network' to renew DHCP or connect Wi-Fi.");
+    append_log(app,
+               "\n[Offline] No network route detected. Open Network Manager to connect.\n");
+    return;
+  }
   app->busy = TRUE;
   gtk_label_set_text(GTK_LABEL(app->status_lbl), status);
   char *hdr = g_strdup_printf("\n$ %s\n", cmd);
@@ -352,6 +366,11 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(b_add), "btn-inst");
   g_signal_connect(b_add, "clicked", G_CALLBACK(on_direct_install), &app);
   gtk_box_pack_start(GTK_BOX(hdr), b_add, FALSE, FALSE, 0);
+
+  GtkWidget *b_net = gtk_button_new_with_label("Network");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_net), "act-btn");
+  g_signal_connect(b_net, "clicked", G_CALLBACK(on_open_net), NULL);
+  gtk_box_pack_start(GTK_BOX(hdr), b_net, FALSE, FALSE, 0);
 
   /* Categorized Linux Software Notebook */
   GtkWidget *notebook = gtk_notebook_new();
