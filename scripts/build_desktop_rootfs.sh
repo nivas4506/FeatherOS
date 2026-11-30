@@ -626,14 +626,26 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
     <keybind key="C-A-Right">
       <action name="GoToDesktop" to="right" />
     </keybind>
+    <keybind key="C-A-Return">
+      <action name="Execute" command="foot" />
+    </keybind>
+    <keybind key="C-A-d">
+      <action name="Execute" command="sh -c 'pkill -x feather-apps || feather-apps'" />
+    </keybind>
+    <keybind key="C-A-a">
+      <action name="Execute" command="feather-assistant" />
+    </keybind>
+    <keybind key="C-A-e">
+      <action name="Execute" command="thunar" />
+    </keybind>
     <keybind key="XF86AudioRaiseVolume">
-      <action name="Execute" command="sh -c 'pamixer -i 5 && notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
+      <action name="Execute" command="sh -c 'pamixer -i 5; notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
     </keybind>
     <keybind key="XF86AudioLowerVolume">
-      <action name="Execute" command="sh -c 'pamixer -d 5 && notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
+      <action name="Execute" command="sh -c 'pamixer -d 5; notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
     </keybind>
     <keybind key="XF86AudioMute">
-      <action name="Execute" command="sh -c 'pamixer -t && notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
+      <action name="Execute" command="sh -c 'pamixer -t; notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
     </keybind>
     <keybind key="W-v">
       <action name="Execute" command="feather-clip" />
