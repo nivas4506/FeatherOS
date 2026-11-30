@@ -604,39 +604,11 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
       <action name="GoToDesktop" to="4" />
       <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 4'" />
     </keybind>
-    <keybind key="C-A-1">
-      <action name="GoToDesktop" to="1" />
-      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 1'" />
-    </keybind>
-    <keybind key="C-A-2">
-      <action name="GoToDesktop" to="2" />
-      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 2'" />
-    </keybind>
-    <keybind key="C-A-3">
-      <action name="GoToDesktop" to="3" />
-      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 3'" />
-    </keybind>
-    <keybind key="C-A-4">
-      <action name="GoToDesktop" to="4" />
-      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 4'" />
-    </keybind>
-    <keybind key="C-A-Left">
+    <keybind key="W-Left">
       <action name="GoToDesktop" to="left" />
     </keybind>
-    <keybind key="C-A-Right">
+    <keybind key="W-Right">
       <action name="GoToDesktop" to="right" />
-    </keybind>
-    <keybind key="C-A-Return">
-      <action name="Execute" command="foot" />
-    </keybind>
-    <keybind key="C-A-d">
-      <action name="Execute" command="sh -c 'pkill -x feather-apps || feather-apps'" />
-    </keybind>
-    <keybind key="C-A-a">
-      <action name="Execute" command="feather-assistant" />
-    </keybind>
-    <keybind key="C-A-e">
-      <action name="Execute" command="thunar" />
     </keybind>
     <keybind key="XF86AudioRaiseVolume">
       <action name="Execute" command="sh -c 'pamixer -i 5; notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
@@ -809,8 +781,8 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   },
   "custom/workspaces": {
     "format": " 1·2·3·4 ",
-    "tooltip-format": "Virtual Workspaces (Ctrl+Alt+1..4 or Super+1..4)",
-    "on-click": "notify-send -t 1500 'Workspaces' 'Press Ctrl+Alt+1..4 (or Ctrl+Alt+Left/Right) to switch'"
+    "tooltip-format": "Virtual Workspaces (Super+1..4 or Super+Left/Right)",
+    "on-click": "notify-send -t 1200 'Workspaces' 'Press Super+1..4 (or Super+Left/Right) to switch'"
   },
   "custom/web": {
     "format": " Software ",
