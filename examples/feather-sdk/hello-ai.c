@@ -6,7 +6,6 @@
 #include <gtk/gtk.h>
 #include "../../src/desktop/feather-ui.h"
 #include <stdio.h>
-#include <stdlib.h>
 
 static void on_ask(GtkWidget *w, gpointer data) {
   (void)w;
