@@ -10,7 +10,7 @@
 
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](https://opensource.org/licenses/GPL-2.0)
 [![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](https://kernel.org)
-[![Status: Bootable v0.4](https://img.shields.io/badge/Status-Bootable%20v0.4-brightgreen.svg)](#)
+[![Status: Bootable v0.9](https://img.shields.io/badge/Status-Bootable%20v0.9-brightgreen.svg)](#)
 [![Arch: x86__64][def]](#)
 
 </div>
@@ -183,21 +183,29 @@ sudo bash scripts/build_iso.sh
 
 ### Inside FeatherOS
 
-- Click the **top-left panel icons** to open Terminal, **FeatherOS TUI Dashboard** (`feather-tui`), Thunar File Manager, or Mousepad Editor.
-- Run AI & vision commands from any terminal:
+- **Super Key Shortcuts (`labwc`)**:
+  - `Super + Space`: AI Overlay (`feather-hud` — Ask, Ask Clipboard, Inspect Screen)
+  - `Super + A`: Full Feather AI Assistant (`feather-assistant` — persistent chats, `/run`, `/agent`, Model Switcher, Docs RAG, Voice/Speak)
+  - `Super + D` / `Super + K`: Universal Command Palette & App Launcher (`feather-apps`)
+  - `Super + C`: Quick Control Center & Notification History (`feather-control`)
+  - `Super + 1..4` / `Super + Shift + Left/Right`: Switch Virtual Workspaces
+  - `Super + Left/Right/Up/F`: Snap / Maximize / Fullscreen Windows
+  - `Super + Return` (`foot`), `Super + E` (`thunar`), `Super + L` (`swaylock`)
+- Run AI, RAG & vision commands from any terminal:
 
   ```sh
   feather-ai status
   feather-ai ask "Explain Linux zRAM in one sentence"
-  feather-ai run "show free disk space"
+  feather-rag index && feather-rag "How does zRAM work?"
   feather-ai diagnose
   feather-ai inspect "Describe what is visible on this screen"
   ```
 
-- Install FeatherOS onto a target disk from the live ISO:
+- Install FeatherOS onto a target disk from the live ISO (or launch **Install FeatherOS** from Welcome/Settings):
 
   ```sh
-  feather-install /dev/vdb
+  feather-install /dev/vdb        # interactive
+  feather-install /dev/vdb --yes  # non-interactive
   ```
 
 ---
@@ -210,11 +218,15 @@ sudo bash scripts/build_iso.sh
 | `src/ai-daemon/featherd.c` | System AI daemon listening on `/run/feather/ai.sock` (SLM + VLM dispatch) |
 | `src/tools/feather-ai.c` | Streaming JSON-RPC CLI client (`status`, `ask`, `run`, `diagnose`, `inspect`) |
 | `src/tools/feather-capture.c` | Framebuffer (`/dev/fb0`) & DRM/KMS screen capture tool |
-| `src/tools/feather-install` | Interactive OS disk installer (MBR partitioning, `ext4`, GRUB BIOS) |
-| `src/desktop/feather-tui` | Interactive FeatherOS System & AI TUI dashboard |
+| `src/tools/feather-rag` | Indexed local file RAG (`feather-rag index` + ranked retrieval) |
+| `src/tools/feather-install` | OS disk installer (MBR BIOS + GPT UEFI, `ext4`, GRUB, `--yes` mode) |
+| `src/include/feather/ai.h` | Native C AI SDK header installed to `/usr/include/feather/ai.h` |
+| `examples/feather-sdk/` | Sample GTK3 + `<feather/ai.h>` app (`hello-ai.c` + `Makefile`) |
+| `src/desktop/` | Native GTK3/Wayland suite (`feather-login`, `feather-oobe`, `feather-hud`, `feather-control`, `feather-apps`, `feather-store`, `feather-settings`, `feather-welcome`, `feather-install-gui`, `feather-net`, `feather-monitor`, `feather-assistant`, `feather-auth`, `feather-power`) |
 | `scripts/build_data_disk.sh` | Builds `build/featheros-data.img` (1 GB `ext4` with SmolLM2 + SmolVLM) |
-| `scripts/build_desktop_rootfs.sh` | Builds `build/desktop_initramfs.cpio.gz` (Alpine Musl + Weston + AI Core) |
+| `scripts/build_desktop_rootfs.sh` | Builds `build/featheros-root.squashfs` + `boot_initramfs.cpio.gz` (Alpine Musl + `labwc` + `waybar` + `epiphany` + AI Core; supports `WITH_DEFAULT_SLM=1`, `WITH_VULKAN=1`, `WITH_FIRMWARE=1`) |
 | `scripts/build_iso.sh` | Builds `build/featheros.iso` (hybrid BIOS+UEFI GRUB ISO) |
+| `scripts/test_boot.sh` / `test_install.sh` | Automated headless QEMU boot smoke test & installer QA checks |
 | `scripts/run_qemu_gui.bat` / `run_iso.bat` / `run_installed_disk.bat` | Windows QEMU launchers for direct boot, live ISO, and installed HDD |
 
 [def]: https://img.shields.io/badge/Arch-x86__64-orange.svg
