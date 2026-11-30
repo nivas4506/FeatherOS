@@ -1,5 +1,12 @@
 # FeatherOS Changelog
 
+## v0.8.0 (2026-11-30)
+
+- **System-Wide AI Overlay (`Super+Space` / `feather-hud`)**: Floating prompt bar with **Ask**, **Ask Clipboard**, **Inspect Screen** (`grim` + SmolVLM), and **Open Full Chat** (`Super+A`).
+- **Quick Control Center (`Super+C` / `feather-control`)**: Waybar Control Center with Wi-Fi, Bluetooth, Do Not Disturb, Night Light (`wlsunset`), Screenshot, AI Overlay toggles, Volume/Brightness sliders, and `makoctl` notification history.
+- **Indexed Local RAG, Model Switcher & `<feather/ai.h>` SDK**: Upgraded `feather-rag` with `feather-rag index` chunked keyword ranking, added a live model/mode switcher in `feather-assistant`, and installed `/usr/include/feather/{ai,ui,theme}.h` with `examples/feather-sdk/Makefile`.
+- **Display, Idle Lock, Tiling & UEFI QA**: Added Brightness slider (`brightnessctl`), Night Light (`wlsunset`), and 5-minute `swayidle` auto-lock in Settings, `Super+Left/Right/Up/F` window snap/tiling in `labwc`, and OVMF UEFI boot verification in `scripts/test_install.sh`.
+
 ## v0.7.0 (2026-11-30)
 
 -**Non-Root Desktop & Privilege Prompt**: Added `feather-auth` setuid GTK3 authentication prompt, `doas` configuration, and unprivileged `feather` user `labwc` sessions.

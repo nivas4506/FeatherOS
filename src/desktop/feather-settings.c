@@ -336,6 +336,28 @@ static char *read_cmd_output(const char *cmd) {
   return g_string_free(s, FALSE);
 }
 
+static void on_brightness_changed(GtkRange *r, gpointer data) {
+  (void)data;
+  int v = (int)gtk_range_get_value(r);
+  char cmd[128];
+  snprintf(cmd, sizeof(cmd), "brightnessctl set %d%% >/dev/null 2>&1", v);
+  run_bg(cmd);
+}
+
+static void on_nightlight_clicked(GtkWidget *w, gpointer data) {
+  (void)w;
+  (void)data;
+  run_bg("sh -c 'pkill -x wlsunset || (wlsunset -t 4000 -T 6500 >/dev/null 2>&1 &)'");
+  run_bg("notify-send -t 1200 'FeatherOS Display' 'Toggled Night Light (wlsunset)' 2>/dev/null &");
+}
+
+static void on_idle_lock_clicked(GtkWidget *w, gpointer data) {
+  (void)w;
+  (void)data;
+  run_bg("sh -c 'pkill -x swayidle || (swayidle -w timeout 300 \"swaylock -f\" before-sleep \"swaylock -f\" >/dev/null 2>&1 &)'");
+  run_bg("notify-send -t 1200 'FeatherOS Security' 'Toggled 5-min Auto-Lock (swayidle)' 2>/dev/null &");
+}
+
 static void on_check_updates(GtkWidget *w, gpointer data) {
   (void)w;
   GtkWidget *lbl = (GtkWidget *)data;
@@ -348,12 +370,12 @@ static void on_check_updates(GtkWidget *w, gpointer data) {
   if (!tag[0] || strcmp(tag, "(unavailable)") == 0) {
     gtk_label_set_text(GTK_LABEL(lbl),
                        "Could not reach GitHub Releases (check Network Manager).");
-  } else if (strcmp(tag, "v0.7.0") == 0) {
+  } else if (strcmp(tag, "v0.8.0") == 0) {
     gtk_label_set_text(GTK_LABEL(lbl),
-                       "FeatherOS v0.7.0 is up to date.");
+                       "FeatherOS v0.8.0 is up to date.");
   } else {
     char msg[256];
-    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.7.0)",
+    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.8.0)",
              tag);
     gtk_label_set_text(GTK_LABEL(lbl), msg);
   }
@@ -453,6 +475,29 @@ int main(int argc, char **argv) {
                      (gpointer)modes[i]);
     gtk_grid_attach(GTK_GRID(d_grid), b, i % 3, i / 3, 1, 1);
   }
+
+  gtk_box_pack_start(GTK_BOX(p_disp), make_section_label("Brightness, Night Light & Idle Lock"),
+                     FALSE, FALSE, 4);
+  GtkWidget *br_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+  GtkWidget *br_lbl = gtk_label_new("Brightness:");
+  GtkWidget *br_scale = gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 10, 100, 5);
+  gtk_range_set_value(GTK_RANGE(br_scale), 80);
+  g_signal_connect(br_scale, "value-changed", G_CALLBACK(on_brightness_changed), NULL);
+  gtk_box_pack_start(GTK_BOX(br_row), br_lbl, FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(br_row), br_scale, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(p_disp), br_row, FALSE, FALSE, 2);
+
+  GtkWidget *disp_toggles = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
+  GtkWidget *nl_btn = gtk_button_new_with_label("Toggle Night Light (4000K)");
+  gtk_style_context_add_class(gtk_widget_get_style_context(nl_btn), "act-btn");
+  g_signal_connect(nl_btn, "clicked", G_CALLBACK(on_nightlight_clicked), NULL);
+  GtkWidget *idle_btn = gtk_button_new_with_label("Toggle Auto-Lock (5m Idle)");
+  gtk_style_context_add_class(gtk_widget_get_style_context(idle_btn), "act-btn");
+  g_signal_connect(idle_btn, "clicked", G_CALLBACK(on_idle_lock_clicked), NULL);
+  gtk_box_pack_start(GTK_BOX(disp_toggles), nl_btn, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(disp_toggles), idle_btn, TRUE, TRUE, 0);
+  gtk_box_pack_start(GTK_BOX(p_disp), disp_toggles, FALSE, FALSE, 2);
+
   gtk_stack_add_titled(GTK_STACK(stack), p_disp, "display", "Display");
 
   /* --- Tab 3: AI & System --- */
@@ -667,7 +712,7 @@ int main(int argc, char **argv) {
   uname(&u);
   char about_buf[1024];
   snprintf(about_buf, sizeof(about_buf),
-           "OS:          FeatherOS v0.7.0 (AI-Native Wayland Linux)\n"
+           "OS:          FeatherOS v0.8.0 (AI-Native Wayland Linux)\n"
            "Kernel:      %s %s (%s)\n"
            "Compositor:  labwc (wlroots Wayland) + waybar + feather-apps\n"
            "AI Engine:   featherd + llama.cpp (SmolLM2-135M + SmolVLM-256M)\n"
@@ -679,7 +724,7 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(about_lbl), "mono");
   gtk_box_pack_start(GTK_BOX(p_about), about_lbl, FALSE, FALSE, 4);
 
-  GtkWidget *upd_status = gtk_label_new("Installed release: v0.7.0");
+  GtkWidget *upd_status = gtk_label_new("Installed release: v0.8.0");
   gtk_widget_set_halign(upd_status, GTK_ALIGN_START);
   GtkWidget *upd_btn = gtk_button_new_with_label("Check for Updates (GitHub)");
   gtk_style_context_add_class(gtk_widget_get_style_context(upd_btn), "act-btn");

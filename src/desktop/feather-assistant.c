@@ -27,6 +27,7 @@ typedef struct {
   GtkWidget *entry;
   GtkWidget *send_btn;
   GtkWidget *status_lbl;
+  GtkWidget *model_combo;
   gboolean busy;
 } AssistantApp;
 
@@ -180,7 +181,23 @@ static void on_send(GtkWidget *w, gpointer data) {
     g_string_free(safe, TRUE);
     return;
   }
-  char *cmd = g_strdup_printf("/usr/bin/feather-ai ask '%s' 2>&1", safe->str);
+  const char *mode_id =
+      gtk_combo_box_get_active_id(GTK_COMBO_BOX(app->model_combo));
+  char *cmd = NULL;
+  if (mode_id && strcmp(mode_id, "vision") == 0) {
+    (void)system("grim /tmp/feather_screen.png >/dev/null 2>&1");
+    cmd = g_strdup("/usr/bin/feather-ai inspect /tmp/feather_screen.png 2>&1");
+  } else if (mode_id && strcmp(mode_id, "code") == 0) {
+    cmd = g_strdup_printf(
+        "/usr/bin/feather-ai ask 'Respond concisely with clean code or shell commands. %s' 2>&1",
+        safe->str);
+  } else if (mode_id && g_str_has_suffix(mode_id, ".gguf")) {
+    cmd = g_strdup_printf(
+        "llama-cli -m /usr/share/feather/models/%s -p '%s' -n 192 2>&1",
+        mode_id, safe->str);
+  } else {
+    cmd = g_strdup_printf("/usr/bin/feather-ai ask '%s' 2>&1", safe->str);
+  }
   gtk_entry_set_text(GTK_ENTRY(app->entry), "");
   launch_command(app, header, cmd, "Streaming from local SLM (SmolLM2-135M)...");
   g_free(header);
@@ -377,6 +394,22 @@ int main(int argc, char **argv) {
   GtkWidget *title = gtk_label_new("✦ Feather AI");
   gtk_style_context_add_class(gtk_widget_get_style_context(title), "hdr-title");
   gtk_box_pack_start(GTK_BOX(hdr), title, FALSE, FALSE, 4);
+
+  app.model_combo = gtk_combo_box_text_new();
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "auto", "Auto SLM");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "code", "Code / Reasoning");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "vision", "Vision VLM");
+  GDir *mdir = g_dir_open("/usr/share/feather/models", 0, NULL);
+  if (mdir) {
+    const char *mf;
+    while ((mf = g_dir_read_name(mdir)) != NULL) {
+      if (g_str_has_suffix(mf, ".gguf"))
+        gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), mf, mf);
+    }
+    g_dir_close(mdir);
+  }
+  gtk_combo_box_set_active_id(GTK_COMBO_BOX(app.model_combo), "auto");
+  gtk_box_pack_start(GTK_BOX(hdr), app.model_combo, FALSE, FALSE, 2);
 
   GtkWidget *b_status = gtk_button_new_with_label("Status");
   GtkWidget *b_diag = gtk_button_new_with_label("Diagnose");

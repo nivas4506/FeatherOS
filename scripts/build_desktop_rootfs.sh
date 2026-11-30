@@ -43,7 +43,7 @@ echo " [*] Installing Lean Linux Wayland Desktop + Fast Productivity Suite..."
 chroot "${DESKTOP_STAGE}" /bin/sh -c "
 apk update
 apk add --no-cache \
-    labwc waybar swaybg wofi foot mako libnotify swaylock grim slurp wlr-randr \
+    labwc waybar swaybg wofi foot mako libnotify swaylock swayidle grim slurp wlr-randr brightnessctl wlsunset \
     wl-clipboard pipewire wireplumber pipewire-pulse pipewire-alsa pamixer pavucontrol \
     papirus-icon-theme font-jetbrains-mono font-dejavu adwaita-icon-theme \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
@@ -84,6 +84,9 @@ cp "${ROOT_DIR}/src/desktop/feather-welcome.c" "${DESKTOP_STAGE}/tmp/feather-src
 cp "${ROOT_DIR}/src/desktop/feather-net.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-monitor.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-auth.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-hud.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-control.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/include/feather/ai.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-theme.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-ui.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 
@@ -133,6 +136,12 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-welcome.c -o /usr/bin/feather-welcome 
 gcc -O2 -Wall -s /tmp/feather-src/feather-net.c -o /usr/bin/feather-net \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-monitor.c -o /usr/bin/feather-monitor \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-auth.c -o /usr/bin/feather-auth \$GTK_FLAGS -lcrypt
+gcc -O2 -Wall -s /tmp/feather-src/feather-hud.c -o /usr/bin/feather-hud \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-control.c -o /usr/bin/feather-control \$GTK_FLAGS
+mkdir -p /usr/include/feather
+cp -f /tmp/feather-src/ai.h /usr/include/feather/ai.h
+cp -f /tmp/feather-src/feather-ui.h /usr/include/feather/ui.h
+cp -f /tmp/feather-src/feather-theme.h /usr/include/feather/theme.h
 chmod +x /usr/bin/feather*
 chmod 4755 /usr/bin/feather-auth
 
@@ -566,6 +575,7 @@ wl-paste --type text --watch /usr/bin/feather-clip watch >/dev/null 2>&1 &
 mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
 waybar -c /etc/xdg/waybar/dock.jsonc -s /etc/xdg/waybar/dock.css >/dev/null 2>&1 &
+swayidle -w timeout 300 'swaylock -f' before-sleep 'swaylock -f' >/dev/null 2>&1 &
 [ ! -f "$HOME/.config/featheros/no-welcome" ] && /usr/bin/feather-welcome >/dev/null 2>&1 &
 EOF
 chmod +x "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
@@ -588,7 +598,13 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
   <keyboard>
     <default />
     <keybind key="W-space">
+      <action name="Execute" command="sh -c 'pkill -x feather-hud || feather-hud'" />
+    </keybind>
+    <keybind key="W-a">
       <action name="Execute" command="feather-assistant" />
+    </keybind>
+    <keybind key="W-c">
+      <action name="Execute" command="sh -c 'pkill -x feather-control || feather-control'" />
     </keybind>
     <keybind key="W-Return">
       <action name="Execute" command="foot" />
@@ -622,9 +638,21 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
       <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 4'" />
     </keybind>
     <keybind key="W-Left">
-      <action name="GoToDesktop" to="left" />
+      <action name="SnapToEdge" direction="left" />
     </keybind>
     <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right" />
+    </keybind>
+    <keybind key="W-Up">
+      <action name="ToggleMaximize" />
+    </keybind>
+    <keybind key="W-f">
+      <action name="ToggleFullscreen" />
+    </keybind>
+    <keybind key="W-S-Left">
+      <action name="GoToDesktop" to="left" />
+    </keybind>
+    <keybind key="W-S-Right">
       <action name="GoToDesktop" to="right" />
     </keybind>
     <keybind key="XF86AudioRaiseVolume">
@@ -789,7 +817,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "height": 34,
   "modules-left": ["custom/apps", "custom/workspaces", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "battery", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/settings", "custom/power"],
+  "modules-right": ["cpu", "memory", "battery", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/control", "custom/settings", "custom/power"],
 
   "custom/apps": {
     "format": " ❖ Apps ",
@@ -883,6 +911,11 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "tooltip-format": "FeatherOS Settings",
     "on-click": "feather-settings"
   },
+  "custom/control": {
+    "format": " ✦ Control ",
+    "tooltip-format": "Quick Control Center & Notifications (Super+C)",
+    "on-click": "sh -c 'pkill -x feather-control || feather-control'"
+  },
   "custom/power": {
     "format": " ⏻ ",
     "tooltip-format": "Power & Session",
@@ -911,7 +944,7 @@ window#waybar {
     margin: 4px 4px 4px 8px;
     padding: 0 10px;
 }
-#custom-workspaces, #custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-settings {
+#custom-workspaces, #custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-control, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #dbe6f7;
     border-radius: 7px;
@@ -1094,7 +1127,7 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.7: Graphical Login Manager + Wayland AI   "
+echo "  FeatherOS v0.8: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
 # Login Manager -> Desktop Session loop

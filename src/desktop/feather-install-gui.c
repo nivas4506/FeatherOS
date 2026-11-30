@@ -187,7 +187,7 @@ static void on_install_clicked(GtkWidget *w, gpointer data) {
 
   gtk_text_buffer_set_text(st->log_buf, "", 0);
   gtk_label_set_text(GTK_LABEL(st->status_lbl),
-                     "Installing FeatherOS v0.7 to target disk...");
+                     "Installing FeatherOS v0.8 to target disk...");
   gtk_style_context_remove_class(gtk_widget_get_style_context(st->status_lbl),
                                  "ok-badge");
   gtk_style_context_remove_class(gtk_widget_get_style_context(st->status_lbl),
@@ -250,7 +250,7 @@ int main(int argc, char **argv) {
   InstallerState *st = g_new0(InstallerState, 1);
 
   st->win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(st->win), "Install FeatherOS 0.7");
+  gtk_window_set_title(GTK_WINDOW(st->win), "Install FeatherOS 0.8");
   gtk_window_set_default_size(GTK_WINDOW(st->win), 680, 500);
   gtk_window_set_position(GTK_WINDOW(st->win), GTK_WIN_POS_CENTER);
   g_signal_connect(st->win, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -270,7 +270,7 @@ int main(int argc, char **argv) {
   GtkWidget *hdr_text = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
   gtk_box_pack_start(GTK_BOX(hdr), hdr_text, TRUE, TRUE, 0);
 
-  GtkWidget *title = gtk_label_new("Install FeatherOS v0.7 to Disk");
+  GtkWidget *title = gtk_label_new("Install FeatherOS v0.8 to Disk");
   gtk_widget_set_halign(title, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(title), "title-lbl");
   gtk_box_pack_start(GTK_BOX(hdr_text), title, FALSE, FALSE, 0);
