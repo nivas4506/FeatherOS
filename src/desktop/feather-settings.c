@@ -4,7 +4,8 @@
  * Tabbed Linux Settings app:
  *   - Appearance: Live wallpaper switcher (Midnight / Aurora / Obsidian)
  *   - Display:    Live resolution switcher via wlr-randr
- *   - AI & RAM:   Live featherd status, RAM/zRAM telemetry, Disk Installer trigger
+ *   - AI & RAM:   Live featherd status, RAM/zRAM telemetry, Disk Installer
+ * trigger
  *   - About:      OS version, Kernel, Wayland Compositor, AI Core details
  */
 
@@ -12,9 +13,9 @@
 #define _GNU_SOURCE
 #endif
 
+#include "feather-theme.h"
 #include <dirent.h>
 #include <gtk/gtk.h>
-#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,18 +23,17 @@
 #include <sys/utsname.h>
 #include <unistd.h>
 
-static void run_bg(const char *cmd) {
-  (void)system(cmd);
-}
+static void run_bg(const char *cmd) { (void)system(cmd); }
 
 static void on_wallpaper_clicked(GtkWidget *w, gpointer data) {
   (void)w;
   const char *path = (const char *)data;
   char cmd[512];
-  snprintf(cmd, sizeof(cmd),
-           "pkill swaybg 2>/dev/null; swaybg -i '%s' -m fill >/dev/null 2>&1 & "
-           "notify-send 'FeatherOS Appearance' 'Wallpaper updated' 2>/dev/null &",
-           path);
+  snprintf(
+      cmd, sizeof(cmd),
+      "pkill swaybg 2>/dev/null; swaybg -i '%s' -m fill >/dev/null 2>&1 & "
+      "notify-send 'FeatherOS Appearance' 'Wallpaper updated' 2>/dev/null &",
+      path);
   run_bg(cmd);
 }
 
@@ -41,11 +41,12 @@ static void on_resolution_clicked(GtkWidget *w, gpointer data) {
   (void)w;
   const char *mode = (const char *)data;
   char cmd[512];
-  snprintf(cmd, sizeof(cmd),
-           "OUT=$(wlr-randr | awk '/^[^ ]/{print $1; exit}'); "
-           "[ -n \"$OUT\" ] && wlr-randr --output \"$OUT\" --mode '%s' 2>/dev/null; "
-           "notify-send 'FeatherOS Display' 'Resolution set to %s' 2>/dev/null &",
-           mode, mode);
+  snprintf(
+      cmd, sizeof(cmd),
+      "OUT=$(wlr-randr | awk '/^[^ ]/{print $1; exit}'); "
+      "[ -n \"$OUT\" ] && wlr-randr --output \"$OUT\" --mode '%s' 2>/dev/null; "
+      "notify-send 'FeatherOS Display' 'Resolution set to %s' 2>/dev/null &",
+      mode, mode);
   run_bg(cmd);
 }
 
@@ -79,19 +80,23 @@ static const ModelEntry kCatalogModels[] = {
     {"SmolLM2-135M-Instruct (Q4_K_M, ~105 MB)",
      "Ultra-fast resident SLM for shell commands and instant Q&A",
      "SmolLM2-135M-Instruct-Q4_K_M.gguf",
-     "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf"},
+     "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/"
+     "SmolLM2-135M-Instruct-Q4_K_M.gguf"},
     {"SmolLM2-360M-Instruct (Q4_K_M, ~271 MB)",
      "Balanced compact SLM for reasoning, summaries, and code",
      "SmolLM2-360M-Instruct-Q4_K_M.gguf",
-     "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_K_M.gguf"},
+     "https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/"
+     "SmolLM2-360M-Instruct-Q4_K_M.gguf"},
     {"Qwen2.5-0.5B-Instruct (Q4_K_M, ~398 MB)",
      "High-accuracy 0.5B SLM for multilingual chat and scripting",
      "Qwen2.5-0.5B-Instruct-Q4_K_M.gguf",
-     "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"},
+     "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/"
+     "qwen2.5-0.5b-instruct-q4_k_m.gguf"},
     {"SmolVLM-256M-Instruct (Q8_0, ~275 MB)",
      "Lightweight Vision-Language Model for screen inspection",
      "SmolVLM-256M-Instruct-Q8_0.gguf",
-     "https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/main/SmolVLM-256M-Instruct-Q8_0.gguf"},
+     "https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/main/"
+     "SmolVLM-256M-Instruct-Q8_0.gguf"},
 };
 
 static void refresh_installed_models(SettingsState *st);
@@ -102,7 +107,8 @@ static void on_delete_model(GtkWidget *w, gpointer data) {
   if (path && unlink(path) == 0) {
     gtk_label_set_text(GTK_LABEL(st->model_status_lbl), "Model removed.");
   } else {
-    gtk_label_set_text(GTK_LABEL(st->model_status_lbl), "Failed to remove model.");
+    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
+                       "Failed to remove model.");
   }
   refresh_installed_models(st);
 }
@@ -124,7 +130,8 @@ static void refresh_installed_models(SettingsState *st) {
       char full[512];
       snprintf(full, sizeof(full), "/usr/share/feather/models/%s", ent->d_name);
       struct stat sb;
-      double mb = (stat(full, &sb) == 0) ? (double)sb.st_size / (1024.0 * 1024.0) : 0.0;
+      double mb =
+          (stat(full, &sb) == 0) ? (double)sb.st_size / (1024.0 * 1024.0) : 0.0;
 
       GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
       char txt[384];
@@ -135,7 +142,8 @@ static void refresh_installed_models(SettingsState *st) {
 
       GtkWidget *del = gtk_button_new_with_label("Delete");
       gtk_style_context_add_class(gtk_widget_get_style_context(del), "act-btn");
-      g_object_set_data_full(G_OBJECT(del), "model-path", g_strdup(full), g_free);
+      g_object_set_data_full(G_OBJECT(del), "model-path", g_strdup(full),
+                             g_free);
       g_signal_connect(del, "clicked", G_CALLBACK(on_delete_model), st);
       gtk_box_pack_start(GTK_BOX(row), del, FALSE, FALSE, 0);
 
@@ -159,12 +167,15 @@ static void on_download_done(GPid pid, gint status, gpointer data) {
   g_spawn_close_pid(pid);
   st->downloading = FALSE;
   if (g_spawn_check_wait_status(status, NULL)) {
-    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
-                       "Model downloaded! Click 'Restart featherd' to activate.");
-    run_bg("notify-send 'FeatherOS AI Models' 'Model download complete' 2>/dev/null &");
+    gtk_label_set_text(
+        GTK_LABEL(st->model_status_lbl),
+        "Model downloaded! Click 'Restart featherd' to activate.");
+    run_bg("notify-send 'FeatherOS AI Models' 'Model download complete' "
+           "2>/dev/null &");
   } else {
-    gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
-                       "Download failed. Check network connection in Network tab.");
+    gtk_label_set_text(
+        GTK_LABEL(st->model_status_lbl),
+        "Download failed. Check network connection in Network tab.");
   }
   refresh_installed_models(st);
 }
@@ -181,7 +192,9 @@ static void on_download_model(GtkWidget *w, gpointer data) {
 
   char cmd[1024];
   snprintf(cmd, sizeof(cmd),
-           "mkdir -p /usr/share/feather/models && curl -fL -sS '%s' -o '/usr/share/feather/models/%s.part' && mv '/usr/share/feather/models/%s.part' '/usr/share/feather/models/%s'",
+           "mkdir -p /usr/share/feather/models && curl -fL -sS '%s' -o "
+           "'/usr/share/feather/models/%s.part' && mv "
+           "'/usr/share/feather/models/%s.part' '/usr/share/feather/models/%s'",
            m->url, m->filename, m->filename, m->filename);
 
   gchar *argv[] = {"/bin/sh", "-c", cmd, NULL};
@@ -208,7 +221,8 @@ static void on_open_net_mgr(GtkWidget *w, gpointer data) {
 static void on_restart_featherd(GtkWidget *w, gpointer data) {
   (void)w;
   SettingsState *st = (SettingsState *)data;
-  run_bg("pkill featherd 2>/dev/null; sleep 0.2; /usr/bin/featherd >/var/log/featherd.log 2>&1 &");
+  run_bg("pkill featherd 2>/dev/null; sleep 0.2; /usr/bin/featherd "
+         ">/var/log/featherd.log 2>&1 &");
   gtk_label_set_text(GTK_LABEL(st->model_status_lbl),
                      "featherd restarted with updated models.");
 }
@@ -244,10 +258,9 @@ static void on_snap_create(GtkWidget *w, gpointer data) {
   SettingsState *st = (SettingsState *)data;
   int rc = system("/usr/bin/feather-snapshot create >/dev/null 2>&1");
   refresh_snapshots(st);
-  gtk_label_set_text(
-      GTK_LABEL(st->snap_status_lbl),
-      rc == 0 ? "Snapshot created in /mnt/feather/snapshots."
-              : "Snapshot failed (check persistent storage).");
+  gtk_label_set_text(GTK_LABEL(st->snap_status_lbl),
+                     rc == 0 ? "Snapshot created in /mnt/feather/snapshots."
+                             : "Snapshot failed (check persistent storage).");
 }
 
 static void on_snap_restore(GtkWidget *w, gpointer data) {
@@ -260,13 +273,12 @@ static void on_snap_restore(GtkWidget *w, gpointer data) {
     return;
   }
   char cmd[512];
-  snprintf(cmd, sizeof(cmd), "/usr/bin/feather-snapshot restore '%s' >/dev/null 2>&1",
-           name);
+  snprintf(cmd, sizeof(cmd),
+           "/usr/bin/feather-snapshot restore '%s' >/dev/null 2>&1", name);
   int rc = system(cmd);
-  gtk_label_set_text(
-      GTK_LABEL(st->snap_status_lbl),
-      rc == 0 ? "Snapshot restored! Reboot to apply cleanly."
-              : "Restore failed.");
+  gtk_label_set_text(GTK_LABEL(st->snap_status_lbl),
+                     rc == 0 ? "Snapshot restored! Reboot to apply cleanly."
+                             : "Restore failed.");
 }
 
 static void on_factory_reset(GtkWidget *w, gpointer data) {
@@ -286,8 +298,9 @@ static void on_bt_cmd(GtkWidget *w, gpointer data) {
   const char *bt_cmd = (const char *)g_object_get_data(G_OBJECT(w), "bt-cmd");
   if (bt_cmd)
     (void)system(bt_cmd);
-  char *out = read_cmd_output(
-      "bluetoothctl show 2>/dev/null || echo 'No Bluetooth adapter detected (bluez ready on hardware)'");
+  char *out =
+      read_cmd_output("bluetoothctl show 2>/dev/null || echo 'No Bluetooth "
+                      "adapter detected (bluez ready on hardware)'");
   gtk_label_set_text(GTK_LABEL(st->bt_lbl), out);
   g_free(out);
 }
@@ -298,17 +311,21 @@ static void on_change_password(GtkWidget *w, gpointer data) {
   const char *user = gtk_combo_box_get_active_id(GTK_COMBO_BOX(st->user_combo));
   const char *pass = gtk_entry_get_text(GTK_ENTRY(st->pass_entry));
   if (!user || !pass || !pass[0]) {
-    gtk_label_set_text(GTK_LABEL(st->user_status), "Please enter a non-empty password.");
+    gtk_label_set_text(GTK_LABEL(st->user_status),
+                       "Please enter a non-empty password.");
     return;
   }
   char cmd[512];
-  snprintf(cmd, sizeof(cmd), "printf '%%s:%%s\\n' '%s' '%s' | chpasswd", user, pass);
+  snprintf(cmd, sizeof(cmd), "printf '%%s:%%s\\n' '%s' '%s' | chpasswd", user,
+           pass);
   if (system(cmd) == 0) {
     gtk_entry_set_text(GTK_ENTRY(st->pass_entry), "");
-    gtk_label_set_text(GTK_LABEL(st->user_status), "Password updated successfully.");
+    gtk_label_set_text(GTK_LABEL(st->user_status),
+                       "Password updated successfully.");
     run_bg("notify-send 'FeatherOS Users' 'Password updated' 2>/dev/null &");
   } else {
-    gtk_label_set_text(GTK_LABEL(st->user_status), "Failed to update password.");
+    gtk_label_set_text(GTK_LABEL(st->user_status),
+                       "Failed to update password.");
   }
 }
 
@@ -347,35 +364,42 @@ static void on_brightness_changed(GtkRange *r, gpointer data) {
 static void on_nightlight_clicked(GtkWidget *w, gpointer data) {
   (void)w;
   (void)data;
-  run_bg("sh -c 'pkill -x wlsunset || (wlsunset -t 4000 -T 6500 >/dev/null 2>&1 &)'");
-  run_bg("notify-send -t 1200 'FeatherOS Display' 'Toggled Night Light (wlsunset)' 2>/dev/null &");
+  run_bg("sh -c 'pkill -x wlsunset || (wlsunset -t 4000 -T 6500 >/dev/null "
+         "2>&1 &)'");
+  run_bg("notify-send -t 1200 'FeatherOS Display' 'Toggled Night Light "
+         "(wlsunset)' 2>/dev/null &");
 }
 
 static void on_idle_lock_clicked(GtkWidget *w, gpointer data) {
   (void)w;
   (void)data;
-  run_bg("sh -c 'pkill -x swayidle || (swayidle -w timeout 300 \"swaylock -f\" before-sleep \"swaylock -f\" >/dev/null 2>&1 &)'");
-  run_bg("notify-send -t 1200 'FeatherOS Security' 'Toggled 5-min Auto-Lock (swayidle)' 2>/dev/null &");
+  run_bg("sh -c 'pkill -x swayidle || (swayidle -w timeout 300 \"swaylock -f\" "
+         "before-sleep \"swaylock -f\" >/dev/null 2>&1 &)'");
+  run_bg("notify-send -t 1200 'FeatherOS Security' 'Toggled 5-min Auto-Lock "
+         "(swayidle)' 2>/dev/null &");
 }
 
 static void on_check_updates(GtkWidget *w, gpointer data) {
   (void)w;
   GtkWidget *lbl = (GtkWidget *)data;
   char *tag = read_cmd_output(
-      "curl -fsSL --max-time 5 https://api.github.com/repos/nivas4506/FeatherOS/releases/latest 2>/dev/null "
-      "| sed -n 's/.*\"tag_name\":[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' | head -n 1");
+      "curl -fsSL --max-time 5 "
+      "https://api.github.com/repos/nivas4506/FeatherOS/releases/latest "
+      "2>/dev/null "
+      "| sed -n 's/.*\"tag_name\":[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p' | head "
+      "-n 1");
   size_t l = strlen(tag);
   while (l > 0 && (tag[l - 1] == '\n' || tag[l - 1] == '\r'))
     tag[--l] = '\0';
   if (!tag[0] || strcmp(tag, "(unavailable)") == 0) {
-    gtk_label_set_text(GTK_LABEL(lbl),
-                       "Could not reach GitHub Releases (check Network Manager).");
-  } else if (strcmp(tag, "v0.8.0") == 0) {
-    gtk_label_set_text(GTK_LABEL(lbl),
-                       "FeatherOS v0.8.0 is up to date.");
+    gtk_label_set_text(
+        GTK_LABEL(lbl),
+        "Could not reach GitHub Releases (check Network Manager).");
+  } else if (strcmp(tag, "v0.9.0") == 0) {
+    gtk_label_set_text(GTK_LABEL(lbl), "FeatherOS v0.9.0 is up to date.");
   } else {
     char msg[256];
-    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.8.0)",
+    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.9.0)",
              tag);
     gtk_label_set_text(GTK_LABEL(lbl), msg);
   }
@@ -391,9 +415,11 @@ static GtkWidget *make_section_label(const char *text) {
 
 static void apply_css(void) {
   const char *css =
-      "stacksidebar list { background-color: #0b101d; border-right: 1px solid rgba(148, 163, 184, 0.14); min-width: 160px; }"
+      "stacksidebar list { background-color: #0b101d; border-right: 1px solid "
+      "rgba(148, 163, 184, 0.14); min-width: 160px; }"
       "stacksidebar row { padding: 10px 14px; color: #94a3b8; }"
-      "stacksidebar row:selected { background-color: #1d4ed8; color: #ffffff; font-weight: bold; }";
+      "stacksidebar row:selected { background-color: #1d4ed8; color: #ffffff; "
+      "font-weight: bold; }";
 
   feather_apply_theme(css);
 }
@@ -423,8 +449,9 @@ int main(int argc, char **argv) {
   /* --- Tab 1: Appearance --- */
   GtkWidget *p_app = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
   gtk_container_set_border_width(GTK_CONTAINER(p_app), 20);
-  gtk_box_pack_start(GTK_BOX(p_app), make_section_label("Appearance & Wallpaper"),
-                     FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(p_app),
+                     make_section_label("Appearance & Wallpaper"), FALSE, FALSE,
+                     0);
   GtkWidget *wp_desc = gtk_label_new(
       "Choose a FeatherOS desktop wallpaper (applies immediately):");
   gtk_widget_set_halign(wp_desc, GTK_ALIGN_START);
@@ -444,8 +471,9 @@ int main(int argc, char **argv) {
                      (gpointer)wp_paths[i]);
     gtk_box_pack_start(GTK_BOX(wp_row), b, TRUE, TRUE, 0);
   }
-  GtkWidget *theme_info = gtk_label_new(
-      "Active Theme:  FeatherDark (labwc)  •  Papirus-Dark Icons  •  Adwaita Dark GTK3");
+  GtkWidget *theme_info =
+      gtk_label_new("Active Theme:  FeatherDark (labwc)  •  Papirus-Dark Icons "
+                    " •  Adwaita Dark GTK3");
   gtk_widget_set_halign(theme_info, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(theme_info), "card");
   gtk_box_pack_start(GTK_BOX(p_app), theme_info, FALSE, FALSE, 8);
@@ -466,8 +494,8 @@ int main(int argc, char **argv) {
   gtk_grid_set_column_spacing(GTK_GRID(d_grid), 10);
   gtk_box_pack_start(GTK_BOX(p_disp), d_grid, FALSE, FALSE, 4);
 
-  const char *modes[] = {"1024x768", "1280x720", "1280x800", "1440x900",
-                         "1600x900", "1920x1080"};
+  const char *modes[] = {"1024x768", "1280x720", "1280x800",
+                         "1440x900", "1600x900", "1920x1080"};
   for (int i = 0; i < 6; i++) {
     GtkWidget *b = gtk_button_new_with_label(modes[i]);
     gtk_style_context_add_class(gtk_widget_get_style_context(b), "act-btn");
@@ -476,13 +504,16 @@ int main(int argc, char **argv) {
     gtk_grid_attach(GTK_GRID(d_grid), b, i % 3, i / 3, 1, 1);
   }
 
-  gtk_box_pack_start(GTK_BOX(p_disp), make_section_label("Brightness, Night Light & Idle Lock"),
+  gtk_box_pack_start(GTK_BOX(p_disp),
+                     make_section_label("Brightness, Night Light & Idle Lock"),
                      FALSE, FALSE, 4);
   GtkWidget *br_row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);
   GtkWidget *br_lbl = gtk_label_new("Brightness:");
-  GtkWidget *br_scale = gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 10, 100, 5);
+  GtkWidget *br_scale =
+      gtk_scale_new_with_range(GTK_ORIENTATION_HORIZONTAL, 10, 100, 5);
   gtk_range_set_value(GTK_RANGE(br_scale), 80);
-  g_signal_connect(br_scale, "value-changed", G_CALLBACK(on_brightness_changed), NULL);
+  g_signal_connect(br_scale, "value-changed", G_CALLBACK(on_brightness_changed),
+                   NULL);
   gtk_box_pack_start(GTK_BOX(br_row), br_lbl, FALSE, FALSE, 0);
   gtk_box_pack_start(GTK_BOX(br_row), br_scale, TRUE, TRUE, 0);
   gtk_box_pack_start(GTK_BOX(p_disp), br_row, FALSE, FALSE, 2);
@@ -492,7 +523,8 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(nl_btn), "act-btn");
   g_signal_connect(nl_btn, "clicked", G_CALLBACK(on_nightlight_clicked), NULL);
   GtkWidget *idle_btn = gtk_button_new_with_label("Toggle Auto-Lock (5m Idle)");
-  gtk_style_context_add_class(gtk_widget_get_style_context(idle_btn), "act-btn");
+  gtk_style_context_add_class(gtk_widget_get_style_context(idle_btn),
+                              "act-btn");
   g_signal_connect(idle_btn, "clicked", G_CALLBACK(on_idle_lock_clicked), NULL);
   gtk_box_pack_start(GTK_BOX(disp_toggles), nl_btn, TRUE, TRUE, 0);
   gtk_box_pack_start(GTK_BOX(disp_toggles), idle_btn, TRUE, TRUE, 0);
@@ -503,8 +535,9 @@ int main(int argc, char **argv) {
   /* --- Tab 3: AI & System --- */
   GtkWidget *p_ai = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
   gtk_container_set_border_width(GTK_CONTAINER(p_ai), 20);
-  gtk_box_pack_start(GTK_BOX(p_ai), make_section_label("FeatherOS AI Core & Storage"),
-                     FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(p_ai),
+                     make_section_label("FeatherOS AI Core & Storage"), FALSE,
+                     FALSE, 0);
   char *ai_status = read_cmd_output("/usr/bin/feather-ai status 2>&1");
   GtkWidget *ai_lbl = gtk_label_new(ai_status);
   gtk_widget_set_halign(ai_lbl, GTK_ALIGN_START);
@@ -516,7 +549,8 @@ int main(int argc, char **argv) {
 
   GtkWidget *inst_btn =
       gtk_button_new_with_label("Launch FeatherOS Graphical Installer");
-  gtk_style_context_add_class(gtk_widget_get_style_context(inst_btn), "act-btn");
+  gtk_style_context_add_class(gtk_widget_get_style_context(inst_btn),
+                              "act-btn");
   g_signal_connect(inst_btn, "clicked", G_CALLBACK(on_open_installer), NULL);
   gtk_box_pack_start(GTK_BOX(p_ai), inst_btn, FALSE, FALSE, 4);
   gtk_stack_add_titled(GTK_STACK(stack), p_ai, "ai", "AI & Storage");
@@ -530,11 +564,13 @@ int main(int argc, char **argv) {
   gtk_container_set_border_width(GTK_CONTAINER(p_models), 20);
   gtk_container_add(GTK_CONTAINER(p_models_scroll), p_models);
 
-  gtk_box_pack_start(GTK_BOX(p_models), make_section_label("AI Model Manager (SLM & VLM)"),
-                     FALSE, FALSE, 0);
+  gtk_box_pack_start(GTK_BOX(p_models),
+                     make_section_label("AI Model Manager (SLM & VLM)"), FALSE,
+                     FALSE, 0);
 
   st->models_box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
-  gtk_style_context_add_class(gtk_widget_get_style_context(st->models_box), "card");
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->models_box),
+                              "card");
   gtk_box_pack_start(GTK_BOX(p_models), st->models_box, FALSE, FALSE, 2);
   refresh_installed_models(st);
 
@@ -551,15 +587,18 @@ int main(int argc, char **argv) {
   g_signal_connect(net_btn, "clicked", G_CALLBACK(on_open_net_mgr), NULL);
   gtk_box_pack_start(GTK_BOX(m_ctrl), net_btn, FALSE, FALSE, 0);
 
-  st->model_status_lbl = gtk_label_new("Models stored in /usr/share/feather/models");
+  st->model_status_lbl =
+      gtk_label_new("Models stored in /usr/share/feather/models");
   gtk_widget_set_halign(st->model_status_lbl, GTK_ALIGN_START);
   gtk_box_pack_start(GTK_BOX(m_ctrl), st->model_status_lbl, TRUE, TRUE, 4);
 
-  GtkWidget *cat_lbl = gtk_label_new("Curated Hugging Face Models (1-Click Download):");
+  GtkWidget *cat_lbl =
+      gtk_label_new("Curated Hugging Face Models (1-Click Download):");
   gtk_widget_set_halign(cat_lbl, GTK_ALIGN_START);
   gtk_box_pack_start(GTK_BOX(p_models), cat_lbl, FALSE, FALSE, 4);
 
-  for (int i = 0; i < (int)(sizeof(kCatalogModels) / sizeof(kCatalogModels[0])); i++) {
+  for (int i = 0; i < (int)(sizeof(kCatalogModels) / sizeof(kCatalogModels[0]));
+       i++) {
     GtkWidget *row = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 8);
     gtk_style_context_add_class(gtk_widget_get_style_context(row), "card");
 
@@ -580,7 +619,8 @@ int main(int argc, char **argv) {
 
     gtk_box_pack_start(GTK_BOX(p_models), row, FALSE, FALSE, 0);
   }
-  gtk_stack_add_titled(GTK_STACK(stack), p_models_scroll, "models", "AI Models");
+  gtk_stack_add_titled(GTK_STACK(stack), p_models_scroll, "models",
+                       "AI Models");
 
   /* --- Tab 5: Snapshots & Reset --- */
   GtkWidget *p_snap = gtk_box_new(GTK_ORIENTATION_VERTICAL, 12);
@@ -597,7 +637,8 @@ int main(int argc, char **argv) {
   gtk_box_pack_start(GTK_BOX(p_snap), s_row, FALSE, FALSE, 0);
 
   GtkWidget *b_sc = gtk_button_new_with_label("Create Snapshot");
-  gtk_style_context_add_class(gtk_widget_get_style_context(b_sc), "primary-btn");
+  gtk_style_context_add_class(gtk_widget_get_style_context(b_sc),
+                              "primary-btn");
   g_signal_connect(b_sc, "clicked", G_CALLBACK(on_snap_create), st);
   gtk_box_pack_start(GTK_BOX(s_row), b_sc, FALSE, FALSE, 0);
 
@@ -623,8 +664,9 @@ int main(int argc, char **argv) {
   gtk_box_pack_start(GTK_BOX(p_bt), make_section_label("Bluetooth (BlueZ)"),
                      FALSE, FALSE, 0);
 
-  char *bt_init = read_cmd_output(
-      "bluetoothctl show 2>/dev/null || echo 'No Bluetooth adapter detected (bluez ready on hardware)'");
+  char *bt_init =
+      read_cmd_output("bluetoothctl show 2>/dev/null || echo 'No Bluetooth "
+                      "adapter detected (bluez ready on hardware)'");
   st->bt_lbl = gtk_label_new(bt_init);
   gtk_widget_set_halign(st->bt_lbl, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(st->bt_lbl), "card");
@@ -637,19 +679,22 @@ int main(int argc, char **argv) {
 
   GtkWidget *b_bon = gtk_button_new_with_label("Power On");
   gtk_style_context_add_class(gtk_widget_get_style_context(b_bon), "act-btn");
-  g_object_set_data(G_OBJECT(b_bon), "bt-cmd", "bluetoothctl power on >/dev/null 2>&1");
+  g_object_set_data(G_OBJECT(b_bon), "bt-cmd",
+                    "bluetoothctl power on >/dev/null 2>&1");
   g_signal_connect(b_bon, "clicked", G_CALLBACK(on_bt_cmd), st);
   gtk_box_pack_start(GTK_BOX(bt_row), b_bon, FALSE, FALSE, 0);
 
   GtkWidget *b_boff = gtk_button_new_with_label("Power Off");
   gtk_style_context_add_class(gtk_widget_get_style_context(b_boff), "act-btn");
-  g_object_set_data(G_OBJECT(b_boff), "bt-cmd", "bluetoothctl power off >/dev/null 2>&1");
+  g_object_set_data(G_OBJECT(b_boff), "bt-cmd",
+                    "bluetoothctl power off >/dev/null 2>&1");
   g_signal_connect(b_boff, "clicked", G_CALLBACK(on_bt_cmd), st);
   gtk_box_pack_start(GTK_BOX(bt_row), b_boff, FALSE, FALSE, 0);
 
   GtkWidget *b_bscan = gtk_button_new_with_label("Open bluetoothctl");
   gtk_style_context_add_class(gtk_widget_get_style_context(b_bscan), "act-btn");
-  g_object_set_data(G_OBJECT(b_bscan), "bt-cmd", "foot -T 'Bluetooth' bluetoothctl >/dev/null 2>&1 &");
+  g_object_set_data(G_OBJECT(b_bscan), "bt-cmd",
+                    "foot -T 'Bluetooth' bluetoothctl >/dev/null 2>&1 &");
   g_signal_connect(b_bscan, "clicked", G_CALLBACK(on_bt_cmd), st);
   gtk_box_pack_start(GTK_BOX(bt_row), b_bscan, FALSE, FALSE, 0);
 
@@ -662,8 +707,10 @@ int main(int argc, char **argv) {
                      FALSE, FALSE, 0);
 
   st->user_combo = gtk_combo_box_text_new();
-  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(st->user_combo), "feather", "feather (Standard User)");
-  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(st->user_combo), "root", "root (Administrator)");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(st->user_combo), "feather",
+                            "feather (Standard User)");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(st->user_combo), "root",
+                            "root (Administrator)");
   gtk_combo_box_set_active_id(GTK_COMBO_BOX(st->user_combo), "feather");
   gtk_box_pack_start(GTK_BOX(p_users), st->user_combo, FALSE, FALSE, 0);
 
@@ -691,13 +738,16 @@ int main(int argc, char **argv) {
   st->net_lbl = gtk_label_new(net_info);
   gtk_widget_set_halign(st->net_lbl, GTK_ALIGN_START);
   gtk_label_set_selectable(GTK_LABEL(st->net_lbl), TRUE);
-  gtk_style_context_add_class(gtk_widget_get_style_context(st->net_lbl), "card");
-  gtk_style_context_add_class(gtk_widget_get_style_context(st->net_lbl), "mono");
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->net_lbl),
+                              "card");
+  gtk_style_context_add_class(gtk_widget_get_style_context(st->net_lbl),
+                              "mono");
   gtk_box_pack_start(GTK_BOX(p_net), st->net_lbl, FALSE, FALSE, 4);
   g_free(net_info);
 
   GtkWidget *dhcp_btn = gtk_button_new_with_label("Renew DHCP Lease (eth0)");
-  gtk_style_context_add_class(gtk_widget_get_style_context(dhcp_btn), "act-btn");
+  gtk_style_context_add_class(gtk_widget_get_style_context(dhcp_btn),
+                              "act-btn");
   g_signal_connect(dhcp_btn, "clicked", G_CALLBACK(on_renew_dhcp), st);
   gtk_box_pack_start(GTK_BOX(p_net), dhcp_btn, FALSE, FALSE, 4);
   gtk_stack_add_titled(GTK_STACK(stack), p_net, "network", "Network");
@@ -712,7 +762,7 @@ int main(int argc, char **argv) {
   uname(&u);
   char about_buf[1024];
   snprintf(about_buf, sizeof(about_buf),
-           "OS:          FeatherOS v0.8.0 (AI-Native Wayland Linux)\n"
+           "OS:          FeatherOS v0.9.0 (AI-Native Wayland Linux)\n"
            "Kernel:      %s %s (%s)\n"
            "Compositor:  labwc (wlroots Wayland) + waybar + feather-apps\n"
            "AI Engine:   featherd + llama.cpp (SmolLM2-135M + SmolVLM-256M)\n"
@@ -724,11 +774,12 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(about_lbl), "mono");
   gtk_box_pack_start(GTK_BOX(p_about), about_lbl, FALSE, FALSE, 4);
 
-  GtkWidget *upd_status = gtk_label_new("Installed release: v0.8.0");
+  GtkWidget *upd_status = gtk_label_new("Installed release: v0.9.0");
   gtk_widget_set_halign(upd_status, GTK_ALIGN_START);
   GtkWidget *upd_btn = gtk_button_new_with_label("Check for Updates (GitHub)");
   gtk_style_context_add_class(gtk_widget_get_style_context(upd_btn), "act-btn");
-  g_signal_connect(upd_btn, "clicked", G_CALLBACK(on_check_updates), upd_status);
+  g_signal_connect(upd_btn, "clicked", G_CALLBACK(on_check_updates),
+                   upd_status);
   gtk_box_pack_start(GTK_BOX(p_about), upd_btn, FALSE, FALSE, 2);
   gtk_box_pack_start(GTK_BOX(p_about), upd_status, FALSE, FALSE, 2);
   gtk_stack_add_titled(GTK_STACK(stack), p_about, "about", "About");

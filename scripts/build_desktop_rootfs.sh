@@ -50,6 +50,7 @@ apk add --no-cache \
     git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium vulkan-loader udev dbus \
     e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez doas espeak-ng alsa-utils shadow
+apk add --no-cache epiphany || apk add --no-cache netsurf || true
 if [ "${ARCH}" = "x86_64" ]; then
     apk add --no-cache mesa-vulkan-intel mesa-vulkan-ati || true
 fi
@@ -86,6 +87,7 @@ cp "${ROOT_DIR}/src/desktop/feather-monitor.c" "${DESKTOP_STAGE}/tmp/feather-src
 cp "${ROOT_DIR}/src/desktop/feather-auth.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-hud.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-control.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-oobe.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/include/feather/ai.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-theme.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-ui.h" "${DESKTOP_STAGE}/tmp/feather-src/"
@@ -138,6 +140,7 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-monitor.c -o /usr/bin/feather-monitor 
 gcc -O2 -Wall -s /tmp/feather-src/feather-auth.c -o /usr/bin/feather-auth \$GTK_FLAGS -lcrypt
 gcc -O2 -Wall -s /tmp/feather-src/feather-hud.c -o /usr/bin/feather-hud \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-control.c -o /usr/bin/feather-control \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-oobe.c -o /usr/bin/feather-oobe \$GTK_FLAGS
 mkdir -p /usr/include/feather
 cp -f /tmp/feather-src/ai.h /usr/include/feather/ai.h
 cp -f /tmp/feather-src/feather-ui.h /usr/include/feather/ui.h
@@ -576,6 +579,7 @@ mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
 waybar -c /etc/xdg/waybar/dock.jsonc -s /etc/xdg/waybar/dock.css >/dev/null 2>&1 &
 swayidle -w timeout 300 'swaylock -f' before-sleep 'swaylock -f' >/dev/null 2>&1 &
+[ ! -f /etc/feather-oobe-done ] && [ ! -f /tmp/feather-oobe-done ] && /usr/bin/feather-oobe >/dev/null 2>&1 &
 [ ! -f "$HOME/.config/featheros/no-welcome" ] && /usr/bin/feather-welcome >/dev/null 2>&1 &
 EOF
 chmod +x "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
@@ -1002,8 +1006,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/dock.jsonc"
   "position": "bottom",
   "height": 42,
   "margin-bottom": 8,
-  "modules-center": ["custom/d_apps", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings"],
+  "modules-center": ["custom/d_apps", "custom/d_web", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings"],
   "custom/d_apps":     { "format": " ❖ Apps ",     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'" },
+  "custom/d_web":      { "format": " 🌐 Web ",     "on-click": "sh -c 'epiphany || netsurf || feather-store'" },
   "custom/d_files":    { "format": " 📁 Files ",   "on-click": "thunar" },
   "custom/d_term":     { "format": " >_ Term ",    "on-click": "foot" },
   "custom/d_store":    { "format": " 📦 Software ","on-click": "feather-store" },
@@ -1024,7 +1029,7 @@ window#waybar {
     border-radius: 14px;
     padding: 0 8px;
 }
-#custom-d_apps, #custom-d_files, #custom-d_term, #custom-d_store, #custom-d_ai, #custom-d_settings {
+#custom-d_apps, #custom-d_web, #custom-d_files, #custom-d_term, #custom-d_store, #custom-d_ai, #custom-d_settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #e6edf7;
     border-radius: 10px;
@@ -1127,7 +1132,7 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.8: Graphical Login Manager + Wayland AI   "
+echo "  FeatherOS v0.9: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
 # Login Manager -> Desktop Session loop

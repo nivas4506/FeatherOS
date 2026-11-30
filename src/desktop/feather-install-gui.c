@@ -12,8 +12,8 @@
 #define _GNU_SOURCE
 #endif
 
-#include <gtk/gtk.h>
 #include "feather-theme.h"
+#include <gtk/gtk.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -36,7 +36,8 @@ typedef struct {
 
 static void apply_css(void) {
   const char *css =
-      ".warn-box { background-color: #291820; border: 1px solid #6b293e; border-radius: 8px; padding: 10px 12px; color: #ffadc2; }"
+      ".warn-box { background-color: #291820; border: 1px solid #6b293e; "
+      "border-radius: 8px; padding: 10px 12px; color: #ffadc2; }"
       ".ok-badge { color: #4ade80; font-weight: bold; }"
       ".err-badge { color: #fb7185; font-weight: bold; }";
 
@@ -67,9 +68,9 @@ static void update_install_sensitivity(InstallerState *st) {
 static void populate_disks(InstallerState *st) {
   gtk_combo_box_text_remove_all(GTK_COMBO_BOX_TEXT(st->disk_combo));
 
-  FILE *fp = popen(
-      "lsblk -d -n -p -o NAME,SIZE,MODEL,TRAN 2>/dev/null | grep -v '/dev/loop' | grep -v '/dev/sr'",
-      "r");
+  FILE *fp = popen("lsblk -d -n -p -o NAME,SIZE,MODEL,TRAN 2>/dev/null | grep "
+                   "-v '/dev/loop' | grep -v '/dev/sr'",
+                   "r");
   int count = 0;
   if (fp) {
     char line[256];
@@ -167,7 +168,8 @@ static void on_child_exit(GPid pid, gint status, gpointer data) {
         "Installation complete! You can now reboot from your hard drive.");
     gtk_style_context_add_class(gtk_widget_get_style_context(st->status_lbl),
                                 "ok-badge");
-    (void)system("notify-send 'FeatherOS Installer' 'Installation complete! Safe to reboot.' 2>/dev/null &");
+    (void)system("notify-send 'FeatherOS Installer' 'Installation complete! "
+                 "Safe to reboot.' 2>/dev/null &");
   } else {
     gtk_progress_bar_set_fraction(GTK_PROGRESS_BAR(st->progress), 0.0);
     gtk_label_set_text(GTK_LABEL(st->status_lbl),
@@ -187,7 +189,7 @@ static void on_install_clicked(GtkWidget *w, gpointer data) {
 
   gtk_text_buffer_set_text(st->log_buf, "", 0);
   gtk_label_set_text(GTK_LABEL(st->status_lbl),
-                     "Installing FeatherOS v0.8 to target disk...");
+                     "Installing FeatherOS v0.9 to target disk...");
   gtk_style_context_remove_class(gtk_widget_get_style_context(st->status_lbl),
                                  "ok-badge");
   gtk_style_context_remove_class(gtk_widget_get_style_context(st->status_lbl),
@@ -195,8 +197,10 @@ static void on_install_clicked(GtkWidget *w, gpointer data) {
 
   char cmd_line[512];
   snprintf(cmd_line, sizeof(cmd_line),
-           "if [ \"$(id -u)\" -eq 0 ]; then printf 'YES\\n' | /usr/bin/feather-install '%s' 2>&1; "
-           "else printf 'YES\\n' | /usr/bin/feather-auth /usr/bin/feather-install '%s' 2>&1; fi",
+           "if [ \"$(id -u)\" -eq 0 ]; then printf 'YES\\n' | "
+           "/usr/bin/feather-install '%s' 2>&1; "
+           "else printf 'YES\\n' | /usr/bin/feather-auth "
+           "/usr/bin/feather-install '%s' 2>&1; fi",
            disk, disk);
 
   gchar *argv[] = {"/bin/sh", "-c", cmd_line, NULL};
@@ -250,7 +254,7 @@ int main(int argc, char **argv) {
   InstallerState *st = g_new0(InstallerState, 1);
 
   st->win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(st->win), "Install FeatherOS 0.8");
+  gtk_window_set_title(GTK_WINDOW(st->win), "Install FeatherOS 0.9");
   gtk_window_set_default_size(GTK_WINDOW(st->win), 680, 500);
   gtk_window_set_position(GTK_WINDOW(st->win), GTK_WIN_POS_CENTER);
   g_signal_connect(st->win, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -270,13 +274,13 @@ int main(int argc, char **argv) {
   GtkWidget *hdr_text = gtk_box_new(GTK_ORIENTATION_VERTICAL, 2);
   gtk_box_pack_start(GTK_BOX(hdr), hdr_text, TRUE, TRUE, 0);
 
-  GtkWidget *title = gtk_label_new("Install FeatherOS v0.8 to Disk");
+  GtkWidget *title = gtk_label_new("Install FeatherOS v0.9 to Disk");
   gtk_widget_set_halign(title, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(title), "title-lbl");
   gtk_box_pack_start(GTK_BOX(hdr_text), title, FALSE, FALSE, 0);
 
-  GtkWidget *sub = gtk_label_new(
-      "Partitions as ext4 (FEATHEROS), copies SquashFS + AI models, and installs GRUB.");
+  GtkWidget *sub = gtk_label_new("Partitions as ext4 (FEATHEROS), copies "
+                                 "SquashFS + AI models, and installs GRUB.");
   gtk_widget_set_halign(sub, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(sub), "sub-lbl");
   gtk_box_pack_start(GTK_BOX(hdr_text), sub, FALSE, FALSE, 0);
@@ -307,14 +311,15 @@ int main(int argc, char **argv) {
                    st);
   gtk_box_pack_start(GTK_BOX(disk_row), st->refresh_btn, FALSE, FALSE, 0);
 
-  GtkWidget *warn = gtk_label_new(
-      "Warning: All existing partitions and data on the selected disk will be erased.");
+  GtkWidget *warn = gtk_label_new("Warning: All existing partitions and data "
+                                  "on the selected disk will be erased.");
   gtk_widget_set_halign(warn, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(warn), "warn-box");
   gtk_box_pack_start(GTK_BOX(card), warn, FALSE, FALSE, 0);
 
   st->confirm_chk = gtk_check_button_new_with_label(
-      "I understand this will erase the selected target disk and install FeatherOS.");
+      "I understand this will erase the selected target disk and install "
+      "FeatherOS.");
   g_signal_connect(st->confirm_chk, "toggled", G_CALLBACK(on_confirm_toggled),
                    st);
   gtk_box_pack_start(GTK_BOX(card), st->confirm_chk, FALSE, FALSE, 0);

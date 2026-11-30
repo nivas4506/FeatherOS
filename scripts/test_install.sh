@@ -18,6 +18,12 @@ echo "=========================================================="
 rm -f "${HDD_TEST}"
 truncate -s 1024M "${HDD_TEST}"
 
+echo " [*] 0. Verifying installer & tool shell syntax..."
+sh -n "${ROOT_DIR}/src/tools/feather-install"
+sh -n "${ROOT_DIR}/src/tools/feather-rag"
+grep -q -- "--yes" "${ROOT_DIR}/src/tools/feather-install"
+echo " [✓] Installer syntax & --yes non-interactive mode: PASS"
+
 echo " [*] 1. Booting ISO + empty 1GB VirtIO HDD to verify live boot..."
 BOOT_ISO="${ISO_PATH}"
 if [[ "${ISO_PATH}" == /mnt/* ]]; then

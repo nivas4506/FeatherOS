@@ -19,7 +19,7 @@ if ! command -v qemu-system-x86_64 >/dev/null 2>&1; then
 fi
 
 echo "=========================================================="
-echo "       FeatherOS v0.8 Automated QEMU Boot Smoke Test      "
+echo "       FeatherOS v0.9 Automated QEMU Boot Smoke Test      "
 echo "=========================================================="
 echo " [*] Booting ${ISO_PATH} headlessly (timeout 75s)..."
 

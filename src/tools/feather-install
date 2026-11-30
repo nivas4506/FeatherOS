@@ -22,6 +22,10 @@ fi
 echo ""
 
 TARGET="$1"
+AUTO_YES=0
+if [ "$2" = "--yes" ] || [ "$2" = "-y" ]; then
+    AUTO_YES=1
+fi
 if [ -z "$TARGET" ]; then
     printf "Enter target disk to install FeatherOS onto (e.g. /dev/vdb): "
     read -r TARGET
@@ -32,13 +36,15 @@ if [ ! -b "$TARGET" ]; then
     exit 1
 fi
 
-echo ""
-echo "WARNING: ALL DATA ON $TARGET WILL BE ERASED!"
-printf "Type YES to confirm installation onto %s: " "$TARGET"
-read -r CONFIRM
-if [ "$CONFIRM" != "YES" ]; then
-    echo "Installation cancelled."
-    exit 0
+if [ "$AUTO_YES" -ne 1 ]; then
+    echo ""
+    echo "WARNING: ALL DATA ON $TARGET WILL BE ERASED!"
+    printf "Type YES to confirm installation onto %s: " "$TARGET"
+    read -r CONFIRM
+    if [ "$CONFIRM" != "YES" ]; then
+        echo "Installation cancelled."
+        exit 0
+    fi
 fi
 
 # Locate bootable kernel & SquashFS/initramfs (ISO CD-ROM or /boot)

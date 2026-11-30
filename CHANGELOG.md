@@ -1,5 +1,12 @@
 # FeatherOS Changelog
 
+## v0.9.0 (2026-12-01)
+
+- **First-Boot Setup Wizard (`feather-oobe`)**: Added GTK3 Out-of-Box Experience on first desktop boot to create a custom user account, password, hostname, timezone, and keyboard layout (with 1-click Skip).
+- **Pre-Installed Wayland Web Browser**: Bundled `epiphany` (with `netsurf` fallback) directly in the ISO and added a **Web** launcher button to the bottom Waybar dock.
+- **Persistent AI Chat History & Safe Agent Mode**: Added `~/.local/share/featheros/chats/session.log` persistence across restarts and `/agent <goal>` step-approved RAG + POSIX automation in `feather-assistant`.
+- **Installer Automation & QA**: Added non-interactive `--yes` support to `feather-install` and shell syntax + `--yes` verification in `scripts/test_install.sh`.
+
 ## v0.8.0 (2026-11-30)
 
 - **System-Wide AI Overlay (`Super+Space` / `feather-hud`)**: Floating prompt bar with **Ask**, **Ask Clipboard**, **Inspect Screen** (`grim` + SmolVLM), and **Open Full Chat** (`Super+A`).

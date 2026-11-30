@@ -3,7 +3,8 @@
  *
  * Floating Spotlight-style GUI for:
  *   - Chatting with local SLM (SmolLM2-135M via featherd)
- *   - One-click Live Screen Inspection (grim + SmolVLM-256M via feather-ai inspect)
+ *   - One-click Live Screen Inspection (grim + SmolVLM-256M via feather-ai
+ * inspect)
  *   - One-click System Health Diagnosis (feather-ai diagnose)
  *   - Viewing AI Daemon & Memory Status (feather-ai status)
  */
@@ -12,9 +13,9 @@
 #define _GNU_SOURCE
 #endif
 
+#include "feather-theme.h"
 #include <gdk/gdkkeysyms.h>
 #include <gtk/gtk.h>
-#include "feather-theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -43,11 +44,45 @@ typedef struct {
   gboolean done;
 } UiUpdate;
 
+static void save_chat_line(const char *text) {
+  if (!text || !text[0])
+    return;
+  const char *home = g_get_home_dir();
+  char dir[512], path[576];
+  snprintf(dir, sizeof(dir), "%s/.local/share/featheros/chats", home ? home : "/tmp");
+  g_mkdir_with_parents(dir, 0755);
+  snprintf(path, sizeof(path), "%s/session.log", dir);
+  FILE *fp = fopen(path, "a");
+  if (fp) {
+    fputs(text, fp);
+    fclose(fp);
+  }
+}
+
+static void load_chat_history(AssistantApp *app) {
+  const char *home = g_get_home_dir();
+  char path[576];
+  snprintf(path, sizeof(path), "%s/.local/share/featheros/chats/session.log",
+           home ? home : "/tmp");
+  gchar *contents = NULL;
+  gsize len = 0;
+  if (g_file_get_contents(path, &contents, &len, NULL) && contents && len > 0) {
+    const char *tail = (len > 3072) ? (contents + len - 3072) : contents;
+    GtkTextIter end;
+    gtk_text_buffer_get_end_iter(app->buffer, &end);
+    gtk_text_buffer_insert(app->buffer, &end, "\n--- Previous Session ---\n", -1);
+    gtk_text_buffer_insert(app->buffer, &end, tail, -1);
+  }
+  g_free(contents);
+}
+
 static void append_text(AssistantApp *app, const char *text) {
+  save_chat_line(text);
   GtkTextIter end;
   gtk_text_buffer_get_end_iter(app->buffer, &end);
   gtk_text_buffer_insert(app->buffer, &end, text, -1);
-  GtkTextMark *mark = gtk_text_buffer_create_mark(app->buffer, NULL, &end, FALSE);
+  GtkTextMark *mark =
+      gtk_text_buffer_create_mark(app->buffer, NULL, &end, FALSE);
   gtk_text_view_scroll_to_mark(GTK_TEXT_VIEW(app->text_view), mark, 0.0, FALSE,
                                0.0, 1.0);
   gtk_text_buffer_delete_mark(app->buffer, mark);
@@ -64,7 +99,8 @@ static gboolean apply_ui_update(gpointer data) {
     u->app->busy = FALSE;
     gtk_widget_set_sensitive(u->app->send_btn, TRUE);
     gtk_widget_set_sensitive(u->app->entry, TRUE);
-    gtk_label_set_text(GTK_LABEL(u->app->status_lbl), "Ready  •  featherd (/run/feather/ai.sock)");
+    gtk_label_set_text(GTK_LABEL(u->app->status_lbl),
+                       "Ready  •  featherd (/run/feather/ai.sock)");
     gtk_widget_grab_focus(u->app->entry);
   }
   g_free(u);
@@ -139,11 +175,63 @@ static void on_send(GtkWidget *w, gpointer data) {
   }
 
   char *header = g_strdup_printf("\n▸ You: %s\n", prompt);
+  if (strncmp(prompt, "/agent ", 7) == 0 && prompt[7] != '\0') {
+    gchar *qgoal = g_shell_quote(prompt + 7);
+    char pcmd[1536];
+    snprintf(pcmd, sizeof(pcmd),
+             "sh -c 'CTX=$(/usr/bin/feather-rag %s 2>/dev/null | head -c 1200); "
+             "/usr/bin/feather-ai ask \"Goal: %s. Context: $CTX. Output ONLY 1 safe diagnostic/action POSIX command on line 1, then a 2-sentence plan.\"' 2>/dev/null",
+             qgoal, prompt + 7);
+    g_free(qgoal);
+    gtk_entry_set_text(GTK_ENTRY(app->entry), "");
+    append_text(app, header);
+    g_free(header);
+    FILE *pfp = popen(pcmd, "r");
+    char line1[512] = {0};
+    GString *plan = g_string_new("");
+    if (pfp) {
+      char buf[512];
+      int lno = 0;
+      while (fgets(buf, sizeof(buf), pfp)) {
+        if (lno == 0) {
+          snprintf(line1, sizeof(line1), "%s", buf);
+          size_t l = strlen(line1);
+          while (l > 0 && (line1[l - 1] == '\n' || line1[l - 1] == '\r'))
+            line1[--l] = '\0';
+        }
+        g_string_append(plan, buf);
+        lno++;
+      }
+      pclose(pfp);
+    }
+    append_text(app, plan->str);
+    append_text(app, "\n");
+    if (line1[0]) {
+      GtkWidget *dlg = gtk_message_dialog_new(
+          GTK_WINDOW(app->window), GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
+          GTK_BUTTONS_YES_NO, "Safe Agent Mode: Execute proposed step?");
+      gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dlg), "%s", line1);
+      gint resp = gtk_dialog_run(GTK_DIALOG(dlg));
+      gtk_widget_destroy(dlg);
+      if (resp == GTK_RESPONSE_YES) {
+        char *runcmd = g_strdup_printf("%s 2>&1", line1);
+        launch_command(app, "▸ Agent executing approved step...\n", runcmd,
+                       "Safe Agent running step...");
+        g_free(runcmd);
+      } else {
+        append_text(app, "[Agent step cancelled by user]\n");
+      }
+    }
+    g_string_free(plan, TRUE);
+    g_string_free(safe, TRUE);
+    return;
+  }
   if (strncmp(prompt, "/run ", 5) == 0 && prompt[5] != '\0') {
     gchar *qtask = g_shell_quote(prompt + 5);
     char pcmd[1024];
     snprintf(pcmd, sizeof(pcmd),
-             "/usr/bin/feather-ai ask \"Output ONLY one safe POSIX command (no markdown) to: %s\" 2>/dev/null | head -n 1",
+             "/usr/bin/feather-ai ask \"Output ONLY one safe POSIX command (no "
+             "markdown) to: %s\" 2>/dev/null | head -n 1",
              qtask);
     g_free(qtask);
     gtk_entry_set_text(GTK_ENTRY(app->entry), "");
@@ -188,9 +276,9 @@ static void on_send(GtkWidget *w, gpointer data) {
     (void)system("grim /tmp/feather_screen.png >/dev/null 2>&1");
     cmd = g_strdup("/usr/bin/feather-ai inspect /tmp/feather_screen.png 2>&1");
   } else if (mode_id && strcmp(mode_id, "code") == 0) {
-    cmd = g_strdup_printf(
-        "/usr/bin/feather-ai ask 'Respond concisely with clean code or shell commands. %s' 2>&1",
-        safe->str);
+    cmd = g_strdup_printf("/usr/bin/feather-ai ask 'Respond concisely with "
+                          "clean code or shell commands. %s' 2>&1",
+                          safe->str);
   } else if (mode_id && g_str_has_suffix(mode_id, ".gguf")) {
     cmd = g_strdup_printf(
         "llama-cli -m /usr/share/feather/models/%s -p '%s' -n 192 2>&1",
@@ -199,7 +287,8 @@ static void on_send(GtkWidget *w, gpointer data) {
     cmd = g_strdup_printf("/usr/bin/feather-ai ask '%s' 2>&1", safe->str);
   }
   gtk_entry_set_text(GTK_ENTRY(app->entry), "");
-  launch_command(app, header, cmd, "Streaming from local SLM (SmolLM2-135M)...");
+  launch_command(app, header, cmd,
+                 "Streaming from local SLM (SmolLM2-135M)...");
   g_free(header);
   g_free(cmd);
   g_string_free(safe, TRUE);
@@ -221,17 +310,18 @@ static void on_diagnose_btn(GtkWidget *w, gpointer data) {
 
 static void on_inspect_btn(GtkWidget *w, gpointer data) {
   (void)w;
-  launch_command(
-      (AssistantApp *)data, "\n▸ Live Screen Inspection (VLM):\n",
-      "/usr/bin/feather-ai inspect 'Describe what is visible on this screen' 2>&1",
-      "Capturing Wayland screen & running SmolVLM-256M...");
+  launch_command((AssistantApp *)data, "\n▸ Live Screen Inspection (VLM):\n",
+                 "/usr/bin/feather-ai inspect 'Describe what is visible on "
+                 "this screen' 2>&1",
+                 "Capturing Wayland screen & running SmolVLM-256M...");
 }
 
 static void on_clear_btn(GtkWidget *w, gpointer data) {
   (void)w;
   AssistantApp *app = (AssistantApp *)data;
   gtk_text_buffer_set_text(app->buffer,
-                           "FeatherOS AI Assistant ready. Ask anything or pick a quick action above.\n",
+                           "FeatherOS AI Assistant ready. Ask anything or pick "
+                           "a quick action above.\n",
                            -1);
 }
 
@@ -256,12 +346,13 @@ static void on_attach_btn(GtkWidget *w, gpointer data) {
       char hdr[600], cmd[1200];
       snprintf(hdr, sizeof(hdr), "\n[Attached: %s]\n", fname);
       if (is_img) {
-        snprintf(cmd, sizeof(cmd),
-                 "/usr/bin/feather-ai inspect %s 2>&1", qname);
+        snprintf(cmd, sizeof(cmd), "/usr/bin/feather-ai inspect %s 2>&1",
+                 qname);
         launch_command(app, hdr, cmd, "Analyzing image with SmolVLM...");
       } else {
         snprintf(cmd, sizeof(cmd),
-                 "/usr/bin/feather-ai \"Summarize and explain this file:\" < %s 2>&1",
+                 "/usr/bin/feather-ai \"Summarize and explain this file:\" < "
+                 "%s 2>&1",
                  qname);
         launch_command(app, hdr, cmd, "Analyzing file with local SLM...");
       }
@@ -277,7 +368,8 @@ static void on_rag_btn(GtkWidget *w, gpointer data) {
   AssistantApp *app = (AssistantApp *)data;
   const char *q = gtk_entry_get_text(GTK_ENTRY(app->entry));
   if (!q || !q[0]) {
-    append_text(app, "\n[Docs RAG] Type a question in the input box, then click 'Docs RAG'.\n");
+    append_text(app, "\n[Docs RAG] Type a question in the input box, then "
+                     "click 'Docs RAG'.\n");
     return;
   }
   gchar *quoted = g_shell_quote(q);
@@ -285,7 +377,8 @@ static void on_rag_btn(GtkWidget *w, gpointer data) {
   char *cmd = g_strdup_printf("/usr/bin/feather-rag %s 2>&1", quoted);
   g_free(quoted);
   gtk_entry_set_text(GTK_ENTRY(app->entry), "");
-  launch_command(app, hdr, cmd, "Searching local files + querying local SLM...");
+  launch_command(app, hdr, cmd,
+                 "Searching local files + querying local SLM...");
   g_free(hdr);
   g_free(cmd);
 }
@@ -302,7 +395,8 @@ static void on_speak_btn(GtkWidget *w, gpointer data) {
     gchar *q = g_shell_quote(speak_src);
     char cmd[2048];
     snprintf(cmd, sizeof(cmd),
-             "sh -c \"pkill espeak-ng 2>/dev/null; printf '%%s' %s | tail -n 8 | espeak-ng -s 165 >/dev/null 2>&1 &\"",
+             "sh -c \"pkill espeak-ng 2>/dev/null; printf '%%s' %s | tail -n 8 "
+             "| espeak-ng -s 165 >/dev/null 2>&1 &\"",
              q);
     g_free(q);
     (void)system(cmd);
@@ -318,15 +412,16 @@ static void on_voice_btn(GtkWidget *w, gpointer data) {
   if (app->busy)
     return;
   if (access("/usr/bin/whisper-cli", X_OK) != 0) {
-    append_text(
-        app,
-        "\n[Voice STT] Build with WITH_WHISPER=1 to enable offline Whisper speech-to-text.\n");
+    append_text(app, "\n[Voice STT] Build with WITH_WHISPER=1 to enable "
+                     "offline Whisper speech-to-text.\n");
     return;
   }
   launch_command(
       app, "\n▸ [Listening 4s via mic...]\n",
-      "arecord -d 4 -f S16_LE -r 16000 -c 1 /tmp/feather_voice.wav 2>/dev/null && "
-      "/usr/bin/whisper-cli -m /usr/share/feather/models/ggml-tiny.en.bin -f /tmp/feather_voice.wav -nt 2>&1",
+      "arecord -d 4 -f S16_LE -r 16000 -c 1 /tmp/feather_voice.wav 2>/dev/null "
+      "&& "
+      "/usr/bin/whisper-cli -m /usr/share/feather/models/ggml-tiny.en.bin -f "
+      "/tmp/feather_voice.wav -nt 2>&1",
       "Transcribing voice with Whisper...");
 }
 
@@ -357,13 +452,19 @@ static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
 
 static void apply_css(void) {
   const char *css =
-      ".hdr { padding: 12px 16px 8px 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }"
+      ".hdr { padding: 12px 16px 8px 16px; border-bottom: 1px solid rgba(148, "
+      "163, 184, 0.14); }"
       ".hdr-title { font-size: 16px; font-weight: bold; color: #7cc4ff; }"
-      ".chip { background-image: none; background-color: #162038; color: #dbe7fa; border: 1px solid rgba(124, 196, 255, 0.22); border-radius: 7px; padding: 5px 10px; font-size: 12px; }"
+      ".chip { background-image: none; background-color: #162038; color: "
+      "#dbe7fa; border: 1px solid rgba(124, 196, 255, 0.22); border-radius: "
+      "7px; padding: 5px 10px; font-size: 12px; }"
       ".chip:hover { background-color: #23355b; color: #ffffff; }"
-      ".send-btn { background-image: none; background-color: #2563eb; color: #ffffff; border: 1px solid #3b82f6; border-radius: 8px; padding: 8px 16px; font-weight: bold; }"
+      ".send-btn { background-image: none; background-color: #2563eb; color: "
+      "#ffffff; border: 1px solid #3b82f6; border-radius: 8px; padding: 8px "
+      "16px; font-weight: bold; }"
       ".send-btn:hover { background-color: #1d4ed8; }"
-      ".status-bar { font-size: 11px; color: #94a3b8; padding: 4px 14px 8px 14px; }";
+      ".status-bar { font-size: 11px; color: #94a3b8; padding: 4px 14px 8px "
+      "14px; }";
 
   feather_apply_theme(css);
 }
@@ -396,9 +497,12 @@ int main(int argc, char **argv) {
   gtk_box_pack_start(GTK_BOX(hdr), title, FALSE, FALSE, 4);
 
   app.model_combo = gtk_combo_box_text_new();
-  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "auto", "Auto SLM");
-  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "code", "Code / Reasoning");
-  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "vision", "Vision VLM");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "auto",
+                            "Auto SLM");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "code",
+                            "Code / Reasoning");
+  gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(app.model_combo), "vision",
+                            "Vision VLM");
   GDir *mdir = g_dir_open("/usr/share/feather/models", 0, NULL);
   if (mdir) {
     const char *mf;
@@ -420,8 +524,8 @@ int main(int argc, char **argv) {
   GtkWidget *b_voice = gtk_button_new_with_label("Voice");
   GtkWidget *b_copy = gtk_button_new_with_label("Copy");
   GtkWidget *b_clr = gtk_button_new_with_label("Clear");
-  GtkWidget *chips[] = {b_status, b_diag, b_insp, b_attach,
-                        b_rag,    b_speak, b_voice, b_copy, b_clr};
+  GtkWidget *chips[] = {b_status, b_diag,  b_insp, b_attach, b_rag,
+                        b_speak,  b_voice, b_copy, b_clr};
   for (int i = 0; i < 9; i++) {
     gtk_style_context_add_class(gtk_widget_get_style_context(chips[i]), "chip");
   }
@@ -461,8 +565,10 @@ int main(int argc, char **argv) {
   gtk_text_buffer_set_text(
       app.buffer,
       "FeatherOS AI Assistant (SmolLM2-135M + SmolVLM-256M)\n"
-      "Ask any question below, or click 'Inspect Screen' / 'Diagnose' above. (Esc to close)\n",
+      "Ask below, or use /run <task> or /agent <goal> for step-approved automation. "
+      "(Esc to close)\n",
       -1);
+  load_chat_history(&app);
   gtk_container_add(GTK_CONTAINER(scroll), app.text_view);
 
   /* Input bar */
@@ -474,7 +580,8 @@ int main(int argc, char **argv) {
 
   app.entry = gtk_entry_new();
   gtk_entry_set_placeholder_text(
-      GTK_ENTRY(app.entry), "Ask Feather AI (e.g. 'Explain Linux zRAM' or 'show disk space')...");
+      GTK_ENTRY(app.entry),
+      "Ask Feather AI (e.g. 'Explain Linux zRAM' or 'show disk space')...");
   g_signal_connect(app.entry, "activate", G_CALLBACK(on_send), &app);
   gtk_box_pack_start(GTK_BOX(inp_box), app.entry, TRUE, TRUE, 0);
 

@@ -3,7 +3,8 @@
  *
  * Linux-distro style welcome screen shown on first login:
  *   - Displays FeatherOS 0.4 version, kernel, and AI Core status
- *   - 4-card quick launch grid (Install FeatherOS, AI & Settings, Software, Feather AI)
+ *   - 4-card quick launch grid (Install FeatherOS, AI & Settings, Software,
+ * Feather AI)
  *   - Keyboard shortcuts reference strip
  *   - Persistent "Show on startup" checkbox (~/.config/featheros/no-welcome)
  */
@@ -12,8 +13,8 @@
 #define _GNU_SOURCE
 #endif
 
-#include <gtk/gtk.h>
 #include "feather-theme.h"
+#include <gtk/gtk.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -69,13 +70,18 @@ static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
 
 static void apply_css(void) {
   const char *css =
-      ".hero { background-color: #11192e; border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 14px; padding: 18px; }"
+      ".hero { background-color: #11192e; border: 1px solid rgba(56, 189, 248, "
+      "0.28); border-radius: 14px; padding: 18px; }"
       ".hero-sub { font-size: 13px; color: #7cc4ff; }"
       ".sys-pill { margin-top: 6px; color: #94a3b8; }"
-      ".tile-btn { background-image: none; background-color: #11192c; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: 14px; color: #e6edf7; }"
+      ".tile-btn { background-image: none; background-color: #11192c; border: "
+      "1px solid rgba(148, 163, 184, 0.16); border-radius: 12px; padding: "
+      "14px; color: #e6edf7; }"
       ".tile-btn:hover { background-color: #1a2642; border-color: #3b82f6; }"
       ".tile-title { font-size: 14px; font-weight: bold; color: #ffffff; }"
-      ".tips-box { background-color: #0d1424; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #94a3b8; }";
+      ".tips-box { background-color: #0d1424; border: 1px solid rgba(148, 163, "
+      "184, 0.14); border-radius: 8px; padding: 10px 14px; font-size: 12px; "
+      "color: #94a3b8; }";
 
   feather_apply_theme(css);
 }
@@ -116,7 +122,7 @@ int main(int argc, char **argv) {
   apply_css();
 
   GtkWidget *win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(win), "Welcome to FeatherOS 0.8");
+  gtk_window_set_title(GTK_WINDOW(win), "Welcome to FeatherOS 0.9");
   gtk_window_set_default_size(GTK_WINDOW(win), 720, 480);
   gtk_window_set_position(GTK_WINDOW(win), GTK_WIN_POS_CENTER);
   g_signal_connect(win, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -131,14 +137,14 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(hero), "hero");
   gtk_box_pack_start(GTK_BOX(root), hero, FALSE, FALSE, 0);
 
-  GtkWidget *htitle = gtk_label_new("Welcome to FeatherOS 0.8");
+  GtkWidget *htitle = gtk_label_new("Welcome to FeatherOS 0.9");
   gtk_widget_set_halign(htitle, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(htitle),
                               "hero-title");
   gtk_box_pack_start(GTK_BOX(hero), htitle, FALSE, FALSE, 0);
 
-  GtkWidget *hsub = gtk_label_new(
-      "Featherweight AI-Native Wayland Linux • SquashFS + Persistent OverlayFS");
+  GtkWidget *hsub = gtk_label_new("Featherweight AI-Native Wayland Linux • "
+                                  "SquashFS + Persistent OverlayFS");
   gtk_widget_set_halign(hsub, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(hsub), "hero-sub");
   gtk_box_pack_start(GTK_BOX(hero), hsub, FALSE, FALSE, 0);
@@ -167,7 +173,7 @@ int main(int argc, char **argv) {
   gtk_grid_attach(
       GTK_GRID(grid),
       make_tile("drive-harddisk", "Install FeatherOS",
-                "Install FeatherOS v0.8 + GRUB onto a local hard drive.",
+                "Install FeatherOS v0.9 + GRUB onto a local hard drive.",
                 "/usr/bin/feather-install-gui >/dev/null 2>&1 &"),
       0, 0, 1, 1);
 
@@ -194,7 +200,8 @@ int main(int argc, char **argv) {
 
   /* Shortcuts strip */
   GtkWidget *tips = gtk_label_new(
-      "Shortcuts:   Super+D = Apps Menu   •   Super+Enter = Terminal   •   Super+A = Feather AI   •   Print = Screenshot");
+      "Shortcuts:   Super+D = Apps Menu   •   Super+Enter = Terminal   •   "
+      "Super+A = Feather AI   •   Print = Screenshot");
   gtk_widget_set_halign(tips, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(tips), "tips-box");
   gtk_box_pack_start(GTK_BOX(root), tips, FALSE, FALSE, 0);
@@ -206,8 +213,7 @@ int main(int argc, char **argv) {
   char flag[512];
   get_flag_path(flag, sizeof(flag));
   GtkWidget *chk = gtk_check_button_new_with_label("Show Welcome on startup");
-  gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(chk),
-                               access(flag, F_OK) != 0);
+  gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(chk), access(flag, F_OK) != 0);
   g_signal_connect(chk, "toggled", G_CALLBACK(on_startup_toggled), NULL);
   gtk_box_pack_start(GTK_BOX(foot), chk, FALSE, FALSE, 0);
 
