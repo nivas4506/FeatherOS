@@ -1,5 +1,13 @@
 # FeatherOS Changelog
 
+## v0.5.0 (2026-11-30)
+- **System Snapshots & Factory Reset**: Added `/usr/bin/feather-snapshot` CLI and **Snapshots** tab in Settings for OverlayFS backup, restore, and factory reset.
+- **Universal Command Palette (`Super+D` / `Super+K`)**: Upgraded `feather-apps` with `> cmd` (Terminal), `? prompt` (Feather AI), `= math` (Calculator + clipboard copy), and live user file search.
+- **1-Click Workstation Profiles**: Added **Profiles** tab in `feather-store` (`Essential Desktop`, `Developer Workstation`, `Media & Creative`).
+- **Feather AI File & Clipboard Tools**: Added **Attach File** (SLM file summary + SmolVLM image inspection) and **Copy** transcript in `feather-assistant`.
+- **Update Checker & Hardware Polish**: Added GitHub Releases update checker in Settings, `bluez` **Bluetooth** tab, Waybar `battery` module, and `mako` OSD notifications on volume/workspace switches.
+- **Automated Release Pipeline**: Added `.github/workflows/release.yml` for tag-triggered ISO builds and QEMU smoke tests.
+
 ## v0.4.0 (2026-11-29)
 
 ### Desktop & Design System

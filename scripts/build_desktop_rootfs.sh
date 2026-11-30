@@ -410,7 +410,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/usr/share/applications/feather-welcome.desktop"
 [Desktop Entry]
 Type=Application
 Name=Welcome
-Comment=FeatherOS 0.4 Welcome & Quick Tou
+Comment=FeatherOS 0.5 Welcome & Quick Tou
 Exec=/usr/bin/feather-welcome
 Icon=help-about
 Categories=System;
@@ -575,15 +575,28 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
     </keybind>
     <keybind key="W-1">
       <action name="GoToDesktop" to="1" />
+      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 1'" />
     </keybind>
     <keybind key="W-2">
       <action name="GoToDesktop" to="2" />
+      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 2'" />
     </keybind>
     <keybind key="W-3">
       <action name="GoToDesktop" to="3" />
+      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 3'" />
     </keybind>
     <keybind key="W-4">
       <action name="GoToDesktop" to="4" />
+      <action name="Execute" command="notify-send -t 900 'FeatherOS' 'Workspace 4'" />
+    </keybind>
+    <keybind key="XF86AudioRaiseVolume">
+      <action name="Execute" command="sh -c 'pamixer -i 5 && notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
+    </keybind>
+    <keybind key="XF86AudioLowerVolume">
+      <action name="Execute" command="sh -c 'pamixer -d 5 && notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
+    </keybind>
+    <keybind key="XF86AudioMute">
+      <action name="Execute" command="sh -c 'pamixer -t && notify-send -t 900 Volume $(pamixer --get-volume-human)'" />
     </keybind>
     <keybind key="W-v">
       <action name="Execute" command="feather-clip" />
@@ -809,7 +822,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "exec": "pamixer --get-volume-human 2>/dev/null | sed 's/^/Vol /' || echo 'Vol --'",
     "interval": 2,
     "tooltip-format": "Click: Mute/Unmute | Right-Click: Audio Mixer",
-    "on-click": "pamixer -t",
+    "on-click": "sh -c 'pamixer -t && notify-send -t 900 Volume $(pamixer --get-volume-human)'",
     "on-click-right": "pavucontrol"
   },
   "custom/clip": {
@@ -993,7 +1006,7 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.4: Graphical Login Manager + Wayland AI   "
+echo "  FeatherOS v0.5: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
 # Login Manager -> Desktop Session loop

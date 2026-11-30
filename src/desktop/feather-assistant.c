@@ -172,6 +172,58 @@ static void on_clear_btn(GtkWidget *w, gpointer data) {
                            -1);
 }
 
+static void on_attach_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  if (app->busy)
+    return;
+  GtkWidget *dlg = gtk_file_chooser_dialog_new(
+      "Attach File or Image for Feather AI", GTK_WINDOW(app->window),
+      GTK_FILE_CHOOSER_ACTION_OPEN, "_Cancel", GTK_RESPONSE_CANCEL, "_Analyze",
+      GTK_RESPONSE_ACCEPT, NULL);
+  if (gtk_dialog_run(GTK_DIALOG(dlg)) == GTK_RESPONSE_ACCEPT) {
+    char *fname = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dlg));
+    if (fname) {
+      gchar *qname = g_shell_quote(fname);
+      size_t len = strlen(fname);
+      gboolean is_img =
+          (len > 4 && (g_ascii_strcasecmp(fname + len - 4, ".png") == 0 ||
+                       g_ascii_strcasecmp(fname + len - 4, ".jpg") == 0)) ||
+          (len > 5 && g_ascii_strcasecmp(fname + len - 5, ".jpeg") == 0);
+      char hdr[600], cmd[1200];
+      snprintf(hdr, sizeof(hdr), "\n[Attached: %s]\n", fname);
+      if (is_img) {
+        snprintf(cmd, sizeof(cmd),
+                 "/usr/bin/feather-ai inspect %s 2>&1", qname);
+        launch_command(app, hdr, cmd, "Analyzing image with SmolVLM...");
+      } else {
+        snprintf(cmd, sizeof(cmd),
+                 "/usr/bin/feather-ai \"Summarize and explain this file:\" < %s 2>&1",
+                 qname);
+        launch_command(app, hdr, cmd, "Analyzing file with local SLM...");
+      }
+      g_free(qname);
+      g_free(fname);
+    }
+  }
+  gtk_widget_destroy(dlg);
+}
+
+static void on_copy_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  GtkTextIter start, end;
+  gtk_text_buffer_get_bounds(app->buffer, &start, &end);
+  gchar *txt = gtk_text_buffer_get_text(app->buffer, &start, &end, FALSE);
+  if (txt && txt[0]) {
+    GtkClipboard *cb = gtk_clipboard_get(GDK_SELECTION_CLIPBOARD);
+    gtk_clipboard_set_text(cb, txt, -1);
+    gtk_label_set_text(GTK_LABEL(app->status_lbl),
+                       "Copied transcript to clipboard.");
+  }
+  g_free(txt);
+}
+
 static gboolean on_key_press(GtkWidget *w, GdkEventKey *ev, gpointer data) {
   (void)w;
   (void)data;
@@ -225,17 +277,23 @@ int main(int argc, char **argv) {
   GtkWidget *b_status = gtk_button_new_with_label("Status");
   GtkWidget *b_diag = gtk_button_new_with_label("Diagnose");
   GtkWidget *b_insp = gtk_button_new_with_label("Inspect Screen");
+  GtkWidget *b_attach = gtk_button_new_with_label("Attach File");
+  GtkWidget *b_copy = gtk_button_new_with_label("Copy");
   GtkWidget *b_clr = gtk_button_new_with_label("Clear");
-  GtkWidget *chips[] = {b_status, b_diag, b_insp, b_clr};
-  for (int i = 0; i < 4; i++) {
+  GtkWidget *chips[] = {b_status, b_diag, b_insp, b_attach, b_copy, b_clr};
+  for (int i = 0; i < 6; i++) {
     gtk_style_context_add_class(gtk_widget_get_style_context(chips[i]), "chip");
   }
   g_signal_connect(b_status, "clicked", G_CALLBACK(on_status_btn), &app);
   g_signal_connect(b_diag, "clicked", G_CALLBACK(on_diagnose_btn), &app);
   g_signal_connect(b_insp, "clicked", G_CALLBACK(on_inspect_btn), &app);
+  g_signal_connect(b_attach, "clicked", G_CALLBACK(on_attach_btn), &app);
+  g_signal_connect(b_copy, "clicked", G_CALLBACK(on_copy_btn), &app);
   g_signal_connect(b_clr, "clicked", G_CALLBACK(on_clear_btn), &app);
 
   gtk_box_pack_end(GTK_BOX(hdr), b_clr, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_copy, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_attach, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_insp, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_diag, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_status, FALSE, FALSE, 0);
