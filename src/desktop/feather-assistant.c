@@ -18,6 +18,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 typedef struct {
   GtkWidget *window;
@@ -79,8 +80,11 @@ static gpointer worker_thread(gpointer data) {
     u->done = TRUE;
     g_idle_add(apply_ui_update, u);
   } else {
-    char buf[256];
-    while (fgets(buf, sizeof(buf), fp)) {
+    char buf[128];
+    ssize_t n;
+    int fd = fileno(fp);
+    while ((n = read(fd, buf, sizeof(buf) - 1)) > 0) {
+      buf[n] = '\0';
       UiUpdate *u = g_new0(UiUpdate, 1);
       u->app = job->app;
       u->text = g_strdup(buf);
@@ -134,9 +138,51 @@ static void on_send(GtkWidget *w, gpointer data) {
   }
 
   char *header = g_strdup_printf("\n▸ You: %s\n", prompt);
+  if (strncmp(prompt, "/run ", 5) == 0 && prompt[5] != '\0') {
+    gchar *qtask = g_shell_quote(prompt + 5);
+    char pcmd[1024];
+    snprintf(pcmd, sizeof(pcmd),
+             "/usr/bin/feather-ai ask \"Output ONLY one safe POSIX command (no markdown) to: %s\" 2>/dev/null | head -n 1",
+             qtask);
+    g_free(qtask);
+    gtk_entry_set_text(GTK_ENTRY(app->entry), "");
+    append_text(app, header);
+    g_free(header);
+    FILE *pfp = popen(pcmd, "r");
+    char proposed[512] = {0};
+    if (pfp) {
+      if (fgets(proposed, sizeof(proposed), pfp)) {
+        size_t l = strlen(proposed);
+        while (l > 0 && (proposed[l - 1] == '\n' || proposed[l - 1] == '\r'))
+          proposed[--l] = '\0';
+      }
+      pclose(pfp);
+    }
+    if (proposed[0]) {
+      GtkWidget *dlg = gtk_message_dialog_new(
+          GTK_WINDOW(app->window), GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION,
+          GTK_BUTTONS_YES_NO, "Run proposed Feather AI command?");
+      gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dlg), "%s",
+                                               proposed);
+      gint resp = gtk_dialog_run(GTK_DIALOG(dlg));
+      gtk_widget_destroy(dlg);
+      if (resp == GTK_RESPONSE_YES) {
+        char *runcmd = g_strdup_printf("%s 2>&1", proposed);
+        launch_command(app, "▸ Executing confirmed command...\n", runcmd,
+                       "Running confirmed command...");
+        g_free(runcmd);
+      } else {
+        append_text(app, "[Cancelled by user]\n");
+      }
+    } else {
+      append_text(app, "[No command proposed]\n");
+    }
+    g_string_free(safe, TRUE);
+    return;
+  }
   char *cmd = g_strdup_printf("/usr/bin/feather-ai ask '%s' 2>&1", safe->str);
   gtk_entry_set_text(GTK_ENTRY(app->entry), "");
-  launch_command(app, header, cmd, "Thinking with local SLM (SmolLM2-135M)...");
+  launch_command(app, header, cmd, "Streaming from local SLM (SmolLM2-135M)...");
   g_free(header);
   g_free(cmd);
   g_string_free(safe, TRUE);

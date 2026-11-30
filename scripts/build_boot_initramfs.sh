@@ -26,7 +26,7 @@ mkdir -p "${STAGE}"/{bin,sbin,proc,sys,dev,mnt/lower,mnt/persist,mnt/iso,mnt/ram
 cp "${BUSYBOX_BIN}" "${STAGE}/bin/busybox"
 chmod +x "${STAGE}/bin/busybox"
 
-for cmd in sh mount umount mkdir sleep switch_root echo cat ls ln rm mv grep mdev mountpoint; do
+for cmd in sh mount umount mkdir sleep switch_root echo cat ls ln rm mv grep mdev mountpoint sync; do
     ln -sf busybox "${STAGE}/bin/${cmd}"
 done
 ln -sf /bin/busybox "${STAGE}/sbin/switch_root"
@@ -60,13 +60,26 @@ for dev in /dev/vda /dev/vdb /dev/vdc /dev/sda /dev/sdb; do
     fi
 done
 
-# 2. Check for SquashFS file inside ISO (/dev/sr0) or installed ext4 partition
+# 2. Check for SquashFS file inside ISO (/dev/sr0) or installed ext4 partition (with atomic OTA swap)
 if [ "$LOWER_MOUNTED" -eq 0 ]; then
     for dev in /dev/sr0 /dev/vda1 /dev/vdb1 /dev/sda1; do
         if [ -b "$dev" ] && mount -o ro "$dev" /mnt/iso 2>/dev/null; then
+            if [ -f /mnt/iso/boot/featheros-root.squashfs.next ] && [ "$dev" != "/dev/sr0" ]; then
+                if mount -o remount,rw /mnt/iso 2>/dev/null; then
+                    echo " [*] Applying staged atomic SquashFS OTA update..."
+                    [ -f /mnt/iso/boot/featheros-root.squashfs ] && mv /mnt/iso/boot/featheros-root.squashfs /mnt/iso/boot/featheros-root.squashfs.prev
+                    mv /mnt/iso/boot/featheros-root.squashfs.next /mnt/iso/boot/featheros-root.squashfs
+                    sync
+                    mount -o remount,ro /mnt/iso 2>/dev/null || true
+                fi
+            fi
             if [ -f /mnt/iso/boot/featheros-root.squashfs ]; then
                 if mount -t squashfs -o ro,loop /mnt/iso/boot/featheros-root.squashfs /mnt/lower 2>/dev/null; then
                     echo " [*] Mounted SquashFS root from $dev:/boot/featheros-root.squashfs"
+                    LOWER_MOUNTED=1
+                    break
+                elif [ -f /mnt/iso/boot/featheros-root.squashfs.prev ] && mount -t squashfs -o ro,loop /mnt/iso/boot/featheros-root.squashfs.prev /mnt/lower 2>/dev/null; then
+                    echo " [!] New SquashFS failed; rolled back to .prev!"
                     LOWER_MOUNTED=1
                     break
                 fi

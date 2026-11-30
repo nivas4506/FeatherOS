@@ -16,13 +16,14 @@ mkdir -p "${BUILD_DIR}"
 rm -rf "${DESKTOP_STAGE}"
 mkdir -p "${DESKTOP_STAGE}"
 
-# 1. Download Alpine minirootfs base (lightweight Musl environment)
-echo " [*] Downloading Alpine minirootfs base..."
+# 1. Download Alpine minirootfs base (lightweight Musl environment, x86_64 or aarch64)
+ARCH="${ARCH:-x86_64}"
+echo " [*] Downloading Alpine minirootfs base (${ARCH})..."
 cd /tmp
-TARBALL="alpine-minirootfs-3.21.3-x86_64.tar.gz"
+TARBALL="alpine-minirootfs-3.21.3-${ARCH}.tar.gz"
 if [ ! -f "/tmp/${TARBALL}" ]; then
-    curl -fsSL "https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/x86_64/${TARBALL}" -o "/tmp/${TARBALL}" || \
-    curl -fsSL "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-minirootfs-3.20.3-x86_64.tar.gz" -o "/tmp/${TARBALL}"
+    curl -fsSL "https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/${ARCH}/${TARBALL}" -o "/tmp/${TARBALL}" || \
+    curl -fsSL "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/${ARCH}/alpine-minirootfs-3.20.3-${ARCH}.tar.gz" -o "/tmp/${TARBALL}"
 fi
 
 echo " [*] Extracting base system into ${DESKTOP_STAGE}..."
@@ -47,8 +48,11 @@ apk add --no-cache \
     papirus-icon-theme font-jetbrains-mono font-dejavu adwaita-icon-theme \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
-    weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium udev dbus \
+    weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium vulkan-loader udev dbus \
     e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez shadow
+if [ "${ARCH}" = "x86_64" ]; then
+    apk add --no-cache mesa-vulkan-intel mesa-vulkan-ati || true
+fi
 "
 
 # 3b. Compile FeatherOS AI Core & Native GTK3 Desktop Apps (feather-login, feather-assistant, feather-settings, feather-power, feather-store)
@@ -132,13 +136,20 @@ echo 'root:feather' | busybox chpasswd
 echo 'feather:feather' | busybox chpasswd
 
 if [ ! -x /usr/bin/llama-cli ] || [ ! -x /usr/bin/llama-mtmd-cli ] || [ ! -x /usr/bin/llama-server ]; then
-    echo ' [*] Building llama-cli + llama-mtmd-cli + llama-server (llama.cpp CPU/musl)...'
-    apk add --no-cache --virtual .llama-build cmake make
+    echo ' [*] Building llama-cli + llama-mtmd-cli + llama-server (llama.cpp musl)...'
+    VULKAN_CMAKE='-DGGML_VULKAN=OFF'
+    if [ "${WITH_VULKAN:-0}" = "1" ]; then
+        apk add --no-cache --virtual .llama-build cmake make vulkan-loader-dev shaderc
+        VULKAN_CMAKE='-DGGML_VULKAN=ON'
+    else
+        apk add --no-cache --virtual .llama-build cmake make
+    fi
     cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build \
         -DCMAKE_BUILD_TYPE=Release \
         -DBUILD_SHARED_LIBS=OFF \
         -DGGML_NATIVE=OFF \
         -DGGML_OPENMP=OFF \
+        \$VULKAN_CMAKE \
         -DLLAMA_CURL=OFF \
         -DLLAMA_BUILD_TESTS=OFF \
         -DLLAMA_BUILD_TOOLS=ON
@@ -267,6 +278,10 @@ chmod +x "${DESKTOP_STAGE}/usr/bin/feather-clip"
 cp "${ROOT_DIR}/src/tools/feather-snapshot" "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
+
+cp "${ROOT_DIR}/src/tools/feather-ota" "${DESKTOP_STAGE}/usr/bin/feather-ota"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-ota"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-ota"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
@@ -749,7 +764,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "layer": "top",
   "position": "top",
   "height": 34,
-  "modules-left": ["custom/apps", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
+  "modules-left": ["custom/apps", "custom/workspaces", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
   "modules-right": ["cpu", "memory", "battery", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/settings", "custom/power"],
 
@@ -757,6 +772,11 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "format": " ❖ Apps ",
     "tooltip-format": "Applications Menu (Click again or press Esc to close)",
     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'"
+  },
+  "custom/workspaces": {
+    "format": " 1·2·3·4 ",
+    "tooltip-format": "Virtual Workspaces (Press Super+1..4 to switch)",
+    "on-click": "notify-send -t 1200 'Workspaces' 'Press Super+1, Super+2, Super+3, or Super+4'"
   },
   "custom/web": {
     "format": " Software ",
@@ -868,7 +888,7 @@ window#waybar {
     margin: 4px 4px 4px 8px;
     padding: 0 10px;
 }
-#custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-settings {
+#custom-workspaces, #custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #dbe6f7;
     border-radius: 7px;
@@ -879,7 +899,7 @@ window#waybar {
     color: #38bdf8;
     font-weight: bold;
 }
-#custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-volume:hover, #custom-clip:hover, #custom-dnd:hover, #custom-shot:hover, #custom-settings:hover {
+#custom-workspaces:hover, #custom-web:hover, #custom-term:hover, #custom-files:hover, #custom-ai:hover, #custom-apps:hover, #custom-volume:hover, #custom-clip:hover, #custom-dnd:hover, #custom-shot:hover, #custom-settings:hover {
     background-color: rgba(56, 189, 248, 0.22);
 }
 #taskbar button {
