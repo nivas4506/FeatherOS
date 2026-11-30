@@ -255,6 +255,46 @@ static void on_attach_btn(GtkWidget *w, gpointer data) {
   gtk_widget_destroy(dlg);
 }
 
+static void on_speak_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  GtkTextIter start, end;
+  gtk_text_buffer_get_bounds(app->buffer, &start, &end);
+  gchar *txt = gtk_text_buffer_get_text(app->buffer, &start, &end, FALSE);
+  if (txt && txt[0]) {
+    const char *last = strrchr(txt, '\n');
+    const char *speak_src = (last && last > txt) ? txt : txt;
+    gchar *q = g_shell_quote(speak_src);
+    char cmd[2048];
+    snprintf(cmd, sizeof(cmd),
+             "sh -c \"pkill espeak-ng 2>/dev/null; printf '%%s' %s | tail -n 8 | espeak-ng -s 165 >/dev/null 2>&1 &\"",
+             q);
+    g_free(q);
+    (void)system(cmd);
+    gtk_label_set_text(GTK_LABEL(app->status_lbl),
+                       "Speaking output via espeak-ng...");
+  }
+  g_free(txt);
+}
+
+static void on_voice_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  if (app->busy)
+    return;
+  if (access("/usr/bin/whisper-cli", X_OK) != 0) {
+    append_text(
+        app,
+        "\n[Voice STT] Build with WITH_WHISPER=1 to enable offline Whisper speech-to-text.\n");
+    return;
+  }
+  launch_command(
+      app, "\n▸ [Listening 4s via mic...]\n",
+      "arecord -d 4 -f S16_LE -r 16000 -c 1 /tmp/feather_voice.wav 2>/dev/null && "
+      "/usr/bin/whisper-cli -m /usr/share/feather/models/ggml-tiny.en.bin -f /tmp/feather_voice.wav -nt 2>&1",
+      "Transcribing voice with Whisper...");
+}
+
 static void on_copy_btn(GtkWidget *w, gpointer data) {
   (void)w;
   AssistantApp *app = (AssistantApp *)data;
@@ -324,21 +364,28 @@ int main(int argc, char **argv) {
   GtkWidget *b_diag = gtk_button_new_with_label("Diagnose");
   GtkWidget *b_insp = gtk_button_new_with_label("Inspect Screen");
   GtkWidget *b_attach = gtk_button_new_with_label("Attach File");
+  GtkWidget *b_speak = gtk_button_new_with_label("Speak");
+  GtkWidget *b_voice = gtk_button_new_with_label("Voice");
   GtkWidget *b_copy = gtk_button_new_with_label("Copy");
   GtkWidget *b_clr = gtk_button_new_with_label("Clear");
-  GtkWidget *chips[] = {b_status, b_diag, b_insp, b_attach, b_copy, b_clr};
-  for (int i = 0; i < 6; i++) {
+  GtkWidget *chips[] = {b_status, b_diag, b_insp, b_attach,
+                        b_speak,  b_voice, b_copy, b_clr};
+  for (int i = 0; i < 8; i++) {
     gtk_style_context_add_class(gtk_widget_get_style_context(chips[i]), "chip");
   }
   g_signal_connect(b_status, "clicked", G_CALLBACK(on_status_btn), &app);
   g_signal_connect(b_diag, "clicked", G_CALLBACK(on_diagnose_btn), &app);
   g_signal_connect(b_insp, "clicked", G_CALLBACK(on_inspect_btn), &app);
   g_signal_connect(b_attach, "clicked", G_CALLBACK(on_attach_btn), &app);
+  g_signal_connect(b_speak, "clicked", G_CALLBACK(on_speak_btn), &app);
+  g_signal_connect(b_voice, "clicked", G_CALLBACK(on_voice_btn), &app);
   g_signal_connect(b_copy, "clicked", G_CALLBACK(on_copy_btn), &app);
   g_signal_connect(b_clr, "clicked", G_CALLBACK(on_clear_btn), &app);
 
   gtk_box_pack_end(GTK_BOX(hdr), b_clr, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_copy, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_voice, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_speak, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_attach, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_insp, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_diag, FALSE, FALSE, 0);

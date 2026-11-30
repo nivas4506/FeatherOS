@@ -49,7 +49,7 @@ apk add --no-cache \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium vulkan-loader udev dbus \
-    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez shadow
+    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez doas espeak-ng alsa-utils shadow
 if [ "${ARCH}" = "x86_64" ]; then
     apk add --no-cache mesa-vulkan-intel mesa-vulkan-ati || true
 fi
@@ -80,6 +80,7 @@ cp "${ROOT_DIR}/src/desktop/feather-install-gui.c" "${DESKTOP_STAGE}/tmp/feather
 cp "${ROOT_DIR}/src/desktop/feather-welcome.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-net.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-monitor.c" "${DESKTOP_STAGE}/tmp/feather-src/"
+cp "${ROOT_DIR}/src/desktop/feather-auth.c" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-theme.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 cp "${ROOT_DIR}/src/desktop/feather-ui.h" "${DESKTOP_STAGE}/tmp/feather-src/"
 
@@ -128,10 +129,18 @@ gcc -O2 -Wall -s /tmp/feather-src/feather-install-gui.c -o /usr/bin/feather-inst
 gcc -O2 -Wall -s /tmp/feather-src/feather-welcome.c -o /usr/bin/feather-welcome \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-net.c -o /usr/bin/feather-net \$GTK_FLAGS
 gcc -O2 -Wall -s /tmp/feather-src/feather-monitor.c -o /usr/bin/feather-monitor \$GTK_FLAGS
+gcc -O2 -Wall -s /tmp/feather-src/feather-auth.c -o /usr/bin/feather-auth \$GTK_FLAGS -lcrypt
 chmod +x /usr/bin/feather*
+chmod 4755 /usr/bin/feather-auth
 
-# Configure default FeatherOS accounts (feather / feather, root / feather)
+# Configure default FeatherOS accounts (feather / feather, root / feather) + doas
 id feather >/dev/null 2>&1 || useradd -m -s /bin/sh feather || adduser -D -s /bin/sh feathe
+for grp in wheel seat video audio input; do
+    addgroup -S \$grp 2>/dev/null || true
+    addgroup feather \$grp 2>/dev/null || true
+done
+mkdir -p /etc/doas.d
+printf 'permit persist :wheel\npermit nopass :wheel cmd /sbin/reboot\npermit nopass :wheel cmd /sbin/poweroff\n' > /etc/doas.d/feather.conf
 echo 'root:feather' | busybox chpasswd
 echo 'feather:feather' | busybox chpasswd
 
@@ -1022,7 +1031,7 @@ fi
 udevadm trigger 2>/dev/null || true
 dbus-uuidgen --ensure 2>/dev/null || true
 if [ -x /usr/bin/seatd ]; then
-    /usr/bin/seatd -g root -u root >/var/log/seatd.log 2>&1 &
+    /usr/bin/seatd -g seat -u root >/var/log/seatd.log 2>&1 &
     sleep 1
 fi
 if [ -x /usr/bin/featherd ]; then
@@ -1080,13 +1089,19 @@ while true; do
             /bin/sh
             ;;
         *)
-            export USER="${FEATHER_USER}"
-            export LOGNAME="${FEATHER_USER}"
-            export WLR_RENDERER=pixman
-            export WLR_NO_HARDWARE_CURSORS=1
-            export XCURSOR_THEME=Adwaita
-            export XCURSOR_SIZE=24
-            dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/var/log/labwc.log 2>&1
+            F_UID=$(id -u "${FEATHER_USER}" 2>/dev/null || echo 0)
+            F_HOME="/home/${FEATHER_USER}"
+            [ "${F_UID}" -eq 0 ] && F_HOME="/root"
+            mkdir -p "/run/user/${F_UID}" "${F_HOME}"
+            chown -R "${FEATHER_USER}:${FEATHER_USER}" "/run/user/${F_UID}" "${F_HOME}" 2>/dev/null || true
+            chmod 700 "/run/user/${F_UID}" 2>/dev/null || true
+            if [ "${F_UID}" -eq 0 ]; then
+                export USER="root" LOGNAME="root" HOME="/root" XDG_RUNTIME_DIR="/run/user/0"
+                export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24
+                dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/var/log/labwc.log 2>&1
+            else
+                su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24; dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/tmp/labwc-${FEATHER_USER}.log 2>&1"
+            fi
             ;;
     esac
 done

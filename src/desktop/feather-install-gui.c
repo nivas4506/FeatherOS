@@ -195,7 +195,9 @@ static void on_install_clicked(GtkWidget *w, gpointer data) {
 
   char cmd_line[512];
   snprintf(cmd_line, sizeof(cmd_line),
-           "printf 'YES\\n' | /usr/bin/feather-install '%s' 2>&1", disk);
+           "if [ \"$(id -u)\" -eq 0 ]; then printf 'YES\\n' | /usr/bin/feather-install '%s' 2>&1; "
+           "else printf 'YES\\n' | /usr/bin/feather-auth /usr/bin/feather-install '%s' 2>&1; fi",
+           disk, disk);
 
   gchar *argv[] = {"/bin/sh", "-c", cmd_line, NULL};
   GPid pid = 0;
