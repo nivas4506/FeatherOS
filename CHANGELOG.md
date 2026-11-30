@@ -1,25 +1,39 @@
 # FeatherOS Changelog
 
+## v0.7.0 (2026-11-30)
+
+-**Non-Root Desktop & Privilege Prompt**: Added `feather-auth` setuid GTK3 authentication prompt, `doas` configuration, and unprivileged `feather` user `labwc` sessions.
+-**Offline Voice AI & Local File RAG**: Added `espeak-ng` TTS (**Speak**), `arecord` + `whisper-cli` STT (**Voice**), and `/usr/bin/feather-rag` (**Docs RAG**) in `feather-assistant`.
+-**Bottom App Dock & Hardware Firmware**: Added floating bottom Waybar app dock (`dock.jsonc`/`dock.css`) and `WITH_FIRMWARE=1` option (`i915`, `amdgpu`, `iwlwifi`).
+-**FeatherOS App SDK & Install Verification**: Added `examples/feather-sdk/hello-ai.c`, `scripts/test_install.sh`, and `build/SHA256SUMS` generation.
+
+- **v0.6 Core Upgrades**: Vulkan GPU option (`WITH_VULKAN=1`), real-time token streaming + `/run` confirmation, atomic SquashFS OTA (`feather-ota`), and `ARCH=aarch64` support.
+
 ## v0.5.0 (2026-11-30)
-- **System Snapshots & Factory Reset**: Added `/usr/bin/feather-snapshot` CLI and **Snapshots** tab in Settings for OverlayFS backup, restore, and factory reset.
-- **Universal Command Palette (`Super+D` / `Super+K`)**: Upgraded `feather-apps` with `> cmd` (Terminal), `? prompt` (Feather AI), `= math` (Calculator + clipboard copy), and live user file search.
-- **1-Click Workstation Profiles**: Added **Profiles** tab in `feather-store` (`Essential Desktop`, `Developer Workstation`, `Media & Creative`).
+
+-**System Snapshots & Factory Reset**: Added `/usr/bin/feather-snapshot` CLI and**Snapshots** tab in Settings for OverlayFS backup, restore, and factory reset.
+-**Universal Command Palette (`Super+D` / `Super+K`)**: Upgraded `feather-apps` with `> cmd` (Terminal), `? prompt` (Feather AI), `= math` (Calculator + clipboard copy), and live user file search.
+-**1-Click Workstation Profiles**: Added **Profiles** tab in `feather-store` (`Essential Desktop`, `Developer Workstation`, `Media & Creative`).
+
 - **Feather AI File & Clipboard Tools**: Added **Attach File** (SLM file summary + SmolVLM image inspection) and **Copy** transcript in `feather-assistant`.
-- **Update Checker & Hardware Polish**: Added GitHub Releases update checker in Settings, `bluez` **Bluetooth** tab, Waybar `battery` module, and `mako` OSD notifications on volume/workspace switches.
+-**Update Checker & Hardware Polish**: Added GitHub Releases update checker in Settings, `bluez` **Bluetooth** tab, Waybar `battery` module, and `mako` OSD notifications on volume/workspace switches.
 - **Automated Release Pipeline**: Added `.github/workflows/release.yml` for tag-triggered ISO builds and QEMU smoke tests.
 
 ## v0.4.0 (2026-11-29)
 
 ### Desktop & Design System
-- **Unified GTK3 Design System**: Added `src/desktop/feather-theme.h` and `src/desktop/feather-ui.h` for cohesive dark-glass surfaces, typography (`Inter` / `DejaVu Sans` + `JetBrains Mono`), badges, and modals.
-- **Layered Mesh-Aurora Wallpapers**: Replaced flat gradients with 3 layered 1280×720 aurora + geometric wave wallpapers (`Feather Midnight`, `Aurora Teal`, `Obsidian Violet`).
-- **Linux-Style App Launcher (`feather-apps`)**: Category sidebar, live search (`Esc` to clear/close), empty-search state, and Papirus-Dark icon grid.
+
+-**Unified GTK3 Design System**: Added `src/desktop/feather-theme.h` and `src/desktop/feather-ui.h` for cohesive dark-glass surfaces, typography (`Inter` / `DejaVu Sans` + `JetBrains Mono`), badges, and modals.
+-**Layered Mesh-Aurora Wallpapers**: Replaced flat gradients with 3 layered 1280×720 aurora + geometric wave wallpapers (`Feather Midnight`, `Aurora Teal`, `Obsidian Violet`).
+-**Linux-Style App Launcher (`feather-apps`)**: Category sidebar, live search (`Esc` to clear/close), empty-search state, and Papirus-Dark icon grid.
+
 - **Categorized Software Center (`feather-store`)**: Category tabs (`All Apps`, `Internet`, `Office`, `Development`, `Media`, `System`), live `Installed` badges, `Open` actions, and offline recovery banner.
 - **Enhanced Display Manager (`feather-login`)**: Frosted-glass card over `wallpaper.png`, dynamic `/etc/passwd` user discovery, `Show`/`Hide` password toggle, Caps Lock warning, 5-attempt cooldown, and power confirmation modal.
 - **First-Boot Welcome (`feather-welcome`)**: Quick-launch tour with persistent `Show Welcome on startup` toggle.
 - **Waybar, Workspaces & Swaylock**: Added 4 virtual workspaces (`Super+1..4`), `makoctl` Do Not Disturb toggle, and themed `swaylock` config.
 
 ### AI Core, Hardware & Tooling
+
 - **Graphical OS Installer (`feather-install-gui`) & UEFI Support**: GTK3 disk installer with live logs + GPT/FAT32/GRUB-EFI support in `feather-install` alongside MBR BIOS.
 - **AI Model Manager**: Added `AI Models` tab in `feather-settings` for 1-click Hugging Face SLM/VLM GGUF downloads and `featherd` restart.
 - **Network & Wi-Fi Manager (`feather-net`)**: Wired DHCP/ping diagnostics + `iwd`/`iwctl` Wi-Fi scan & connect.

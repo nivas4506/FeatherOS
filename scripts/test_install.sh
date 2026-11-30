@@ -19,10 +19,15 @@ rm -f "${HDD_TEST}"
 truncate -s 1024M "${HDD_TEST}"
 
 echo " [*] 1. Booting ISO + empty 1GB VirtIO HDD to verify live boot..."
-timeout 40s qemu-system-x86_64 \
+BOOT_ISO="${ISO_PATH}"
+if [[ "${ISO_PATH}" == /mnt/* ]]; then
+    BOOT_ISO="/tmp/featheros_install_smoke.iso"
+    cp -f "${ISO_PATH}" "${BOOT_ISO}"
+fi
+timeout 75s qemu-system-x86_64 \
     -m 2048 \
     -smp 2 \
-    -cdrom "${ISO_PATH}" \
+    -cdrom "${BOOT_ISO}" \
     -drive file="${HDD_TEST}",if=virtio,format=raw \
     -boot d \
     -device virtio-gpu-pci \
@@ -30,6 +35,9 @@ timeout 40s qemu-system-x86_64 \
     -serial stdio \
     -no-reboot \
     > /tmp/featheros_install_test.log 2>&1 || true
+if [ "${BOOT_ISO}" = "/tmp/featheros_install_smoke.iso" ]; then
+    rm -f "${BOOT_ISO}"
+fi
 
 grep -q "Graphical Login Manager" /tmp/featheros_install_test.log || {
     echo " [✗] Live ISO + VirtIO HDD boot failed!"

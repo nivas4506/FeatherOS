@@ -255,6 +255,24 @@ static void on_attach_btn(GtkWidget *w, gpointer data) {
   gtk_widget_destroy(dlg);
 }
 
+static void on_rag_btn(GtkWidget *w, gpointer data) {
+  (void)w;
+  AssistantApp *app = (AssistantApp *)data;
+  const char *q = gtk_entry_get_text(GTK_ENTRY(app->entry));
+  if (!q || !q[0]) {
+    append_text(app, "\n[Docs RAG] Type a question in the input box, then click 'Docs RAG'.\n");
+    return;
+  }
+  gchar *quoted = g_shell_quote(q);
+  char *hdr = g_strdup_printf("\n▸ Docs RAG: %s\n", q);
+  char *cmd = g_strdup_printf("/usr/bin/feather-rag %s 2>&1", quoted);
+  g_free(quoted);
+  gtk_entry_set_text(GTK_ENTRY(app->entry), "");
+  launch_command(app, hdr, cmd, "Searching local files + querying local SLM...");
+  g_free(hdr);
+  g_free(cmd);
+}
+
 static void on_speak_btn(GtkWidget *w, gpointer data) {
   (void)w;
   AssistantApp *app = (AssistantApp *)data;
@@ -364,19 +382,21 @@ int main(int argc, char **argv) {
   GtkWidget *b_diag = gtk_button_new_with_label("Diagnose");
   GtkWidget *b_insp = gtk_button_new_with_label("Inspect Screen");
   GtkWidget *b_attach = gtk_button_new_with_label("Attach File");
+  GtkWidget *b_rag = gtk_button_new_with_label("Docs RAG");
   GtkWidget *b_speak = gtk_button_new_with_label("Speak");
   GtkWidget *b_voice = gtk_button_new_with_label("Voice");
   GtkWidget *b_copy = gtk_button_new_with_label("Copy");
   GtkWidget *b_clr = gtk_button_new_with_label("Clear");
   GtkWidget *chips[] = {b_status, b_diag, b_insp, b_attach,
-                        b_speak,  b_voice, b_copy, b_clr};
-  for (int i = 0; i < 8; i++) {
+                        b_rag,    b_speak, b_voice, b_copy, b_clr};
+  for (int i = 0; i < 9; i++) {
     gtk_style_context_add_class(gtk_widget_get_style_context(chips[i]), "chip");
   }
   g_signal_connect(b_status, "clicked", G_CALLBACK(on_status_btn), &app);
   g_signal_connect(b_diag, "clicked", G_CALLBACK(on_diagnose_btn), &app);
   g_signal_connect(b_insp, "clicked", G_CALLBACK(on_inspect_btn), &app);
   g_signal_connect(b_attach, "clicked", G_CALLBACK(on_attach_btn), &app);
+  g_signal_connect(b_rag, "clicked", G_CALLBACK(on_rag_btn), &app);
   g_signal_connect(b_speak, "clicked", G_CALLBACK(on_speak_btn), &app);
   g_signal_connect(b_voice, "clicked", G_CALLBACK(on_voice_btn), &app);
   g_signal_connect(b_copy, "clicked", G_CALLBACK(on_copy_btn), &app);
@@ -386,6 +406,7 @@ int main(int argc, char **argv) {
   gtk_box_pack_end(GTK_BOX(hdr), b_copy, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_voice, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_speak, FALSE, FALSE, 0);
+  gtk_box_pack_end(GTK_BOX(hdr), b_rag, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_attach, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_insp, FALSE, FALSE, 0);
   gtk_box_pack_end(GTK_BOX(hdr), b_diag, FALSE, FALSE, 0);

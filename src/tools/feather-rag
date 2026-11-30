@@ -1,0 +1,36 @@
+#!/bin/sh
+# feather-rag - FeatherOS Local File RAG & Context Search
+# Searches /root/persistent and $HOME for relevant snippets and queries featherd.
+set -e
+
+if [ $# -eq 0 ]; then
+  echo "Usage: feather-rag <question>"
+  exit 1
+fi
+
+QUERY="$*"
+# Extract first keyword (>=3 chars) for fast grep
+KW=$(printf '%s' "$QUERY" | tr -cs '[:alnum:]_' '\n' | awk 'length($0)>=3 {print $0; exit}')
+[ -z "$KW" ] && KW="$QUERY"
+
+CTX=""
+for dir in /root/persistent "$HOME" /mnt/feather/home; do
+  [ -d "$dir" ] || continue
+  FILES=$(grep -ril --include='*.md' --include='*.txt' --include='*.log' --include='*.sh' --include='*.c' --include='*.py' "$KW" "$dir" 2>/dev/null | head -n 3 || true)
+  for f in $FILES; do
+    SNIP=$(grep -in -C 2 "$KW" "$f" 2>/dev/null | head -n 12 || true)
+    [ -n "$SNIP" ] && CTX="${CTX}
+[File: ${f}]
+${SNIP}
+"
+  done
+done
+
+if [ -z "$CTX" ]; then
+  echo "[Local RAG] No matching local files for '$KW'. Answering directly:"
+  exec /usr/bin/feather-ai ask "$QUERY"
+else
+  PROMPT="Answer concisely using these local file excerpts:${CTX}
+Question: ${QUERY}"
+  exec /usr/bin/feather-ai ask "$PROMPT"
+fi

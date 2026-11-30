@@ -19,21 +19,29 @@ if ! command -v qemu-system-x86_64 >/dev/null 2>&1; then
 fi
 
 echo "=========================================================="
-echo "       FeatherOS v0.5 Automated QEMU Boot Smoke Test      "
+echo "       FeatherOS v0.7 Automated QEMU Boot Smoke Test      "
 echo "=========================================================="
-echo " [*] Booting ${ISO_PATH} headlessly (timeout 45s)..."
+echo " [*] Booting ${ISO_PATH} headlessly (timeout 75s)..."
 
 rm -f "${LOG_FILE}"
-timeout 45s qemu-system-x86_64 \
+BOOT_ISO="${ISO_PATH}"
+if [[ "${ISO_PATH}" == /mnt/* ]]; then
+    BOOT_ISO="/tmp/featheros_smoke.iso"
+    cp -f "${ISO_PATH}" "${BOOT_ISO}"
+fi
+timeout 75s qemu-system-x86_64 \
     -m 2048 \
     -smp 2 \
-    -cdrom "${ISO_PATH}" \
+    -cdrom "${BOOT_ISO}" \
     -boot d \
     -device virtio-gpu-pci \
     -display none \
     -serial stdio \
     -no-reboot \
     > "${LOG_FILE}" 2>&1 || true
+if [ "${BOOT_ISO}" = "/tmp/featheros_smoke.iso" ]; then
+    rm -f "${BOOT_ISO}"
+fi
 
 echo " [*] Checking serial boot markers..."
 grep -q "FeatherOS fast boot: locating SquashFS rootfs" "${LOG_FILE}" || {

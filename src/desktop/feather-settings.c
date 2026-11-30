@@ -348,12 +348,12 @@ static void on_check_updates(GtkWidget *w, gpointer data) {
   if (!tag[0] || strcmp(tag, "(unavailable)") == 0) {
     gtk_label_set_text(GTK_LABEL(lbl),
                        "Could not reach GitHub Releases (check Network Manager).");
-  } else if (strcmp(tag, "v0.5.0") == 0) {
+  } else if (strcmp(tag, "v0.7.0") == 0) {
     gtk_label_set_text(GTK_LABEL(lbl),
-                       "FeatherOS v0.5.0 is up to date.");
+                       "FeatherOS v0.7.0 is up to date.");
   } else {
     char msg[256];
-    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.5.0)",
+    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.7.0)",
              tag);
     gtk_label_set_text(GTK_LABEL(lbl), msg);
   }
@@ -667,7 +667,7 @@ int main(int argc, char **argv) {
   uname(&u);
   char about_buf[1024];
   snprintf(about_buf, sizeof(about_buf),
-           "OS:          FeatherOS v0.5.0 (AI-Native Wayland Linux)\n"
+           "OS:          FeatherOS v0.7.0 (AI-Native Wayland Linux)\n"
            "Kernel:      %s %s (%s)\n"
            "Compositor:  labwc (wlroots Wayland) + waybar + feather-apps\n"
            "AI Engine:   featherd + llama.cpp (SmolLM2-135M + SmolVLM-256M)\n"
@@ -679,7 +679,7 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(about_lbl), "mono");
   gtk_box_pack_start(GTK_BOX(p_about), about_lbl, FALSE, FALSE, 4);
 
-  GtkWidget *upd_status = gtk_label_new("Installed release: v0.5.0");
+  GtkWidget *upd_status = gtk_label_new("Installed release: v0.7.0");
   gtk_widget_set_halign(upd_status, GTK_ALIGN_START);
   GtkWidget *upd_btn = gtk_button_new_with_label("Check for Updates (GitHub)");
   gtk_style_context_add_class(gtk_widget_get_style_context(upd_btn), "act-btn");

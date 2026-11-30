@@ -536,7 +536,7 @@ int main(int argc, char **argv) {
 
   const char *u = getenv("USER");
   char ubuf[128];
-  snprintf(ubuf, sizeof(ubuf), "%s@featheros  •  FeatherOS 0.5",
+  snprintf(ubuf, sizeof(ubuf), "%s@featheros  •  FeatherOS 0.7",
            (u && u[0]) ? u : "feather");
   GtkWidget *ulbl = gtk_label_new(ubuf);
   gtk_style_context_add_class(gtk_widget_get_style_context(ulbl), "user-lbl");

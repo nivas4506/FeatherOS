@@ -53,6 +53,9 @@ apk add --no-cache \
 if [ "${ARCH}" = "x86_64" ]; then
     apk add --no-cache mesa-vulkan-intel mesa-vulkan-ati || true
 fi
+if [ "${WITH_FIRMWARE:-0}" = "1" ]; then
+    apk add --no-cache linux-firmware-i915 linux-firmware-amdgpu linux-firmware-iwlwifi || true
+fi
 "
 
 # 3b. Compile FeatherOS AI Core & Native GTK3 Desktop Apps (feather-login, feather-assistant, feather-settings, feather-power, feather-store)
@@ -291,6 +294,10 @@ chmod +x "${DESKTOP_STAGE}/usr/bin/feather-snapshot"
 cp "${ROOT_DIR}/src/tools/feather-ota" "${DESKTOP_STAGE}/usr/bin/feather-ota"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-ota"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-ota"
+
+cp "${ROOT_DIR}/src/tools/feather-rag" "${DESKTOP_STAGE}/usr/bin/feather-rag"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-rag"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-rag"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
@@ -558,6 +565,7 @@ wireplumber >/dev/null 2>&1 &
 wl-paste --type text --watch /usr/bin/feather-clip watch >/dev/null 2>&1 &
 mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
+waybar -c /etc/xdg/waybar/dock.jsonc -s /etc/xdg/waybar/dock.css >/dev/null 2>&1 &
 [ ! -f "$HOME/.config/featheros/no-welcome" ] && /usr/bin/feather-welcome >/dev/null 2>&1 &
 EOF
 chmod +x "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
@@ -954,6 +962,51 @@ window#waybar {
 }
 EOF
 
+# Bottom Floating App Dock (Waybar bottom layer)
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/dock.jsonc"
+{
+  "layer": "top",
+  "position": "bottom",
+  "height": 42,
+  "margin-bottom": 8,
+  "modules-center": ["custom/d_apps", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings"],
+  "custom/d_apps":     { "format": " ❖ Apps ",     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'" },
+  "custom/d_files":    { "format": " 📁 Files ",   "on-click": "thunar" },
+  "custom/d_term":     { "format": " >_ Term ",    "on-click": "foot" },
+  "custom/d_store":    { "format": " 📦 Software ","on-click": "feather-store" },
+  "custom/d_ai":       { "format": " ✦ FeatherAI ","on-click": "feather-assistant" },
+  "custom/d_settings": { "format": " ⚙ Settings ", "on-click": "feather-settings" }
+}
+EOF
+
+cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/dock.css"
+* {
+    font-family: "Inter", "DejaVu Sans", sans-serif;
+    font-size: 12px;
+    border: none;
+}
+window#waybar {
+    background-color: rgba(8, 12, 22, 0.86);
+    border: 1px solid rgba(124, 196, 255, 0.24);
+    border-radius: 14px;
+    padding: 0 8px;
+}
+#custom-d_apps, #custom-d_files, #custom-d_term, #custom-d_store, #custom-d_ai, #custom-d_settings {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #e6edf7;
+    border-radius: 10px;
+    margin: 5px 4px;
+    padding: 0 10px;
+    font-weight: bold;
+}
+#custom-d_apps { background-color: #2563eb; color: #ffffff; }
+#custom-d_ai   { color: #38bdf8; }
+#custom-d_apps:hover, #custom-d_files:hover, #custom-d_term:hover, #custom-d_store:hover, #custom-d_ai:hover, #custom-d_settings:hover {
+    background-color: rgba(56, 189, 248, 0.24);
+    color: #ffffff;
+}
+EOF
+
 # 4b. Minimal Weston config for the Graphical Login Manager screen
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/weston/login.ini"
 [core]
@@ -1041,7 +1094,7 @@ fi
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.5: Graphical Login Manager + Wayland AI   "
+echo "  FeatherOS v0.7: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
 # Login Manager -> Desktop Session loop

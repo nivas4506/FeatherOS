@@ -643,7 +643,7 @@ int main(int argc, char **argv) {
                               "bottom-bar");
   gtk_box_pack_end(GTK_BOX(root_box), bottom_bar, FALSE, FALSE, 0);
 
-  GtkWidget *distro_lbl = gtk_label_new("FeatherOS 0.5  •  Linux 7.3.4");
+  GtkWidget *distro_lbl = gtk_label_new("FeatherOS 0.7  •  Linux 7.3.4");
   gtk_style_context_add_class(gtk_widget_get_style_context(distro_lbl),
                               "distro-mark");
   gtk_box_set_center_widget(GTK_BOX(bottom_bar), distro_lbl);
