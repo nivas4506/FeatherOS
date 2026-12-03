@@ -423,6 +423,9 @@ static void apply_css(void) {
   const char *css =
       "window { border: 1px solid rgba(124, 196, 255, 0.24); border-radius: 14px; }"
       ".top-search { padding: 12px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); }"
+      ".pin-bar { padding: 8px 14px; background-color: rgba(15, 23, 42, 0.65); border-bottom: 1px solid rgba(148, 163, 184, 0.12); }"
+      ".pin-btn { background-image: none; background-color: rgba(37, 99, 235, 0.16); color: #e2e8f0; border: 1px solid rgba(124, 196, 255, 0.22); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: bold; }"
+      ".pin-btn:hover { background-color: rgba(37, 99, 235, 0.36); color: #ffffff; }"
       ".cat-list { background-color: #0b101d; border-right: 1px solid rgba(148, 163, 184, 0.14); min-width: 170px; }"
       ".cat-list row { padding: 10px 14px; color: #94a3b8; font-size: 12px; }"
       ".cat-list row:selected { background-color: #1d4ed8; color: #ffffff; font-weight: bold; }"
@@ -479,6 +482,29 @@ int main(int argc, char **argv) {
   g_signal_connect(st.search_entry, "changed", G_CALLBACK(on_search_changed),
                    &st);
   gtk_box_pack_start(GTK_BOX(top), st.search_entry, TRUE, TRUE, 0);
+
+  /* Pinned Quick-Launch Strip (Start Menu style) */
+  GtkWidget *pins = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 6);
+  gtk_style_context_add_class(gtk_widget_get_style_context(pins), "pin-bar");
+  gtk_box_pack_start(GTK_BOX(root), pins, FALSE, FALSE, 0);
+  const struct {
+    const char *label;
+    const char *cmd;
+  } pinned[] = {
+      {"🌐 Web", "WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/var/log/browser.log 2>&1 || netsurf"},
+      {"📁 Files", "thunar"},
+      {">_ Terminal", "foot"},
+      {"✦ AI Overlay", "/usr/bin/feather-hud"},
+      {"📦 Software", "/usr/bin/feather-store"},
+      {"⌨ Shortcuts", "/usr/bin/feather-settings --shortcuts"},
+  };
+  for (size_t i = 0; i < sizeof(pinned) / sizeof(pinned[0]); i++) {
+    GtkWidget *pb = gtk_button_new_with_label(pinned[i].label);
+    gtk_style_context_add_class(gtk_widget_get_style_context(pb), "pin-btn");
+    g_signal_connect(pb, "clicked", G_CALLBACK(on_quick_cmd),
+                     (gpointer)pinned[i].cmd);
+    gtk_box_pack_start(GTK_BOX(pins), pb, TRUE, TRUE, 0);
+  }
 
   /* Body: Categories sidebar + App Icon Grid */
   GtkWidget *body = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 0);

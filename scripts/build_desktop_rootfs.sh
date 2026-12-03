@@ -624,7 +624,6 @@ wireplumber >/dev/null 2>&1 &
 wl-paste --type text --watch /usr/bin/feather-clip watch >/dev/null 2>&1 &
 mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
 waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
-waybar -c /etc/xdg/waybar/dock.jsonc -s /etc/xdg/waybar/dock.css >/dev/null 2>&1 &
 swayidle -w timeout 300 'swaylock -f' before-sleep 'swaylock -f' >/dev/null 2>&1 &
 [ ! -f /etc/feather-oobe-done ] && [ ! -f /tmp/feather-oobe-done ] && /usr/bin/feather-oobe >/dev/null 2>&1 &
 [ ! -f "$HOME/.config/featheros/no-welcome" ] && /usr/bin/feather-welcome >/dev/null 2>&1 &
@@ -863,20 +862,25 @@ window {
 #img { margin-right: 10px; }
 EOF
 
-# waybar Linux top desktop panel (with calendar tooltip, AI Assistant, Screenshot, Settings & Power modal)
+# waybar unified Windows/KDE-style bottom taskbar
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
 {
   "layer": "top",
-  "position": "top",
-  "height": 34,
-  "modules-left": ["custom/apps", "custom/workspaces", "custom/ai", "wlr/taskbar"],
-  "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/control", "custom/settings", "custom/power"],
+  "position": "bottom",
+  "height": 42,
+  "modules-left": ["custom/apps", "custom/ai", "custom/browser", "custom/files", "custom/term", "custom/web", "custom/workspaces"],
+  "modules-center": ["wlr/taskbar"],
+  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/control", "custom/settings", "clock", "custom/power"],
 
   "custom/apps": {
-    "format": " ❖ Apps ",
-    "tooltip-format": "Applications Menu (Click again or press Esc to close)",
+    "format": " ❖ Start ",
+    "tooltip-format": "Start Menu & Command Palette (Super+D)",
     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'"
+  },
+  "custom/browser": {
+    "format": " 🌐 ",
+    "tooltip-format": "Web Browser (epiphany)",
+    "on-click": "sh -c 'WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/var/log/browser.log 2>&1 || netsurf || feather-store'"
   },
   "custom/workspaces": {
     "format": " 1·2·3·4 ",
@@ -884,18 +888,18 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "on-click": "notify-send -t 1200 'Workspaces' 'Press Super+1..4 (or Super+Left/Right) to switch'"
   },
   "custom/web": {
-    "format": " Software ",
-    "tooltip-format": "FeatherOS Software Center (Install Browser, Office, Media & more)",
+    "format": " 📦 ",
+    "tooltip-format": "FeatherOS Software Center",
     "on-click": "feather-store"
   },
   "custom/term": {
-    "format": " >_ Term ",
-    "tooltip": false,
+    "format": " >_ ",
+    "tooltip-format": "Terminal (Super+Return)",
     "on-click": "foot"
   },
   "custom/files": {
-    "format": " Files ",
-    "tooltip": false,
+    "format": " 📁 ",
+    "tooltip-format": "File Manager (Super+E)",
     "on-click": "thunar"
   },
   "custom/ai": {
@@ -986,9 +990,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/style.css"
     min-height: 0;
 }
 window#waybar {
-    background-color: rgba(8, 12, 22, 0.84);
+    background-color: rgba(10, 15, 28, 0.90);
     color: #e6edf7;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
 }
 #custom-apps {
     background-color: #2563eb;
@@ -998,7 +1002,7 @@ window#waybar {
     margin: 4px 4px 4px 8px;
     padding: 0 10px;
 }
-#custom-workspaces, #custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-control, #custom-settings {
+#custom-workspaces, #custom-browser, #custom-web, #custom-term, #custom-files, #custom-ai, #custom-volume, #custom-clip, #custom-dnd, #custom-shot, #custom-control, #custom-settings {
     background-color: rgba(255, 255, 255, 0.06);
     color: #dbe6f7;
     border-radius: 7px;
