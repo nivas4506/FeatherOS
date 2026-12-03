@@ -99,12 +99,18 @@ fi
 PERSIST_MOUNTED=0
 for dev in /dev/vda1 /dev/vdb1 /dev/vdc1 /dev/vda /dev/vdb /dev/vdc /dev/sda1 /dev/sdb1; do
     if [ -b "$dev" ] && mount -t ext4 "$dev" /mnt/persist 2>/dev/null; then
-        mkdir -p /mnt/persist/overlay/upper /mnt/persist/overlay/work /mnt/persist/models /mnt/persist/home
-        UPPER=/mnt/persist/overlay/upper
-        WORK=/mnt/persist/overlay/work
-        PERSIST_MOUNTED=1
-        echo " [*] Persistent OverlayFS enabled on $dev (apps & files survive reboots)"
-        break
+        if touch /mnt/persist/.rw_test 2>/dev/null; then
+            rm -f /mnt/persist/.rw_test
+            mkdir -p /mnt/persist/overlay/upper /mnt/persist/overlay/work /mnt/persist/models /mnt/persist/home
+            UPPER=/mnt/persist/overlay/upper
+            WORK=/mnt/persist/overlay/work
+            PERSIST_MOUNTED=1
+            echo " [*] Persistent OverlayFS enabled on $dev (apps & files survive reboots)"
+            break
+        else
+            umount /mnt/persist 2>/dev/null || true
+            echo " [!] $dev mounted read-only; skipping persistent layer."
+        fi
     fi
 done
 
