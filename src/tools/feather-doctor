@@ -42,6 +42,12 @@ else
   warn "Firewall Policy" "missing /etc/nftables.nft"
 fi
 
+if [ -f /etc/sysctl.d/99-feather-hardening.conf ]; then
+  ok "Kernel Hardening" "/etc/sysctl.d/99-feather-hardening.conf"
+else
+  warn "Kernel Hardening" "missing sysctl hardening"
+fi
+
 if [ -f /usr/include/feather/ai.h ] && [ -f /usr/include/feather/ui.h ]; then
   ok "Native C SDK" "/usr/include/feather/{ai,ui,theme}.h"
 else

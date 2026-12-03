@@ -42,6 +42,10 @@ case "${1:-status}" in
     SHA="$3"
     [ -z "${URL}" ] && { echo "Usage: feather-ota stage <squashfs-url> [sha256]"; exit 1; }
     BD=$(find_boot_dir) || { echo "[ERROR] Installed /boot/featheros-root.squashfs not found."; exit 1; }
+    if [ -x /usr/bin/feather-snapshot ]; then
+      echo " [*] Creating automatic pre-OTA snapshot..."
+      /usr/bin/feather-snapshot create pre-ota >/dev/null 2>&1 || true
+    fi
     echo " [*] Downloading update to ${BD}/featheros-root.squashfs.next..."
     curl -fL --progress-bar "${URL}" -o "${BD}/featheros-root.squashfs.part"
     if [ -n "${SHA}" ]; then

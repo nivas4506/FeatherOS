@@ -49,7 +49,7 @@ apk add --no-cache \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium vulkan-loader udev dbus \
-    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez doas espeak-ng alsa-utils shadow nftables
+    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez doas espeak-ng alsa-utils shadow nftables cryptsetup
 apk add --no-cache epiphany || apk add --no-cache netsurf || true
 if [ "${ARCH}" = "x86_64" ]; then
     apk add --no-cache mesa-vulkan-intel mesa-vulkan-ati || true
@@ -156,7 +156,17 @@ for grp in wheel seat video audio input; do
 done
 mkdir -p /etc/doas.d
 printf 'permit persist :wheel\npermit nopass :wheel cmd /sbin/reboot\npermit nopass :wheel cmd /sbin/reboot args -f\npermit nopass :wheel cmd /sbin/poweroff\npermit nopass :wheel cmd /sbin/poweroff args -f\n' > /etc/doas.d/feather.conf
-cat << 'NFTEOF' > /etc/nftables.nft
+cat << 'NFTEOF
+mkdir -p /etc/sysctl.d
+cat << 'SYSEOF' > /etc/sysctl.d/99-feather-hardening.conf
+kernel.kptr_restrict = 2
+kernel.dmesg_restrict = 1
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+SYSEOF' > /etc/nftables.nft
 #!/usr/sbin/nft -f
 flush ruleset
 table inet filter {
@@ -175,6 +185,16 @@ table inet filter {
     }
 }
 NFTEOF
+mkdir -p /etc/sysctl.d
+cat << 'SYSEOF' > /etc/sysctl.d/99-feather-hardening.conf
+kernel.kptr_restrict = 2
+kernel.dmesg_restrict = 1
+fs.protected_hardlinks = 1
+fs.protected_symlinks = 1
+net.ipv4.conf.all.rp_filter = 1
+net.ipv4.conf.default.rp_filter = 1
+net.ipv4.icmp_echo_ignore_broadcasts = 1
+SYSEOF
 echo 'root:feather' | busybox chpasswd
 echo 'feather:feather' | busybox chpasswd
 
@@ -1160,6 +1180,7 @@ if [ -x /usr/bin/featherd ]; then
     /usr/bin/featherd >/var/log/featherd.log 2>&1 &
 fi
 command -v nft >/dev/null 2>&1 && [ -f /etc/nftables.nft ] && nft -f /etc/nftables.nft 2>/dev/null || true
+[ -f /etc/sysctl.d/99-feather-hardening.conf ] && sysctl -p /etc/sysctl.d/99-feather-hardening.conf >/dev/null 2>&1 || true
 
 hostname featheros
 

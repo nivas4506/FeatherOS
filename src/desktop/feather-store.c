@@ -159,7 +159,8 @@ static void on_install_pkg(GtkWidget *w, gpointer data) {
   StoreApp *app = (StoreApp *)g_object_get_data(G_OBJECT(w), "app");
   const char *pkg = (const char *)data;
   char *cmd = g_strdup_printf(
-      "if [ \"$(id -u)\" -eq 0 ]; then apk add --no-cache '%s' 2>&1; else /usr/bin/feather-auth apk add --no-cache '%s' 2>&1; fi",
+      "if [ \"$(id -u)\" -eq 0 ]; then (/usr/bin/feather-snapshot create pre-install >/dev/null 2>&1 || true); apk add --no-cache '%s' 2>&1; "
+      "else /usr/bin/feather-auth sh -c '/usr/bin/feather-snapshot create pre-install >/dev/null 2>&1 || true; apk add --no-cache \"%s\"' 2>&1; fi",
       pkg, pkg);
   char *st = g_strdup_printf("Installing %s...", pkg);
   run_apk_cmd(app, st, cmd);
@@ -205,7 +206,8 @@ static void on_direct_install(GtkWidget *w, gpointer data) {
   if (!pkg || !pkg[0])
     return;
   char *cmd = g_strdup_printf(
-      "if [ \"$(id -u)\" -eq 0 ]; then apk add --no-cache '%s' 2>&1; else /usr/bin/feather-auth apk add --no-cache '%s' 2>&1; fi",
+      "if [ \"$(id -u)\" -eq 0 ]; then (/usr/bin/feather-snapshot create pre-install >/dev/null 2>&1 || true); apk add --no-cache '%s' 2>&1; "
+      "else /usr/bin/feather-auth sh -c '/usr/bin/feather-snapshot create pre-install >/dev/null 2>&1 || true; apk add --no-cache \"%s\"' 2>&1; fi",
       pkg, pkg);
   char *st = g_strdup_printf("Installing %s...", pkg);
   run_apk_cmd(app, st, cmd);
@@ -307,7 +309,10 @@ static GtkWidget *build_category_page(StoreApp *app, const char *cat_filter) {
 static void on_install_bundle(GtkWidget *w, gpointer data) {
   StoreApp *app = (StoreApp *)g_object_get_data(G_OBJECT(w), "app");
   const char *pkgs = (const char *)data;
-  char *cmd = g_strdup_printf("apk add --no-cache %s 2>&1", pkgs);
+  char *cmd = g_strdup_printf(
+      "if [ \"$(id -u)\" -eq 0 ]; then (/usr/bin/feather-snapshot create pre-install >/dev/null 2>&1 || true); apk add --no-cache %s 2>&1; "
+      "else /usr/bin/feather-auth sh -c '/usr/bin/feather-snapshot create pre-install >/dev/null 2>&1 || true; apk add --no-cache %s' 2>&1; fi",
+      pkgs, pkgs);
   char *st = g_strdup_printf("Installing bundle (%s)...", pkgs);
   run_apk_cmd(app, st, cmd);
   g_free(cmd);

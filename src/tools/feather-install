@@ -23,9 +23,14 @@ echo ""
 
 TARGET="$1"
 AUTO_YES=0
-if [ "$2" = "--yes" ] || [ "$2" = "-y" ]; then
-    AUTO_YES=1
-fi
+ENCRYPT=0
+shift || true
+for arg in "$@"; do
+    case "$arg" in
+        --yes|-y) AUTO_YES=1 ;;
+        --encrypt) ENCRYPT=1 ;;
+    esac
+done
 if [ -z "$TARGET" ]; then
     printf "Enter target disk to install FeatherOS onto (e.g. /dev/vdb): "
     read -r TARGET
@@ -101,7 +106,15 @@ else
 fi
 
 echo " [*] Mounting $PART at /mnt/target..."
-mount "$PART" /mnt/target
+MOUNT_DEV="$PART"
+if [ "$ENCRYPT" -eq 1 ] && command -v cryptsetup >/dev/null 2>&1; then
+    echo " [*] Initializing LUKS2 encryption on $PART..."
+    cryptsetup luksFormat --type luks2 -q "$PART"
+    cryptsetup open "$PART" feather_root
+    mkfs.ext4 -F -L FEATHEROS /dev/mapper/feather_root >/dev/null
+    MOUNT_DEV="/dev/mapper/feather_root"
+fi
+mount "$MOUNT_DEV" /mnt/target
 mkdir -p /mnt/target/boot/grub /mnt/target/models /mnt/target/home /mnt/target/overlay/upper /mnt/target/overlay/work
 if [ "$INSTALL_MODE" = "uefi" ]; then
     mkdir -p /mnt/target/boot/efi
