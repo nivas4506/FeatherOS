@@ -62,6 +62,9 @@ if [ \"${WITH_PLASMA:-1}\" = \"1\" ]; then
     apk add --no-cache \
         plasma-desktop plasma-workspace kwin breeze dolphin konsole \
         elogind polkit-elogind kirigami qqc2-desktop-style || true
+    if [ -f /etc/pam.d/su ] && ! grep -q pam_elogind.so /etc/pam.d/su; then
+        echo '-session    optional    pam_elogind.so' >> /etc/pam.d/su
+    fi
 fi
 "
 
@@ -1251,8 +1254,9 @@ while true; do
             if [ -x /usr/bin/startplasma-wayland ]; then
                 su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE LIBSEAT_BACKEND=seatd LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=Q WLR_NO_HARDWARE_CURSORS=1; dbus-run-session -- /usr/bin/startplasma-wayland >/tmp/plasma-${FEATHER_USER}.log 2>&1"
                 if [ $? -ne 0 ]; then
-                    echo " [!] Plasma 6 exited; check /tmp/plasma-${FEATHER_USER}.log"
+                    echo " [!] startplasma-wayland exited; trying direct kwin_wayland + plasmashell..."
                     cat "/tmp/plasma-${FEATHER_USER}.log" | tail -n 15 || true
+                    su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE LIBSEAT_BACKEND=seatd LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=Q WLR_NO_HARDWARE_CURSORS=1; dbus-run-session -- /usr/bin/kwin_wayland --exit-with-session='/usr/bin/plasmashell' >/tmp/kwin-${FEATHER_USER}.log 2>&1"
                 fi
             else
                 su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24; dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/tmp/labwc-${FEATHER_USER}.log 2>&1"
