@@ -491,7 +491,7 @@ int main(int argc, char **argv) {
     const char *label;
     const char *cmd;
   } pinned[] = {
-      {"🌐 Web", "WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/var/log/browser.log 2>&1 || netsurf"},
+      {"🌐 Web", "WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/tmp/browser.log 2>&1 || netsurf"},
       {"📁 Files", "thunar"},
       {">_ Terminal", "foot"},
       {"✦ AI Overlay", "/usr/bin/feather-hud"},

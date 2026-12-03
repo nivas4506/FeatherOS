@@ -617,13 +617,13 @@ export WEBKIT_DISABLE_DMABUF_RENDERER=1
 export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
 export GSK_RENDERER=cairo
 swaybg -i /usr/share/feather/wallpaper.png -m fill >/dev/null 2>&1 &
-pipewire >/var/log/pipewire.log 2>&1 &
+pipewire >/tmp/pipewire.log 2>&1 &
 sleep 0.3
 pipewire-pulse >/dev/null 2>&1 &
 wireplumber >/dev/null 2>&1 &
 wl-paste --type text --watch /usr/bin/feather-clip watch >/dev/null 2>&1 &
 mako -c /etc/xdg/mako/config >/dev/null 2>&1 &
-waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/var/log/waybar.log 2>&1 &
+waybar -c /etc/xdg/waybar/config.jsonc -s /etc/xdg/waybar/style.css >/tmp/waybar.log 2>&1 &
 swayidle -w timeout 300 'swaylock -f' before-sleep 'swaylock -f' >/dev/null 2>&1 &
 [ ! -f /etc/feather-oobe-done ] && [ ! -f /tmp/feather-oobe-done ] && /usr/bin/feather-oobe >/dev/null 2>&1 &
 [ ! -f "$HOME/.config/featheros/no-welcome" ] && /usr/bin/feather-welcome >/dev/null 2>&1 &
@@ -880,7 +880,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "custom/browser": {
     "format": " 🌐 ",
     "tooltip-format": "Web Browser (epiphany)",
-    "on-click": "sh -c 'WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/var/log/browser.log 2>&1 || netsurf || feather-store'"
+    "on-click": "sh -c 'WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/tmp/browser.log 2>&1 || netsurf || feather-store'"
   },
   "custom/workspaces": {
     "format": " 1·2·3·4 ",
@@ -1062,7 +1062,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/dock.jsonc"
   "margin-bottom": 8,
   "modules-center": ["custom/d_apps", "custom/d_web", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings", "custom/d_power"],
   "custom/d_apps":     { "format": " ❖ Apps ",     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'" },
-  "custom/d_web":      { "format": " 🌐 Web ",     "on-click": "sh -c 'WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/var/log/browser.log 2>&1 || netsurf || feather-store'" },
+  "custom/d_web":      { "format": " 🌐 Web ",     "on-click": "sh -c 'WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/tmp/browser.log 2>&1 || netsurf || feather-store'" },
   "custom/d_files":    { "format": " 📁 Files ",   "on-click": "thunar" },
   "custom/d_term":     { "format": " >_ Term ",    "on-click": "foot" },
   "custom/d_store":    { "format": " 📦 Software ","on-click": "feather-store" },
