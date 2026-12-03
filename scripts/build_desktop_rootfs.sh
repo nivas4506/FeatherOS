@@ -162,17 +162,7 @@ for grp in wheel seat video audio input; do
 done
 mkdir -p /etc/doas.d
 printf 'permit persist :wheel\npermit nopass :wheel cmd /sbin/reboot\npermit nopass :wheel cmd /sbin/reboot args -f\npermit nopass :wheel cmd /sbin/poweroff\npermit nopass :wheel cmd /sbin/poweroff args -f\n' > /etc/doas.d/feather.conf
-cat << 'NFTEOF
-mkdir -p /etc/sysctl.d
-cat << 'SYSEOF' > /etc/sysctl.d/99-feather-hardening.conf
-kernel.kptr_restrict = 2
-kernel.dmesg_restrict = 1
-fs.protected_hardlinks = 1
-fs.protected_symlinks = 1
-net.ipv4.conf.all.rp_filter = 1
-net.ipv4.conf.default.rp_filter = 1
-net.ipv4.icmp_echo_ignore_broadcasts = 1
-SYSEOF' > /etc/nftables.nft
+cat << 'NFTEOF' > /etc/nftables.nft
 #!/usr/sbin/nft -f
 flush ruleset
 table inet filter {
