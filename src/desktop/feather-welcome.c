@@ -122,7 +122,7 @@ int main(int argc, char **argv) {
   apply_css();
 
   GtkWidget *win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(win), "Welcome to FeatherOS 0.9");
+  gtk_window_set_title(GTK_WINDOW(win), "Welcome to FeatherOS 1.0");
   gtk_window_set_default_size(GTK_WINDOW(win), 720, 480);
   gtk_window_set_position(GTK_WINDOW(win), GTK_WIN_POS_CENTER);
   g_signal_connect(win, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -137,7 +137,7 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(hero), "hero");
   gtk_box_pack_start(GTK_BOX(root), hero, FALSE, FALSE, 0);
 
-  GtkWidget *htitle = gtk_label_new("Welcome to FeatherOS 0.9");
+  GtkWidget *htitle = gtk_label_new("Welcome to FeatherOS 1.0");
   gtk_widget_set_halign(htitle, GTK_ALIGN_START);
   gtk_style_context_add_class(gtk_widget_get_style_context(htitle),
                               "hero-title");
@@ -173,7 +173,7 @@ int main(int argc, char **argv) {
   gtk_grid_attach(
       GTK_GRID(grid),
       make_tile("drive-harddisk", "Install FeatherOS",
-                "Install FeatherOS v0.9 + GRUB onto a local hard drive.",
+                "Install FeatherOS v1.0 + GRUB onto a local hard drive.",
                 "/usr/bin/feather-install-gui >/dev/null 2>&1 &"),
       0, 0, 1, 1);
 

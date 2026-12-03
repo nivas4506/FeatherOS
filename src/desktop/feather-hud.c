@@ -26,9 +26,26 @@ typedef struct {
   gboolean done;
 } HudMsg;
 
+static void hud_log_chat(const char *text) {
+  if (!text || !text[0])
+    return;
+  const char *home = g_get_home_dir();
+  char dir[512], path[576];
+  snprintf(dir, sizeof(dir), "%s/.local/share/featheros/chats",
+           home ? home : "/tmp");
+  g_mkdir_with_parents(dir, 0755);
+  snprintf(path, sizeof(path), "%s/session.log", dir);
+  FILE *fp = fopen(path, "a");
+  if (fp) {
+    fputs(text, fp);
+    fclose(fp);
+  }
+}
+
 static gboolean on_ui_msg(gpointer data) {
   HudMsg *m = (HudMsg *)data;
   if (m->text && m->text[0]) {
+    hud_log_chat(m->text);
     GtkTextIter end;
     gtk_text_buffer_get_end_iter(m->app->buf, &end);
     gtk_text_buffer_insert(m->app->buf, &end, m->text, -1);
@@ -81,6 +98,7 @@ static void run_hud_cmd(HudApp *app, const char *header, const char *cmd,
   if (app->busy)
     return;
   app->busy = TRUE;
+  hud_log_chat(header);
   gtk_text_buffer_set_text(app->buf, header, -1);
   gtk_widget_show(app->scroll);
   gtk_window_resize(GTK_WINDOW(app->win), 660, 340);

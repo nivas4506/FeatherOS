@@ -124,7 +124,8 @@ static void usage(void) {
            "  feather-ai ask \"<query>\"          Ask AI or translate to a shell command\n"
            "  feather-ai run \"<task>\" [--yes]   Propose & execute a command with confirmation\n"
            "  feather-ai diagnose               Analyze kernel/GPU/memory health\n"
-           "  feather-ai inspect [\"<query>\"]    Capture display buffer & run VLM inspection\n");
+           "  feather-ai inspect [\"<query>\"]    Capture display buffer & run VLM inspection\n"
+           "  feather-ai reset                  Clear rolling conversation memory\n");
 }
 
 int main(int argc, char **argv) {
@@ -144,6 +145,11 @@ int main(int argc, char **argv) {
 
     if (strcmp(sub, "diagnose") == 0) {
         snprintf(req, sizeof(req), "{\"action\":\"diagnose\"}\n");
+        return query_daemon(req, NULL, 0, 1);
+    }
+
+    if (strcmp(sub, "reset") == 0) {
+        snprintf(req, sizeof(req), "{\"action\":\"reset\"}\n");
         return query_daemon(req, NULL, 0, 1);
     }
 

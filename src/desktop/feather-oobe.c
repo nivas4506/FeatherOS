@@ -103,7 +103,7 @@ int main(int argc, char **argv) {
   memset(&app, 0, sizeof(app));
 
   app.win = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(app.win), "FeatherOS 0.9 First-Boot Setup");
+  gtk_window_set_title(GTK_WINDOW(app.win), "FeatherOS 1.0 First-Boot Setup");
   gtk_window_set_default_size(GTK_WINDOW(app.win), 520, 440);
   gtk_window_set_position(GTK_WINDOW(app.win), GTK_WIN_POS_CENTER);
   g_signal_connect(app.win, "destroy", G_CALLBACK(gtk_main_quit), NULL);
@@ -114,7 +114,7 @@ int main(int argc, char **argv) {
 
   gtk_box_pack_start(
       GTK_BOX(root),
-      feather_ui_header("system-users", "Welcome to FeatherOS 0.9",
+      feather_ui_header("system-users", "Welcome to FeatherOS 1.0",
                         "Personalize your user account, hostname, timezone & keyboard"),
       FALSE, FALSE, 0);
 

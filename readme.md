@@ -10,7 +10,7 @@
 
 [![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](https://opensource.org/licenses/GPL-2.0)
 [![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](https://kernel.org)
-[![Status: Bootable v0.9](https://img.shields.io/badge/Status-Bootable%20v0.9-brightgreen.svg)](#)
+[![Status: Bootable v1.0](https://img.shields.io/badge/Status-Bootable%20v1.0-brightgreen.svg)](#)
 [![Arch: x86__64][def]](#)
 
 </div>

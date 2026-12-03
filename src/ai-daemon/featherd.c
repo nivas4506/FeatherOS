@@ -395,11 +395,39 @@ static void to_lower_copy(const char *src, char *dst, size_t sz) {
   dst[i] = '\0';
 }
 
+static char g_chat_ctx[2048] = {0};
+
+static void append_chat_ctx(const char *prompt) {
+  if (!prompt || !prompt[0])
+    return;
+  char entry[512];
+  snprintf(entry, sizeof(entry), "Prev Q: %.480s\n", prompt);
+  size_t cur = strlen(g_chat_ctx);
+  size_t add = strlen(entry);
+  if (cur + add >= sizeof(g_chat_ctx)) {
+    size_t half = cur / 2;
+    const char *nl = strchr(g_chat_ctx + half, '\n');
+    const char *keep = nl ? (nl + 1) : (g_chat_ctx + half);
+    memmove(g_chat_ctx, keep, strlen(keep) + 1);
+  }
+  strncat(g_chat_ctx, entry, sizeof(g_chat_ctx) - strlen(g_chat_ctx) - 1);
+}
+
 static void handle_infer(int fd, const char *prompt, int command_only) {
+  char full_prompt[3072];
+  if (!command_only && g_chat_ctx[0]) {
+    snprintf(full_prompt, sizeof(full_prompt), "%sCurrent Q: %s", g_chat_ctx,
+             prompt);
+  } else {
+    snprintf(full_prompt, sizeof(full_prompt), "%s", prompt);
+  }
+  if (!command_only)
+    append_chat_ctx(prompt);
+
   char model_path[512];
   if (find_gguf_model(model_path, sizeof(model_path))) {
-    if (run_llama_server_stream(fd, model_path, prompt, command_only) ||
-        run_llama_cli(fd, model_path, prompt, command_only)) {
+    if (run_llama_server_stream(fd, model_path, full_prompt, command_only) ||
+        run_llama_cli(fd, model_path, full_prompt, command_only)) {
       return;
     }
   }
@@ -638,6 +666,9 @@ static void handle_client(int client_fd) {
     handle_diagnose(client_fd);
   } else if (strcmp(action, "inspect") == 0) {
     handle_inspect(client_fd, prompt);
+  } else if (strcmp(action, "reset") == 0) {
+    g_chat_ctx[0] = '\0';
+    send_stream_text(client_fd, "Conversation memory cleared.");
   } else if (strcmp(action, "infer") == 0) {
     int cmd_only = (strcmp(mode, "command") == 0);
     handle_infer(client_fd, prompt, cmd_only);

@@ -395,11 +395,11 @@ static void on_check_updates(GtkWidget *w, gpointer data) {
     gtk_label_set_text(
         GTK_LABEL(lbl),
         "Could not reach GitHub Releases (check Network Manager).");
-  } else if (strcmp(tag, "v0.9.0") == 0) {
-    gtk_label_set_text(GTK_LABEL(lbl), "FeatherOS v0.9.0 is up to date.");
+  } else if (strcmp(tag, "v1.0.0") == 0) {
+    gtk_label_set_text(GTK_LABEL(lbl), "FeatherOS v1.0.0 is up to date.");
   } else {
     char msg[256];
-    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v0.9.0)",
+    snprintf(msg, sizeof(msg), "Latest GitHub release: %s (current: v1.0.0)",
              tag);
     gtk_label_set_text(GTK_LABEL(lbl), msg);
   }
@@ -762,7 +762,7 @@ int main(int argc, char **argv) {
   uname(&u);
   char about_buf[1024];
   snprintf(about_buf, sizeof(about_buf),
-           "OS:          FeatherOS v0.9.0 (AI-Native Wayland Linux)\n"
+           "OS:          FeatherOS v1.0.0 (AI-Native Wayland Linux)\n"
            "Kernel:      %s %s (%s)\n"
            "Compositor:  labwc (wlroots Wayland) + waybar + feather-apps\n"
            "AI Engine:   featherd + llama.cpp (SmolLM2-135M + SmolVLM-256M)\n"
@@ -774,7 +774,7 @@ int main(int argc, char **argv) {
   gtk_style_context_add_class(gtk_widget_get_style_context(about_lbl), "mono");
   gtk_box_pack_start(GTK_BOX(p_about), about_lbl, FALSE, FALSE, 4);
 
-  GtkWidget *upd_status = gtk_label_new("Installed release: v0.9.0");
+  GtkWidget *upd_status = gtk_label_new("Installed release: v1.0.0");
   gtk_widget_set_halign(upd_status, GTK_ALIGN_START);
   GtkWidget *upd_btn = gtk_button_new_with_label("Check for Updates (GitHub)");
   gtk_style_context_add_class(gtk_widget_get_style_context(upd_btn), "act-btn");
@@ -784,7 +784,35 @@ int main(int argc, char **argv) {
   gtk_box_pack_start(GTK_BOX(p_about), upd_status, FALSE, FALSE, 2);
   gtk_stack_add_titled(GTK_STACK(stack), p_about, "about", "About");
 
+  /* --- Tab 10: Shortcuts --- */
+  GtkWidget *p_keys = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
+  gtk_container_set_border_width(GTK_CONTAINER(p_keys), 20);
+  gtk_box_pack_start(GTK_BOX(p_keys),
+                     make_section_label("Super Key Shortcuts (labwc)"), FALSE,
+                     FALSE, 0);
+  GtkWidget *keys_lbl = gtk_label_new(
+      "Super + Space          AI Overlay (feather-hud)\n"
+      "Super + A              Full Feather AI Assistant\n"
+      "Super + D / Super + K  Command Palette & App Launcher\n"
+      "Super + C              Quick Control Center & Notifications\n"
+      "Super + Return         Terminal (foot)\n"
+      "Super + E              File Manager (thunar)\n"
+      "Super + L              Lock Screen (swaylock)\n"
+      "Super + 1..4           Switch Virtual Workspaces 1-4\n"
+      "Super + Shift + L/R    Previous / Next Workspace\n"
+      "Super + Left/Right     Snap Window Left / Right\n"
+      "Super + Up / Super + F Maximize / Fullscreen Window\n"
+      "Super + ?              Open This Shortcuts Reference");
+  gtk_widget_set_halign(keys_lbl, GTK_ALIGN_START);
+  gtk_style_context_add_class(gtk_widget_get_style_context(keys_lbl), "card");
+  gtk_style_context_add_class(gtk_widget_get_style_context(keys_lbl), "mono");
+  gtk_box_pack_start(GTK_BOX(p_keys), keys_lbl, FALSE, FALSE, 4);
+  gtk_stack_add_titled(GTK_STACK(stack), p_keys, "shortcuts", "Shortcuts");
+
   gtk_widget_show_all(win);
+  if (argc >= 2 && strcmp(argv[1], "--shortcuts") == 0) {
+    gtk_stack_set_visible_child_name(GTK_STACK(stack), "shortcuts");
+  }
   gtk_main();
   return 0;
 }

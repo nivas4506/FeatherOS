@@ -79,9 +79,9 @@ int main(int argc, char **argv) {
       "swaylock -f >/dev/null 2>&1 &");
   g_signal_connect(b_out, "clicked", G_CALLBACK(run_action), "labwc --exit");
   g_signal_connect(b_reb, "clicked", G_CALLBACK(run_action),
-                   "sync; if [ \"$(id -u)\" -eq 0 ]; then reboot -f; else doas reboot -f; fi");
+                   "sync; if [ \"$(id -u)\" -eq 0 ]; then /sbin/reboot -f; else doas /sbin/reboot -f; fi");
   g_signal_connect(b_off, "clicked", G_CALLBACK(run_action),
-                   "sync; if [ \"$(id -u)\" -eq 0 ]; then poweroff -f; else doas poweroff -f; fi");
+                   "sync; if [ \"$(id -u)\" -eq 0 ]; then /sbin/poweroff -f; else doas /sbin/poweroff -f; fi");
 
   gtk_box_pack_start(GTK_BOX(row), b_lock, TRUE, TRUE, 0);
   gtk_box_pack_start(GTK_BOX(row), b_out, TRUE, TRUE, 0);

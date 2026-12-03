@@ -49,7 +49,7 @@ apk add --no-cache \
     geany xfce4-taskmanager thunar mousepad galculator ristretto xarchiver \
     git nano vim curl htop iproute2 ca-certificates \
     weston weston-backend-drm weston-shell-desktop seatd mesa-dri-gallium vulkan-loader udev dbus \
-    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez doas espeak-ng alsa-utils shadow
+    e2fsprogs sfdisk lsblk dosfstools grub grub-bios grub-efi efibootmgr iwd bluez doas espeak-ng alsa-utils shadow nftables
 apk add --no-cache epiphany || apk add --no-cache netsurf || true
 if [ "${ARCH}" = "x86_64" ]; then
     apk add --no-cache mesa-vulkan-intel mesa-vulkan-ati || true
@@ -149,13 +149,32 @@ chmod +x /usr/bin/feather*
 chmod 4755 /usr/bin/feather-auth
 
 # Configure default FeatherOS accounts (feather / feather, root / feather) + doas
-id feather >/dev/null 2>&1 || useradd -m -s /bin/sh feather || adduser -D -s /bin/sh feathe
+id feather >/dev/null 2>&1 || useradd -m -s /bin/sh feather || adduser -D -s /bin/sh feather
 for grp in wheel seat video audio input; do
     addgroup -S \$grp 2>/dev/null || true
     addgroup feather \$grp 2>/dev/null || true
 done
 mkdir -p /etc/doas.d
-printf 'permit persist :wheel\npermit nopass :wheel cmd /sbin/reboot\npermit nopass :wheel cmd /sbin/poweroff\n' > /etc/doas.d/feather.conf
+printf 'permit persist :wheel\npermit nopass :wheel cmd /sbin/reboot\npermit nopass :wheel cmd /sbin/reboot args -f\npermit nopass :wheel cmd /sbin/poweroff\npermit nopass :wheel cmd /sbin/poweroff args -f\n' > /etc/doas.d/feather.conf
+cat << 'NFTEOF' > /etc/nftables.nft
+#!/usr/sbin/nft -f
+flush ruleset
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iif lo accept
+        ct state established,related accept
+        ip protocol icmp accept
+        ip6 nexthdr icmpv6 accept
+    }
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}
+NFTEOF
 echo 'root:feather' | busybox chpasswd
 echo 'feather:feather' | busybox chpasswd
 
@@ -310,6 +329,9 @@ chmod +x "${DESKTOP_STAGE}/usr/bin/feather-ota"
 cp "${ROOT_DIR}/src/tools/feather-rag" "${DESKTOP_STAGE}/usr/bin/feather-rag"
 sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-rag"
 chmod +x "${DESKTOP_STAGE}/usr/bin/feather-rag"
+cp "${ROOT_DIR}/src/tools/feather-doctor" "${DESKTOP_STAGE}/usr/bin/feather-doctor"
+sed -i 's/\r$//' "${DESKTOP_STAGE}/usr/bin/feather-doctor"
+chmod +x "${DESKTOP_STAGE}/usr/bin/feather-doctor"
 
 if [ -f "${ROOT_DIR}/src/userspace/etc/featheros-release" ]; then
     cp "${ROOT_DIR}/src/userspace/etc/featheros-release" "${DESKTOP_STAGE}/etc/featheros-release"
@@ -569,6 +591,8 @@ done
 
 # labwc autostart (wallpaper + PipeWire audio + clipboard watcher + mako + waybar)
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
+[ -f /etc/feather-keymap ] && . /etc/feather-keymap && export XKB_DEFAULT_LAYOUT
+[ -f /etc/feather-tz ] && . /etc/feather-tz && export TZ
 swaybg -i /usr/share/feather/wallpaper.png -m fill >/dev/null 2>&1 &
 pipewire >/var/log/pipewire.log 2>&1 &
 sleep 0.3
@@ -609,6 +633,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/rc.xml"
     </keybind>
     <keybind key="W-c">
       <action name="Execute" command="sh -c 'pkill -x feather-control || feather-control'" />
+    </keybind>
+    <keybind key="W-S-slash">
+      <action name="Execute" command="feather-settings --shortcuts" />
     </keybind>
     <keybind key="W-Return">
       <action name="Execute" command="foot" />
@@ -819,9 +846,9 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
   "layer": "top",
   "position": "top",
   "height": 34,
-  "modules-left": ["custom/apps", "custom/workspaces", "custom/web", "custom/term", "custom/files", "custom/ai", "wlr/taskbar"],
+  "modules-left": ["custom/apps", "custom/workspaces", "custom/ai", "wlr/taskbar"],
   "modules-center": ["clock"],
-  "modules-right": ["cpu", "memory", "battery", "network", "custom/volume", "custom/clip", "custom/dnd", "custom/shot", "custom/control", "custom/settings", "custom/power"],
+  "modules-right": ["cpu", "memory", "network", "custom/volume", "custom/control", "custom/settings", "custom/power"],
 
   "custom/apps": {
     "format": " ❖ Apps ",
@@ -921,8 +948,8 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/config.jsonc"
     "on-click": "sh -c 'pkill -x feather-control || feather-control'"
   },
   "custom/power": {
-    "format": " ⏻ ",
-    "tooltip-format": "Power & Session",
+    "format": " ⏻ Power ",
+    "tooltip-format": "Lock, Log Out, Restart & Shut Down",
     "on-click": "feather-power"
   }
 }
@@ -1006,14 +1033,15 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/dock.jsonc"
   "position": "bottom",
   "height": 42,
   "margin-bottom": 8,
-  "modules-center": ["custom/d_apps", "custom/d_web", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings"],
+  "modules-center": ["custom/d_apps", "custom/d_web", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings", "custom/d_power"],
   "custom/d_apps":     { "format": " ❖ Apps ",     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'" },
   "custom/d_web":      { "format": " 🌐 Web ",     "on-click": "sh -c 'epiphany || netsurf || feather-store'" },
   "custom/d_files":    { "format": " 📁 Files ",   "on-click": "thunar" },
   "custom/d_term":     { "format": " >_ Term ",    "on-click": "foot" },
   "custom/d_store":    { "format": " 📦 Software ","on-click": "feather-store" },
   "custom/d_ai":       { "format": " ✦ FeatherAI ","on-click": "feather-assistant" },
-  "custom/d_settings": { "format": " ⚙ Settings ", "on-click": "feather-settings" }
+  "custom/d_settings": { "format": " ⚙ Settings ", "on-click": "feather-settings" },
+  "custom/d_power":    { "format": " ⏻ Power ",    "on-click": "feather-power" }
 }
 EOF
 
@@ -1029,7 +1057,7 @@ window#waybar {
     border-radius: 14px;
     padding: 0 8px;
 }
-#custom-d_apps, #custom-d_web, #custom-d_files, #custom-d_term, #custom-d_store, #custom-d_ai, #custom-d_settings {
+#custom-d_apps, #custom-d_web, #custom-d_files, #custom-d_term, #custom-d_store, #custom-d_ai, #custom-d_settings, #custom-d_power {
     background-color: rgba(255, 255, 255, 0.06);
     color: #e6edf7;
     border-radius: 10px;
@@ -1128,11 +1156,12 @@ fi
 if [ -x /usr/bin/featherd ]; then
     /usr/bin/featherd >/var/log/featherd.log 2>&1 &
 fi
+command -v nft >/dev/null 2>&1 && [ -f /etc/nftables.nft ] && nft -f /etc/nftables.nft 2>/dev/null || true
 
 hostname featheros
 
 echo "=========================================================="
-echo "  FeatherOS v0.9: Graphical Login Manager + Wayland AI   "
+echo "  FeatherOS v1.0: Graphical Login Manager + Wayland AI   "
 echo "=========================================================="
 
 # Login Manager -> Desktop Session loop

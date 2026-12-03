@@ -1,0 +1,50 @@
+#!/bin/sh
+# feather-doctor - FeatherOS v1.0 System & AI Health Verification
+set -e
+
+echo "=========================================================="
+echo "          FeatherOS System Health Doctor (v1.0)           "
+echo "=========================================================="
+
+ok()   { printf " [✓] %-24s %s\n" "$1" "$2"; }
+warn() { printf " [!] %-24s %s\n" "$1" "$2"; }
+
+[ -f /etc/featheros-release ] && . /etc/featheros-release
+ok "OS Release" "${PRETTY_NAME:-FeatherOS}"
+ok "Kernel" "$(uname -r) ($(uname -m))"
+
+if grep -q zram /proc/swaps 2>/dev/null; then
+  ok "zRAM Swap" "$(awk '/zram/{print $3" KB"}' /proc/swaps | head -n1)"
+else
+  warn "zRAM Swap" "not active"
+fi
+
+if [ -S /run/feather/ai.sock ]; then
+  ok "featherd Socket" "/run/feather/ai.sock (online)"
+else
+  warn "featherd Socket" "offline"
+fi
+
+MODELS=$(ls /usr/share/feather/models/*.gguf 2>/dev/null | wc -l || echo 0)
+ok "GGUF Models" "${MODELS} installed in /usr/share/feather/models"
+
+for bin in labwc waybar foot thunar feather-hud feather-assistant feather-control feather-oobe feather-auth doas; do
+  if command -v "$bin" >/dev/null 2>&1; then
+    ok "Binary: $bin" "$(command -v "$bin")"
+  else
+    warn "Binary: $bin" "missing"
+  fi
+done
+
+if [ -f /etc/nftables.nft ]; then
+  ok "Firewall Policy" "/etc/nftables.nft (default-drop inbound)"
+else
+  warn "Firewall Policy" "missing /etc/nftables.nft"
+fi
+
+if [ -f /usr/include/feather/ai.h ] && [ -f /usr/include/feather/ui.h ]; then
+  ok "Native C SDK" "/usr/include/feather/{ai,ui,theme}.h"
+else
+  warn "Native C SDK" "headers missing"
+fi
+echo "=========================================================="

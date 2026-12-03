@@ -132,15 +132,15 @@ static void load_desktop_apps(GPtrArray *apps) {
           strcmp(line, "Hidden=true") == 0) {
         hidden = 1;
       } else if (strncmp(line, "Name=", 5) == 0 && !name[0]) {
-        snprintf(name, sizeof(name), "%s", line + 5);
+        snprintf(name, sizeof(name), "%.*s", (int)(sizeof(name) - 1), line + 5);
       } else if (strncmp(line, "Comment=", 8) == 0 && !comment[0]) {
-        snprintf(comment, sizeof(comment), "%s", line + 8);
+        snprintf(comment, sizeof(comment), "%.*s", (int)(sizeof(comment) - 1), line + 8);
       } else if (strncmp(line, "Exec=", 5) == 0 && !exec_cmd[0]) {
         clean_exec_field(line + 5, exec_cmd, sizeof(exec_cmd));
       } else if (strncmp(line, "Icon=", 5) == 0 && !icon[0]) {
-        snprintf(icon, sizeof(icon), "%s", line + 5);
+        snprintf(icon, sizeof(icon), "%.*s", (int)(sizeof(icon) - 1), line + 5);
       } else if (strncmp(line, "Categories=", 11) == 0 && !cats[0]) {
-        snprintf(cats, sizeof(cats), "%s", line + 11);
+        snprintf(cats, sizeof(cats), "%.*s", (int)(sizeof(cats) - 1), line + 11);
       }
     }
     fclose(f);
@@ -536,7 +536,7 @@ int main(int argc, char **argv) {
 
   const char *u = getenv("USER");
   char ubuf[128];
-  snprintf(ubuf, sizeof(ubuf), "%s@featheros  •  FeatherOS 0.9",
+  snprintf(ubuf, sizeof(ubuf), "%s@featheros  •  FeatherOS 1.0",
            (u && u[0]) ? u : "feather");
   GtkWidget *ulbl = gtk_label_new(ubuf);
   gtk_style_context_add_class(gtk_widget_get_style_context(ulbl), "user-lbl");

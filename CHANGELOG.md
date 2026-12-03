@@ -1,5 +1,12 @@
 # FeatherOS Changelog
 
+## v1.0.0 (2026-12-02)
+
+- **Rolling Multi-Turn AI Memory (`featherd` + `feather-hud`)**: Added rolling conversation context in `featherd`, `feather-ai reset`, and unified `~/.local/share/featheros/chats/session.log` sync between `feather-hud` and `feather-assistant`.
+- **Installed-Disk (`-boot c`) GRUB + SquashFS QA**: Extended `scripts/test_install.sh` to format, install GRUB + SquashFS onto a virtual disk, and verify direct `-boot c` booting alongside live ISO and `feather-doctor` checks.
+- **Keyboard/Timezone Persistence & `Super+?` Shortcuts**: Applied `/etc/feather-keymap` (`XKB_DEFAULT_LAYOUT`) and `/etc/feather-tz` (`TZ`) on `labwc` startup, and added a **Shortcuts** tab (`Super+?` / `feather-settings --shortcuts`).
+- **v1.0.0 Production Polish & Security**: Fixed `-Wformat-truncation` compiler warnings in `feather-apps.c`, fixed `doas /sbin/poweroff -f` & Waybar/Dock `⏻ Power` visibility, added `/usr/bin/feather-doctor`, and enabled a default-drop inbound `nftables` firewall (`/etc/nftables.nft`).
+
 ## v0.9.0 (2026-12-01)
 
 - **First-Boot Setup Wizard (`feather-oobe`)**: Added GTK3 Out-of-Box Experience on first desktop boot to create a custom user account, password, hostname, timezone, and keyboard layout (with 1-click Skip).

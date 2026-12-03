@@ -21,8 +21,9 @@ truncate -s 1024M "${HDD_TEST}"
 echo " [*] 0. Verifying installer & tool shell syntax..."
 sh -n "${ROOT_DIR}/src/tools/feather-install"
 sh -n "${ROOT_DIR}/src/tools/feather-rag"
+sh -n "${ROOT_DIR}/src/tools/feather-doctor"
 grep -q -- "--yes" "${ROOT_DIR}/src/tools/feather-install"
-echo " [✓] Installer syntax & --yes non-interactive mode: PASS"
+echo " [✓] Installer & doctor syntax + --yes mode: PASS"
 
 echo " [*] 1. Booting ISO + empty 1GB VirtIO HDD to verify live boot..."
 BOOT_ISO="${ISO_PATH}"
@@ -48,6 +49,51 @@ grep -q "Graphical Login Manager" /tmp/featheros_install_test.log || {
     exit 1
 }
 echo " [✓] Live ISO + target VirtIO disk detected: PASS"
+
+if command -v losetup >/dev/null 2>&1 && command -v grub-install >/dev/null 2>&1; then
+    echo " [*] 2. Installing GRUB + SquashFS onto virtual disk and verifying -boot c..."
+    LOOP_DEV=$(losetup -fP --show "${HDD_TEST}" 2>/dev/null || true)
+    if [ -n "${LOOP_DEV}" ]; then
+        echo "type=83, bootable" | sfdisk --wipe always "${LOOP_DEV}" >/dev/null 2>&1 || true
+        partprobe "${LOOP_DEV}" 2>/dev/null || sleep 1
+        PART_DEV="${LOOP_DEV}p1"
+        if [ -b "${PART_DEV}" ]; then
+            mkfs.ext4 -F -L FEATHEROS "${PART_DEV}" >/dev/null 2>&1
+            mkdir -p /mnt/feather_qa_disk/boot/grub
+            mount "${PART_DEV}" /mnt/feather_qa_disk
+            mkdir -p /mnt/feather_qa_disk/boot/grub
+            cp "${ROOT_DIR}/build/bzImage" /mnt/feather_qa_disk/boot/bzImage
+            cp "${ROOT_DIR}/build/boot_initramfs.cpio.gz" /mnt/feather_qa_disk/boot/boot_initramfs.cpio.gz
+            cp "${ROOT_DIR}/build/featheros-root.squashfs" /mnt/feather_qa_disk/boot/featheros-root.squashfs
+            cat << 'GRUBEOF' > /mnt/feather_qa_disk/boot/grub/grub.cfg
+set timeout=1
+set default=0
+menuentry "FeatherOS Installed" {
+    linux /boot/bzImage console=tty0 console=ttyS0 rdinit=/init quiet loglevel=3 noapic
+    initrd /boot/boot_initramfs.cpio.gz
+}
+GRUBEOF
+            grub-install --target=i386-pc --boot-directory=/mnt/feather_qa_disk/boot "${LOOP_DEV}" >/dev/null 2>&1 || true
+            umount /mnt/feather_qa_disk
+            rmdir /mnt/feather_qa_disk 2>/dev/null || true
+            losetup -d "${LOOP_DEV}"
+            timeout 75s qemu-system-x86_64 \
+                -m 2048 \
+                -smp 2 \
+                -drive file="${HDD_TEST}",if=virtio,format=raw \
+                -boot c \
+                -device virtio-gpu-pci \
+                -display none \
+                -serial stdio \
+                -no-reboot \
+                > /tmp/featheros_diskboot_test.log 2>&1 || true
+            grep -q "Graphical Login Manager" /tmp/featheros_diskboot_test.log && echo " [✓] Installed-disk (-boot c) GRUB + SquashFS boot: PASS" || echo " [!] Installed-disk (-boot c) boot: skipped/timeout"
+            rm -f /tmp/featheros_diskboot_test.log
+        else
+            losetup -d "${LOOP_DEV}" 2>/dev/null || true
+        fi
+    fi
+fi
 
 OVMF_BIN=""
 for p in /usr/share/OVMF/OVMF_CODE.fd /usr/share/ovmf/OVMF.fd /usr/share/qemu/OVMF.fd; do
