@@ -1252,12 +1252,9 @@ while true; do
             chown -R "${FEATHER_USER}:${FEATHER_USER}" "/run/user/${F_UID}" "${F_HOME}" 2>/dev/null || true
             chmod 700 "/run/user/${F_UID}" 2>/dev/null || true
             if [ -x /usr/bin/startplasma-wayland ]; then
-                su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE LIBSEAT_BACKEND=seatd LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=Q WLR_NO_HARDWARE_CURSORS=1; dbus-run-session -- /usr/bin/startplasma-wayland >/tmp/plasma-${FEATHER_USER}.log 2>&1"
-                if [ $? -ne 0 ]; then
-                    echo " [!] startplasma-wayland exited; trying direct kwin_wayland + plasmashell..."
-                    cat "/tmp/plasma-${FEATHER_USER}.log" | tail -n 15 || true
-                    su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE LIBSEAT_BACKEND=seatd LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=Q WLR_NO_HARDWARE_CURSORS=1; dbus-run-session -- /usr/bin/kwin_wayland --exit-with-session='/usr/bin/plasmashell' >/tmp/kwin-${FEATHER_USER}.log 2>&1"
-                fi
+                setsid sh -c "exec su -s /bin/sh '${FEATHER_USER}' -c \"export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE XDG_VTNR=1 XDG_SEAT=seat0 LIBGL_ALWAYS_SOFTWARE=1 KWIN_COMPOSE=Q; dbus-run-session -- /usr/bin/startplasma-wayland >/tmp/plasma-${FEATHER_USER}.log 2>&1\"" </dev/tty1 >/dev/tty1 2>&1 || true
+                echo " [!] Plasma 6 session ended; log:"
+                tail -n 20 "/tmp/plasma-${FEATHER_USER}.log" 2>/dev/null || true
             else
                 su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24; dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/tmp/labwc-${FEATHER_USER}.log 2>&1"
             fi
