@@ -593,6 +593,9 @@ done
 cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/labwc/autostart"
 [ -f /etc/feather-keymap ] && . /etc/feather-keymap && export XKB_DEFAULT_LAYOUT
 [ -f /etc/feather-tz ] && . /etc/feather-tz && export TZ
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
+export GSK_RENDERER=cairo
 swaybg -i /usr/share/feather/wallpaper.png -m fill >/dev/null 2>&1 &
 pipewire >/var/log/pipewire.log 2>&1 &
 sleep 0.3
@@ -1035,7 +1038,7 @@ cat << 'EOF' > "${DESKTOP_STAGE}/etc/xdg/waybar/dock.jsonc"
   "margin-bottom": 8,
   "modules-center": ["custom/d_apps", "custom/d_web", "custom/d_files", "custom/d_term", "custom/d_store", "custom/d_ai", "custom/d_settings", "custom/d_power"],
   "custom/d_apps":     { "format": " ❖ Apps ",     "on-click": "sh -c 'pkill -x feather-apps || feather-apps'" },
-  "custom/d_web":      { "format": " 🌐 Web ",     "on-click": "sh -c 'epiphany || netsurf || feather-store'" },
+  "custom/d_web":      { "format": " 🌐 Web ",     "on-click": "sh -c 'WEBKIT_DISABLE_DMABUF_RENDERER=1 WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 GSK_RENDERER=cairo epiphany >/var/log/browser.log 2>&1 || netsurf || feather-store'" },
   "custom/d_files":    { "format": " 📁 Files ",   "on-click": "thunar" },
   "custom/d_term":     { "format": " >_ Term ",    "on-click": "foot" },
   "custom/d_store":    { "format": " 📦 Software ","on-click": "feather-store" },
