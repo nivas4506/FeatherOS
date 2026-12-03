@@ -6,7 +6,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BUILD_DIR="${ROOT_DIR}/build"
-ISO_STAGE="/tmp/featheros_iso_stage"
+ISO_STAGE="${BUILD_DIR}/iso_stage"
 ISO_OUT="${BUILD_DIR}/featheros.iso"
 
 KERNEL="${BUILD_DIR}/bzImage"

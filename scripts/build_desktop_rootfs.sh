@@ -57,6 +57,12 @@ fi
 if [ "${WITH_FIRMWARE:-0}" = "1" ]; then
     apk add --no-cache linux-firmware-i915 linux-firmware-amdgpu linux-firmware-iwlwifi || true
 fi
+if [ \"${WITH_PLASMA:-1}\" = \"1\" ]; then
+    echo ' [*] Installing KDE Plasma 6 (Wayland) Desktop Suite...'
+    apk add --no-cache \
+        plasma-desktop plasma-workspace kwin breeze dolphin konsole \
+        elogind polkit-elogind kirigami qqc2-desktop-style || true
+fi
 "
 
 # 3b. Compile FeatherOS AI Core & Native GTK3 Desktop Apps (feather-login, feather-assistant, feather-settings, feather-power, feather-store)
@@ -1176,6 +1182,12 @@ fi
 /sbin/udevd --daemon 2>/dev/null || true
 udevadm trigger 2>/dev/null || true
 dbus-uuidgen --ensure 2>/dev/null || true
+[ -f /var/lib/dbus/machine-id ] && [ ! -f /etc/machine-id ] && cp -f /var/lib/dbus/machine-id /etc/machine-id 2>/dev/null || true
+if [ -x /usr/libexec/elogind/elogind ]; then
+    /usr/libexec/elogind/elogind --daemon >/tmp/elogind.log 2>&1 || true
+elif [ -x /sbin/elogind ]; then
+    /sbin/elogind --daemon >/tmp/elogind.log 2>&1 || true
+fi
 if [ -x /usr/bin/seatd ]; then
     /usr/bin/seatd -g seat -u root >/var/log/seatd.log 2>&1 &
     sleep 1
@@ -1236,6 +1248,19 @@ while true; do
         console)
             /bin/sh
             ;;
+        plasma)
+            F_UID=$(id -u "${FEATHER_USER}" 2>/dev/null || echo 0)
+            F_HOME="/home/${FEATHER_USER}"
+            [ "${F_UID}" -eq 0 ] && F_HOME="/root"
+            mkdir -p "/run/user/${F_UID}" "${F_HOME}"
+            chown -R "${FEATHER_USER}:${FEATHER_USER}" "/run/user/${F_UID}" "${F_HOME}" 2>/dev/null || true
+            chmod 700 "/run/user/${F_UID}" 2>/dev/null || true
+            if [ -x /usr/bin/startplasma-wayland ]; then
+                su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' QT_QPA_PLATFORM=wayland LIBGL_ALWAYS_SOFTWARE=1 WLR_NO_HARDWARE_CURSORS=1; dbus-run-session -- /usr/bin/startplasma-wayland >/tmp/plasma-${FEATHER_USER}.log 2>&1"
+            else
+                su -s /bin/sh "${FEATHER_USER}" -c "export USER='${FEATHER_USER}' LOGNAME='${FEATHER_USER}' HOME='${F_HOME}' XDG_RUNTIME_DIR='/run/user/${F_UID}' WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 XCURSOR_THEME=Adwaita XCURSOR_SIZE=24; dbus-run-session -- /usr/bin/labwc -C /etc/xdg/labwc >/tmp/labwc-${FEATHER_USER}.log 2>&1"
+            fi
+            ;;
         *)
             F_UID=$(id -u "${FEATHER_USER}" 2>/dev/null || echo 0)
             F_HOME="/home/${FEATHER_USER}"
@@ -1263,10 +1288,8 @@ if ! command -v mksquashfs >/dev/null 2>&1; then
     apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq squashfs-tools >/dev/null
 fi
 
-echo " [*] Packing LZ4 SquashFS rootfs into ${SQUASH_OUT}..."
-mksquashfs "${DESKTOP_STAGE}" /tmp/featheros-root.squashfs -comp lz4 -b 256K -noappend -no-progress >/dev/null
-cp -f /tmp/featheros-root.squashfs "${SQUASH_OUT}"
-rm -f /tmp/featheros-root.squashfs
+echo " [*] Packing ZSTD SquashFS rootfs into ${SQUASH_OUT}..."
+mksquashfs "${DESKTOP_STAGE}" "${SQUASH_OUT}" -comp zstd -Xcompression-level 15 -noappend -no-progress >/dev/null
 
 # Build tiny ~1 MB SquashFS+OverlayFS boot initramfs
 bash "${SCRIPT_DIR}/build_boot_initramfs.sh"

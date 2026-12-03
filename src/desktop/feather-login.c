@@ -651,11 +651,17 @@ int main(int argc, char **argv) {
   dm.session_combo = gtk_combo_box_text_new();
   gtk_style_context_add_class(gtk_widget_get_style_context(dm.session_combo),
                               "session-select");
+  if (access("/usr/bin/startplasma-wayland", X_OK) == 0) {
+    gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(dm.session_combo), "plasma",
+                              "KDE Plasma 6 (Wayland)");
+  }
   gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(dm.session_combo), "desktop",
-                            "Wayland Desktop");
+                            "Feather Lightweight (labwc)");
   gtk_combo_box_text_append(GTK_COMBO_BOX_TEXT(dm.session_combo), "console",
                             "TTY Console");
-  gtk_combo_box_set_active_id(GTK_COMBO_BOX(dm.session_combo), "desktop");
+  gtk_combo_box_set_active_id(
+      GTK_COMBO_BOX(dm.session_combo),
+      (access("/usr/bin/startplasma-wayland", X_OK) == 0) ? "plasma" : "desktop");
   gtk_box_pack_end(GTK_BOX(bottom_bar), dm.session_combo, FALSE, FALSE, 0);
 
   gtk_widget_show_all(dm.window);

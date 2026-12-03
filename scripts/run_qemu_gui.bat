@@ -21,7 +21,7 @@ if not defined QEMU (
 )
 
 :: Configurable VM resources (override via environment variables if desired)
-if not defined FEATHER_RAM set "FEATHER_RAM=3072M"
+if not defined FEATHER_RAM set "FEATHER_RAM=4096M"
 if not defined FEATHER_CPUS set "FEATHER_CPUS=2"
 
 set "KERNEL=build\bzImage"
