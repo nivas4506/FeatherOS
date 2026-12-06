@@ -11,7 +11,7 @@ esac
 helper=/usr/lib/$triplet/libexec/kwin_killer_helper
 
 if [ "$1" = install ] || [ "$1" = upgrade ]; then
-    dpkg-divert --package wildos-system-dialogs --add --rename \
+    dpkg-divert --package featheros-system-dialogs --add --rename \
         --divert "$helper.kde" "$helper"
 fi
 

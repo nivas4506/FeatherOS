@@ -9,7 +9,7 @@ esac
 helper=/usr/lib/$triplet/libexec/kwin_killer_helper
 
 if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
-    dpkg-divert --package wildos-system-dialogs --remove --rename \
+    dpkg-divert --package featheros-system-dialogs --remove --rename \
         --divert "$helper.kde" "$helper"
 fi
 
