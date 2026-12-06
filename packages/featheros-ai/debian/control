@@ -1,0 +1,23 @@
+Source: featheros-ai
+Section: utils
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ pkgconf,
+ libgtk-3-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-ai
+Architecture: amd64
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ python3,
+ gawk,
+Description: FeatherOS Local Offline AI Daemon, Desktop HUD, RAG CLI and C SDK
+ Installs the FeatherOS AI stack natively on Debian 13: the resident
+ /run/feather/ai.sock JSON-RPC daemon (featherd), CLI client (feather-ai),
+ local indexed document RAG tool (feather-rag), GTK3 Wayland prompt overlay
+ (feather-hud), AI Assistant GUI (feather-assistant), and <feather/ai.h> SDK.

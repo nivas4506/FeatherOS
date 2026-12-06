@@ -6,227 +6,169 @@
 
 # FeatherOS
 
-**AI-Native, Hyper-Efficient Linux Distribution**
+**AI-Native Desktop Linux Distribution — Custom Linux 7.3.4 Kernel · KDE Plasma 6 · Seamless Windows Mode**
 
-[![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](https://opensource.org/licenses/GPL-2.0)
-[![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](https://kernel.org)
-[![Status: Bootable v1.0](https://img.shields.io/badge/Status-Bootable%20v1.0-brightgreen.svg)](#)
-[![Arch: x86__64][def]](#)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+[![Kernel: Linux 7.3.4](https://img.shields.io/badge/Kernel-Linux%207.3.4-green.svg)](kernel/)
+[![Base: Debian 13 Trixie](https://img.shields.io/badge/Base-Debian%2013%20Trixie-crimson.svg)](https://www.debian.org/)
+[![Desktop: KDE Plasma 6](https://img.shields.io/badge/Desktop-KDE%20Plasma%206-1d99f3.svg)](https://kde.org/plasma-desktop/)
+[![Arch: x86_64](https://img.shields.io/badge/Arch-x86__64-orange.svg)](#)
 
 </div>
 
-> **Vision:** A featherweight, hyper-efficient Linux distribution engineered from the ground up to integrate Small Language Models (SLMs) and Vision-Language Models (VLMs) directly into the core operating system.
+> **Vision:** Combine a custom, hardware-accelerated **Linux 7.3.4** kernel and FeatherOS's native C/GTK **Local AI Core** (`featherd`, `feather-ai`, `feather-hud`, `feather-assistant`, `feather-rag`, `<feather/ai.h>`) with a full **Debian 13 (Trixie) + KDE Plasma 6 + SDDM** desktop featuring seamless **Windows 11 Pro RemoteApp mode**, **Steam/Proton**, **Kicksecure + AppArmor hardening**, **LUKS2 encryption**, and **Btrfs automatic rollback**.
 
 ---
 
-## 1. Architectural Overview
-
-FeatherOS replaces the traditional bloated distribution stack with a streamlined, AI-native layered architecture:
+## 1. Architecture Overview
 
 ```mermaid
 flowchart TD
-    subgraph UI_Layer ["Shell & Interface Layer"]
-        CLI["feather-ai CLI / Terminal Shell"]
-        TUI["Feather TUI Dashboard (htop + AI status)"]
-        UI_Context["Framebuffer / Wayland Screen Capture"]
+    subgraph Desktop_Layer ["Desktop & App Layer (KDE Plasma 6 + SDDM)"]
+        Shell["featheros-shell / Taskbar / Launch / Settings / Files"]
+        AI_UI["Feather AI HUD (feather-hud) & Assistant (feather-assistant)"]
+        WinMode["Windows Mode (featheros-winmode + FreeRDP3 RemoteApp)"]
+        Gaming["Native Steam & Proton (featheros-proton)"]
     end
 
-    subgraph AI_Subsystem ["Feather AI Core (/run/feather/ai.sock)"]
-        Daemon["featherd (System AI Daemon)"]
-        SLM_Engine["SLM Engine (SmolLM2 / Phi-3.5 via llama.cpp)"]
-        VLM_Engine["VLM Engine (SmolVLM / Moondream2)"]
-        MemManager["Dynamic VRAM/RAM Memory Arbiter"]
+    subgraph AI_Core ["FeatherOS Local AI Core (packages/featheros-ai)"]
+        Daemon["featherd.service (/run/feather/ai.sock)"]
+        CLI["feather-ai CLI & feather-rag Local Indexer"]
+        SDK["Native C SDK (/usr/include/feather/ai.h)"]
+        Models["Local GGUF Models (SmolLM2 / Qwen2.5 / SmolVLM)"]
     end
 
-    subgraph OS_Core ["FeatherOS Core Userspace"]
-        Init["Custom PID 1 Init (POSIX)"]
-        CoreLib["musl libc + BusyBox / Toybox"]
-        ZRAM["zRAM Compressed Swap Manager"]
-        Dbus["Minimal IPC Bus"]
+    subgraph System_Base ["Hardened System Base (Debian 13 Trixie)"]
+        SDDM["SDDM + systemd-logind + PipeWire + Wayland"]
+        Security["Kicksecure security-misc + AppArmor + Firewall"]
+        Storage["LUKS2 Full-Disk Encryption + Btrfs Auto-Rollback"]
+        Installer["Calamares Graphical Installer (featheros-installer)"]
     end
 
-    subgraph Kernel_Layer ["Linux 7.3.4 Kernel"]
-        KCore["Kernel Core (x86_64 / arm64)"]
-        DRM["DRM / KMS & VirtIO GPU Drivers"]
-        NPU_GPU["Vulkan / OpenCL / NPU Acceleration"]
-        Sched["Process & CGroup v2 Resource Limiter"]
+    subgraph Kernel_Layer ["Custom FeatherOS Linux 7.3.4 Kernel"]
+        KCore["linux-image-7.3.4-featheros (x86_64)"]
+        Virt["KVM / VirtIO /VFIO + DRM/KMS + Vulkan"]
+        ZRAM["zRAM (LZ4/ZSTD) + CGroup v2 + EFI Stub"]
     end
 
-    UI_Layer -->|UNIX Socket IPC| Daemon
-    Daemon --> SLM_Engine
-    Daemon --> VLM_Engine
-    Daemon --> MemManager
-    MemManager --> OS_Core
-    OS_Core --> Kernel_Layer
-    UI_Context -.->|Direct Frame Dump| VLM_Engine
+    AI_UI -->|UNIX Socket JSON-RPC| Daemon
+    CLI -->|UNIX Socket JSON-RPC| Daemon
+    SDK --> Daemon
+    Daemon --> Models
+    Desktop_Layer --> System_Base
+    AI_Core --> System_Base
+    System_Base --> Kernel_Layer
 ```
 
 ---
 
-## 2. The Core Tenets of FeatherOS
+## 2. Key Capabilities
 
-| Tenet | Description | Target Specification |
-| :--- | :--- | :--- |
-| **Featherweight Footprint** | Extremely low idle overhead to reserve maximum system memory and compute for models. | **< 45 MB RAM** idle (without models), **< 250 MB RAM** with 135M SLM resident. |
-| **Sub-Second Boot** | Direct kernel boot into a custom initramfs with zero legacy service overhead. | **< 1.2s** from bootloader to interactive shell. |
-| **System-Level AI IPC** | AI is not an app; it is a system service accessible to scripts, pipes, and shell commands. | `/run/feather/ai.sock` UNIX domain socket with streaming JSON-RPC. |
-| **Screen-Aware Intelligence** | Native VLM pipelines that inspect the terminal or framebuffer to diagnose errors and assist users. | Direct `/dev/fb0` or DRM dumb buffer capture into VLM context. |
-| **Deterministic Control** | AI proposes and assists, but never modifies critical system state without user consent. | Dual-mode execution: `feather-ai ask` vs `feather-ai run --confirm`. |
-
----
-
-## 3. Deep Dive: The AI Subsystem (`featherd`)
-
-The heart of FeatherOS is `featherd`, an ultra-lightweight daemon written in C/C++ on top of `llama.cpp`:
-
-### A. Small Language Model (SLM) Integration
-
-- **Default Resident Model:** `SmolLM2-135M-Instruct` or `Qwen2.5-0.5B-Instruct` (Q4_K_M quantized).
-- **RAM Footprint:** ~80–180 MB.
-- **Roles:**
-  - **Natural Language Terminal Interface:** Translate plain English queries into valid shell pipelines (e.g., `feather-ai "find all logs modified today containing error"`).
-  - **Automated Error Diagnosis:** Intercept non-zero exit codes in bash/zsh and explain root causes.
-  - **System Health Summarization:** Analyze `dmesg`, `journal`, and system metrics into human summaries.
-
-### B. Vision-Language Model (VLM) Integration
-
-- **Default On-Demand Model:** `SmolVLM-500M-Instruct` or `Moondream2` (Q4_K_M quantized).
-- **RAM Footprint:** ~350–550 MB (loaded dynamically or kept warm if VRAM permits).
-- **Roles:**
-  - **Screen Inspector:** Capture the current terminal or display buffer to answer: *"What is failing in this compilation output?"* or *"Describe what is shown on screen."*
-  - **Visual Accessibility:** Generate instant audio or text descriptions of graphical elements.
-
-### C. Socket API Specification
-
-Any program (C, Python, Shell, Rust) interacts with the AI service via `/run/feather/ai.sock`:
-
-```json
-// Request
-{
-  "action": "infer",
-  "model_type": "slm",
-  "temperature": 0.2,
-  "messages": [
-    {"role": "system", "content": "You are the FeatherOS system assistant. Output concise POSIX commands."},
-    {"role": "user", "content": "Show free disk space in human readable format"}
-  ]
-}
-
-// Response Stream
-{"token": "df", "done": false}
-{"token": " -h", "done": false}
-{"token": "", "done": true}
-```
+- **Native Local AI Subsystem (`featheros-ai`):**
+  - `featherd` (`systemd` service listening on `/run/feather/ai.sock`) dispatches local SLM and VLM inference with rolling multi-turn memory.
+  - `feather-hud` floating prompt bar, `feather-assistant` full chat + `/run` & `/agent` step-confirmed execution, `feather-ai` streaming CLI, `feather-rag` local file search, and `/usr/include/feather/ai.h` C SDK.
+- **Custom Linux `7.3.4` Kernel (`kernel/`):**
+  - Packaged natively as `linux-image-7.3.4-featheros` with `systemd`, `dracut` (`dmsquash-live`), `KVM`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`, `DRM`/`simpledrm`, and `zRAM`.
+- **Polished KDE Plasma 6 Desktop (`packages/featheros-*`):**
+  - SDDM display manager, custom KWin shell & taskbar (`featheros-shell`), Settings (`featheros-settings`), Software Store (`featheros-store`), Files (`featheros-files`), Terminal, Mail, Notes, Music, Videos, PDF, Office, Voice (`whisper.cpp`), and Calamares installer.
+- **Seamless Windows Mode & Gaming:**
+  - `featheros-winmode` + `featheros-rdp` runs Windows 11 Pro inside a managed KVM virtual PC and renders Windows apps side-by-side as native desktop windows via FreeRDP3 RemoteApp.
+  - `featheros-proton` configures Steam & Proton out of the box.
+- **Resilience & Security:**
+  - Kicksecure `security-misc` kernel/userspace hardening, AppArmor profiles (`featheros-protect`), LUKS2 encryption, and Btrfs snapshot auto-rollback (`featheros-recovery`).
 
 ---
 
-## 4. Hardware & Resource Budget
+## 3. Quick Start — Build & Boot
 
-```
-+-------------------------------------------------------------+
-|                      System RAM (4 GB Total)                |
-+-------------------------------------------------------------+
-| OS Base & Kernel:   ~45 MB                                  |
-| Resident SLM (135M): ~95 MB                                 |
-| zRAM Swap Cache:    ~512 MB (compressed 2:1 memory reserve) |
-| Available for Apps: ~3,350 MB                               |
-+-------------------------------------------------------------+
-```
+### Prerequisites
+- **Docker Desktop** (WSL 2 backend on Windows, or Docker Engine on Linux)
+- **WSL 2 Ubuntu** (on Windows, only needed when rebuilding the custom `7.3.4` kernel `.deb`)
+- **QEMU** (optional, for boot-testing the live ISO)
 
-1. **Hardware Acceleration:**
-   - **Vulkan / DRM:** Primary cross-platform acceleration for integrated graphics (Intel Iris, AMD Radeon, VirtIO-GPU).
-   - **CPU Fallback:** Multi-threaded AVX2 / AVX-512 / ARM NEON vector instructions ensure snappy inference even without dedicated GPUs.
-2. **Memory Management:**
-   - Linux `zRAM` enabled by default to compress in-memory model weights when idle.
-   - Dynamic model swapping: VLM models unload automatically after 60 seconds of inactivity to reclaim RAM.
-
----
-
-## 5. Implementation Roadmap
-
-```mermaid
-flowchart LR
-    M1["Milestone 1:<br/>Kernel & Minimal Boot"] --> M2["Milestone 2:<br/>Userspace & Initramfs"]
-    M2 --> M3["Milestone 3:<br/>AI Daemon (featherd)"]
-    M3 --> M4["Milestone 4:<br/>VLM Screen Context"]
-    M4 --> M5["Milestone 5:<br/>Bootable ISO & TUI"]
-```
-
-1. ✅ **Milestone 1 — Kernel Foundation:** Linux 7.3.4 `bzImage` with zRAM (LZ4), DRM/VirtIO-GPU, VirtIO-BLK/NET, and cgroups.
-2. ✅ **Milestone 2 — Featherweight Base & Wayland Desktop:** Alpine Musl + Weston 14 Wayland desktop (`dbus-run-session`, `seatd`, custom wallpaper, Thunar, Mousepad, VirtIO DHCP networking).
-3. ✅ **Milestone 3 — AI Daemon & CLI:** `featherd` (`/run/feather/ai.sock`) + `feather-ai` CLI with local `llama.cpp` (`llama-cli` + `SmolLM2-135M-Instruct` Q4_K_M) inference.
-4. ✅ **Milestone 4 — Multimodal VLM & Vision Pipeline:** `feather-capture` framebuffer/DRM snapshot pipeline + `llama-mtmd-cli` (`SmolVLM-256M-Instruct` Q8_0 + `mmproj`) integrated into `feather-ai inspect`.
-5. ✅ **Milestone 5 — Full Packaging & OS Installer:** Interactive `feather-tui` dashboard, `feather-install` interactive disk installer (MBR + `ext4` + GRUB), persistent 1 GB `ext4` VirtIO data/model disk (`featheros-data.img`), and hybrid BIOS+UEFI bootable ISO (`featheros.iso`).
-
----
-
-## 6. Quick Start (Build, Boot & Install)
-
-### Build (WSL Ubuntu / Linux)
-
+### Step 1: Build Custom Linux `7.3.4` Kernel `.deb` (Optional if already in `kernel/debs/`)
 ```bash
-# 1. Build persistent 1 GB ext4 VirtIO disk with SmolLM2-135M (SLM) + SmolVLM-256M (VLM)
-sudo bash scripts/build_data_disk.sh
+# Inside WSL Ubuntu or native Linux:
+bash kernel/build-kernel-deb.sh
+```
+Outputs `kernel/debs/linux-image-7.3.4-featheros_7.3.4-featheros1_amd64.deb`, which `build/build.sh` automatically injects into the ISO.
 
-# 2. Build Wayland desktop rootfs (featherd, feather-ai, feather-capture, feather-install, llama-cli, llama-mtmd-cli)
-sudo bash scripts/build_desktop_rootfs.sh
-
-# 3. Package bootable hybrid ISO (build/featheros.iso)
-sudo bash scripts/build_iso.sh
+### Step 2: Build the FeatherOS Live ISO
+**Windows (PowerShell):**
+```powershell
+# Full build (or --incremental to reuse cached packages & rootfs):
+.\build-iso.ps1 --incremental
 ```
 
-### Boot on Windows (QEMU)
+**Linux / WSL:**
+```bash
+./build-iso.sh --incremental
+```
+Outputs `out/featheros-0.1.27-amd64.iso` and `out/featheros-0.1.27-amd64.iso.sha256`.
 
-- **Direct Kernel Boot (Fastest):** `.\scripts\run_qemu_gui.bat`
-- **Boot from Hybrid ISO (Live + Installer):** `.\scripts\run_iso.bat`
-- **Boot from Installed Virtual Hard Drive:** `.\scripts\run_installed_disk.bat`
+### Step 3: Boot-Test in QEMU
+```powershell
+.\tools\run_qemu_iso.bat
+```
 
-### Inside FeatherOS
-
-- **Super Key Shortcuts (`labwc`)**:
-  - `Super + Space`: AI Overlay (`feather-hud` — Ask, Ask Clipboard, Inspect Screen)
-  - `Super + A`: Full Feather AI Assistant (`feather-assistant` — persistent chats, `/run`, `/agent`, Model Switcher, Docs RAG, Voice/Speak)
-  - `Super + D` / `Super + K`: Universal Command Palette & App Launcher (`feather-apps`)
-  - `Super + C`: Quick Control Center & Notification History (`feather-control`)
-  - `Super + 1..4` / `Super + Shift + Left/Right`: Switch Virtual Workspaces
-  - `Super + Left/Right/Up/F`: Snap / Maximize / Fullscreen Windows
-  - `Super + Return` (`foot`), `Super + E` (`thunar`), `Super + L` (`swaylock`)
-- Run AI, RAG & vision commands from any terminal:
-
-  ```sh
-  feather-ai status
-  feather-ai ask "Explain Linux zRAM in one sentence"
-  feather-rag index && feather-rag "How does zRAM work?"
-  feather-ai diagnose
-  feather-ai inspect "Describe what is visible on this screen"
-  ```
-
-- Install FeatherOS onto a target disk from the live ISO (or launch **Install FeatherOS** from Welcome/Settings):
-
-  ```sh
-  feather-install /dev/vdb        # interactive
-  feather-install /dev/vdb --yes  # non-interactive
-  ```
+### Using FeatherOS AI Tools Inside the OS
+```bash
+feather-ai status
+feather-ai ask "Explain Linux zRAM in one sentence"
+feather-rag index && feather-rag "How does snapshot recovery work?"
+feather-ai diagnose
+feather-hud &          # Floating AI prompt bar
+feather-assistant &    # Full GTK3 AI Assistant + Safe Agent mode
+```
 
 ---
 
-## 7. Repository Structure
+## 4. Repository Structure
 
-| Path | Description |
-| :--- | :--- |
-| `configs/kernel-featheros.config` | Linux 7.3.4 kernel config fragment (VirtIO GPU/BLK/NET, DRM, zRAM LZ4, cgroups) |
-| `src/ai-daemon/featherd.c` | System AI daemon listening on `/run/feather/ai.sock` (SLM + VLM dispatch) |
-| `src/tools/feather-ai.c` | Streaming JSON-RPC CLI client (`status`, `ask`, `run`, `diagnose`, `inspect`) |
-| `src/tools/feather-capture.c` | Framebuffer (`/dev/fb0`) & DRM/KMS screen capture tool |
-| `src/tools/feather-rag` | Indexed local file RAG (`feather-rag index` + ranked retrieval) |
-| `src/tools/feather-install` | OS disk installer (MBR BIOS + GPT UEFI, `ext4`, GRUB, `--yes` mode) |
-| `src/include/feather/ai.h` | Native C AI SDK header installed to `/usr/include/feather/ai.h` |
-| `examples/feather-sdk/` | Sample GTK3 + `<feather/ai.h>` app (`hello-ai.c` + `Makefile`) |
-| `src/desktop/` | Native GTK3/Wayland suite (`feather-login`, `feather-oobe`, `feather-hud`, `feather-control`, `feather-apps`, `feather-store`, `feather-settings`, `feather-welcome`, `feather-install-gui`, `feather-net`, `feather-monitor`, `feather-assistant`, `feather-auth`, `feather-power`) |
-| `scripts/build_data_disk.sh` | Builds `build/featheros-data.img` (1 GB `ext4` with SmolLM2 + SmolVLM) |
-| `scripts/build_desktop_rootfs.sh` | Builds `build/featheros-root.squashfs` + `boot_initramfs.cpio.gz` (Alpine Musl + `labwc` + `waybar` + `epiphany` + AI Core; supports `WITH_DEFAULT_SLM=1`, `WITH_VULKAN=1`, `WITH_FIRMWARE=1`) |
-| `scripts/build_iso.sh` | Builds `build/featheros.iso` (hybrid BIOS+UEFI GRUB ISO) |
-| `scripts/test_boot.sh` / `test_install.sh` | Automated headless QEMU boot smoke test & installer QA checks |
-| `scripts/run_qemu_gui.bat` / `run_iso.bat` / `run_installed_disk.bat` | Windows QEMU launchers for direct boot, live ISO, and installed HDD |
+```text
+FeatherOS/
+├── build/                      # Docker ISO builder, rootfs hooks, Debian patches & keys
+│   ├── Dockerfile              # Debian 13 (Trixie) builder image definition
+│   ├── build.sh                # Main end-to-end live ISO build pipeline
+│   ├── incremental.sh          # Content-addressed .deb & rootfs incremental cache
+│   ├── packages.list           # Base Debian + featheros-* package manifest
+│   ├── hooks/                  # Chroot customization hooks (locale, SDDM, initramfs, slimming)
+│   ├── iso/                    # GRUB live boot menu & xorriso hybrid BIOS/UEFI packer
+│   └── patches/                # Upstream patches (Calamares, KIO, Kvantum, FreeRDP3, Plasma)
+├── packages/                   # 47 native Debian source packages (featheros-*)
+│   ├── featheros-ai/           # Packaging for featherd, feather-ai, feather-hud, feather-assistant, SDK
+│   ├── featheros-base/         # OS identity (/etc/os-release), apt pins & core config
+│   ├── featheros-branding/     # Icons, Plymouth splash, GRUB theme & wallpapers
+│   ├── featheros-desktop/      # KDE Plasma 6 + SDDM session & desktop defaults
+│   ├── featheros-installer/    # Calamares installer branding & modules
+│   ├── featheros-recovery/     # Btrfs snapshot & automatic boot rollback
+│   ├── featheros-settings/     # Unified System Settings app
+│   ├── featheros-shell/        # Custom KWin effects, panel & window management
+│   ├── featheros-winmode/      # Seamless Windows 11 Pro KVM + RemoteApp integration
+│   └── ...                     # Full suite (files, store, terminal, voice, rdp, proton, etc.)
+├── src/                        # FeatherOS Native C AI Core & GTK3 Assistants (untouched)
+│   ├── ai-daemon/featherd.c    # System AI daemon (/run/feather/ai.sock)
+│   ├── desktop/                # feather-hud.c, feather-assistant.c, feather-theme.h, feather-ui.h
+│   ├── include/feather/ai.h    # Public C AI SDK header
+│   └── tools/                  # feather-ai.c, feather-rag, feather-capture.c
+├── kernel/                     # Custom Linux 7.3.4 kernel config fragments & .deb builder
+│   ├── build-kernel-deb.sh     # Builds linux-image-7.3.4-featheros .deb
+│   ├── kernel-featheros.config # Core hardware, VirtIO, DRM & zRAM config
+│   └── kernel-featheros-debian.config # systemd, dracut, AppArmor, Btrfs, KVM & LUKS2 config
+├── branding/                   # Master SVG logos, wallpapers & upstream CREDITS.md
+├── examples/feather-sdk/       # Sample C/GTK3 app built against <feather/ai.h>
+├── tools/                      # Developer helpers (fetch-rebuilds.sh, run_qemu_iso.bat)
+├── benchmarks/                 # Startup & runtime benchmark scripts
+├── docs/                       # Architecture docs, banner & upstream design references
+├── build-iso.ps1               # Windows PowerShell ISO build entrypoint
+└── build-iso.sh                # Linux/macOS Bash ISO build entrypoint
+```
 
-[def]: https://img.shields.io/badge/Arch-x86__64-orange.svg
+---
+
+## 5. License & Attribution
+
+FeatherOS is distributed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
+
+- Desktop shell, installer, recovery, Windows mode, and Debian 13 build infrastructure are derived from **[Wild OS (`wildorigins/wildos`)](https://github.com/wildorigins/wildos)** (GPL-3.0); see [branding/CREDITS.md](branding/CREDITS.md) and [docs/wildos-upstream/](docs/wildos-upstream/).
+- Built upon **Debian GNU/Linux**, **KDE Plasma**, **Kicksecure**, and the **Linux Kernel**.

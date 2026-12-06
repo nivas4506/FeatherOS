@@ -1,0 +1,12 @@
+PRETTY_NAME="FeatherOS 1.0"
+NAME="FeatherOS"
+VERSION_ID="1.0"
+VERSION="1.0"
+VERSION_CODENAME=trixie
+DEBIAN_CODENAME=trixie
+ID=featheros
+ID_LIKE=debian
+HOME_URL="https://github.com/Nivas-M/FeatherOS"
+SUPPORT_URL="https://github.com/Nivas-M/FeatherOS/issues"
+BUG_REPORT_URL="https://github.com/Nivas-M/FeatherOS/issues"
+LOGO=featheros

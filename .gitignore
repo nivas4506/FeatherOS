@@ -1,41 +1,33 @@
-# FeatherOS Build Outputs
-build/*
-!build/.gitkeep
+# FeatherOS Build & Release Outputs
+/out/
+/site/
+legacy-v1/
+kernel/work/
+kernel/debs/*.deb
 
-# Linux Kernel Build Artifacts
-src/kernel/*.o
-src/kernel/*.ko
-src/kernel/*.a
-src/kernel/*.cmd
-src/kernel/*.mod
-src/kernel/*.mod.c
-src/kernel/*.order
-src/kernel/*.symvers
-src/kernel/vmlinux*
-src/kernel/System.map
-src/kernel/.config.old
-src/kernel/arch/*/boot/bzImage
-src/kernel/arch/*/boot/vmlinux*
+# Packaging & Python Temporaries
+__pycache__/
+*.pyc
+.debhelper/
 
-# Model Weights & GGUF binaries (Track via external fetch scripts)
+# Model Weights & GGUF Binaries
 *.gguf
 *.safetensors
 *.bin
 *.onnx
 models/
 
-# Rootfs & Image Artifacts
+# Virtual Disk & Image Artifacts
 *.iso
 *.img
 *.qcow2
 *.cpio
 *.cpio.gz
 
-# System & Editor Temporary Files
+# OS & Editor Files
 .DS_Store
 Thumbs.db
 *.swp
 *~
 .vscode/
 .idea/
-

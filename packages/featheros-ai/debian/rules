@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/featheros-ai PREFIX=/usr
+
+execute_after_dh_fixperms:
+	chmod 0755 debian/featheros-ai/usr/bin/featherd \
+		debian/featheros-ai/usr/bin/feather-ai \
+		debian/featheros-ai/usr/bin/feather-hud \
+		debian/featheros-ai/usr/bin/feather-assistant \
+		debian/featheros-ai/usr/bin/feather-rag
+
+override_dh_installsystemd:
+	dh_installsystemd --name=featherd

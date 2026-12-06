@@ -1,0 +1,94 @@
+Source: featheros-winmode
+Section: misc
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-svg-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+ python3,
+ python3-gi,
+ gir1.2-glib-2.0,
+ mono-mcs,
+ libmono-system-serviceprocess4.0-cil,
+ mono-utils,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-winmode
+Architecture: amd64
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ featheros-ui (>= 0.1.16),
+ qml6-module-qtquick,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtquick-dialogs,
+ qt6-svg-plugins,
+ featheros-run (= ${binary:Version}),
+ python3,
+ python3-gi,
+ gir1.2-glib-2.0,
+ python3-xlib,
+ python3-pil,
+ libsm6,
+ libice6,
+ dbus,
+ polkitd,
+ nftables,
+Recommends:
+ libhivex-bin,
+ libsecret-tools,
+ kdialog,
+ libnotify-bin,
+ featheros-winmode-runtime,
+Description: FeatherOS Windows mode
+ Runs a real copy of Windows in the background, and shows each Windows
+ app as an ordinary window on the FeatherOS desktop and in Start. Windows
+ only runs while one of its apps is open; otherwise it is paused or saved
+ to disk.
+ .
+ This package holds the system service that looks after Windows, the
+ per-user agent that opens Windows apps, groups their windows and keeps
+ their Start entries and file types, and wild-guest, the helper that runs
+ inside Windows.
+
+Package: featheros-winmode-runtime
+Architecture: all
+Depends:
+ ${misc:Depends},
+ libvirt-daemon-system,
+ libvirt-clients,
+ qemu-system-x86,
+ qemu-utils,
+ ovmf,
+ swtpm,
+ swtpm-tools,
+ featheros-rdp,
+ xorriso,
+Description: FeatherOS Windows mode, the virtual PC it runs on
+ QEMU, libvirt and wildos-rdp, which Windows mode needs only once it is set
+ up. Setting up Windows mode installs this package, so the FeatherOS image
+ and PCs that never use Windows mode do without it.
+
+Package: featheros-run
+Architecture: all
+Depends:
+ ${misc:Depends},
+ python3,
+ python3-gi,
+ gir1.2-glib-2.0,
+Recommends:
+ osslsigncode,
+ ca-certificates,
+Description: FeatherOS handler for Windows programs
+ Decides where a Windows program or installer runs: as its FeatherOS
+ version, in Windows mode, or not at all with the reason why, using Wild
+ OS's list of known Windows programs.

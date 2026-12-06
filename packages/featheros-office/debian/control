@@ -1,0 +1,83 @@
+Source: featheros-office
+Section: editors
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ python3,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-office
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ libreoffice-core,
+ libreoffice-kf6,
+ libreoffice-l10n-en-gb,
+ fonts-crosextra-carlito,
+ fonts-crosextra-caladea,
+ hunspell-en-gb,
+ hunspell-en-us,
+ featheros-ui (>= 0.1.28),
+ featheros-branding (>= 0.1.10),
+ qml6-module-qtcore,
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-dialogs,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-templates,
+ qt6-svg-plugins,
+# From 0.1.6 each app carries its own LibreOffice settings, which until then
+# were all in this package, so an older Write or Tables beside this one would
+# be without its default format. apt then updates all of them together.
+Breaks: featheros-write (<< 0.1.6~), featheros-tables (<< 0.1.6~)
+Description: FeatherOS Write, Tables and Slides, the parts all three share
+ Documents, spreadsheets and presentations for FeatherOS. Write, Tables and
+ Slides are LibreOffice Writer, Calc and Impress with FeatherOS start screens,
+ ribbons and defaults: Word, Excel and PowerPoint files open with them and
+ save back as .docx, .xlsx and .pptx unless asked otherwise. This package
+ holds what they share; wildos-write, wildos-tables and wildos-slides are
+ the apps, so each can be removed on its own.
+
+Package: featheros-write
+Architecture: all
+Depends:
+ ${misc:Depends},
+ featheros-office (>= 0.1.6),
+ libreoffice-writer,
+Breaks: featheros-office (<< 0.1.4~)
+Replaces: featheros-office (<< 0.1.4~)
+Description: FeatherOS Write
+ Documents for FeatherOS: LibreOffice Writer with the FeatherOS start screen,
+ ribbon and defaults. Word files open with it and save back as .docx.
+
+Package: featheros-tables
+Architecture: all
+Depends:
+ ${misc:Depends},
+ featheros-office (>= 0.1.6),
+ libreoffice-calc,
+Breaks: featheros-office (<< 0.1.4~)
+Replaces: featheros-office (<< 0.1.4~)
+Description: FeatherOS Tables
+ Spreadsheets for FeatherOS: LibreOffice Calc with the FeatherOS start screen,
+ ribbon and defaults. Excel files open with it and save back as .xlsx.
+
+Package: featheros-slides
+Architecture: all
+Depends:
+ ${misc:Depends},
+ featheros-office (>= 0.1.6),
+ libreoffice-impress,
+Description: FeatherOS Slides
+ Presentations for FeatherOS: LibreOffice Impress with the FeatherOS start
+ screen, ribbon and defaults. PowerPoint files open with it and save back
+ as .pptx.

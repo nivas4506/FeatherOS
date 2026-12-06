@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="uk">
+    <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Робочий стіл</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Група %1</translation>
+        </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Закріпити або відкріпити вікно</translation>
+        </message>
+    </context>
+    <context>
+        <name>HotCorners</name>
+        <message>
+            <source>Keep awake on</source>
+            <translation>Не давати засинати: увімкнено</translation>
+        </message>
+        <message>
+            <source>Keep awake off</source>
+            <translation>Не давати засинати: вимкнено</translation>
+        </message>
+        <message>
+            <source>Do not disturb on</source>
+            <translation>Не турбувати: увімкнено</translation>
+        </message>
+        <message>
+            <source>Do not disturb off</source>
+            <translation>Не турбувати: вимкнено</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>В'єтнамська (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>В'єтнамська (VNI)</translation>
+        </message>
+    </context>
+    <context>
+        <name>Panel</name>
+        <message>
+            <source>Show the desktop</source>
+            <translation>Показати робочий стіл</translation>
+        </message>
+        <message>
+            <source>Task Manager</source>
+            <translation>Диспетчер завдань</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Esc</source>
+            <translation>Ctrl+Shift+Esc</translation>
+        </message>
+        <message>
+            <source>Taskbar settings</source>
+            <translation>Параметри панелі завдань</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Розмір панелі завдань</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Розташування</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Унизу</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Угорі</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Ліворуч</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Праворуч</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Вийти з групи</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Закрити</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Розгрупувати</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Згрупувати ці вікна</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>Увійти в %1</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Тут поки нічого немає. Відкрийте програму з панелі завдань або перетягніть сюди вікно.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Назад поруч з іншими</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Заповнити екран</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Відкріпити це вікно</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Малий</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Великий</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Стандартний</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowMenu</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Згорнути</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Відновити</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Розгорнути</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>Прикріпити</translation>
+        </message>
+        <message>
+            <source>Left half</source>
+            <translation>Ліва половина</translation>
+        </message>
+        <message>
+            <source>Right half</source>
+            <translation>Права половина</translation>
+        </message>
+        <message>
+            <source>Top left quarter</source>
+            <translation>Верхня ліва чверть</translation>
+        </message>
+        <message>
+            <source>Top right quarter</source>
+            <translation>Верхня права чверть</translation>
+        </message>
+        <message>
+            <source>Bottom left quarter</source>
+            <translation>Нижня ліва чверть</translation>
+        </message>
+        <message>
+            <source>Bottom right quarter</source>
+            <translation>Нижня права чверть</translation>
+        </message>
+        <message>
+            <source>New desktop</source>
+            <translation>Новий робочий стіл</translation>
+        </message>
+        <message>
+            <source>Move to desktop</source>
+            <translation>Перемістити на робочий стіл</translation>
+        </message>
+        <message>
+            <source>Keep on top</source>
+            <translation>Утримувати зверху</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Перемістити</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Закрити</translation>
+        </message>
+    </context>
+</TS>

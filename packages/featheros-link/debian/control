@@ -1,0 +1,24 @@
+Source: featheros-link
+Section: net
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends: debhelper-compat (= 13), cmake, qt6-base-dev, qtkeychain-qt6-dev, libssl-dev (>= 3), libopus-dev, pkgconf, libkf6purpose-dev, libkf6coreaddons-dev, libkf6kio-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-link
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: pipewire-bin
+Description: FeatherOS phone link
+ The service that links a FeatherOS PC with a phone running FeatherOS Mobile,
+ straight between the two with no server or account in the middle.
+ Devices pair once, over Bluetooth or a USB cable, by comparing a six
+ digit code on both screens; after that they talk over TLS 1.3 on the
+ local network, each side trusting only the key it paired with.
+ .
+ It runs only while something asks for it or a phone is paired. Other
+ parts of FeatherOS reach it through the org.wildos.Link D-Bus interface.
+ .
+ wildos-link-peer, a stand-in phone for the command line, is included for
+ testing.

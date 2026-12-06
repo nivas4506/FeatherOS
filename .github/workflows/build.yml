@@ -1,4 +1,4 @@
-name: FeatherOS C/Userspace Build Check
+name: FeatherOS CI Checks
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build-c-tools:
+  verify-ai-and-scripts:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,26 +15,29 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc pkg-config libgtk-3-dev
+          sudo apt-get install -y gcc make pkg-config libgtk-3-dev
 
-      - name: Compile FeatherOS AI & System Daemons
+      - name: Build FeatherOS AI Core & GTK3 Assistants (packages/featheros-ai)
         run: |
-          mkdir -p /tmp/feather-ci-bin
-          gcc -O2 -Wall -Wextra -s src/ai-daemon/featherd.c -o /tmp/feather-ci-bin/featherd
-          gcc -O2 -Wall -Wextra -s src/tools/feather-ai.c -o /tmp/feather-ci-bin/feather-ai
-          gcc -O2 -Wall -Wextra -s src/tools/feather-capture.c -o /tmp/feather-ci-bin/feather-capture
+          mkdir -p /tmp/featheros-ai-build
+          cp -r packages/featheros-ai/. /tmp/featheros-ai-build/
+          mkdir -p /tmp/featheros-ai-build/src
+          cp -r src/ai-daemon src/tools src/desktop src/include /tmp/featheros-ai-build/src/
+          make -C /tmp/featheros-ai-build all
+          make -C /tmp/featheros-ai-build DESTDIR=/tmp/featheros-ai-stage install
 
-      - name: Compile FeatherOS Native GTK3 Desktop Suite
+      - name: Verify FeatherOS C AI SDK Example (examples/feather-sdk)
         run: |
           GTK_FLAGS=$(pkg-config --cflags --libs gtk+-3.0)
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-login.c -o /tmp/feather-ci-bin/feather-login $GTK_FLAGS -lcrypt
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-assistant.c -o /tmp/feather-ci-bin/feather-assistant $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-settings.c -o /tmp/feather-ci-bin/feather-settings $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-power.c -o /tmp/feather-ci-bin/feather-power $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-store.c -o /tmp/feather-ci-bin/feather-store $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-apps.c -o /tmp/feather-ci-bin/feather-apps $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-install-gui.c -o /tmp/feather-ci-bin/feather-install-gui $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-welcome.c -o /tmp/feather-ci-bin/feather-welcome $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-net.c -o /tmp/feather-ci-bin/feather-net $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-monitor.c -o /tmp/feather-ci-bin/feather-monitor $GTK_FLAGS
-          gcc -O2 -Wall -Wextra -s src/desktop/feather-auth.c -o /tmp/feather-ci-bin/feather-auth $GTK_FLAGS -lcrypt
+          gcc -O2 -Wall -Wextra -Isrc/include examples/feather-sdk/hello-ai.c -o /tmp/hello-ai $GTK_FLAGS
+
+      - name: Validate Build & Kernel Script Syntax
+        run: |
+          bash -n build/build.sh
+          bash -n build/incremental.sh
+          bash -n build-iso.sh
+          bash -n kernel/build-kernel-deb.sh
+          bash -n tools/fetch-rebuilds.sh
+          for hook in build/hooks/*.sh; do
+            bash -n "$hook"
+          done

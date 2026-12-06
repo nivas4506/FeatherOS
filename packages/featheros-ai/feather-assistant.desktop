@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Feather AI Assistant
+Comment=Local Offline SLM/VLM Chat, Screen Inspector & System Diagnostics
+Exec=/usr/bin/feather-assistant
+Icon=applications-science
+Terminal=false
+Categories=Utility;System;
+Keywords=ai;assistant;slm;vlm;featherd;

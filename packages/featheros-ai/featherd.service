@@ -1,0 +1,15 @@
+[Unit]
+Description=FeatherOS Local System AI Daemon (featherd)
+Documentation=https://github.com/Nivas-M/FeatherOS
+After=local-fs.target dbus.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/featherd
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=feather
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target

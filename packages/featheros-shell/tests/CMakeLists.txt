@@ -1,0 +1,18 @@
+find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+
+add_executable(underglowtest underglowtest.cpp ../src/underglowsettings.cpp)
+target_include_directories(underglowtest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src)
+target_link_libraries(underglowtest PRIVATE Qt6::Core Qt6::Gui Qt6::Test)
+add_test(NAME underglow COMMAND underglowtest)
+
+add_executable(nvidiagputest nvidiagputest.cpp ../src/nvidiagpu.cpp ../src/nvidiagpu.h)
+set_target_properties(nvidiagputest PROPERTIES AUTOMOC ON)
+target_include_directories(nvidiagputest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../src)
+target_link_libraries(nvidiagputest PRIVATE Qt6::Core Qt6::Qml Qt6::Test KF6::ConfigCore)
+add_test(NAME nvidiagpu COMMAND nvidiagputest)
+
+add_executable(dockedlayouttest dockedlayouttest.cpp ../docked/layout.cpp ../docked/layout.h)
+set_target_properties(dockedlayouttest PROPERTIES AUTOMOC ON)
+target_include_directories(dockedlayouttest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../docked)
+target_link_libraries(dockedlayouttest PRIVATE Qt6::Core Qt6::Test)
+add_test(NAME dockedlayout COMMAND dockedlayouttest)

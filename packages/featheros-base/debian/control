@@ -1,0 +1,26 @@
+Source: featheros-base
+Section: metapackages
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-base
+Architecture: all
+Depends:
+ ${misc:Depends},
+ kicksecure-baremetal-cli,
+ security-misc-desktop,
+ network-manager,
+ sudo,
+ polkitd,
+ locales,
+ systemd-zram-generator,
+ systemd-oomd,
+ systemd-timesyncd,
+ featheros-zlib-ng,
+Description: FeatherOS base system
+ Identity and security layer of FeatherOS. Pulls in the Kicksecure hardening
+ packages (kernel and sysctl hardening, AppArmor profiles, secure time sync,
+ USB device control, RAM wipe on shutdown) and marks the system as FeatherOS.

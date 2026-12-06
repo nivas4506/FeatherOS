@@ -1,0 +1,6 @@
+featheros-ai (1.0.0) trixie; urgency=medium
+
+  * Package untouched FeatherOS local AI daemon, HUD, Assistant, RAG CLI,
+    systemd service, and C SDK headers for Debian 13 (Trixie).
+
+ -- FeatherOS Developers <dev@featheros.org>  Thu, 04 Dec 2026 14:40:00 +0530

@@ -1,0 +1,56 @@
+Source: featheros-store
+Section: admin
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ pkgconf,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ libkf6kio-dev,
+ libkf6service-dev,
+ libpackagekitqt6-dev,
+ libappstreamqt-dev,
+ libflatpak-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-store
+Architecture: any
+# Where apps come from, and the only way back for one that was removed:
+# apt refuses to remove it, even from a terminal, unless told
+# --allow-remove-essential.
+Protected: yes
+# Takes over the FeatherOS theme's Ganger icon from older Ganger packages.
+Replaces: ganger (<< 0.16.0~beta.2+r1)
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtqml-workerscript,
+ featheros-ui (>= 0.1.41),
+ packagekit,
+ appstream,
+ flatpak,
+ polkitd,
+Recommends:
+ featheros-settings,
+ plasma-integration,
+Description: FeatherOS Store
+ The app store of FeatherOS, laid out the way the Microsoft Store is: a home
+ page of free apps that replace the ones people used on Windows, browsing by
+ category, search that understands Windows app names, and an Installed and
+ Updates view.
+ .
+ Apps come from the FeatherOS package repositories through PackageKit and from
+ Flathub through libflatpak. Flathub apps install for the signed-in user and
+ their sandbox permissions can be changed on the app's page.

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Feather HUD
+Comment=Instant Local AI Prompt Bar (Super+Space)
+Exec=/usr/bin/feather-hud
+Icon=applications-science
+Terminal=false
+Categories=Utility;System;
+Keywords=ai;assistant;hud;local;llm;

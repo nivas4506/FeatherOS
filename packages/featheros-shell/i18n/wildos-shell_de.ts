@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="de">
+    <context>
+        <name>DockedWindows</name>
+        <message>
+            <source>Desktop</source>
+            <translation>Desktop</translation>
+        </message>
+        <message>
+            <source>Group %1</source>
+            <translation>Gruppe %1</translation>
+        </message>
+        <message>
+            <source>Dock or float the window</source>
+            <translation>Fenster andocken oder lösen</translation>
+        </message>
+    </context>
+    <context>
+        <name>HotCorners</name>
+        <message>
+            <source>Keep awake on</source>
+            <translation>Wachhalten ein</translation>
+        </message>
+        <message>
+            <source>Keep awake off</source>
+            <translation>Wachhalten aus</translation>
+        </message>
+        <message>
+            <source>Do not disturb on</source>
+            <translation>Nicht stören ein</translation>
+        </message>
+        <message>
+            <source>Do not disturb off</source>
+            <translation>Nicht stören aus</translation>
+        </message>
+    </context>
+    <context>
+        <name>KeyboardName</name>
+        <message>
+            <source>Vietnamese (Telex)</source>
+            <translation>Vietnamesisch (Telex)</translation>
+        </message>
+        <message>
+            <source>Vietnamese (VNI)</source>
+            <translation>Vietnamesisch (VNI)</translation>
+        </message>
+    </context>
+    <context>
+        <name>Panel</name>
+        <message>
+            <source>Show the desktop</source>
+            <translation>Desktop anzeigen</translation>
+        </message>
+        <message>
+            <source>Task Manager</source>
+            <translation>Task-Manager</translation>
+        </message>
+        <message>
+            <source>Ctrl+Shift+Esc</source>
+            <translation>Strg+Umschalt+Esc</translation>
+        </message>
+        <message>
+            <source>Taskbar settings</source>
+            <translation>Taskleisteneinstellungen</translation>
+        </message>
+        <message>
+            <source>Taskbar size</source>
+            <translation>Taskleistengröße</translation>
+        </message>
+        <message>
+            <source>Where it sits</source>
+            <translation>Position</translation>
+        </message>
+        <message>
+            <source>Bottom</source>
+            <translation>Unten</translation>
+        </message>
+        <message>
+            <source>Top</source>
+            <translation>Oben</translation>
+        </message>
+        <message>
+            <source>Left</source>
+            <translation>Links</translation>
+        </message>
+        <message>
+            <source>Right</source>
+            <translation>Rechts</translation>
+        </message>
+        <message>
+            <source>Step out</source>
+            <translation>Gruppe verlassen</translation>
+        </message>
+    </context>
+    <context>
+        <name>TabRow</name>
+        <message>
+            <source>Close</source>
+            <translation>Schließen</translation>
+        </message>
+        <message>
+            <source>Ungroup</source>
+            <translation>Gruppierung aufheben</translation>
+        </message>
+        <message>
+            <source>Group these windows</source>
+            <translation>Diese Fenster gruppieren</translation>
+        </message>
+        <message>
+            <source>Step into %1</source>
+            <translation>In %1 wechseln</translation>
+        </message>
+        <message>
+            <source>Nothing here yet. Open an app from the taskbar, or drag a window in.</source>
+            <translation>Noch nichts hier. Öffnen Sie eine App über die Taskleiste oder ziehen Sie ein Fenster hierher.</translation>
+        </message>
+        <message>
+            <source>Back beside the others</source>
+            <translation>Zurück neben die anderen</translation>
+        </message>
+        <message>
+            <source>Fill the screen</source>
+            <translation>Bildschirm füllen</translation>
+        </message>
+        <message>
+            <source>Float this window</source>
+            <translation>Dieses Fenster lösen</translation>
+        </message>
+    </context>
+    <context>
+        <name>TaskbarStyle</name>
+        <message>
+            <source>Small</source>
+            <translation>Klein</translation>
+        </message>
+        <message>
+            <source>Large</source>
+            <translation>Groß</translation>
+        </message>
+        <message>
+            <source>Standard</source>
+            <translation>Standard</translation>
+        </message>
+    </context>
+    <context>
+        <name>WindowMenu</name>
+        <message>
+            <source>Minimise</source>
+            <translation>Minimieren</translation>
+        </message>
+        <message>
+            <source>Restore</source>
+            <translation>Wiederherstellen</translation>
+        </message>
+        <message>
+            <source>Maximise</source>
+            <translation>Maximieren</translation>
+        </message>
+        <message>
+            <source>Snap</source>
+            <translation>Andocken</translation>
+        </message>
+        <message>
+            <source>Left half</source>
+            <translation>Linke Hälfte</translation>
+        </message>
+        <message>
+            <source>Right half</source>
+            <translation>Rechte Hälfte</translation>
+        </message>
+        <message>
+            <source>Top left quarter</source>
+            <translation>Oberes linkes Viertel</translation>
+        </message>
+        <message>
+            <source>Top right quarter</source>
+            <translation>Oberes rechtes Viertel</translation>
+        </message>
+        <message>
+            <source>Bottom left quarter</source>
+            <translation>Unteres linkes Viertel</translation>
+        </message>
+        <message>
+            <source>Bottom right quarter</source>
+            <translation>Unteres rechtes Viertel</translation>
+        </message>
+        <message>
+            <source>New desktop</source>
+            <translation>Neuer Desktop</translation>
+        </message>
+        <message>
+            <source>Move to desktop</source>
+            <translation>Auf Desktop verschieben</translation>
+        </message>
+        <message>
+            <source>Keep on top</source>
+            <translation>Immer im Vordergrund</translation>
+        </message>
+        <message>
+            <source>Move</source>
+            <translation>Verschieben</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Schließen</translation>
+        </message>
+    </context>
+</TS>

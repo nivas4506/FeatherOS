@@ -1,0 +1,29 @@
+Source: featheros-proton
+Section: games
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-proton
+Architecture: all
+Depends:
+ ${misc:Depends},
+ python3,
+ python3-gi,
+ power-profiles-daemon,
+ ntfs-3g,
+ util-linux,
+ policykit-1 | polkitd,
+Description: FeatherOS Proton: Windows games in Steam, set up the way they run on Windows
+ A Steam compatibility tool built on GE-Proton, downloaded at a pinned and
+ checked version when it is first turned on in Settings > Gaming. Before
+ each Windows game starts it loads the game's mod loaders first, puts a
+ current Microsoft C++ runtime in the game's Windows environment, turns on
+ HDR when the desktop is in HDR, and works around a ray tracing hang on
+ NVIDIA graphics.
+ .
+ It also adds games installed on a Windows drive to Steam without copying
+ them, with their Windows settings and saves.

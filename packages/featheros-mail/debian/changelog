@@ -1,0 +1,192 @@
+featheros-mail (0.2.20) trixie; urgency=medium
+
+  * Mail kept on this PC shows straight away, without waiting for accounts
+    to connect and download.
+  * How far back each account keeps mail on this PC is an Outlook-style
+    slider, from 3 days to all mail.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 15:30:00 +0000
+
+featheros-mail (0.2.19) trixie; urgency=medium
+
+  * Mail no longer crashes a few seconds after opening while a large
+    mailbox syncs, and the message list redraws only the rows that
+    changed.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 03 Dec 2026 10:40:00 +0000
+
+featheros-mail (0.2.18) trixie; urgency=medium
+
+  * Animations use one ease out and settle on their target without
+    overshooting or springing back.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+
+featheros-mail (0.2.17) trixie; urgency=medium
+
+  * The loading screen no longer repeats a privacy promise.
+  * The folder pane no longer has the trackers blocked card, People no
+    longer has the Kept on this PC card, and the first screen no longer
+    repeats where mail is kept.
+  * Search results no longer end with Searched on this PC.
+
+ -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+
+featheros-mail (0.2.16) trixie; urgency=medium
+
+  * Text in a message can be chosen with the mouse (drag, double-click for
+    a word, three clicks for a line) and copied with Ctrl+C or the menu's
+    Copy; Ctrl+A and the menu choose all of it.
+  * Clicking a new mail notification in the notification list opens the
+    message, also after its pop-up timed out or Mail's window opened since,
+    and Mail's window comes to the front.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+
+featheros-mail (0.2.15) trixie; urgency=medium
+
+  * Opening a message from a new mail notification shows Mail's window.
+    It used to open where it couldn't be seen, and Mail then wouldn't open
+    from Start until the next sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 17:46:01 +0000
+
+featheros-mail (0.2.14) trixie; urgency=medium
+
+  * In light mode a hover highlight fades in cleanly, without a grey
+    flicker as it starts.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:24:59 +0000
+
+featheros-mail (0.2.13) trixie; urgency=medium
+
+  * Moving the pointer along a list or menu lights one row at a time; the
+    row it leaves clears at once instead of fading out beside the next.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 15:52:08 +0000
+
+featheros-mail (0.2.12) trixie; urgency=medium
+
+  * Outlook.com, Hotmail and Microsoft 365 accounts sign in with Microsoft,
+    and bring their calendars, contacts and task lists with them.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 09:09:38 +0000
+
+featheros-mail (0.2.11) trixie; urgency=medium
+
+  * Now also in Bengali, Bulgarian, Catalan, Croatian, Danish, Estonian,
+    Filipino, Finnish, Latvian, Lithuanian, Malay, Marathi, Norwegian,
+    Serbian, Slovak, Slovenian, Tamil, Telugu and Thai.
+
+ -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 02:00:00 +0000
+
+featheros-mail (0.2.10) trixie; urgency=medium
+
+  * Now also in Arabic, Chinese (Simplified and Traditional), Czech, Greek,
+    Hindi, Hungarian, Indonesian, Japanese, Korean, Brazilian Portuguese,
+    Romanian, Russian, Swedish, Turkish, Ukrainian and Vietnamese.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 20:00:00 +0000
+
+featheros-mail (0.2.9) trixie; urgency=medium
+
+  * Now also in Dutch, German, Spanish, Italian, Portuguese and Polish:
+    the display language chosen in Settings > Time and language applies
+    to this app.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+
+featheros-mail (0.2.8) trixie; urgency=medium
+
+  * Calendar accounts (iCloud, Fastmail, Nextcloud and other CalDAV
+    servers) list their calendars straight after being added, instead of
+    only after the next sign-in.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 21:50:00 +0000
+
+featheros-mail (0.2.7) trixie; urgency=medium
+
+  * The eye button on password boxes shows the password again.
+  * French: clearer wording when a calendar account is added or removed.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 21:15:00 +0000
+
+featheros-mail (0.2.6) trixie; urgency=medium
+
+  * Translatable, and in French: the display language chosen in
+    Settings > Time and language now applies to this app.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 00:15:00 +0000
+
+featheros-mail (0.2.5) trixie; urgency=medium
+
+  * Every text box in Mail has the right-click menu with Cut, Copy,
+    Paste and Select all: the subject, the message and the recipients,
+    signatures, event and contact notes, and task titles, steps and
+    notes. The Menu key and Shift+F10 open it too. Opening it in an
+    account's name boxes no longer saves and closes the box early.
+
+ -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 08:54:22 +0000
+
+featheros-mail (0.2.4) trixie; urgency=medium
+
+  * Report a problem on the Help tab opens Report a problem with Mail chosen,
+    or Calendar in Calendar.
+
+ -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:10:00 +0000
+
+featheros-mail (0.2.3) trixie; urgency=medium
+
+  * No navy left: surfaces, glass, shadows and the logo tile use the
+    same neutral greys as the rest of Wild OS.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 22:40:26 +0000
+
+featheros-mail (0.2.2) trixie; urgency=medium
+
+  * Times, the calendar's hours, working hours and the event time choices
+    follow the 12-hour or 24-hour clock chosen in Settings > Date and
+    time.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 14:31:15 +0000
+
+featheros-mail (0.2.1) trixie; urgency=medium
+
+  * Calendar is a tab of Mail's window; Open in new window on the rail.
+  * Gmail accounts bring their calendar.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 23:10:00 +0000
+
+featheros-mail (0.2.0) trixie; urgency=medium
+
+  * Calendar (wildos-calendar), on evolution-data-server's calendar service:
+    day, work week, week and month, events with people, repeats, reminders
+    and notes, Google, iCloud, CalDAV and web calendars, and reminders shown
+    as notifications from sign-in.
+  * Mail answers invitations: Accept, Maybe and Decline, with the day the
+    event is on beside them.
+  * Mail and Calendar share the app rail.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 22:20:00 +0000
+
+featheros-mail (0.1.2) trixie; urgency=medium
+
+  * Camel's IMAP and SMTP modules come from evolution-data-server-camel-providers,
+    split out of Wild OS's rebuild of evolution-data-server, instead of copies
+    carried by Mail, so they get Debian's fixes.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 21:10:00 +0000
+
+featheros-mail (0.1.1) trixie; urgency=medium
+
+  * Carry Camel's IMAP and SMTP modules, copied at build time from
+    evolution-data-server, which Wild OS doesn't install. Temporary until a
+    split evolution-data-server-camel-providers package exists.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 20:40:00 +0000
+
+featheros-mail (0.1.0) trixie; urgency=medium
+
+  * Initial release.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 09 Nov 2026 18:00:00 +0000

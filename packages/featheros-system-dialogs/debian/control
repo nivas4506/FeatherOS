@@ -1,0 +1,57 @@
+Source: featheros-system-dialogs
+Section: x11
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev,
+ qt6-declarative-dev,
+ qt6-tools-dev,
+ qt6-l10n-tools,
+ libkf6config-dev,
+ libkf6service-dev,
+ libkf6windowsystem-dev,
+ liblayershellqtinterface-dev,
+ libpolkit-qt6-1-dev,
+ libpam0g-dev,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-system-dialogs
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ featheros-ui (>= 0.1.41),
+ polkitd,
+ kwin-common,
+ dpkg,
+ apt,
+ qml6-module-qtquick,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-window,
+ qml6-module-qtqml,
+ qml6-module-qtqml-models,
+Recommends:
+ kde-cli-tools,
+ powerdevil,
+ power-profiles-daemon,
+ upower,
+Description: FeatherOS system dialogs
+ The prompts the system itself puts up, drawn to the FeatherOS design:
+ .
+  * the permission prompt, a polkit agent in place of KDE's, which dims
+    every screen, says plainly what the app wants and whether FeatherOS
+    vouches for it, and asks for the password;
+  * the Ctrl+Alt+Del screen (lock, switch user, sign out, change password,
+    Task Manager), which works even when an app or the desktop has frozen;
+  * "not responding", in place of KWin's own;
+  * low battery with battery saver, restart to finish updating with a
+    time of the person's choosing, and the App Bridge's Windows mode
+    prompt;
+  * "32-bit apps are turned off", in place of a bare "Exec format error"
+    when a 32-bit program such as Steam is opened while they are off.
