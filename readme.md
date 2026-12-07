@@ -20,6 +20,22 @@
 
 ---
 
+## Screenshots & Demo
+
+<p align="center">
+  <img src="docs/featheros-demo.gif" alt="FeatherOS Live Boot & Desktop Demo" width="800"/>
+</p>
+
+<p align="center">
+  <em>Boot-to-desktop walkthrough captured from <code>featheros-0.1.27-amd64.iso</code> in QEMU — <a href="docs/featheros-demo.mp4">Download MP4 Video (docs/featheros-demo.mp4)</a></em>
+</p>
+
+| GRUB Boot Menu | Live KDE Plasma 6 Desktop | FeatherOS App Launcher |
+| :---: | :---: | :---: |
+| ![GRUB Boot Menu](docs/screenshots/01-grub-boot.png) | ![Live Desktop](docs/screenshots/02-desktop-live.png) | ![App Launcher](docs/screenshots/03-app-launcher.png) |
+
+---
+
 ## Table of Contents
 
 1. [Architecture Overview](#1-architecture-overview)
