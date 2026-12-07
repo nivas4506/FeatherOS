@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // Copying files to and from a server (RemoteFiles.dc): this PC on the left,
 // the server on the right, the arrows between them, and the copies in

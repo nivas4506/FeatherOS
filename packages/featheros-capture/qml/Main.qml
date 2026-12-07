@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Everything Capture shows: the frozen overlay on every screen, the
 // countdown for a delayed capture, the bar while recording, the editor,
@@ -99,7 +99,7 @@ QtObject {
     property Component splashComponent: Component {
         UI.LoadingSplash {
             appName: qsTr("Capture")
-            iconSource: "file:///usr/share/icons/hicolor/scalable/apps/wildos-capture.svg"
+            iconSource: "file:///usr/share/icons/hicolor/scalable/apps/featheros-capture.svg"
             accent: "#7d8cff"
             accentDeep: "#3a40d4"
             noteStart: qsTr("Screenshots and screen recordings")

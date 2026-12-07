@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The facts box of the identity questions (RemoteCheck.dc): label on the
 // left, value on the right, hairlines between; a fingerprint gets a row of

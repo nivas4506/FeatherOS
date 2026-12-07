@@ -11,8 +11,8 @@
 
 namespace
 {
-const QString timer = QStringLiteral("wildos-backup.timer");
-const QString watcher = QStringLiteral("wildos-backup-watch.service");
+const QString timer = QStringLiteral("featheros-backup.timer");
+const QString watcher = QStringLiteral("featheros-backup-watch.service");
 
 // systemctl calls one after another, in the background.
 void runInTurn(QList<QStringList> commands)
@@ -88,8 +88,8 @@ void startRun(const QString &kind)
 {
     const QString self = QCoreApplication::applicationFilePath();
     const QString systemctl = QStandardPaths::findExecutable(QStringLiteral("systemctl"));
-    const QString unit = QStringLiteral("wildos-backup@%1.service").arg(kind);
-    if (systemctl.isEmpty() || !QFileInfo::exists(QStringLiteral("/usr/lib/systemd/user/wildos-backup@.service"))) {
+    const QString unit = QStringLiteral("featheros-backup@%1.service").arg(kind);
+    if (systemctl.isEmpty() || !QFileInfo::exists(QStringLiteral("/usr/lib/systemd/user/featheros-backup@.service"))) {
         QProcess::startDetached(self, {QStringLiteral("--run"), QStringLiteral("--") + kind});
         return;
     }

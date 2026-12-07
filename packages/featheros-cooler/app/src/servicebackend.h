@@ -6,7 +6,7 @@
 
 #include <QTimer>
 
-// The real cooler: wildos-coolerd over D-Bus for the cooler itself, and
+// The real cooler: featheros-coolerd over D-Bus for the cooler itself, and
 // this PC's own sensors for the processor and graphics card.
 //
 // The service knows the cooler's brightness, rotation and the two speed
@@ -15,8 +15,8 @@
 // slower than" and "stop the fans when cool" reshape it, and the result is
 // what the service is given and puts back at start-up.
 //
-// The face and its options are not sent anywhere: wildos-cooler-faces, the
-// program that draws the cooler's screen, reads them from wildoscoolerrc as
+// The face and its options are not sent anywhere: featheros-cooler-faces, the
+// program that draws the cooler's screen, reads them from featheroscoolerrc as
 // the window writes them. It also runs the game mode, because only
 // a program in the person's session can see a game start.
 namespace Cooler

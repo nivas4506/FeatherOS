@@ -1,10 +1,10 @@
 #!/bin/sh
 # Applies the protection level chosen in Settings > Privacy and security.
-# Runs as root through pkexec (org.wildos.settings.policy), and at start-up
-# from wildos-protection.service to load the firewall again. Takes only the
+# Runs as root through pkexec (org.featheros.settings.policy), and at start-up
+# from featheros-protection.service to load the firewall again. Takes only the
 # requests below.
 #
-#   standard   What Wild OS ships: the hardened system, with a firewall
+#   standard   What FeatherOS ships: the hardened system, with a firewall
 #              that turns away anything arriving unasked and lets
 #              everything this computer starts go out.
 #   strict     Standard, plus USB devices found at start-up wait for
@@ -21,11 +21,11 @@
 
 set -eu
 
-LEVEL_FILE=/etc/wildos/protection-level
+LEVEL_FILE=/etc/featheros/protection-level
 USBGUARD_CONF=/etc/usbguard/usbguard-daemon.conf
-USBGUARD_RULES=/etc/usbguard/rules.d/50-wildos-protection.conf
-CAMERA_BLOCK=/etc/modprobe.d/60-wildos-protection-camera.conf
-FIREWALL=/usr/libexec/wildos/settings-firewall
+USBGUARD_RULES=/etc/usbguard/rules.d/50-featheros-protection.conf
+CAMERA_BLOCK=/etc/modprobe.d/60-featheros-protection-camera.conf
+FIREWALL=/usr/libexec/featheros/settings-firewall
 
 saved_level() {
     level=$(cat "$LEVEL_FILE" 2>/dev/null || true)
@@ -75,7 +75,7 @@ bluetooth() {
 
 camera() {
     if [ "$1" = maximum ]; then
-        printf '%s\n' '# Written by Wild OS Settings: Maximum protection blocks the camera.' \
+        printf '%s\n' '# Written by FeatherOS Settings: Maximum protection blocks the camera.' \
             'install uvcvideo /bin/false' > "$CAMERA_BLOCK"
         modprobe -r uvcvideo 2>/dev/null || true
     elif [ -f "$CAMERA_BLOCK" ]; then
@@ -104,19 +104,19 @@ case "${1:-}" in
         camera "$1"
         # Advanced protection: the level switches some of its options on
         # (settings-advanced has which), never one the person set by hand.
-        if [ -x /usr/libexec/wildos/settings-advanced ]; then
-            /usr/libexec/wildos/settings-advanced level "$1" || true
+        if [ -x /usr/libexec/featheros/settings-advanced ]; then
+            /usr/libexec/featheros/settings-advanced level "$1" || true
         fi
         # Strict and Maximum keep the kernel's 32-bit layer out, so 32-bit
         # apps go off from the next start-up. Every processor flaw
-        # protection and the thread choice need nothing here: 40_wildos.cfg
+        # protection and the thread choice need nothing here: 40_featheros.cfg
         # reads the level, so going back to Standard brings back the
         # person's own choices.
-        if [ "$1" != standard ] && [ -x /usr/libexec/wildos/settings-32bit ]; then
-            /usr/libexec/wildos/settings-32bit off || true
+        if [ "$1" != standard ] && [ -x /usr/libexec/featheros/settings-32bit ]; then
+            /usr/libexec/featheros/settings-32bit off || true
         fi
         # Standard relaxes a few of Kicksecure's start-up options for speed
-        # (/etc/default/grub.d/40_wildos.cfg reads the saved level), so
+        # (/etc/default/grub.d/40_featheros.cfg reads the saved level), so
         # crossing between Standard and the stricter levels rebuilds the
         # start-up menu. It takes effect from the next start-up.
         case "$previous:$1" in

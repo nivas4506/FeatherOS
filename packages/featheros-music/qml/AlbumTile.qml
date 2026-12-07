@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // An album, artist or song in a grid of covers (Home, Albums, Artists,
 // Search): the cover, then its name and a quieter second line. Artists are

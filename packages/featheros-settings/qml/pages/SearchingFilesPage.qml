@@ -2,8 +2,8 @@ import QtQuick
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Searching files, after Windows 11's "Searching Windows": whether files
 // are indexed so Start and Files find them at once, whether what is inside

@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // Step 4, from Welcome.dc.html (3.6): taskbar layout, appearance and accent.
 // Each choice is applied the moment it is picked, so the desktop behind
@@ -74,7 +74,7 @@ StepPage {
         UI.Label {
             Layout.fillWidth: true
             visible: !Setup.taskbarLayoutKnown
-            text: qsTr("Wild OS couldn't reach the taskbar, so its layout can't be changed right now. You can change it later in Settings > Personalisation > Taskbar.")
+            text: qsTr("FeatherOS couldn't reach the taskbar, so its layout can't be changed right now. You can change it later in Settings > Personalisation > Taskbar.")
             size: 12
             color: UI.Style.inkMuted
             wrapMode: Text.WordWrap
@@ -102,13 +102,13 @@ StepPage {
             // Light and Automatic need the light colour scheme installed;
             // without it they are held back with the reason on hover, as
             // Settings > Personalisation shows them. Automatic switches at
-            // sunrise and sunset (wildos-auto-theme).
+            // sunrise and sunset (featheros-auto-theme).
             Repeater {
                 model: [
-                    // Each theme's page ground, as WildOS.UI draws it: a
+                    // Each theme's page ground, as FeatherOS.UI draws it: a
                     // preview of the scheme itself.
-                    { name: qsTr("Dark"), scheme: "WildOS", swatch: ["#16181c"] },
-                    { name: qsTr("Light"), scheme: "WildOSLight", swatch: ["#eef1f7"] },
+                    { name: qsTr("Dark"), scheme: "FeatherOS", swatch: ["#16181c"] },
+                    { name: qsTr("Light"), scheme: "FeatherOSLight", swatch: ["#eef1f7"] },
                     { name: qsTr("Automatic"), scheme: "", swatch: ["#eef1f7", "#16181c"] }
                 ]
 
@@ -117,7 +117,7 @@ StepPage {
 
                     required property var modelData
                     readonly property bool automatic: modelData.scheme.length === 0
-                    readonly property bool available: Setup.hasColourScheme(automatic ? "WildOSLight" : modelData.scheme)
+                    readonly property bool available: Setup.hasColourScheme(automatic ? "FeatherOSLight" : modelData.scheme)
                     readonly property string reason: qsTr("The light theme is not installed on this computer")
 
                     Layout.fillWidth: true

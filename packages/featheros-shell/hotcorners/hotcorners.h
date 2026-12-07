@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -25,15 +25,15 @@ namespace KWin
 class Output;
 }
 
-namespace WildOS
+namespace FeatherOS
 {
 
 // Hot corners from Settings > Multitasking. KWin's own screen corners
 // cannot ask for a key to be held, wait for the pointer to rest without
 // pushing it back, or wait for the pointer to leave before firing again, so
-// Wild OS watches the corners itself and keeps KWin's corner actions off.
+// FeatherOS watches the corners itself and keeps KWin's corner actions off.
 //
-// Settings writes wildosrc [HotCorners]: TopLeft, TopRight, BottomLeft and
+// Settings writes featherosrc [HotCorners]: TopLeft, TopRight, BottomLeft and
 // BottomRight hold an action, the same names with "Key" after them the key
 // to hold, Delay the rest in milliseconds and SkipFullScreen whether a full
 // screen app or game in front turns the corners off. Changes apply at once.
@@ -89,7 +89,7 @@ private:
     void toggleKeepAwake(const Spot &spot);
     void applyKeepAwake(bool on);
     void toggleDoNotDisturb(const Spot &spot);
-    // Takes the untranslated text: the translations come with WildOS.UI,
+    // Takes the untranslated text: the translations come with FeatherOS.UI,
     // which KWin loads only once the toast is first created.
     void showToast(const char *text, const Spot &spot);
 

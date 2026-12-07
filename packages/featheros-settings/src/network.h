@@ -24,7 +24,7 @@ class QTimer;
 // on a round trip through it) and changed with nmcli, which knows every
 // setting of the NetworkManager it ships with and leaves the rest of the
 // profile, saved passwords included, as it was. The kill switch belongs to
-// the root service wildos-network; Settings only turns it on or off through
+// the root service featheros-network; Settings only turns it on or off through
 // the settings-network helper and reads what it reports.
 class NetworkSettings : public QObject
 {

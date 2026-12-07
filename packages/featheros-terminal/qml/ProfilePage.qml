@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
 // One profile: its name, what it runs, where it starts and its icon.
 PageScroll {

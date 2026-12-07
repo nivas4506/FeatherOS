@@ -3,7 +3,7 @@
 identify() reads a program without running it: SHA-256, the names in its
 version information, its Authenticode signer when osslsigncode can check
 the signature, and for .msix packages the manifest. lookup() finds it in the
-compatibility database (/usr/share/wildos/compat/*.json, format below), and
+compatibility database (/usr/share/featheros/compat/*.json, format below), and
 decide() turns that into what wild-run does.
 
 Database format (format 1):
@@ -32,7 +32,7 @@ import subprocess
 import zipfile
 import xml.etree.ElementTree as ET
 
-DB_DIR = os.environ.get("WILDOS_COMPAT_DIR", "/usr/share/wildos/compat")
+DB_DIR = os.environ.get("FEATHEROS_COMPAT_DIR", "/usr/share/featheros/compat")
 ENGINES = ("windows-mode", "native", "unsupported")
 
 
@@ -216,7 +216,7 @@ def decide(info, entry, host):
 
     action is one of:
       not-windows   it isn't a Windows program at all
-      native        offer the Wild OS version first, Windows mode second
+      native        offer the FeatherOS version first, Windows mode second
       unsupported   explain why (reason)
       home          Windows 11 Home: upgrade to Pro, or the native
                     alternative and Office on the web (board 9.2)
@@ -232,7 +232,7 @@ def decide(info, entry, host):
            "alternative": (entry or {}).get("alternative"), "reason": (entry or {}).get("reason"),
            "calls": bool((entry or {}).get("calls"))}
     # What Windows mode itself could do with it, whatever is recommended. A
-    # program with a Wild OS version still offers Windows mode as the second
+    # program with a FeatherOS version still offers Windows mode as the second
     # choice, and that choice used to read as "set up Windows mode first" on
     # PCs where it was set up and running.
     if host.get("edition") == "home":

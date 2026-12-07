@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The few values the board gives Music that the system tokens do not have.
 QtObject {

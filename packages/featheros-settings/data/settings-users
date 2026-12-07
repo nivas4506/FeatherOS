@@ -1,7 +1,7 @@
 #!/bin/sh
 # Adds, removes and promotes accounts and sets automatic sign-in for
 # Settings > Accounts. Runs as root through pkexec (see
-# org.wildos.settings.policy). PKEXEC_UID is the person asking. Every failure
+# org.featheros.settings.policy). PKEXEC_UID is the person asking. Every failure
 # ends with one plain sentence on stderr, which Settings shows as it is.
 #
 #   add NAME admin|standard "FULL NAME"   password on stdin
@@ -13,10 +13,10 @@
 
 set -eu
 
-AUTOLOGIN=/etc/sddm.conf.d/95-wildos-autologin.conf
-# Keeps the key that opens the auto sign-in account's wallet (wildos-setup).
+AUTOLOGIN=/etc/sddm.conf.d/95-featheros-autologin.conf
+# Keeps the key that opens the auto sign-in account's wallet (featheros-setup).
 # tidy removes every key but that account's.
-KEYS=/usr/libexec/wildos/wildos-wallet-keys
+KEYS=/usr/libexec/featheros/featheros-wallet-keys
 # The groups the installer gives the first account (usersq.conf). console
 # above all: Kicksecure's console lockdown refuses to let anyone outside it
 # sign in, SDDM included.
@@ -37,7 +37,7 @@ caller() {
 person() {
     entry=$(getent passwd "$1") || fail "There is no account called $1." 3
     uid=$(echo "$entry" | cut -d: -f3)
-    [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || fail "That account belongs to Wild OS itself and can't be changed here." 4
+    [ "$uid" -ge 1000 ] && [ "$uid" -lt 60000 ] || fail "That account belongs to FeatherOS itself and can't be changed here." 4
 }
 
 existing() {
@@ -74,7 +74,7 @@ case "${1:-}" in
         if [ "$kind" = admin ]; then
             groups="$groups,$(existing "$ADMIN_GROUPS")"
         fi
-        getent group console >/dev/null || fail "Wild OS is missing the console group, so a new account could not sign in." 5
+        getent group console >/dev/null || fail "FeatherOS is missing the console group, so a new account could not sign in." 5
         useradd --create-home --shell /bin/bash --comment "$full" --groups "${groups%,}" "$name" ||
             fail "The account could not be created."
         if ! printf '%s:%s\n' "$name" "$password" | chpasswd; then
@@ -116,7 +116,7 @@ case "${1:-}" in
                 ;;
             off)
                 if id -nG "$name" | tr ' ' '\n' | grep -qx sudo && [ "$(admins)" -le 1 ]; then
-                    fail "Wild OS needs at least one administrator, so this account stays one." 4
+                    fail "FeatherOS needs at least one administrator, so this account stays one." 4
                 fi
                 for g in $(existing "$ADMIN_GROUPS" | tr ',' ' '); do
                     gpasswd --delete "$name" "$g" >/dev/null 2>&1 || true
@@ -149,7 +149,7 @@ case "${1:-}" in
                 exit 4
             fi
             install -d -m 755 /etc/sddm.conf.d
-            printf '# Written by Wild OS Settings > Accounts > Sign-in options.\n[Autologin]\nUser=%s\nSession=wildos\nRelogin=false\n' "$target" > "$AUTOLOGIN.new"
+            printf '# Written by FeatherOS Settings > Accounts > Sign-in options.\n[Autologin]\nUser=%s\nSession=featheros\nRelogin=false\n' "$target" > "$AUTOLOGIN.new"
             chmod 644 "$AUTOLOGIN.new"
             mv -f "$AUTOLOGIN.new" "$AUTOLOGIN"
             if [ -x "$KEYS" ]; then

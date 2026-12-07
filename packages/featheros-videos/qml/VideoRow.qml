@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
 // A video in the side panel (AppVideos.dc): its still, the name, and under
 // it "Playing" in the accent, "Watched", or the folder it is in.

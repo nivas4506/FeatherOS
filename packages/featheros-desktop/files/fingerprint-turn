@@ -2,7 +2,7 @@
 # Decides whether a sign-in goes to the fingerprint reader instead of the
 # password, through pam_exec.
 #
-# In common-auth (the wildos-fingerprint PAM profile) an empty password
+# In common-auth (the featheros-fingerprint PAM profile) an empty password
 # means "use my finger"; anything typed is a password and goes on to the
 # usual checks untouched, so a broken reader never locks anyone out.
 # Debian's own fprintd profile asks for the finger first and holds the
@@ -12,7 +12,7 @@
 # On the lock screen (/etc/pam.d/kde-fingerprint, beside the password) it
 # only says whether the finger is wanted at all.
 #
-# /etc/wildos/fingerprint.conf holds Settings > Accounts > Sign-in options'
+# /etc/featheros/fingerprint.conf holds Settings > Accounts > Sign-in options'
 # two switches: signin= for the sign-in screen and the lock screen, admin=
 # for sudo and administrator prompts. Each is on unless it says off, so a
 # missing file keeps fingerprints working as they did before the switches.
@@ -23,7 +23,7 @@
 # for an empty password from an account with a finger enrolled whose
 # password is not locked. Anything else carries on to the password.
 PATH=/usr/sbin:/usr/bin:/sbin:/bin
-CONF=/etc/wildos/fingerprint.conf
+CONF=/etc/featheros/fingerprint.conf
 
 wanted() {
     value=$(sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$CONF" 2>/dev/null | tail -n 1)
@@ -48,12 +48,12 @@ esac
 # empties, in seconds since start-up so changing the clock moves nothing.
 # After a lockdown (Protect this PC) no finger opens anything until the
 # password has been typed; fingerprint-stamp removes the mark when it is.
-[ -e /run/wildos/lockdown ] && exit 1
+[ -e /run/featheros/lockdown ] && exit 1
 
-hours=$(sed -n 's/^fingerprint_hours=//p' /etc/wildos/advanced-protection 2>/dev/null | tail -n 1)
+hours=$(sed -n 's/^fingerprint_hours=//p' /etc/featheros/advanced-protection 2>/dev/null | tail -n 1)
 case "$hours" in ''|*[!0-9]*) hours=0 ;; esac
 if [ "$hours" -gt 0 ]; then
-    typed=$(cat "/run/wildos/fingerprint/$PAM_USER" 2>/dev/null) || exit 1
+    typed=$(cat "/run/featheros/fingerprint/$PAM_USER" 2>/dev/null) || exit 1
     case "$typed" in ''|*[!0-9]*) exit 1 ;; esac
     now=$(cut -d. -f1 /proc/uptime)
     [ "$now" -ge "$typed" ] && [ $((now - typed)) -lt $((hours * 3600)) ] || exit 1

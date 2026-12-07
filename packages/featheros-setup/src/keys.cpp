@@ -26,7 +26,7 @@ namespace
 {
 // /run, so the record of who has taken their key this boot goes with the
 // boot. The unit's RuntimeDirectory keeps it across this service's restarts.
-const char givenDir[] = "/run/wildos-wallet-keys";
+const char givenDir[] = "/run/featheros-wallet-keys";
 
 struct Conversation {
     QByteArray password;
@@ -264,7 +264,7 @@ QString refusal(const QStringList &errors)
         static const QRegularExpression bad(QStringLiteral("^BAD PASSWORD:\\s*(.+)$"));
         const auto match = bad.match(*it);
         if (match.hasMatch()) {
-            return QStringLiteral("Wild OS turned down the new password. ") + sentence(match.captured(1));
+            return QStringLiteral("FeatherOS turned down the new password. ") + sentence(match.captured(1));
         }
     }
     const QString last = errors.constLast();
@@ -332,7 +332,7 @@ int changePassword(const QStringList &arguments)
 int commandLine(const QStringList &arguments)
 {
     if (::getuid() != 0 || ::geteuid() != 0) {
-        std::fputs("Only Wild OS Settings can do this.\n", stderr);
+        std::fputs("Only FeatherOS Settings can do this.\n", stderr);
         return 2;
     }
     const QString command = arguments.value(1);
@@ -363,12 +363,12 @@ int commandLine(const QStringList &arguments)
             return 3;
         }
         if (result == StoreResult::Failed) {
-            std::fputs("Wild OS could not keep the key that opens your saved passwords.\n", stderr);
+            std::fputs("FeatherOS could not keep the key that opens your saved passwords.\n", stderr);
             return 1;
         }
         return 0;
     }
-    std::fputs("usage: wildos-wallet-keys store NAME | tidy | change-password UID\n", stderr);
+    std::fputs("usage: featheros-wallet-keys store NAME | tidy | change-password UID\n", stderr);
     return 2;
 }
 }
@@ -378,7 +378,7 @@ bool checkPassword(const QByteArray &user, const QByteArray &password)
     Conversation conversation{password};
     const struct pam_conv conv = {converse, &conversation};
     pam_handle_t *handle = nullptr;
-    if (::pam_start("wildos-wallet-keys", user.constData(), &conv, &handle) != PAM_SUCCESS) {
+    if (::pam_start("featheros-wallet-keys", user.constData(), &conv, &handle) != PAM_SUCCESS) {
         return false;
     }
     const int result = ::pam_authenticate(handle, PAM_SILENT | PAM_DISALLOW_NULL_AUTHTOK);
@@ -399,7 +399,7 @@ WalletKeys::WalletKeys(QObject *parent)
 
 bool WalletKeys::refuse(const QString &name, const QString &sentence)
 {
-    sendErrorReply(QStringLiteral("org.wildos.WalletKeys1.Error.") + name, sentence);
+    sendErrorReply(QStringLiteral("org.featheros.WalletKeys1.Error.") + name, sentence);
     return false;
 }
 
@@ -408,7 +408,7 @@ bool WalletKeys::callerUid(uint *uid)
     m_idle.start();
     const QDBusReply<uint> caller = connection().interface()->serviceUid(message().service());
     if (!caller.isValid()) {
-        return refuse(QStringLiteral("NotAllowed"), QStringLiteral("Wild OS could not tell which account is asking."));
+        return refuse(QStringLiteral("NotAllowed"), QStringLiteral("FeatherOS could not tell which account is asking."));
     }
     *uid = caller.value();
     return true;
@@ -432,7 +432,7 @@ void WalletKeys::Store(const QString &password)
     if (result == StoreResult::WrongPassword) {
         refuse(QStringLiteral("WrongPassword"), QStringLiteral("That password isn't right."));
     } else if (result == StoreResult::Failed) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not keep the key that opens your saved passwords."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("FeatherOS could not keep the key that opens your saved passwords."));
     } else {
         WalletKey::forgetOthers();
     }
@@ -450,7 +450,7 @@ QByteArray WalletKeys::Key()
         refuse(QStringLiteral("NotAutoSignIn"), QStringLiteral("This account does not sign in automatically, with a PIN or with a fingerprint."));
         return {};
     }
-    // A sign-in on the sign-in screen with the PIN (wildos-pin's note) or
+    // A sign-in on the sign-in screen with the PIN (featheros-pin's note) or
     // a finger (signin-note's): each note is taken whether or not a key is
     // kept, so it never outlasts the sign-in that left it, and only root's
     // PIN service or the sign-in screen's own PAM stack can leave one.
@@ -504,7 +504,7 @@ QByteArray WalletKeys::Key()
     ::mkdir(givenDir, 0700);
     const int fd = ::open(marker.constData(), O_WRONLY | O_CREAT | O_CLOEXEC | O_NOFOLLOW, 0600);
     if (fd < 0) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not hand over the key."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("FeatherOS could not hand over the key."));
         return {};
     }
     ::close(fd);
@@ -580,14 +580,14 @@ void WalletKeys::ChangePassword(const QString &current, const QString &next)
         if (status == QProcess::NormalExit && code == 0) {
             reply = request.createReply();
         } else if (status == QProcess::NormalExit && code == 3) {
-            reply = request.createErrorReply(QStringLiteral("org.wildos.WalletKeys1.Error.WrongPassword"), said);
+            reply = request.createErrorReply(QStringLiteral("org.featheros.WalletKeys1.Error.WrongPassword"), said);
         } else {
-            reply = request.createErrorReply(QStringLiteral("org.wildos.WalletKeys1.Error.Refused"),
+            reply = request.createErrorReply(QStringLiteral("org.featheros.WalletKeys1.Error.Refused"),
                                              said.isEmpty() ? QStringLiteral("The password was not changed.") : said);
         }
         QDBusConnection::systemBus().send(reply);
     });
-    process->start(QStringLiteral("/usr/libexec/wildos/wildos-wallet-keys"), {QStringLiteral("change-password"), QString::number(uid)});
+    process->start(QStringLiteral("/usr/libexec/featheros/featheros-wallet-keys"), {QStringLiteral("change-password"), QString::number(uid)});
     QByteArray input = current.toUtf8() + '\n' + next.toUtf8() + '\n';
     process->write(input);
     input.fill('\0');
@@ -598,21 +598,21 @@ void WalletKeys::ChangePassword(const QString &current, const QString &next)
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-wallet-keys"));
+    app.setApplicationName(QStringLiteral("featheros-wallet-keys"));
     ::umask(077);
 
     if (app.arguments().size() > 1) {
         return commandLine(app.arguments());
     }
     if (::geteuid() != 0) {
-        qCritical("wildos-wallet-keys must run as root, started by the system bus");
+        qCritical("featheros-wallet-keys must run as root, started by the system bus");
         return 1;
     }
     QDBusConnection bus = QDBusConnection::systemBus();
     WalletKeys service;
-    if (!bus.registerObject(QStringLiteral("/org/wildos/WalletKeys1"), &service, QDBusConnection::ExportAllSlots)
-        || !bus.registerService(QStringLiteral("org.wildos.WalletKeys1"))) {
-        qCritical("could not take org.wildos.WalletKeys1 on the system bus: %s", qPrintable(bus.lastError().message()));
+    if (!bus.registerObject(QStringLiteral("/org/featheros/WalletKeys1"), &service, QDBusConnection::ExportAllSlots)
+        || !bus.registerService(QStringLiteral("org.featheros.WalletKeys1"))) {
+        qCritical("could not take org.featheros.WalletKeys1 on the system bus: %s", qPrintable(bus.lastError().message()));
         return 1;
     }
     return app.exec();

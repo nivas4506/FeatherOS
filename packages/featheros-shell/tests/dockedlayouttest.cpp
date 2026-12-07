@@ -3,9 +3,9 @@
 #include <QJsonDocument>
 #include <QTest>
 
-using namespace WildOS::Docked;
+using namespace FeatherOS::Docked;
 
-// The working model's behaviour (D:/WildOS/design-latest/docked-windows-2026-12-01)
+// The working model's behaviour (D:/FeatherOS/design-latest/docked-windows-2026-12-01)
 // on the layout alone: drops, closing up, groups and what is saved.
 class DockedLayoutTest : public QObject
 {

@@ -8,12 +8,12 @@ class QFileSystemWatcher;
 
 // The Advanced protection switches Files acts on (Settings > Privacy and
 // security > Advanced protection), read from the system-wide store
-// /etc/wildos/advanced-protection that Settings' helper writes, and watched
+// /etc/featheros/advanced-protection that Settings' helper writes, and watched
 // so a change shows in open windows straight away. A key that is missing
 // has the board's default: both are on.
 //
 // Also the person's own choice of what "Remove personal details" removes,
-// kept in wildosfilesrc.
+// kept in featherosfilesrc.
 class Protection : public QObject
 {
     Q_OBJECT

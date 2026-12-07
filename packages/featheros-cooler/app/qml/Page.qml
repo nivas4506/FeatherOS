@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A page of the window (10.9 to 10.12): 20px above and 24px either side,
 // its name in 26px weight 600, then its parts 14px apart. It scrolls when

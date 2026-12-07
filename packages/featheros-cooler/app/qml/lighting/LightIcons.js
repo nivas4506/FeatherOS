@@ -51,7 +51,7 @@ function path(name) {
 }
 
 // How many lights each section of a zone has: as evenly as they go, the
-// longer ones first, as wildos-lighting splits them.
+// longer ones first, as featheros-lighting splits them.
 function sections(lights, split) {
     var n = Math.max(1, Math.min(split, Math.max(1, lights)));
     var out = [];

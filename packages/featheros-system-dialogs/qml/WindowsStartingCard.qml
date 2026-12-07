@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A Windows app was opened while Windows is off or asleep. Windows mode
 // shows this until the app's window is up, so a start that takes a minute
@@ -55,7 +55,7 @@ PromptCard {
     }
 
     picture: AppPicture {
-        iconName: card.iconName.length > 0 ? card.iconName : "wildos-windows-app"
+        iconName: card.iconName.length > 0 ? card.iconName : "featheros-windows-app"
     }
 
     extra: [

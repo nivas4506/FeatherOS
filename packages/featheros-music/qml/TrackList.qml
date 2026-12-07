@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // A page that is mostly songs: whatever the page puts on top (an album's
 // cover and buttons, a heading), the column names, then the rows, all

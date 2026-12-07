@@ -17,8 +17,8 @@
 
 namespace
 {
-const QString Service = QStringLiteral("org.wildos.Link");
-const QString Path = QStringLiteral("/org/wildos/Link");
+const QString Service = QStringLiteral("org.featheros.Link");
+const QString Path = QStringLiteral("/org/featheros/Link");
 
 QVariantMap unwrap(const QVariant &value)
 {
@@ -37,7 +37,7 @@ QString cacheFolder()
     if (cache.isEmpty()) {
         return QString();
     }
-    const QString folder = cache + QStringLiteral("/wildos-edgewidgets");
+    const QString folder = cache + QStringLiteral("/featheros-edgewidgets");
     QDir().mkpath(folder);
     return folder;
 }
@@ -45,8 +45,8 @@ QString cacheFolder()
 
 PhoneState::PhoneState(QObject *parent)
     : QObject(parent)
-    , m_directory(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link"))
-    , m_stateFile(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-edgewidgets/phone.json"))
+    , m_directory(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link"))
+    , m_stateFile(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-edgewidgets/phone.json"))
 {
     // The folder is watched rather than the file: a pairing writes
     // devices.json with a rename.
@@ -154,7 +154,7 @@ void PhoneState::onPacket(const QString &type, const QString &id, const QString 
     }
     const QJsonObject object = QJsonDocument::fromJson(body.toUtf8()).object();
     bool updated = false;
-    if (type == QLatin1String("wildos.screen")) {
+    if (type == QLatin1String("featheros.screen")) {
         PhoneScreen::instance()->receive(id, packetId, hasPayload, object.value(QStringLiteral("unavailable")).toBool());
         return;
     }
@@ -195,7 +195,7 @@ void PhoneState::open()
         Q_EMIT changed();
         Q_EMIT PhoneScreen::instance()->seen();
     }
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("phone")});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("phone")});
 }
 
 void PhoneState::load()
@@ -288,8 +288,8 @@ void PhoneScreen::request(const QString &deviceId)
     }
     m_lastRequest = now;
     QDBusMessage call = QDBusMessage::createMethodCall(Service, Path, Service, QStringLiteral("Send"));
-    call << deviceId << QStringLiteral("wildos.screen.request") << QStringLiteral("{}");
-    // A phone that does not offer pictures (an older Wild OS Mobile, or its
+    call << deviceId << QStringLiteral("featheros.screen.request") << QStringLiteral("{}");
+    // A phone that does not offer pictures (an older FeatherOS Mobile, or its
     // switch is off) answers FeatureOff; the frame keeps the accent.
     QDBusConnection::sessionBus().asyncCall(call);
 }

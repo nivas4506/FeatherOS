@@ -38,7 +38,7 @@ class Deferred:
         def answer():
             if not self.answered:
                 self.answered = True
-                self.invocation.return_dbus_error("org.wildos.WindowsMode1.Error", message)
+                self.invocation.return_dbus_error("org.featheros.WindowsMode1.Error", message)
             return False
         GLib.idle_add(answer)
 
@@ -94,7 +94,7 @@ class Exported:
                 elif result is not defer:
                     invocation.return_value(GLib.Variant("(" + signature + ")", (result,)))
             except Exception as e:
-                invocation.return_dbus_error("org.wildos.WindowsMode1.Error", str(e))
+                invocation.return_dbus_error("org.featheros.WindowsMode1.Error", str(e))
 
         if needs_auth and self.authorize:
             self.authorize(sender, lambda ok: run() if ok else invocation.return_dbus_error(

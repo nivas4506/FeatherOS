@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The model's little sky (.wx): a sun with a slow glow and a cloud that
 // drifts, 46px square. The provider's condition icon decides what shows:

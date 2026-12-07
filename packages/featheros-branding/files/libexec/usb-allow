@@ -1,6 +1,6 @@
 #!/bin/sh
 # Lets the blocked USB device on one port work until it is unplugged. Run as
-# root through pkexec (polkit action org.wildos.usb.allow-device), or directly
+# root through pkexec (polkit action org.featheros.usb.allow-device), or directly
 # by a user USBGuard already trusts. Takes a port such as 2-1.4 and nothing
 # else, so the password prompt can only ever be used for this one thing.
 

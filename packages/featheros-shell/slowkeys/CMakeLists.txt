@@ -7,8 +7,8 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
 find_package(KWin 6.3 REQUIRED)
 find_package(KF6 6.10 REQUIRED COMPONENTS Config)
 
-add_library(wildos_slowkeys MODULE main.cpp slowkeys.cpp slowkeys.h)
-set_target_properties(wildos_slowkeys PROPERTIES AUTOMOC ON PREFIX "")
-target_link_libraries(wildos_slowkeys PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui)
+add_library(featheros_slowkeys MODULE main.cpp slowkeys.cpp slowkeys.h)
+set_target_properties(featheros_slowkeys PROPERTIES AUTOMOC ON PREFIX "")
+target_link_libraries(featheros_slowkeys PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui)
 
-install(TARGETS wildos_slowkeys LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)
+install(TARGETS featheros_slowkeys LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)

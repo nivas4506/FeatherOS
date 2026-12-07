@@ -15,9 +15,9 @@ class App : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(QString version READ version CONSTANT)
-    // For the automated screen test only: WILDOS_REMOTE_TEST names a QML
+    // For the automated screen test only: FEATHEROS_REMOTE_TEST names a QML
     // file loaded into the home window that drives it step by step,
-    // WILDOS_REMOTE_TEST_SHOT a command that saves the screen (given a name).
+    // FEATHEROS_REMOTE_TEST_SHOT a command that saves the screen (given a name).
     Q_PROPERTY(QUrl testScript READ testScript CONSTANT)
     // Started by Windows mode for its desktop: the home window stays hidden
     // unless a question needs asking.

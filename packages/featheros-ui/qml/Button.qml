@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 
-// The Wild OS button. Based on wildos-settings WButton (icon, busy) and the
+// The FeatherOS button. Based on featheros-settings WButton (icon, busy) and the
 // Welcome footer's large size, measured against the artboards:
 //   primary    accent fill, on-accent text, weight 600 (BringFiles,
 //              WelcomePrivacy, WinApp, Store "Install")

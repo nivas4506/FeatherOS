@@ -13,8 +13,8 @@
 
 // Keeps the keyboard and mouse lighting in step with the taskbar underglow.
 //
-// OpenRGB's server (wildos-openrgb.service) runs only while Settings has
-// the lighting on (wildosrc [Lighting] Rgb) and this session is the one in
+// OpenRGB's server (featheros-openrgb.service) runs only while Settings has
+// the lighting on (featherosrc [Lighting] Rgb) and this session is the one in
 // front: on a switch to another account it stops and lets go of the
 // devices, so this account keeps no hold on them meanwhile. The colours are
 // set through openrgb's command line, which joins the running server as a
@@ -47,7 +47,7 @@ private:
     void tellLights();
     void run(const QStringList &arguments, std::function<void(const QString &)> done);
 
-    KConfigWatcher::Ptr m_wildos;
+    KConfigWatcher::Ptr m_featheros;
     KConfigWatcher::Ptr m_globals;
     QTimer m_sync;
     QTimer m_retry;

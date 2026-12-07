@@ -2,12 +2,12 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P01 Your needs: four levels, from a desktop that never leaves the house
 // to Peak protection. The box under them says what the chosen level sets
-// up, worked out from wildos-protectd's plan for this PC.
+// up, worked out from featheros-protectd's plan for this PC.
 ProtectPage {
     id: page
 

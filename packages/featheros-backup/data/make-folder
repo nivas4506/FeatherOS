@@ -1,5 +1,5 @@
 #!/bin/sh
-# Makes the "WildOS Backup" folder on a backup drive whose top folder
+# Makes the "FeatherOS Backup" folder on a backup drive whose top folder
 # belongs to root (an ext4 drive formatted on another Linux PC), owned by
 # the person who asked, run as root through pkexec by Backup's setup.
 #
@@ -49,7 +49,7 @@ if [ "$type" != loop ] && [ "$removable" != 1 ] && [ "$hotplug" != 1 ] && [ "$tr
     fail "$mount is on a disk inside this PC"
 fi
 
-folder="$mount/WildOS Backup"
+folder="$mount/FeatherOS Backup"
 if [ -L "$folder" ]; then
     fail "$folder is a link"
 fi

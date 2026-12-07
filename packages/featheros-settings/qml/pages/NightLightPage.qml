@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Night light, after Windows 11: the switch, how warm, and when. The
 // settings are KWin's own (kwinrc, NightColor), which it rereads when asked.
@@ -10,7 +10,7 @@ PageScroll {
 
     property int revision: 0
     readonly property bool active: { revision; return System.config("kwinrc", "NightColor", "Active", false); }
-    // KWin spells the schedule by name; older Wild OS wrote its number.
+    // KWin spells the schedule by name; older FeatherOS wrote its number.
     readonly property var modeNames: ["Automatic", "Location", "Times", "Constant"]
     readonly property int mode: {
         revision;
@@ -96,7 +96,7 @@ PageScroll {
                     anchors.verticalCenter: parent.verticalCenter
                     Accessible.name: qsTr("Schedule night light")
                     enabled: page.active
-                    // Sunset needs to know where the computer is, which Wild OS
+                    // Sunset needs to know where the computer is, which FeatherOS
                     // only works out when location services are on.
                     model: (System.locationServices ? [{ value: 0, text: qsTr("Sunset to sunrise") }] : [])
                         .concat([{ value: 2, text: qsTr("Set hours") }, { value: 3, text: qsTr("All the time") }])

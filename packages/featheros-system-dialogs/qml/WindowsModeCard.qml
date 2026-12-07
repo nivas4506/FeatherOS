@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "This app needs Windows mode" (SystemPrompts.dc, bottom left), from the
 // App Bridge when a Windows app is opened while Windows app support is off
@@ -19,7 +19,7 @@ PromptCard {
     text: qsTr("%1 is a Windows app, and Windows apps are turned off on this computer. It can run in Windows mode instead and will still open as a normal window.").arg(appName)
 
     picture: AppPicture {
-        iconName: card.iconName.length > 0 ? card.iconName : "wildos-windows-app"
+        iconName: card.iconName.length > 0 ? card.iconName : "featheros-windows-app"
         iconSource: card.iconSource
     }
 

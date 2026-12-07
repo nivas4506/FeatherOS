@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Archive
-import WildOS.UI as UI
+import FeatherOS.Archive
+import FeatherOS.UI as UI
 
 // The pane at the right (AppArchive.dc): what will be extracted, up to
 // three of the pictures in it, where to, the options, the size and a rough

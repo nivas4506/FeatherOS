@@ -9,7 +9,7 @@
 // Dates and times in the regional format chosen in Settings (LC_TIME, which
 // QLocale::system() follows) on the clock chosen in Settings > Date and
 // time, with day and month names in the display language chosen in Settings
-// (LANGUAGE), as WildOS.UI picks translations. qml/Formats.js does the same
+// (LANGUAGE), as FeatherOS.UI picks translations. qml/Formats.js does the same
 // for the QML side.
 namespace Formats
 {

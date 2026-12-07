@@ -7,7 +7,7 @@ by wild-guest. Its first program is wild-guest's "--start", which starts
 the app and ends, because FreeRDP's /app option splits on commas and
 cannot carry a file name that has one.
 
-The client is Wild OS's own, wildos-rdp: native Wayland windows at the
+The client is FeatherOS's own, featheros-rdp: native Wayland windows at the
 screen's own scale, and the app's window on screen with the loading W the
 moment the app is opened (boards 9.11 to 9.13). The whole Windows desktop
 opens in it too (--desktop). It takes FreeRDP's arguments, one per line on
@@ -24,9 +24,9 @@ from gi.repository import Gio, GLib
 
 from . import config
 
-NATIVE_CLIENT = "/usr/libexec/wildos/wildos-rdp"
-REMOTE_APP_BUS = ("org.wildos.RemoteApp", "/org/wildos/RemoteApp", "org.wildos.RemoteApp")
-GUEST_EXE = r"C:\Program Files\Wild OS\wild-guest.exe"
+NATIVE_CLIENT = "/usr/libexec/featheros/featheros-rdp"
+REMOTE_APP_BUS = ("org.featheros.RemoteApp", "/org/featheros/RemoteApp", "org.featheros.RemoteApp")
+GUEST_EXE = r"C:\Program Files\FeatherOS\wild-guest.exe"
 AUTH_FAILED = ("LOGON_FAILURE", "AUTHENTICATION_FAILED", "ERRCONNECT_LOGON_FAILURE", "STATUS_LOGON_FAILURE",
                "ERRCONNECT_PASSWORD")
 
@@ -99,7 +99,7 @@ def arguments(host, port, account, domain, name, path, args, cwd=None, drive=Non
 
 
 def prepare_arguments(host, port, account, domain, drive=None):
-    """A connection that only signs in (wildos-rdp's --prepare-session): the
+    """A connection that only signs in (featheros-rdp's --prepare-session): the
     session starts, then is left disconnected for the first app to take
     over. It asks Windows for no app, and never reconnects on its own, so it
     cannot take the session back from the connection that opens an app."""
@@ -131,7 +131,7 @@ def prepare_session(args, password, log_path, done, native=NATIVE_CLIENT):
 
 def drive_arguments(drive):
     """The shared folders, as the redirected drive wild-guest maps to Z:."""
-    return [f"/drive:wildos,{drive}"] if drive else []
+    return [f"/drive:featheros,{drive}"] if drive else []
 
 
 def desktop_arguments(host, port, account, domain, drive=None, title="Windows desktop"):
@@ -174,7 +174,7 @@ def forget_certificate(host, port, config_home=None):
 
 
 def loading_arguments(app_id, title, icon, reason="", program=""):
-    """wildos-rdp's window for the app being opened, before the connection's
+    """featheros-rdp's window for the app being opened, before the connection's
     own arguments arrive on standard input. Nothing here is secret: an app
     id, the app's name, its icon's name, why it may take a while and the
     program in Windows whose first window becomes the app's window. Each
@@ -190,16 +190,16 @@ def loading_arguments(app_id, title, icon, reason="", program=""):
 
 
 class Connection:
-    """One wildos-rdp process: the RemoteApp connection, or with desktop
+    """One featheros-rdp process: the RemoteApp connection, or with desktop
     the whole Windows desktop in one window. on_change(open) runs when it
     opens or ends; on_auth_failed runs when Windows refused the password.
 
-    For apps, wildos-rdp can start before Windows is awake (spawn()), with
+    For apps, featheros-rdp can start before Windows is awake (spawn()), with
     the app's window already on screen, and take the connection's arguments
     when they are known (start()). Until then the connection does not count
     as open."""
 
-    # Where wildos-rdp is; tests point it elsewhere.
+    # Where featheros-rdp is; tests point it elsewhere.
     native_client = NATIVE_CLIENT
 
     def __init__(self, on_change, on_auth_failed, log_path, desktop=False):
@@ -232,7 +232,7 @@ class Connection:
         GLib.child_watch_add(GLib.PRIORITY_DEFAULT, self.proc.pid, self._ended, self.proc)
 
     def spawn(self, app_id="", title="", icon="", reason="", program="", env=None):
-        """Starts wildos-rdp now, the app's window up at once, the
+        """Starts featheros-rdp now, the app's window up at once, the
         connection's arguments to follow. False for the desktop, or when a
         client is already running."""
         if self.running or self.desktop:
@@ -318,9 +318,9 @@ class Connection:
 
 
 class RemoteApp:
-    """wildos-rdp's org.wildos.RemoteApp while a connection is open: the
+    """featheros-rdp's org.featheros.RemoteApp while a connection is open: the
     app's window for later launches, news for it, and each window's taskbar
-    group. Calls never wait, and do nothing when no wildos-rdp is on the
+    group. Calls never wait, and do nothing when no featheros-rdp is on the
     bus."""
 
     def __init__(self, bus, on_window=None, on_window_gone=None, on_loading=None, on_details=None, on_close_stalled=None,

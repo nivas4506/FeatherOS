@@ -7,7 +7,7 @@
 // Where Voice keeps things. Recordings, their markers and their
 // transcripts are plain files in the Recordings folder in the home folder
 // (there is no XDG folder for them); the speech model is the app's own
-// business and lives under ~/.local/share/wildos-voice.
+// business and lives under ~/.local/share/featheros-voice.
 namespace VoicePaths
 {
 inline QString recordingsFolder()
@@ -17,7 +17,7 @@ inline QString recordingsFolder()
 
 inline QString dataFolder()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath(QStringLiteral("wildos-voice"));
+    return QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath(QStringLiteral("featheros-voice"));
 }
 
 inline QString modelFolder()

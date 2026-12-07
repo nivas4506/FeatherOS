@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
 // Interaction: the clipboard, closing and how much history a tab keeps.
 PageScroll {

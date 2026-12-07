@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.plasma.private.clipboard as Klipper
-import WildOS.UI as UI
-import WildOS.Clipboard
+import FeatherOS.UI as UI
+import FeatherOS.Clipboard
 
 // Clipboard history (ClipboardEmoji.dc, Win+V): text, pictures and file
 // paths copied since the computer started, newest first, each with when and

@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 import org.kde.plasma.private.mpris as Mpris
-import org.wildos.edgewidgets
+import org.featheros.edgewidgets
 
 // Whatever is playing, from MPRIS on the session bus through Plasma's media
 // module: the player Plasma treats as current, the one the media keys and

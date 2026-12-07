@@ -7,12 +7,12 @@ set -e
 # wlroots desktops that fails and restarts every few seconds under KWin,
 # and a shared-folder bookmark for virtual machines that fails at every
 # sign-in on a real computer).
-# Wild OS surfaces the same information in
+# FeatherOS surfaces the same information in
 # plain English through the security chip and the Store, so the helpers are
 # taken out of autostart. A diversion survives updates of the packages that
 # own these files. The services themselves keep running where they matter
 # (sdwdate still sets the clock).
-DISABLED=/usr/share/wildos/autostart-disabled
+DISABLED=/usr/share/featheros/autostart-disabled
 AUTOSTART="
 legacy-dist-deprecation-notice.desktop
 msgdispatcher.desktop
@@ -24,18 +24,18 @@ config-mnt-shared-bookmark.desktop
 "
 
 if [ "$1" = "triggered" ]; then
-    /usr/libexec/wildos/wildos-app-names
-    /usr/libexec/wildos/wildos-strings
+    /usr/libexec/featheros/featheros-app-names
+    /usr/libexec/featheros/featheros-strings
 fi
 
 if [ "$1" = "configure" ]; then
-    # Fingerprint sign-in (usr/share/pam-configs/wildos-fingerprint) goes
+    # Fingerprint sign-in (usr/share/pam-configs/featheros-fingerprint) goes
     # into common-auth without touching the rest of it.
     if command -v pam-auth-update >/dev/null; then
         pam-auth-update --package
     fi
-    /usr/libexec/wildos/wildos-app-names
-    /usr/libexec/wildos/wildos-strings
+    /usr/libexec/featheros/featheros-app-names
+    /usr/libexec/featheros/featheros-strings
     mkdir -p "$DISABLED"
     for f in $AUTOSTART; do
         dpkg-divert --package featheros-desktop --add --rename \
@@ -43,7 +43,7 @@ if [ "$1" = "configure" ]; then
     done
     # Brave's graphics setting for this card now, not only from the next
     # start-up.
-    /usr/libexec/wildos/brave-gpu-policy || true
+    /usr/libexec/featheros/brave-gpu-policy || true
 fi
 
 #DEBHELPER#

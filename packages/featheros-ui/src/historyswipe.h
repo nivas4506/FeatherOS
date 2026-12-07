@@ -10,7 +10,7 @@ class QQuickWindow;
 class QWheelEvent;
 
 // Two fingers swiped left or right on a touchpad go back and forward, as on
-// a Mac, in every Wild OS app: the swipe becomes the mouse's back or
+// a Mac, in every FeatherOS app: the swipe becomes the mouse's back or
 // forward button, which Files, Settings, Store and Music already follow.
 //
 // The touchpad's scroll reaches the window first; while the swipe is
@@ -19,7 +19,7 @@ class QWheelEvent;
 // page turn only if nothing in the window scrolled sideways with it. A wide
 // table or an image still scrolls sideways as before.
 //
-// wildosrc [Gestures] PageSwipe=nothing turns it off (Settings > Bluetooth
+// featherosrc [Gestures] PageSwipe=nothing turns it off (Settings > Bluetooth
 // and devices > Touchpad > Gestures).
 class HistorySwipe : public QObject
 {

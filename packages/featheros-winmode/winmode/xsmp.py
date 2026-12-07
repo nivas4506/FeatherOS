@@ -193,10 +193,10 @@ class Client:
         hint = ctypes.create_string_buffer(bytes([SM_RESTART_NEVER]), 1)
         keep.append(hint)
         props = [
-            prop("Program", "ARRAY8", [value("wildos-winmode")]),
+            prop("Program", "ARRAY8", [value("featheros-winmode")]),
             prop("UserID", "ARRAY8", [value(str(os.getuid()))]),
-            prop("RestartCommand", "LISTofARRAY8", [value("wildos-winmode"), value("agent")]),
-            prop("CloneCommand", "LISTofARRAY8", [value("wildos-winmode"), value("agent")]),
+            prop("RestartCommand", "LISTofARRAY8", [value("featheros-winmode"), value("agent")]),
+            prop("CloneCommand", "LISTofARRAY8", [value("featheros-winmode"), value("agent")]),
             prop("RestartStyleHint", "CARD8", [_PropValue(1, ctypes.cast(hint, ctypes.c_void_p))]),
         ]
         array = (ctypes.POINTER(_Prop) * len(props))(*props)

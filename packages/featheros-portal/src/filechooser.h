@@ -21,7 +21,7 @@ class Chooser;
 // comdlg32 override (GetOpenFileNameW, GetSaveFileNameW and the
 // IFileDialog classes) that calls org.freedesktop.portal.FileChooser,
 // loaded through the WINEDLLOVERRIDES list App Bridge already sets for
-// each app (wildos-appbridge/src/winapps.cpp), and a portal route out of
+// each app (featheros-appbridge/src/winapps.cpp), and a portal route out of
 // App Bridge's sandbox.
 class FileChooserPortal : public QObject, protected QDBusContext
 {

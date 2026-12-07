@@ -2,11 +2,11 @@ using System;
 using System.ServiceProcess;
 using System.Threading;
 
-[assembly: System.Reflection.AssemblyTitle("Wild OS guest helper")]
-[assembly: System.Reflection.AssemblyProduct("Wild OS")]
+[assembly: System.Reflection.AssemblyTitle("FeatherOS guest helper")]
+[assembly: System.Reflection.AssemblyProduct("FeatherOS")]
 [assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     static class Program
     {

@@ -1,8 +1,8 @@
 import QtCore
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // An invitation in the reading pane (MailMsInvite.dc): Accept, Maybe and

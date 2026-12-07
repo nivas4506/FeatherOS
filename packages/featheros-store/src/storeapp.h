@@ -79,7 +79,7 @@ class StoreApp : public QObject
     Q_PROPERTY(QString newVersion READ newVersion NOTIFY dataChanged)
     Q_PROPERTY(QString updatedText READ updatedText NOTIFY stateChanged)
     // Sandboxed is true of every Flathub app. Checked only when Flathub
-    // has verified who publishes it, or Wild OS picked it.
+    // has verified who publishes it, or FeatherOS picked it.
     Q_PROPERTY(bool sandboxed READ sandboxed NOTIFY stateChanged)
     Q_PROPERTY(bool checked READ isChecked NOTIFY dataChanged)
     // From the permissions in the app's Flatpak metadata, each entry an

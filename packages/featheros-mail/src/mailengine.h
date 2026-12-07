@@ -312,7 +312,7 @@ public:
     {
         return MessageModel::initials(name);
     }
-    // The person's name from their Wild OS account, to start "Your name"
+    // The person's name from their FeatherOS account, to start "Your name"
     // with.
     Q_INVOKABLE static QString systemFullName();
     Q_INVOKABLE static int colourOf(const QString &address)

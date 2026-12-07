@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <identifier value="io.featheros.office"/>
+  <version value="0.1.0"/>
+  <display-name><name lang="en">FeatherOS Write and Tables</name></display-name>
+  <publisher><name lang="en" xlink:href="https://featheros.io">FeatherOS</name></publisher>
+</description>

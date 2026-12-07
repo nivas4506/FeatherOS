@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtCore as Core
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Protect this PC, the guided set-up (ProtectThisPC canvas, P01 to P14):
 // a 248px rail of ten steps on the left and one page at a time on the
@@ -12,7 +12,7 @@ import WildOS.UI as UI
 // how it goes cold); each page keeps its own PINs and keys and loses
 // them when it is left, since pages are loaded one at a time.
 //
-// Every change happens through wildos-protectd, one step per confirmed
+// Every change happens through featheros-protectd, one step per confirmed
 // page, so stopping part way leaves only the steps already confirmed.
 UI.AppWindow {
     id: win
@@ -23,7 +23,7 @@ UI.AppWindow {
     readonly property bool canHibernate: pc.power !== undefined && pc.power.hibernate === true
 
     property string choice: "everyday"
-    // [{ step, done, blocked, on }], from wildos-protectd's Plan.
+    // [{ step, done, blocked, on }], from featheros-protectd's Plan.
     property var planRows: []
     property string planChoice: ""
     property int coldMinutes: 180
@@ -225,7 +225,7 @@ UI.AppWindow {
     // carries on from Your plan.
     Core.Settings {
         id: resume
-        location: Core.StandardPaths.writableLocation(Core.StandardPaths.ConfigLocation) + "/wildos-protect-setup.conf"
+        location: Core.StandardPaths.writableLocation(Core.StandardPaths.ConfigLocation) + "/featheros-protect-setup.conf"
         property string choice: ""
     }
 

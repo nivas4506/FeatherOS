@@ -1,8 +1,8 @@
 // phone:/ in Files and every KDE app: the linked phone's shared folders,
 // read-only, through the phone link. Listing asks the phone with
-// wildos.files.browse {path} and takes its wildos.files.listing {path,
-// entries, error}; opening a file asks with wildos.files.fetch {path} and
-// takes wildos.files.file {path, size} with the file as payload.
+// featheros.files.browse {path} and takes its featheros.files.listing {path,
+// entries, error}; opening a file asks with featheros.files.fetch {path} and
+// takes featheros.files.file {path, size} with the file as payload.
 
 #include <KIO/WorkerBase>
 
@@ -31,8 +31,8 @@ class KIOPluginForMetaData : public QObject
 
 namespace
 {
-const QString Service = QStringLiteral("org.wildos.Link");
-const QString Path = QStringLiteral("/org/wildos/Link");
+const QString Service = QStringLiteral("org.featheros.Link");
+const QString Path = QStringLiteral("/org/featheros/Link");
 constexpr int AnswerMs = 15000;
 }
 
@@ -99,7 +99,7 @@ public:
     KIO::WorkerResult listDir(const QUrl &url) override
     {
         QJsonObject listing;
-        if (const KIO::WorkerResult result = ask(url, QStringLiteral("wildos.files.browse"), QStringLiteral("wildos.files.listing"), listing);
+        if (const KIO::WorkerResult result = ask(url, QStringLiteral("featheros.files.browse"), QStringLiteral("featheros.files.listing"), listing);
             !result.success()) {
             return result;
         }
@@ -132,7 +132,7 @@ public:
             parent.setPath(QStringLiteral("/"));
         }
         QJsonObject listing;
-        if (const KIO::WorkerResult result = ask(parent, QStringLiteral("wildos.files.browse"), QStringLiteral("wildos.files.listing"), listing);
+        if (const KIO::WorkerResult result = ask(parent, QStringLiteral("featheros.files.browse"), QStringLiteral("featheros.files.listing"), listing);
             !result.success()) {
             return result;
         }
@@ -153,8 +153,8 @@ public:
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, tr("Your phone is not in reach, or has Files and photos switched off."));
         }
         const QString path = clean(url);
-        Waiter waiter(QStringLiteral("wildos.files.file"), path);
-        if (!send(phone, QStringLiteral("wildos.files.fetch"), path)) {
+        Waiter waiter(QStringLiteral("featheros.files.file"), path);
+        if (!send(phone, QStringLiteral("featheros.files.fetch"), path)) {
             return KIO::WorkerResult::fail(KIO::ERR_CANNOT_CONNECT, tr("Your phone is not in reach."));
         }
         if (!waiter.wait()) {

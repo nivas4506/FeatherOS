@@ -9,10 +9,10 @@
 
 namespace
 {
-const QString wildosDir = QStringLiteral("/etc/wildos");
-const QString choiceFile = QStringLiteral("/etc/wildos/32bit");
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-32bit");
-const QString overlayHelper = QStringLiteral("/usr/libexec/wildos/settings-game-overlay");
+const QString featherosDir = QStringLiteral("/etc/featheros");
+const QString choiceFile = QStringLiteral("/etc/featheros/32bit");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-32bit");
+const QString overlayHelper = QStringLiteral("/usr/libexec/featheros/settings-game-overlay");
 const QString steamId = QStringLiteral("com.valvesoftware.Steam");
 
 QString userFlatpak()
@@ -25,11 +25,11 @@ Compat32::Compat32(QObject *parent)
     : QObject(parent)
     , m_watcher(new QFileSystemWatcher(this))
 {
-    // The choice and the protection level both live in /etc/wildos, written
+    // The choice and the protection level both live in /etc/featheros, written
     // by root helpers (the 32-bit prompt can turn it on too), so the switch
     // follows them without Settings asking.
-    if (QFile::exists(wildosDir)) {
-        m_watcher->addPath(wildosDir);
+    if (QFile::exists(featherosDir)) {
+        m_watcher->addPath(featherosDir);
     }
     connect(m_watcher, &QFileSystemWatcher::directoryChanged, this, &Compat32::changed);
     // The overlay lives only while 32-bit apps are on: turned off here, or
@@ -155,7 +155,7 @@ void Compat32::setGameMode(bool on)
 
 bool Compat32::locked() const
 {
-    QFile file(QStringLiteral("/etc/wildos/protection-level"));
+    QFile file(QStringLiteral("/etc/featheros/protection-level"));
     const QByteArray level = file.open(QIODevice::ReadOnly) ? file.readAll().trimmed() : QByteArray();
     return level == "strict" || level == "maximum";
 }

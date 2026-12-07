@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Templates as T
 
-// Wild OS menus: right-click menus everywhere, drop-down menus off command
+// FeatherOS menus: right-click menus everywhere, drop-down menus off command
 // bar buttons, the power and account menus. Drawn as the right-click menu
 // artboards draw every one of them (MenusShell.dc, MenusApps.dc): radius
 // 12, rgba(23,25,29,0.86), a 0.12 edge and a 0 20px 50px shadow, 6px of
@@ -11,7 +11,7 @@ import QtQuick.Templates as T
 // GlassMenu's short fade and scale.
 //
 // Declare MenuItem / MenuSeparator / MenuHeader / Menu children, or hand
-// it `entries`, the array wildos-files already builds:
+// it `entries`, the array featheros-files already builds:
 //   { text, icon, themeIcon, iconSource, shortcut, run, checked, radio,
 //     enabled, danger, bold, submenu: [entries], submenuWidth }
 //   or { separator: true } or { header: "Recent" }

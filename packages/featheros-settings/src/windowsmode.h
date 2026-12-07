@@ -7,8 +7,8 @@
 class QDBusInterface;
 
 // Settings > Windows apps > Windows mode (WinModeSettings.dc). Everything
-// comes from the Windows mode service, org.wildos.WindowsMode1 (package
-// wildos-winmode): its status is one JSON object,
+// comes from the Windows mode service, org.featheros.WindowsMode1 (package
+// featheros-winmode): its status is one JSON object,
 // re-read whenever the service says it changed. Calls that can fail answer
 // with a sentence to show, or nothing.
 class WindowsMode : public QObject
@@ -17,7 +17,7 @@ class WindowsMode : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // Whether wildos-winmode is installed at all.
+    // Whether featheros-winmode is installed at all.
     Q_PROPERTY(bool installed READ installed CONSTANT)
     Q_PROPERTY(QVariantMap status READ status NOTIFY statusChanged)
     // none, setup, failed or ready; empty until the service answers

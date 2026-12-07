@@ -176,7 +176,7 @@ int run()
     QTextStream out(stdout);
     lowerPriority();
 
-    const int delay = qEnvironmentVariableIsSet("WILDOS_PRELOAD_DELAY") ? qEnvironmentVariableIntValue("WILDOS_PRELOAD_DELAY") : 25;
+    const int delay = qEnvironmentVariableIsSet("FEATHEROS_PRELOAD_DELAY") ? qEnvironmentVariableIntValue("FEATHEROS_PRELOAD_DELAY") : 25;
     QThread::sleep(std::chrono::seconds(delay));
     // Wait out the login rush: apps that start themselves, the first
     // indexing. Two minutes at most, then the idle priority is enough.
@@ -187,7 +187,7 @@ int run()
 
     const qint64 available = meminfo("MemAvailable");
     if (available >= 0 && available < 2LL * 1024 * 1024 * 1024) {
-        out << "wildos-launchd: not preloading, memory is short" << Qt::endl;
+        out << "featheros-launchd: not preloading, memory is short" << Qt::endl;
         return 0;
     }
     const qint64 budget = std::min(maxBudget, available / 4);
@@ -209,7 +209,7 @@ int run()
             seen.insert(path);
             // Anything pushing memory out right now matters more.
             if (readValue(QStringLiteral("/proc/pressure/memory"), "some avg10=") > 5.0) {
-                out << "wildos-launchd: stopped preloading, memory is under pressure" << Qt::endl;
+                out << "featheros-launchd: stopped preloading, memory is under pressure" << Qt::endl;
                 return 0;
             }
             const int fd = openForReading(QFile::encodeName(path).constData());
@@ -240,7 +240,7 @@ int run()
             ::close(fd);
         }
     }
-    out << "wildos-launchd: preloaded " << read / (1024 * 1024) << " MiB for " << ranked.size() << " apps (" << cached / (1024 * 1024)
+    out << "featheros-launchd: preloaded " << read / (1024 * 1024) << " MiB for " << ranked.size() << " apps (" << cached / (1024 * 1024)
         << " MiB were already in memory)" << Qt::endl;
     return 0;
 }

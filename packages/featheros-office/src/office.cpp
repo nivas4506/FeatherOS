@@ -122,7 +122,7 @@ bool Office::running()
 // KDE apps read it. LibreOffice takes the language of new documents from
 // the display language instead, so without this Write kept checking British
 // English after someone chose American (#21). A language picked in
-// LibreOffice's own options since Wild OS last set one is left alone.
+// LibreOffice's own options since FeatherOS last set one is left alone.
 void Office::followSpellingLanguage()
 {
     const QSettings sonnet(QStringLiteral("KDE"), QStringLiteral("Sonnet"));
@@ -134,7 +134,7 @@ void Office::followSpellingLanguage()
     // Sonnet names dictionaries like en_GB or de_DE_frami; LibreOffice wants en-GB.
     const QString chosen = match.captured(2).isEmpty() ? match.captured(1) : match.captured(1) + QLatin1Char('-') + match.captured(2);
 
-    const QString stateDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-office");
+    const QString stateDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-office");
     const QString stateFile = stateDir + QStringLiteral("/spelling-language");
     QString lastSet;
     QFile state(stateFile);
@@ -200,7 +200,7 @@ void Office::followSpellingLanguage()
 
 QString Office::soffice()
 {
-    const QString custom = qEnvironmentVariable("WILDOS_OFFICE_SOFFICE");
+    const QString custom = qEnvironmentVariable("FEATHEROS_OFFICE_SOFFICE");
     return custom.isEmpty() ? QStringLiteral("/usr/lib/libreoffice/program/soffice") : custom;
 }
 
@@ -218,7 +218,7 @@ QString Office::appName() const
 
 QString Office::iconName() const
 {
-    return pick(QStringLiteral("org.wildos.write"), QStringLiteral("org.wildos.tables"), QStringLiteral("org.wildos.slides"));
+    return pick(QStringLiteral("org.featheros.write"), QStringLiteral("org.featheros.tables"), QStringLiteral("org.featheros.slides"));
 }
 
 QString Office::formatName() const
@@ -250,8 +250,8 @@ QString Office::documentsFolder() const
 
 QString Office::dataDir() const
 {
-    const QString custom = qEnvironmentVariable("WILDOS_OFFICE_DATA");
-    return custom.isEmpty() ? QStringLiteral(WILDOS_OFFICE_DATA) : custom;
+    const QString custom = qEnvironmentVariable("FEATHEROS_OFFICE_DATA");
+    return custom.isEmpty() ? QStringLiteral(FEATHEROS_OFFICE_DATA) : custom;
 }
 
 void Office::loadTemplates()
@@ -394,7 +394,7 @@ void Office::loadStore()
 {
     m_pins.clear();
     m_hidden.clear();
-    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-office/documents.json"));
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-office/documents.json"));
     if (!file.open(QIODevice::ReadOnly)) {
         return;
     }
@@ -410,7 +410,7 @@ void Office::loadStore()
 
 void Office::saveStore() const
 {
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-office");
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-office");
     QDir().mkpath(dir);
     QJsonObject removed;
     for (auto it = m_hidden.begin(); it != m_hidden.end(); ++it) {

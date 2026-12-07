@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -37,23 +37,23 @@
 #include <algorithm>
 #include <cmath>
 
-Q_LOGGING_CATEGORY(WILDOS_DOCKED, "wildos.docked", QtWarningMsg)
+Q_LOGGING_CATEGORY(FEATHEROS_DOCKED, "featheros.docked", QtWarningMsg)
 
-namespace WildOS
+namespace FeatherOS
 {
 
 using namespace Docked;
 
 namespace
 {
-const QString configGroup = QStringLiteral("Effect-wildos_docked");
-const QString busService = QStringLiteral("org.wildos.Docked");
-// Read by wildos_edges (effects/edges), whose resize band just outside each
+const QString configGroup = QStringLiteral("Effect-featheros_docked");
+const QString busService = QStringLiteral("org.featheros.Docked");
+// Read by featheros_edges (effects/edges), whose resize band just outside each
 // window must leave docked windows, their tab rows and the gaps between them
 // to this effect: a docked window is sized by its place in the layout, and a
 // press on a gap resizes both sides.
-const char *dockedProperty = "wildosDocked";
-const char *gapProperty = "wildosDockedGap";
+const char *dockedProperty = "featherosDocked";
+const char *gapProperty = "featherosDockedGap";
 
 void markDocked(KWin::Window *window, bool docked)
 {
@@ -87,7 +87,7 @@ constexpr double gutterReach = 4;
 
 QString layoutFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos/docked-windows.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featheros/docked-windows.json");
 }
 
 // Apps that never join the layout: the shell, the sign-out screen, the
@@ -107,12 +107,12 @@ bool shellApp(const QString &id)
         QStringLiteral("org.kde.kwin.killer"),
         QStringLiteral("org.kde.xwaylandvideobridge"),
         QStringLiteral("xwaylandvideobridge"),
-        QStringLiteral("org.wildos.security"),
-        QStringLiteral("wildos-dialogs"),
-        QStringLiteral("org.wildos.screenshot"),
-        QStringLiteral("org.wildos.clipboard"),
-        QStringLiteral("org.wildos.edgewidgets"),
-        QStringLiteral("org.wildos.portal"),
+        QStringLiteral("org.featheros.security"),
+        QStringLiteral("featheros-dialogs"),
+        QStringLiteral("org.featheros.screenshot"),
+        QStringLiteral("org.featheros.clipboard"),
+        QStringLiteral("org.featheros.edgewidgets"),
+        QStringLiteral("org.featheros.portal"),
     };
     return ids.contains(id);
 }
@@ -123,7 +123,7 @@ bool shellApp(const QString &id)
 bool windowsModeApp(KWin::Window *window)
 {
     const QString cls = window->resourceClass().toLower();
-    return cls.startsWith(QLatin1String("wildos-winmode-")) || cls.startsWith(QLatin1String("rail:"));
+    return cls.startsWith(QLatin1String("featheros-winmode-")) || cls.startsWith(QLatin1String("rail:"));
 }
 
 class IconProvider : public QQuickImageProvider
@@ -258,7 +258,7 @@ DockedEffect::DockedEffect()
     });
 
     m_toggleAction = std::make_unique<QAction>();
-    m_toggleAction->setObjectName(QStringLiteral("Wild OS dock or float window"));
+    m_toggleAction->setObjectName(QStringLiteral("FeatherOS dock or float window"));
     m_toggleAction->setText(QCoreApplication::translate("DockedWindows", "Dock or float the window"));
     KGlobalAccel::self()->setDefaultShortcut(m_toggleAction.get(), {Qt::META | Qt::SHIFT | Qt::Key_D});
     KGlobalAccel::self()->setShortcut(m_toggleAction.get(), {Qt::META | Qt::SHIFT | Qt::Key_D});
@@ -1136,11 +1136,11 @@ DockedEffect::Frame *DockedEffect::frameFor(const QString &stackId, const QStrin
         return &it->second;
     }
     ensureEngine();
-    QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/wildos/docked/TabRow.qml")));
+    QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/featheros/docked/TabRow.qml")));
     QObject *object = component.create();
     auto view = qobject_cast<QQuickWindow *>(object);
     if (!view) {
-        qCWarning(WILDOS_DOCKED) << "Tab row did not load:" << component.errors();
+        qCWarning(FEATHEROS_DOCKED) << "Tab row did not load:" << component.errors();
         delete object;
         return nullptr;
     }
@@ -2772,11 +2772,11 @@ void DockedEffect::showOverlay(KWin::Output *output)
     }
     if (!m_overlay) {
         ensureEngine();
-        QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/wildos/docked/Overlay.qml")));
+        QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/featheros/docked/Overlay.qml")));
         QObject *object = component.create();
         m_overlay = qobject_cast<QQuickWindow *>(object);
         if (!m_overlay) {
-            qCWarning(WILDOS_DOCKED) << "Overlay did not load:" << component.errors();
+            qCWarning(FEATHEROS_DOCKED) << "Overlay did not load:" << component.errors();
             delete object;
             return;
         }

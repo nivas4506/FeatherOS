@@ -42,7 +42,7 @@ LatestNote::LatestNote(QObject *parent)
 
 bool LatestNote::available() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-notes")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-notes")).isEmpty();
 }
 
 void LatestNote::setActive(bool active)
@@ -65,7 +65,7 @@ void LatestNote::setActive(bool active)
 
 void LatestNote::open() const
 {
-    QProcess::startDetached(QStringLiteral("wildos-notes"), {});
+    QProcess::startDetached(QStringLiteral("featheros-notes"), {});
 }
 
 void LatestNote::scan()

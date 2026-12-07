@@ -57,7 +57,7 @@ Depends:
  breeze-gtk-theme,
  pipewire-audio,
  pipewire-pulse,
-# The start-up sound (wildos-branding) is played by startplasma through
+# The start-up sound (featheros-branding) is played by startplasma through
 # libcanberra. Without this backend libcanberra falls back to ALSA, whose
 # player thread can still be running in libcanberra-alsa.so after it
 # reports the sound finished; startplasma then frees the context, the
@@ -84,7 +84,7 @@ Depends:
  libqca-qt6-plugins,
 # Fingerprint readers: fprintd talks to the reader, and the PAM module lets
 # the sign-in screen, the lock screen, sudo and administrator prompts take
-# a finger (see files/pam-configs/wildos-fingerprint).
+# a finger (see files/pam-configs/featheros-fingerprint).
  fprintd,
  libpam-fprintd,
 # KDE Connect opens network ports for phone pairing, which a security-focused

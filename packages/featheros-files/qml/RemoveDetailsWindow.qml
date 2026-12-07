@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // "Choose what is removed", from Settings > Privacy and security >
 // Advanced protection: what Remove personal details takes out of the copy

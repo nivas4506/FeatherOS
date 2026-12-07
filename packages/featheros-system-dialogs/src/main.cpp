@@ -70,10 +70,10 @@ public:
         }
         m_drop.stop();
         QQmlComponent component(m_engine);
-        component.loadFromModule("WildOS.SystemDialogs", QString::fromLatin1(m_type));
+        component.loadFromModule("FeatherOS.SystemDialogs", QString::fromLatin1(m_type));
         m_object = component.create();
         if (!m_object) {
-            qWarning("wildos-dialogs: %s did not load: %s", m_type, qPrintable(component.errorString()));
+            qWarning("featheros-dialogs: %s did not load: %s", m_type, qPrintable(component.errorString()));
         }
     }
 
@@ -86,33 +86,33 @@ private:
 };
 }
 
-// One program for every Wild OS system dialog:
+// One program for every FeatherOS system dialog:
 //
-//   wildos-dialogs --session        the session service (systemd user unit):
+//   featheros-dialogs --session        the session service (systemd user unit):
 //                                   permission prompts, Ctrl+Alt+Del kept
 //                                   loaded so it opens at once, battery and
 //                                   restart prompts, the sticky keys
 //                                   shortcut's prompt
-//   wildos-dialogs security         Ctrl+Alt+Del (KWin's shortcut)
-//   wildos-dialogs restart          the restart prompt (Settings > Updates)
-//   wildos-dialogs windows-mode     from the App Bridge
+//   featheros-dialogs security         Ctrl+Alt+Del (KWin's shortcut)
+//   featheros-dialogs restart          the restart prompt (Settings > Updates)
+//   featheros-dialogs windows-mode     from the App Bridge
 //   kwin_killer_helper ...          KWin's "not responding" helper, which
 //                                   this replaces (a diverted symlink)
-//   wildos-dialogs --preview board  a board drawn over a picture, for
+//   featheros-dialogs --preview board  a board drawn over a picture, for
 //                                   design reviews
 int main(int argc, char *argv[])
 {
     const bool killer = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName() == QLatin1String("kwin_killer_helper");
 
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-dialogs"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
-    app.setApplicationDisplayName(QStringLiteral("Wild OS"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_DIALOGS_VERSION));
+    app.setApplicationName(QStringLiteral("featheros-dialogs"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
+    app.setApplicationDisplayName(QStringLiteral("FeatherOS"));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_DIALOGS_VERSION));
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS system dialogs"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS system dialogs"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("mode"), QStringLiteral("security, restart, windows-mode or not-responding"));
@@ -140,7 +140,7 @@ int main(int argc, char *argv[])
     const bool session = parser.isSet(sessionOption);
     const QString preview = parser.value(previewOption);
 
-    // "wildos-dialogs explain <action id> [--target program] [--pid asker]"
+    // "featheros-dialogs explain <action id> [--target program] [--pid asker]"
     // prints what the permission prompt would say, for checking a request
     // without raising one.
     if (mode == QLatin1String("explain")) {
@@ -178,10 +178,10 @@ int main(int argc, char *argv[])
         // KWin hands over an activation token for this desktop file.
         app.setDesktopFileName(QStringLiteral("org.kde.kwin.killer"));
     } else {
-        app.setDesktopFileName(QStringLiteral("org.wildos.security"));
+        app.setDesktopFileName(QStringLiteral("org.featheros.security"));
     }
     if (!preview.isEmpty()) {
-        qputenv("WILDOS_DIALOGS_PREVIEW", "1");
+        qputenv("FEATHEROS_DIALOGS_PREVIEW", "1");
     }
 
     // Left to the end of the process on purpose: polkit-qt crashes when a
@@ -189,9 +189,9 @@ int main(int argc, char *argv[])
     auto *agent = new Agent;
     auto *security = new Security(&app);
     auto *prompts = new Prompts(&app);
-    qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Agent", agent);
-    qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Security", security);
-    qmlRegisterSingletonInstance("WildOS.SystemDialogs.Backend", 1, 0, "Prompts", prompts);
+    qmlRegisterSingletonInstance("FeatherOS.SystemDialogs.Backend", 1, 0, "Agent", agent);
+    qmlRegisterSingletonInstance("FeatherOS.SystemDialogs.Backend", 1, 0, "Security", security);
+    qmlRegisterSingletonInstance("FeatherOS.SystemDialogs.Backend", 1, 0, "Prompts", prompts);
 
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQmlApplicationEngine engine;
@@ -209,7 +209,7 @@ int main(int argc, char *argv[])
             const QString kind = preview.section(QLatin1Char('-'), 1);
             agent->demo(kind.isEmpty() ? QStringLiteral("verified") : kind);
         }
-        engine.loadFromModule("WildOS.SystemDialogs", "Preview");
+        engine.loadFromModule("FeatherOS.SystemDialogs", "Preview");
         app.setQuitOnLastWindowClosed(true);
         return app.exec();
     }
@@ -219,7 +219,7 @@ int main(int argc, char *argv[])
         QDBusConnection bus = QDBusConnection::sessionBus();
         bus.registerObject(QString::fromLatin1(DialogsService::objectPath), service, QDBusConnection::ExportScriptableSlots);
         if (!bus.registerService(QString::fromLatin1(DialogsService::serviceName))) {
-            qWarning("wildos-dialogs: another session service is already running");
+            qWarning("featheros-dialogs: another session service is already running");
             return 0;
         }
         QObject::connect(service, &DialogsService::securityRequested, security, &Security::show);
@@ -232,7 +232,7 @@ int main(int argc, char *argv[])
         // Ctrl+Alt+Del is loaded now, so it opens at once however busy the
         // PC is. The permission prompt and the other prompts are made when
         // one is needed and dropped a minute after the last closes (OnDemand).
-        engine.loadFromModule("WildOS.SystemDialogs", "SecurityScreen");
+        engine.loadFromModule("FeatherOS.SystemDialogs", "SecurityScreen");
         // Once shown, the screen keeps buffers the size of the display for
         // the rest of the session, about 150 MB at 4K. A minute after it
         // closes it is swapped for a new copy that has never been shown, so
@@ -254,10 +254,10 @@ int main(int argc, char *argv[])
             }
             delete securityScreen.data();
             QQmlComponent component(&engine);
-            component.loadFromModule("WildOS.SystemDialogs", "SecurityScreen");
+            component.loadFromModule("FeatherOS.SystemDialogs", "SecurityScreen");
             securityScreen = component.create();
             if (!securityScreen) {
-                qWarning("wildos-dialogs: SecurityScreen did not load: %s", qPrintable(component.errorString()));
+                qWarning("featheros-dialogs: SecurityScreen did not load: %s", qPrintable(component.errorString()));
             }
             QTimer::singleShot(0, [] { malloc_trim(0); });
         });
@@ -272,7 +272,7 @@ int main(int argc, char *argv[])
 
     const QString demo = parser.value(demoOption);
     if (mode == QLatin1String("permission")) {
-        engine.loadFromModule("WildOS.SystemDialogs", "PermissionPrompt");
+        engine.loadFromModule("FeatherOS.SystemDialogs", "PermissionPrompt");
         agent->demo(demo.isEmpty() ? QStringLiteral("verified") : demo);
         QObject::connect(agent, &Agent::activeChanged, &app, [agent] {
             if (!agent->active()) {
@@ -280,11 +280,11 @@ int main(int argc, char *argv[])
             }
         });
     } else if (mode == QLatin1String("security")) {
-        engine.loadFromModule("WildOS.SystemDialogs", "SecurityScreen");
+        engine.loadFromModule("FeatherOS.SystemDialogs", "SecurityScreen");
         security->setQuitOnClose(true);
         security->show();
     } else {
-        engine.loadFromModule("WildOS.SystemDialogs", "PromptWindow");
+        engine.loadFromModule("FeatherOS.SystemDialogs", "PromptWindow");
         if (!demo.isEmpty()) {
             prompts->demo(demo);
         } else if (mode == QLatin1String("restart")) {

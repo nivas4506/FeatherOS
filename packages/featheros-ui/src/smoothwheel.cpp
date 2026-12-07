@@ -1,4 +1,4 @@
-// Smooth mouse-wheel scrolling in every Wild OS app, as Windows has it.
+// Smooth mouse-wheel scrolling in every FeatherOS app, as Windows has it.
 //
 // Qt Quick moves a list a whole step at each notch of a mouse wheel. Here a
 // notch on a wheel (not a touchpad, which already scrolls smoothly) over a
@@ -9,7 +9,7 @@
 // with Ctrl or Shift held, which apps use for zoom and sideways scrolling.
 // A list at its end lets the wheel go on to the page around it, as before.
 //
-// Installed once per app by WildOS.UI, which every Wild OS app loads.
+// Installed once per app by FeatherOS.UI, which every FeatherOS app loads.
 
 #include <QCoreApplication>
 #include <algorithm>
@@ -187,7 +187,7 @@ void installSmoothWheel()
     if (!qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
         return;
     }
-    // Plasma's own widgets keep Qt's wheel; this is for Wild OS's apps.
+    // Plasma's own widgets keep Qt's wheel; this is for FeatherOS's apps.
     if (QCoreApplication::applicationName() == QLatin1String("plasmashell")) {
         return;
     }

@@ -10,12 +10,12 @@ namespace
 class Hub : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Shell")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Shell")
 
 public:
     Hub()
     {
-        QDBusConnection::sessionBus().registerObject(QStringLiteral("/org/wildos/Shell"), this, QDBusConnection::ExportScriptableSlots);
+        QDBusConnection::sessionBus().registerObject(QStringLiteral("/org/featheros/Shell"), this, QDBusConnection::ExportScriptableSlots);
     }
 
     static Hub *self()

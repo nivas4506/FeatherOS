@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // Services: what the system and your account run in the background, by
 // plain name, with whether each is running and how it starts. Start, Stop
@@ -217,7 +217,7 @@ Item {
     UI.Label {
         visible: list.count === 0
         anchors.centerIn: list
-        text: Services.search.length > 0 ? qsTr("No service matches “%1”.").arg(Services.search) : qsTr("Wild OS could not read the list of services.")
+        text: Services.search.length > 0 ? qsTr("No service matches “%1”.").arg(Services.search) : qsTr("FeatherOS could not read the list of services.")
         color: UI.Style.inkMuted
     }
 

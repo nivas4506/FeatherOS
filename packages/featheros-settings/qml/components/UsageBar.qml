@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 6px bar on Home's Storage and Battery cards. UI.ProgressBar is always
 // accent or sand; the battery's charge is drawn in the success colour.

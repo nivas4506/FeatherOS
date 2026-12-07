@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One run in Recent backups (AppBackup.dc): a 16px ringed tick, green when
 // it went as planned, amber when it caught up late; red for one that

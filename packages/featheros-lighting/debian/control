@@ -25,7 +25,7 @@ Description: FeatherOS lighting
  It also runs the effects chosen on Cooler's Lighting page: one effect
  across every part or one for a part on its own, with each zone's name,
  shape and number of lights kept on this PC. Cooler asks for these over the
- session bus (io.wildos.Lighting); this program is the only one that sets a
+ session bus (io.featheros.Lighting); this program is the only one that sets a
  light, and it sends moving effects only to a part's Direct mode, which is
  not saved to the part.
  .

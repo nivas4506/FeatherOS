@@ -15,7 +15,7 @@
 
 #include <unistd.h>
 
-// Properties for the desktop, from wildos-files/src/iteminfo.cpp with the
+// Properties for the desktop, from featheros-files/src/iteminfo.cpp with the
 // drive names left out: everything on the desktop is in the Home folder.
 namespace
 {

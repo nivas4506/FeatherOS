@@ -172,8 +172,8 @@ QList<Drive> Drives::scan() const
     QList<Drive> drives;
 
     Drive system;
-    system.name = QStringLiteral("Wild OS");
-    system.chip = rootEncrypted() || qEnvironmentVariableIsSet("WILDOS_FILES_RIG_ENCRYPTED") ? QCoreApplication::translate("Drives", "Encrypted") : QString();
+    system.name = QStringLiteral("FeatherOS");
+    system.chip = rootEncrypted() || qEnvironmentVariableIsSet("FEATHEROS_FILES_RIG_ENCRYPTED") ? QCoreApplication::translate("Drives", "Encrypted") : QString();
     system.themeIcon = QStringLiteral("drive-harddisk");
     system.lineIcon = QStringLiteral("drive");
     system.mountPath = QStringLiteral("/");
@@ -307,9 +307,9 @@ QList<Drive> Drives::scan() const
     }
 
     // The design rig has no udisks to report a Windows partition or a USB
-    // stick: WILDOS_FILES_RIG_DRIVES="name|chip|removable|total|free|path;..."
+    // stick: FEATHEROS_FILES_RIG_DRIVES="name|chip|removable|total|free|path;..."
     // adds drives as the code above would have named them.
-    const QStringList fakes = qEnvironmentVariable("WILDOS_FILES_RIG_DRIVES").split(QLatin1Char(';'), Qt::SkipEmptyParts);
+    const QStringList fakes = qEnvironmentVariable("FEATHEROS_FILES_RIG_DRIVES").split(QLatin1Char(';'), Qt::SkipEmptyParts);
     for (const QString &fake : fakes) {
         const QStringList f = fake.split(QLatin1Char('|'));
         if (f.size() < 6) {
@@ -333,7 +333,7 @@ QList<Drive> Drives::scan() const
 
 QList<QUrl> Drives::networkDrives() const
 {
-    const KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"))->group(QLatin1String(networkGroup));
+    const KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("featherosfilesrc"))->group(QLatin1String(networkGroup));
     QList<QUrl> urls;
     for (const QString &text : group.readEntry(networkKey, QStringList())) {
         const QUrl url(text);
@@ -397,7 +397,7 @@ QUrl Drives::mapNetworkDrive(const QString &text)
         for (const QUrl &u : urls) {
             texts << u.toString();
         }
-        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"))->group(QLatin1String(networkGroup));
+        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("featherosfilesrc"))->group(QLatin1String(networkGroup));
         group.writeEntry(networkKey, texts);
         group.sync();
         Q_EMIT changed();
@@ -415,7 +415,7 @@ void Drives::disconnectNetworkDrive(const QUrl &url)
     for (const QUrl &u : urls) {
         texts << u.toString();
     }
-    KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"))->group(QLatin1String(networkGroup));
+    KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("featherosfilesrc"))->group(QLatin1String(networkGroup));
     group.writeEntry(networkKey, texts);
     group.sync();
     Q_EMIT changed();

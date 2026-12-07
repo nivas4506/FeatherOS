@@ -59,8 +59,8 @@ class Updates : public QObject
     Q_PROPERTY(QString skippedSources READ skippedSources NOTIFY stateChanged)
     Q_PROPERTY(bool restartNeeded READ restartNeeded NOTIFY restartNeededChanged)
     Q_PROPERTY(bool available READ available CONSTANT)
-    // Wild OS builds: the one installed and the one waiting, 0 when unknown
-    // or nothing from Wild OS is waiting. A build is the +rN every Wild OS
+    // FeatherOS builds: the one installed and the one waiting, 0 when unknown
+    // or nothing from FeatherOS is waiting. A build is the +rN every FeatherOS
     // package's version carries.
     Q_PROPERTY(int installedBuild READ installedBuild NOTIFY installedBuildChanged)
     Q_PROPERTY(int pendingBuild READ pendingBuild NOTIFY updatesChanged)
@@ -101,7 +101,7 @@ public:
     Q_INVOKABLE void loadHistory();
     Q_INVOKABLE void restart();
     // What a package is to a person: {group, title}. group is one of
-    // wildos, core, browser, desktop, app, library or other; title is the
+    // featheros, core, browser, desktop, app, library or other; title is the
     // app's own name for an app and empty otherwise.
     Q_INVOKABLE QVariantMap describe(const QString &package) const;
     // The notes of the builds after `after`, up to and including `upTo`.

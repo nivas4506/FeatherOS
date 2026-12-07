@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Accessibility > Slow and bounce keys: kaccessrc [Keyboard] SlowKeys and
 // BounceKeys with their delays, as kcm_access keeps them. KWin applies
-// bounce keys itself; slow keys come from the Wild OS KWin plugin
-// (wildos-shell), as KWin 6.3 has none of its own.
+// bounce keys itself; slow keys come from the FeatherOS KWin plugin
+// (featheros-shell), as KWin 6.3 has none of its own.
 PageScroll {
     id: page
 

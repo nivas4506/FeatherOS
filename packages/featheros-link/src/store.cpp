@@ -12,7 +12,7 @@
 
 namespace
 {
-const QString Service = QStringLiteral("wildos-link");
+const QString Service = QStringLiteral("featheros-link");
 const QString IdentityKey = QStringLiteral("identity");
 
 QString secretName(const QString &deviceId)
@@ -70,7 +70,7 @@ bool Store::load()
     if (!m_identity) {
         m_identity = Crypto::generateEd25519();
         if (!m_identity || !writeSecret(IdentityKey, Crypto::privatePem(m_identity.get()))) {
-            qWarning("wildos-link: could not make or keep an identity key");
+            qWarning("featheros-link: could not make or keep an identity key");
             return false;
         }
     }
@@ -96,7 +96,7 @@ bool Store::load()
             }
             record.pairSecret = QByteArray::fromBase64(readSecret(secretName(record.id)));
             if (record.pairSecret.size() != 32) {
-                qWarning("wildos-link: the pair secret for %s is missing; it has to be paired again", qPrintable(record.id));
+                qWarning("featheros-link: the pair secret for %s is missing; it has to be paired again", qPrintable(record.id));
                 continue;
             }
             m_devices.insert(record.id, record);

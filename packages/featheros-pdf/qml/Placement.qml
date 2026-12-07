@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // A signature, date or set of initials put on a page, before Save a signed
 // copy writes it in (AppPdf.dc: a dashed accent frame with a square handle

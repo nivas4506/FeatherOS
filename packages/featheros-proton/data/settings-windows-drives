@@ -19,7 +19,7 @@ import re
 import subprocess
 import sys
 
-MARK = "# Wild OS: Windows games"
+MARK = "# FeatherOS: Windows games"
 FSTAB = "/etc/fstab"
 
 
@@ -118,9 +118,9 @@ def add(uuid):
         user.pw_uid, user.pw_gid)
     lines = fstab_lines()
     lines += [MARK, "UUID=%s %s ntfs-3g %s 0 0" % (uuid, target, options)]
-    with open(FSTAB + ".wildos-new", "w") as f:
+    with open(FSTAB + ".featheros-new", "w") as f:
         f.write("\n".join(lines) + "\n")
-    os.replace(FSTAB + ".wildos-new", FSTAB)
+    os.replace(FSTAB + ".featheros-new", FSTAB)
     subprocess.run(["systemctl", "daemon-reload"])
     if subprocess.run(["mount", target]).returncode != 0:
         remove(uuid)
@@ -142,9 +142,9 @@ def remove(uuid):
             continue
         kept.append(line)
     if kept != lines:
-        with open(FSTAB + ".wildos-new", "w") as f:
+        with open(FSTAB + ".featheros-new", "w") as f:
             f.write("\n".join(kept) + "\n")
-        os.replace(FSTAB + ".wildos-new", FSTAB)
+        os.replace(FSTAB + ".featheros-new", FSTAB)
         subprocess.run(["systemctl", "daemon-reload"])
     if target and subprocess.run(["mountpoint", "-q", target]).returncode == 0:
         subprocess.run(["umount", target])

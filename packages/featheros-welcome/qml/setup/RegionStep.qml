@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // Setup step 1, from FirstRegion.dc.html (3.3). Language, formats and time
 // zone start as the installer left them (the zone from the language's

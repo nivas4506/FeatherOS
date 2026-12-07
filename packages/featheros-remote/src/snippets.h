@@ -7,7 +7,7 @@
 
 // Snippets (saved commands with a name) and each host's command history,
 // for the snippets panel and the suggestions under the cursor
-// (RemoteTerminal.dc). Both stay on this PC, in ~/.local/share/wildos-remote.
+// (RemoteTerminal.dc). Both stay on this PC, in ~/.local/share/featheros-remote.
 // A line only counts as history once the terminal has shown it back, so
 // whatever is typed at a password prompt (which isn't shown) is never
 // kept.

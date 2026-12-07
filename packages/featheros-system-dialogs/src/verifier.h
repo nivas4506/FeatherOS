@@ -3,7 +3,7 @@
 #include <QHash>
 #include <QString>
 
-// Works out who is asking for permission and whether Wild OS can vouch for
+// Works out who is asking for permission and whether FeatherOS can vouch for
 // it, for the permission prompt.
 //
 // The app is the process polkit names as the subject: its systemd scope
@@ -15,9 +15,9 @@
 // Verified means every file involved (the action's policy, the program
 // and the asking app) belongs to an installed package, is unchanged since
 // it was installed (dpkg's checksums), and its installed version either
-// shipped in the image (/usr/share/wildos/image-packages) or comes, by
-// apt, from Debian, Debian security, Kicksecure or the Wild OS repository,
-// now or when it was installed (/var/lib/wildos/package-sources, kept by
+// shipped in the image (/usr/share/featheros/image-packages) or comes, by
+// apt, from Debian, Debian security, Kicksecure or the FeatherOS repository,
+// now or when it was installed (/var/lib/featheros/package-sources, kept by
 // record-package-sources, since apt forgets once a newer version is out).
 // Anything else is unverified: a script in a home folder, a Flatpak, a
 // package from another vendor or installed by hand. So is any install of a
@@ -40,10 +40,10 @@ namespace Verifier
 {
 // details: the polkit details (keys polkit.subject-pid, polkit.caller-pid,
 // program, command_line). message is polkit's own sentence, the fallback
-// when Wild OS has no plain wording of its own for the action.
+// when FeatherOS has no plain wording of its own for the action.
 Verdict check(const QString &actionId, const QString &message, const QHash<QString, QString> &details);
 
-// One plain line for an action, or empty when Wild OS has none.
+// One plain line for an action, or empty when FeatherOS has none.
 QString purposeOf(const QString &actionId, const QString &program);
 
 // The name to show while check() runs, which can take seconds: the

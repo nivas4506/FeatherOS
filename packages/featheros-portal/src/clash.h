@@ -81,13 +81,13 @@ private:
     bool m_done = false;
 };
 
-// org.wildos.Dialogs: the name clash question for every app. KIO's own
+// org.featheros.Dialogs: the name clash question for every app. KIO's own
 // rename dialog is patched to ask here (build/patches/kio), and Files asks
 // here too, so a clash looks the same wherever a copy started.
 class ClashService : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Dialogs")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Dialogs")
 
 public:
     explicit ClashService(QObject *parent = nullptr);

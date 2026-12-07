@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Privacy and security > Firewall (SettingsFirewall.dc): the firewall
 // itself, how much the network in use is trusted, and one card of what
@@ -354,7 +354,7 @@ PageScroll {
                 }
 
                 // Windows mode's virtual PC reaches this one through its own
-                // bridge, which its own firewall (wildos_win) limits.
+                // bridge, which its own firewall (featheros_win) limits.
                 UI.SettingRow {
                     visible: WindowsMode.installed
                     minHeight: 60
@@ -366,7 +366,7 @@ PageScroll {
                         color: UI.Style.ink
                     }
                     title: qsTr("Windows mode")
-                    description: qsTr("Talks to this PC only and never to your network. Managed by Wild OS.")
+                    description: qsTr("Talks to this PC only and never to your network. Managed by FeatherOS.")
 
                     UI.Label {
                         anchors.verticalCenter: parent.verticalCenter

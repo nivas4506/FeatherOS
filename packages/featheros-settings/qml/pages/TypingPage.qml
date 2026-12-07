@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Typing, after Windows 11's Time and language > Typing: spell checking,
 // the languages it checks in and the words you have taught it. It covers

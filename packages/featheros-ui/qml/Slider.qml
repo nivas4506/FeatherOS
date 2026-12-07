@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // The design's range input, as in the quick settings flyout (Flyouts.dc):
 // an 8px track with a hairline edge, filled with the accent up to a 16px
-// accent thumb that grows a little under the pointer. From wildos-settings
+// accent thumb that grows a little under the pointer. From featheros-settings
 // WSlider, which the flyout's LevelSlider copies; Page Up and Down move by
 // ten as on Windows.
 //

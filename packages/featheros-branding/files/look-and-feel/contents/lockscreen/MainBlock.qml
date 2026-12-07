@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 import "components"
 
@@ -32,7 +32,7 @@ FocusScope {
     readonly property var keyboardLayout: layoutSwitcher !== null ? layoutSwitcher.keyboardLayout : null
     readonly property bool hasLayouts: layoutSwitcher !== null && layoutSwitcher.hasMultipleKeyboardLayouts
     // As on Windows, an account with a PIN is asked for the PIN alone, and
-    // Sign-in options switches to the password. An older WildOS.UI cannot
+    // Sign-in options switches to the password. An older FeatherOS.UI cannot
     // say whether one is set.
     readonly property bool pinSet: UI.System.pinSet !== undefined && UI.System.pinSet()
     property bool usePassword: false

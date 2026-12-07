@@ -23,11 +23,11 @@
         "colour": "#141418",
         "alpha": 0.92
     },
-    "wallpaper": "/usr/share/wallpapers/WildOS-black-curve",
+    "wallpaper": "/usr/share/wallpapers/FeatherOS-black-curve",
     "moreWallpapers": [
-        "/usr/share/wallpapers/WildOS-dark-waves",
-        "/usr/share/wallpapers/WildOS-storm-lake"
+        "/usr/share/wallpapers/FeatherOS-dark-waves",
+        "/usr/share/wallpapers/FeatherOS-storm-lake"
     ],
     "underglow": false,
-    "desktopTheme": "wildos-graphite"
+    "desktopTheme": "featheros-graphite"
 }

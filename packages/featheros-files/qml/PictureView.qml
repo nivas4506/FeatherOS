@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The picture in Quick Look. It stays in place from one picture to the
 // next: the pictures either side of the one on screen are decoded ahead of

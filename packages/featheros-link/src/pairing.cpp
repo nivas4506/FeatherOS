@@ -5,9 +5,9 @@
 
 namespace
 {
-const QString Hello = QStringLiteral("wildos.pair.hello");
-const QString Proof = QStringLiteral("wildos.pair.proof");
-const QString Confirm = QStringLiteral("wildos.pair.confirm");
+const QString Hello = QStringLiteral("featheros.pair.hello");
+const QString Proof = QStringLiteral("featheros.pair.proof");
+const QString Confirm = QStringLiteral("featheros.pair.confirm");
 // Hellos and proofs are short; anything longer is not a pairing.
 constexpr int MaxPairingLine = 8 * 1024;
 }
@@ -71,7 +71,7 @@ QString Pairing::codeFor(const QByteArray &transcript)
 
 QByteArray Pairing::pairSecretFor(const QByteArray &shared, const QByteArray &transcript)
 {
-    return Crypto::hkdfSha256(shared, Crypto::sha256(transcript), QByteArrayLiteral("wildos-link pair v1"), 32);
+    return Crypto::hkdfSha256(shared, Crypto::sha256(transcript), QByteArrayLiteral("featheros-link pair v1"), 32);
 }
 
 void Pairing::readLines()

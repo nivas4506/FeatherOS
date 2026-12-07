@@ -29,7 +29,7 @@ PayloadFetch::PayloadFetch(Store *store, const QString &deviceName, const QByteA
             done(false, QStringLiteral("The device did not prove who it is"));
             return;
         }
-        m_socket->write(Packet::make(QStringLiteral("wildos.payload.fetch"), {{QStringLiteral("packetId"), m_packetId}}).serialise());
+        m_socket->write(Packet::make(QStringLiteral("featheros.payload.fetch"), {{QStringLiteral("packetId"), m_packetId}}).serialise());
     });
     connect(m_socket, &QSslSocket::readyRead, this, &PayloadFetch::onReadyRead);
     connect(m_socket, &QSslSocket::disconnected, this, [this] {
@@ -51,7 +51,7 @@ PayloadFetch::PayloadFetch(Store *store, const QString &deviceName, const QByteA
 void PayloadFetch::start()
 {
     m_idle->start();
-    m_socket->connectToHostEncrypted(m_host, m_port, QStringLiteral("wildos-link"));
+    m_socket->connectToHostEncrypted(m_host, m_port, QStringLiteral("featheros-link"));
 }
 
 void PayloadFetch::onReadyRead()
@@ -63,7 +63,7 @@ void PayloadFetch::onReadyRead()
     while (!m_started && m_socket->canReadLine()) {
         const QByteArray line = m_socket->readLine(MaxPacketLine + 1);
         const Packet packet = Packet::parse(line);
-        if (packet.type == QLatin1String("wildos.payload.start")) {
+        if (packet.type == QLatin1String("featheros.payload.start")) {
             if (packet.body.value(QStringLiteral("size")).toInteger() != m_size) {
                 done(false, QStringLiteral("The size does not match"));
                 return;

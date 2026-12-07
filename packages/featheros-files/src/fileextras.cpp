@@ -122,7 +122,7 @@ void FileOps::compress(const QList<QUrl> &urls)
 
 bool FileOps::canUseArchive() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-archive")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-archive")).isEmpty();
 }
 
 bool FileOps::areArchives(const QList<QUrl> &urls) const
@@ -169,7 +169,7 @@ void FileOps::compressWith(const QList<QUrl> &urls)
             args.append(url.toLocalFile());
         }
     }
-    if (!QProcess::startDetached(QStringLiteral("wildos-archive"), args)) {
+    if (!QProcess::startDetached(QStringLiteral("featheros-archive"), args)) {
         Q_EMIT failed(QCoreApplication::translate("FileOps", "Archive could not be opened."));
     }
 }
@@ -186,7 +186,7 @@ void FileOps::extractHere(const QList<QUrl> &urls)
         Q_EMIT failed(QCoreApplication::translate("FileOps", "You cannot save in this folder, so there is nowhere to extract to. Copy the archive somewhere of yours first."));
         return;
     }
-    if (!QProcess::startDetached(QStringLiteral("wildos-archive"), args)) {
+    if (!QProcess::startDetached(QStringLiteral("featheros-archive"), args)) {
         Q_EMIT failed(QCoreApplication::translate("FileOps", "Archive could not be opened."));
     }
 }
@@ -281,7 +281,7 @@ bool FileOps::canPinToStart() const
 void FileOps::pinToStart(const QList<QUrl> &urls)
 {
     // Start's pinned apps are the activity manager's favourites, the list
-    // Start's own "Pin to Start" adds to (org.wildos.start main.qml uses
+    // Start's own "Pin to Start" adds to (org.featheros.start main.qml uses
     // Kicker's KAStats favourites model). Files and folders are linked under
     // the documents agent, which that model lists alongside apps.
     for (const QUrl &url : urls) {

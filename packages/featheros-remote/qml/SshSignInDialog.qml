@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A server's password prompt, from the terminal's ssh (through AskPass),
 // laid out as the desktop sign-in is. The password can be saved in the
@@ -49,7 +49,7 @@ Panel {
             Image {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
-                source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+                source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
                 sourceSize: Qt.size(80, 80)
             }
             ColumnLayout {
@@ -145,7 +145,7 @@ Panel {
         }
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("Your keyring is locked with your Wild OS password, so saved passwords are only readable while you're signed in. Nothing is saved until the server accepts it.")
+            text: qsTr("Your keyring is locked with your FeatherOS password, so saved passwords are only readable while you're signed in. Nothing is saved until the server accepts it.")
             size: 12
             color: UI.Style.inkMuted
             wrapMode: Text.Wrap

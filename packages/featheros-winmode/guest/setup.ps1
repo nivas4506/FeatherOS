@@ -1,19 +1,19 @@
-# Wild OS Windows mode: first sign-in setup (brief 5.4, steps 1, 2, 3, 5, 6,
+# FeatherOS Windows mode: first sign-in setup (brief 5.4, steps 1, 2, 3, 5, 6,
 # 7, 8 and 9). Windows Setup runs it once from the setup payload CD through
 # FirstLogonCommands, as the local account, elevated. Each step writes
-# C:\ProgramData\WildOS\stage.json, which the host reads through the QEMU
+# C:\ProgramData\FeatherOS\stage.json, which the host reads through the QEMU
 # guest agent, so progress is real rather than estimated. Steps that passed
 # leave a marker, so running it again carries on where it stopped.
 #
 # Policies and switches are the supported ones (Group Policy registry values,
 # the per-user values Settings itself writes, provisioned app removal), so
 # Windows Update and activation are untouched. Several come from the old
-# builder's tune.ps1 and firstlogon.ps1 in packages/wildos-winmode.
+# builder's tune.ps1 and firstlogon.ps1 in packages/featheros-winmode.
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$state = 'C:\ProgramData\WildOS'
+$state = 'C:\ProgramData\FeatherOS'
 New-Item -ItemType Directory -Force -Path $state | Out-Null
 Start-Transcript -Path "$state\setup.log" -Append | Out-Null
 $settings = Get-Content "$here\settings.json" -Raw | ConvertFrom-Json
@@ -85,7 +85,7 @@ Step 'guest-tools' $true {
     Start-Service QEMU-GA
 }
 
-# 2. The shared folders on Wild OS become drive Z:, through the RemoteApp
+# 2. The shared folders on FeatherOS become drive Z:, through the RemoteApp
 # connection itself (settings.json transport "rdp"). Testing on real
 # hardware ruled virtiofs out. Samba stays as the fallback transport.
 Step 'shared-folder' $true {
@@ -109,11 +109,11 @@ Step 'shared-folder' $true {
 # wild-guest, the helper that lists windows and starts apps inside the
 # one RemoteApp session (brief 5.11), as a service that restarts itself.
 Step 'wild-guest' $true {
-    $dir = 'C:\Program Files\Wild OS'
+    $dir = 'C:\Program Files\FeatherOS'
     New-Item -ItemType Directory -Force $dir | Out-Null
     Copy-Item -Force "$here\wild-guest.exe" "$dir\wild-guest.exe"
     if (-not (Get-Service WildGuest -ErrorAction SilentlyContinue)) {
-        New-Service -Name WildGuest -DisplayName 'Wild OS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
+        New-Service -Name WildGuest -DisplayName 'FeatherOS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
         sc.exe failure WildGuest reset= 60 actions= restart/2000/restart/5000/restart/30000 | Out-Null
     }
     Copy-Item "$here\settings.json" "$state\settings.json" -Force
@@ -121,7 +121,7 @@ Step 'wild-guest' $true {
 }
 
 # 3. Remote Desktop for RemoteApp: unlisted programs allowed, Network Level
-# Authentication required, and reachable only from the Wild OS host.
+# Authentication required, and reachable only from the FeatherOS host.
 Step 'remote-desktop' $true {
     $ts = 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server'
     Set-Value $ts 'fDenyTSConnections' 0
@@ -147,8 +147,8 @@ Step 'remote-desktop' $true {
     # one rule allows only the host.
     Get-NetFirewallRule -Group '@FirewallAPI.dll,-28752' -ErrorAction SilentlyContinue | Disable-NetFirewallRule
     foreach ($proto in 'TCP', 'UDP') {
-        Remove-NetFirewallRule -Name "WildOS-RDP-$proto" -ErrorAction SilentlyContinue
-        New-NetFirewallRule -Name "WildOS-RDP-$proto" -DisplayName "Wild OS: Remote Desktop from this PC ($proto)" `
+        Remove-NetFirewallRule -Name "FeatherOS-RDP-$proto" -ErrorAction SilentlyContinue
+        New-NetFirewallRule -Name "FeatherOS-RDP-$proto" -DisplayName "FeatherOS: Remote Desktop from this PC ($proto)" `
             -Direction Inbound -Protocol $proto -LocalPort 3389 -RemoteAddress $settings.host -Action Allow -Profile Any | Out-Null
     }
     Restart-Service TermService -Force -ErrorAction SilentlyContinue
@@ -184,7 +184,7 @@ Step 'tuning' $false {
     # Visual effects: best performance. Nobody sees the Windows desktop.
     Set-Value 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects' 'VisualFXSetting' 2
 
-    # Wild OS decides when Windows pauses or is saved; Windows must never
+    # FeatherOS decides when Windows pauses or is saved; Windows must never
     # sleep or hibernate on its own.
     powercfg /hibernate off
     $high = '8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c'
@@ -194,7 +194,7 @@ Step 'tuning' $false {
 }
 
 # 5. Windows Update: no automatic restarts, monthly updates a week late,
-# feature updates held at the release Setup installed, so Wild OS can test
+# feature updates held at the release Setup installed, so FeatherOS can test
 # one before it arrives.
 Step 'updates' $false {
     $release = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').DisplayVersion
@@ -209,7 +209,7 @@ Step 'updates' $false {
 }
 
 # 6. Known folders point at the shared folders, so Save in any Windows app
-# lands on Wild OS. These are the values Explorer's own Location tab writes.
+# lands on FeatherOS. These are the values Explorer's own Location tab writes.
 # The drive only exists while a RemoteApp connection is open (wild-guest maps
 # it on connect), and none is open during setup, so nothing here may touch it.
 Step 'known-folders' $true {
@@ -281,7 +281,7 @@ Step 'opengl' $false {
     & "$here\opengl.ps1"
 }
 
-# 8. Wild OS's light or dark look and accent colour (brief 5.4 step 8):
+# 8. FeatherOS's light or dark look and accent colour (brief 5.4 step 8):
 # wild-guest applies theme.json in each session and keeps it up to date.
 Step 'theme' $false {
     if ($settings.theme) {
@@ -297,7 +297,7 @@ Step 'theme' $false {
 # it through the guest agent.
 Step 'ready-task' $true {
     $ready = @'
-$state = 'C:\ProgramData\WildOS'
+$state = 'C:\ProgramData\FeatherOS'
 $settings = Get-Content "$state\settings.json" -Raw | ConvertFrom-Json
 $deadline = (Get-Date).AddSeconds(180)
 while ((Get-Date) -lt $deadline) {
@@ -323,9 +323,9 @@ $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
     $trigger = New-ScheduledTaskTrigger -AtStartup
     $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
     $taskSettings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
-    Register-ScheduledTask -TaskName 'Wild OS ready' -Action $action -Trigger $trigger -Principal $principal -Settings $taskSettings -Force | Out-Null
+    Register-ScheduledTask -TaskName 'FeatherOS ready' -Action $action -Trigger $trigger -Principal $principal -Settings $taskSettings -Force | Out-Null
 }
 
 Stage 'reboot' 'running' 'restarting to finish'
 Stop-Transcript | Out-Null
-shutdown.exe /r /t 5 /c "Wild OS is finishing Windows setup"
+shutdown.exe /r /t 5 /c "FeatherOS is finishing Windows setup"

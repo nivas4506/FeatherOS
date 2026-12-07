@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // One of the cards down an open task (MailTasks.dc): an icon, what is set
 // or what can be, a second line if there is one, and a cross to clear it.

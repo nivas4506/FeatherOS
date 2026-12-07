@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // Every port forward, from every SSH host. Each one is open while its
 // host's terminal is, on this PC only (127.0.0.1).

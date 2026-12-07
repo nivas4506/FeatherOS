@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -17,18 +17,18 @@
 
 #include <linux/input-event-codes.h>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 namespace
 {
 // Games tap Shift all the time, and a prompt over one takes its keyboard
 // away, so as on Windows it never comes up while one is played: a Steam
-// game (wildos-proton's game mode leaves a marker for as long as one runs)
+// game (featheros-proton's game mode leaves a marker for as long as one runs)
 // or anything full screen.
 bool gaming()
 {
-    if (QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/wildos-gaming"))) {
+    if (QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/featheros-gaming"))) {
         return true;
     }
     const KWin::Window *active = KWin::workspace()->activeWindow();
@@ -65,7 +65,7 @@ StickyShortcut::StickyShortcut()
 
 void StickyShortcut::loadConfig(const KConfigGroup &group)
 {
-    const bool allowed = group.readEntry<bool>("WildOSStickyShortcut", true);
+    const bool allowed = group.readEntry<bool>("FeatherOSStickyShortcut", true);
     if (allowed == m_installed) {
         return;
     }
@@ -135,7 +135,7 @@ bool StickyShortcut::keyboardKey(KWin::KeyboardKeyEvent *event)
     if (gaming()) {
         return false;
     }
-    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.SystemDialogs"), QStringLiteral("/Dialogs"), QStringLiteral("org.wildos.SystemDialogs"),
+    auto message = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.SystemDialogs"), QStringLiteral("/Dialogs"), QStringLiteral("org.featheros.SystemDialogs"),
                                                   QStringLiteral("StickyKeysShortcut"));
     // KWin never waits on another process.
     QDBusConnection::sessionBus().asyncCall(message);

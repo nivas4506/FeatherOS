@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-mail VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-mail VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -19,8 +19,8 @@ pkg_check_modules(SQLITE REQUIRED IMPORTED_TARGET sqlite3)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-mail src/main.cpp)
-target_compile_definitions(wildos-mail PRIVATE WILDOS_MAIL_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
+qt_add_executable(featheros-mail src/main.cpp)
+target_compile_definitions(featheros-mail PRIVATE FEATHEROS_MAIL_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
 
 file(GLOB QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml qml/*.js)
 set_source_files_properties(qml/MailIcons.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -30,8 +30,8 @@ foreach(file ${QML_SOURCES})
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
 
-qt_add_qml_module(wildos-mail
-    URI WildOS.Mail
+qt_add_qml_module(featheros-mail
+    URI FeatherOS.Mail
     QML_FILES ${QML_SOURCES}
     RESOURCES data/litehtml-master.css data/caught-up.svg
     SOURCES
@@ -57,9 +57,9 @@ qt_add_qml_module(wildos-mail
         src/formats.h
 )
 
-target_include_directories(wildos-mail PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(featheros-mail PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(wildos-mail PRIVATE Qt6::Widgets
+target_link_libraries(featheros-mail PRIVATE Qt6::Widgets
     Qt6::Gui Qt6::DBus Qt6::Network Qt6::PrintSupport Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Svg
     qt6keychain
     KF6::SonnetCore
@@ -72,16 +72,16 @@ target_link_libraries(wildos-mail PRIVATE Qt6::Widgets
     PkgConfig::SQLITE
 )
 
-install(TARGETS wildos-mail RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS featheros-mail RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 # Calendar is the same program started by another name (main.cpp).
-install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink wildos-mail \$ENV{DESTDIR}${CMAKE_INSTALL_FULL_BINDIR}/wildos-calendar)")
+install(CODE "execute_process(COMMAND ${CMAKE_COMMAND} -E create_symlink featheros-mail \$ENV{DESTDIR}${CMAKE_INSTALL_FULL_BINDIR}/featheros-calendar)")
 
-install(FILES data/org.wildos.mail.desktop data/org.wildos.calendar.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/org.wildos.mail.svg data/org.wildos.calendar.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
-install(FILES data/org.wildos.calendar-reminders.desktop data/org.wildos.mail-background.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
+install(FILES data/org.featheros.mail.desktop data/org.featheros.calendar.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.featheros.mail.svg data/org.featheros.calendar.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES data/org.featheros.calendar-reminders.desktop data/org.featheros.mail-background.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -95,4 +95,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

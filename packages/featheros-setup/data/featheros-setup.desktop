@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FeatherOS setup
+Comment=Sets up a newly installed computer
+Exec=/usr/libexec/featheros/featheros-setup-session
+DesktopNames=KDE
+NoDisplay=true

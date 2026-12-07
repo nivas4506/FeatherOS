@@ -18,16 +18,16 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ] || [ "$1" = "abort-install" ]; then
             rm -f "/etc/udev/rules.d/$rule"
         fi
         dpkg-divert --package featheros-settings --remove --rename \
-            --divert "/usr/share/wildos/steam-devices/$rule" "/usr/lib/udev/rules.d/$rule" >/dev/null || true
+            --divert "/usr/share/featheros/steam-devices/$rule" "/usr/lib/udev/rules.d/$rule" >/dev/null || true
         dpkg-divert --package featheros-settings --remove --rename \
-            --divert "/usr/share/wildos/steam-devices/valve/$rule" "/lib/udev/rules.d/$rule" >/dev/null || true
+            --divert "/usr/share/featheros/steam-devices/valve/$rule" "/lib/udev/rules.d/$rule" >/dev/null || true
     done
-    if [ -L /etc/polkit-1/rules.d/50-wildos-gamemode.rules ]; then
-        rm -f /etc/polkit-1/rules.d/50-wildos-gamemode.rules
+    if [ -L /etc/polkit-1/rules.d/50-featheros-gamemode.rules ]; then
+        rm -f /etc/polkit-1/rules.d/50-featheros-gamemode.rules
     fi
     # The kill switch's rules outlive its service on purpose (a crash must
     # not let traffic out), so they go with the package.
-    nft delete table inet wildos_kill_switch 2>/dev/null || true
+    nft delete table inet featheros_kill_switch 2>/dev/null || true
     key=/usr/lib/$(maliit_triplet)/maliit/keyboard2/qml/keys/LanguageKey.qml
     dpkg-divert --package featheros-settings --remove --rename --divert "$key.maliit" "$key" >/dev/null || true
 fi
@@ -35,11 +35,11 @@ fi
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
     # Written by settings-brave-spelling; without Settings nothing keeps it
     # in step with Typing.
-    rm -f /etc/brave/policies/managed/wildos-spelling.json
+    rm -f /etc/brave/policies/managed/featheros-spelling.json
 fi
 
 if [ "$1" = "purge" ]; then
-    rm -f /etc/wildos/vpn-kill-switch /var/lib/wildos/network-dns-defaulted
+    rm -f /etc/featheros/vpn-kill-switch /var/lib/featheros/network-dns-defaulted
 fi
 
 #DEBHELPER#

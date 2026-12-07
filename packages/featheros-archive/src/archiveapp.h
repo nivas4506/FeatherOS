@@ -12,9 +12,9 @@
 // The one Archive process: its windows, the recent archives and what Files
 // asks of it. A second start hands its command line to the running one.
 //
-//   wildos-archive [ARCHIVE...]           opens each archive in a window
-//   wildos-archive --extract-here FILE...  extracts beside each archive
-//   wildos-archive --compress FILE...      New archive with these files
+//   featheros-archive [ARCHIVE...]           opens each archive in a window
+//   featheros-archive --extract-here FILE...  extracts beside each archive
+//   featheros-archive --compress FILE...      New archive with these files
 class ArchiveApp : public QObject
 {
     Q_OBJECT

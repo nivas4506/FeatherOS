@@ -1,7 +1,7 @@
 """Start entries for Windows apps, their icons, and the file types they
 open (brief 5.5 and 5.7).
 
-Every app gets one name, wildos-winmode-<id>, for its desktop file, its
+Every app gets one name, featheros-winmode-<id>, for its desktop file, its
 icon and its window class: the agent gives each RemoteApp window that
 class and the same desktop file name (windows.py), which is how Plasma
 puts it under the right Start entry on the taskbar.
@@ -16,9 +16,9 @@ import threading
 
 from . import config
 
-PREFIX = "wildos-winmode-"
+PREFIX = "featheros-winmode-"
 
-# What Wild OS knows about well-known programs that Windows' Start menu
+# What FeatherOS knows about well-known programs that Windows' Start menu
 # does not say. The file types are the old builder's.
 WORD = ["application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword",
         "application/vnd.ms-word.document.macroEnabled.12", "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
@@ -52,7 +52,7 @@ def exe_stem(windows_path):
 
 
 def describe(app):
-    """An app from wild-guest's Start menu list with Wild OS's id, file
+    """An app from wild-guest's Start menu list with FeatherOS's id, file
     types and category."""
     stem = exe_stem(app.get("target", ""))
     known = KNOWN.get(stem)
@@ -135,7 +135,7 @@ def open_windows(windows, registry):
             continue
         app = registry.get(app_id)
         name = app["name"] if app and app.get("name") else exe_stem(w.get("image")).capitalize()
-        out.append({"id": app_id, "name": name, "icon": PREFIX + app_id if app else "wildos-windows-app",
+        out.append({"id": app_id, "name": name, "icon": PREFIX + app_id if app else "featheros-windows-app",
                     "title": document_title(w.get("title"), name), "installed": app is not None})
     return out
 
@@ -187,7 +187,7 @@ def entry_text(app, icon_name):
         "Type=Application",
         "Name=" + app["name"].replace("\n", " "),
         "Comment=Runs in Windows mode",
-        f"Exec=wildos-winmode launch {_escape_exec(app['id'])} %F",
+        f"Exec=featheros-winmode launch {_escape_exec(app['id'])} %F",
         "Icon=" + icon_name,
         "StartupWMClass=" + PREFIX + app["id"],
         "StartupNotify=true",
@@ -195,7 +195,7 @@ def entry_text(app, icon_name):
         "Categories=" + app["categories"],
         # Start and the launch feedback (board 5.3) read this. There is no
         # stand-in window while the app starts (brief 5.5a).
-        "X-WildOS-Engine=windows-mode",
+        "X-FeatherOS-Engine=windows-mode",
     ]
     if app["mime"]:
         lines.append("MimeType=" + ";".join(app["mime"]) + ";")
@@ -216,7 +216,7 @@ def write_all(guest_apps):
         app = describe(raw)
         if app["id"] in registry:
             continue
-        icon_name = "wildos-windows-app"
+        icon_name = "featheros-windows-app"
         png = icon_png(raw.get("icon"))
         if png:
             with open(os.path.join(icons_dir, PREFIX + app["id"] + ".png"), "wb") as f:
@@ -263,7 +263,7 @@ def mimeapps_path():
 
 
 def shipped_defaults(path=None):
-    """Wild OS's list of the file types Windows apps open by default, when
+    """FeatherOS's list of the file types Windows apps open by default, when
     "Open Windows files in Windows apps" is on (brief 5.7)."""
     wanted = {}
     try:

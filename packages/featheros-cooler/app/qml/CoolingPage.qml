@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The Cooling page (10.10): the readings, the four modes, the speed curve
 // with its points to drag, and the options beside it. Fans that are not

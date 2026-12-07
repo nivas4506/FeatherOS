@@ -23,13 +23,13 @@
         "colour": "#0a0c0b",
         "alpha": 0.92
     },
-    "wallpaper": "/usr/share/wallpapers/WildOS-warp",
-    "wallpaperPlugin": "org.wildos.warp",
+    "wallpaper": "/usr/share/wallpapers/FeatherOS-warp",
+    "wallpaperPlugin": "org.featheros.warp",
     "moreWallpapers": [
-        "/usr/share/wallpapers/WildOS-green-lines",
-        "/usr/share/wallpapers/WildOS-green-ribbons",
-        "/usr/share/wallpapers/WildOS-spectrum"
+        "/usr/share/wallpapers/FeatherOS-green-lines",
+        "/usr/share/wallpapers/FeatherOS-green-ribbons",
+        "/usr/share/wallpapers/FeatherOS-spectrum"
     ],
     "underglow": true,
-    "desktopTheme": "wildos-overclock"
+    "desktopTheme": "featheros-overclock"
 }

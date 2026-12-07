@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A short box for a whole number, with its unit after it.
 Row {

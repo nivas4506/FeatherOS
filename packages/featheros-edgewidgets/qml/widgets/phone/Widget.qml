@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // The linked phone, short (model .w-phone): a small picture of the phone's
 // screen, its name with signal and battery, then the newest text and the

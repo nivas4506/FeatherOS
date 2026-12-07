@@ -10,9 +10,9 @@ class Store;
 
 // Fetches one payload from a paired device: a second TLS connection to its
 // session port, the same mutual check on its key, then
-//   -> wildos.payload.fetch {packetId}
-//   <- wildos.payload.start {size}, followed by exactly size raw bytes.
-// Lines before wildos.payload.start (the other side's identity) are
+//   -> featheros.payload.fetch {packetId}
+//   <- featheros.payload.start {size}, followed by exactly size raw bytes.
+// Lines before featheros.payload.start (the other side's identity) are
 // skipped. Sixty seconds without a byte ends it.
 class PayloadFetch : public QObject
 {

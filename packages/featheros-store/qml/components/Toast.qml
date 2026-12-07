@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // A short note at the bottom of the window when an install finishes or
 // fails, so people can carry on browsing while apps install. Installed

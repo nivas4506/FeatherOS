@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Desktop
-import WildOS.UI as UI
+import FeatherOS.Desktop
+import FeatherOS.UI as UI
 
 // New > Shortcut: where the shortcut goes and what to call it, as in the
 // Windows Create shortcut wizard, in one step.

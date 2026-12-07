@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Office
+import FeatherOS.Office
 
 // Write's or Tables' icon from the App icons board, drawn from the copy in
 // the program so it shows before the icon theme has caught up with it.
@@ -8,7 +8,7 @@ Image {
 
     width: size
     height: size
-    source: Office.tables ? "data/org.wildos.tables.svg" : Office.slides ? "data/org.wildos.slides.svg" : "data/org.wildos.write.svg"
+    source: Office.tables ? "data/org.featheros.tables.svg" : Office.slides ? "data/org.featheros.slides.svg" : "data/org.featheros.write.svg"
     sourceSize.width: Math.ceil(size * 2)
     sourceSize.height: Math.ceil(size * 2)
     fillMode: Image.PreserveAspectFit

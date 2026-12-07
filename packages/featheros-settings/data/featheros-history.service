@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep Settings > System > History up to date
+Documentation=file:///usr/libexec/featheros/settings-history
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/featheros/settings-history collect
+Nice=10
+IOSchedulingClass=idle

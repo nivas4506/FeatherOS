@@ -25,7 +25,7 @@ fi
 
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
     if command -v pam-auth-update >/dev/null; then
-        pam-auth-update --package --remove wildos-greeter-access
+        pam-auth-update --package --remove featheros-greeter-access
     fi
 fi
 
@@ -37,7 +37,7 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
 fi
 
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
-    update-alternatives --remove x-cursor-theme /usr/share/wildos/cursor/white.theme || true
+    update-alternatives --remove x-cursor-theme /usr/share/featheros/cursor/white.theme || true
 fi
 
 #DEBHELPER#

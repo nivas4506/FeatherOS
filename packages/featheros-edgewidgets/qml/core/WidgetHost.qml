@@ -1,7 +1,7 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 import "../widgets/registry.js" as Registry
-import org.wildos.edgewidgets
+import org.featheros.edgewidgets
 
 // One widget, loaded by id from the registry, with what the core draws over
 // it: the remove button and the pointer handling of edit mode, and the

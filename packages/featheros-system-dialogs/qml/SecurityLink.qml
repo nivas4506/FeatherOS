@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One of the security options on the Ctrl+Alt+Del screen (CtrlAltDel.dc):
 // 300 by 48, 17px white words at 18 from the left, and the 0.14 white

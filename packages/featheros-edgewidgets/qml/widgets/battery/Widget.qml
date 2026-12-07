@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // The battery's level, whether it is charging, and the time left. Only
 // offered on a PC that has a battery.

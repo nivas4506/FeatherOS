@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // A Files window. It has no system title bar: the tabs live in its own,
-// so the Wild OS app window supplies the glass, shadow, blur and resize
+// so the FeatherOS app window supplies the glass, shadow, blur and resize
 // grips the Aurorae decoration would otherwise give it.
 UI.AppWindow {
     id: window

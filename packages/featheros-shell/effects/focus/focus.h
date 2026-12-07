@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -13,7 +13,7 @@
 
 // Shared by the outline and background blur effects (Settings >
 // Accessibility), so both agree on which window is the one in use.
-namespace KWin::WildOS
+namespace KWin::FeatherOS
 {
 
 // Set by the background blur on each window it blurs, to how far blurred

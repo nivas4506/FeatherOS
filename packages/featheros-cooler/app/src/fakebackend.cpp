@@ -84,7 +84,7 @@ void FakeBackend::putEverythingBack()
 
 QString FakeBackend::report() const
 {
-    return m_present ? QStringLiteral("Example cooler (WILDOS_COOLER_FAKE): %1, firmware %2\n").arg(m_model, m_firmware)
-                     : QStringLiteral("No cooler (WILDOS_COOLER_FAKE=none)\n");
+    return m_present ? QStringLiteral("Example cooler (FEATHEROS_COOLER_FAKE): %1, firmware %2\n").arg(m_model, m_firmware)
+                     : QStringLiteral("No cooler (FEATHEROS_COOLER_FAKE=none)\n");
 }
 }

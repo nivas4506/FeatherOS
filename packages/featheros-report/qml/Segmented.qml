@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The board's segmented choice ("Just now, Earlier today, Pick a time"): a
 // 2px inset strip with a 0.05 fill and 0.10 edge, radius 7; each choice

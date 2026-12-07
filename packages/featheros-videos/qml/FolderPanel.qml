@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
 // The side panel (AppVideos.dc): "In this folder" with the other videos
 // beside the one playing, buttons to show the folder in Files and to hide

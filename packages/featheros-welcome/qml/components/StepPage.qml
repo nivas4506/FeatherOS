@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One step of the flow: the heading and its line of explanation, the
 // step's own content below with the design's 22px rhythm, and the footer

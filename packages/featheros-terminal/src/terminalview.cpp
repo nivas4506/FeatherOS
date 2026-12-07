@@ -94,7 +94,7 @@ TerminalView::TerminalView(const QVariantMap &profile, const QString &directory,
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert(QStringLiteral("TERM"), QStringLiteral("xterm-256color"));
     env.insert(QStringLiteral("COLORTERM"), QStringLiteral("truecolor"));
-    env.insert(QStringLiteral("TERM_PROGRAM"), QStringLiteral("wildos-terminal"));
+    env.insert(QStringLiteral("TERM_PROGRAM"), QStringLiteral("featheros-terminal"));
     env.remove(QStringLiteral("DESKTOP_STARTUP_ID"));
     env.remove(QStringLiteral("XDG_ACTIVATION_TOKEN"));
     setEnvironment(env.toStringList());

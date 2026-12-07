@@ -8,7 +8,7 @@
 
 // Times in the regional format with the clock chosen in Settings > Time and
 // language > Date and time (12-hour, 24-hour, or the regional format's own)
-// applied, for every Wild OS clock drawn in QML. The formats are properties
+// applied, for every FeatherOS clock drawn in QML. The formats are properties
 // so a binding that uses them follows a change in Settings straight away:
 //
 //     Qt.locale().toString(now, UI.TimeFormat.shortFormat)

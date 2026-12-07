@@ -2,12 +2,12 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P08 TPM plus PIN: the security chip keeps a copy of the disk key and
 // hands it over for the right PIN, and only while start-up matches what
-// Secure Boot allows. wildos-protectd refuses it without Secure Boot, so
+// Secure Boot allows. featheros-protectd refuses it without Secure Boot, so
 // the page says so instead of offering a PIN that can't be set.
 ProtectPage {
     id: page

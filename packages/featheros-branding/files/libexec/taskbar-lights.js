@@ -1,11 +1,11 @@
 // Puts the camera and microphone lights on a taskbar made before they
 // existed, just left of the security chip. New accounts get them from the
-// Wild OS layout, and a taskbar that has them already, or has no security
+// FeatherOS layout, and a taskbar that has them already, or has no security
 // chip to sit beside, is left alone. taskbar-items runs this once per
 // account, on a running shell.
 panels().forEach(function (p) {
-    var chips = p.widgets("org.wildos.protected");
-    if (chips.length === 0 || p.widgets("org.wildos.lights").length > 0) {
+    var chips = p.widgets("org.featheros.protected");
+    if (chips.length === 0 || p.widgets("org.featheros.lights").length > 0) {
         return;
     }
     var chip = chips[0].geometry;
@@ -32,7 +32,7 @@ panels().forEach(function (p) {
     var x = before.x + before.width - Math.min(12, before.width / 4);
     // The size has to be given too: without one the position is ignored
     // and the widget lands at the start of the bar.
-    var item = p.addWidget("org.wildos.lights", x, chip.y + chip.height / 2, 44, chip.height);
+    var item = p.addWidget("org.featheros.lights", x, chip.y + chip.height / 2, 44, chip.height);
     if (item) {
         // Locked like the rest of the bar (see the layout), so it can't be
         // removed or moved by accident.

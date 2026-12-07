@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Builds a Plasma style for each theme's glass from the Wild OS one.
+"""Builds a Plasma style for each theme's glass from the FeatherOS one.
 
     python3 tools/theme-variants.py files/desktoptheme files/themes <desktoptheme dir>
 
 Start, the flyouts, tooltips and every Plasma popup are drawn from the
 frames in files/desktoptheme, whose glass is Dawn's. A theme with glass of its
-own names a Plasma style in its "desktopTheme" (wildos-overclock, ...); this
-writes that style as a copy of the Wild OS one with the glass recoloured, the
-same way WildOS.UI's Style.tinted recolours the app surfaces: each channel
+own names a Plasma style in its "desktopTheme" (featheros-overclock, ...); this
+writes that style as a copy of the FeatherOS one with the glass recoloured, the
+same way FeatherOS.UI's Style.tinted recolours the app surfaces: each channel
 scaled by the theme's share of the reference glass, the alpha moved by the
-difference. "wildos-light" is the light glass of the light artboards.
+difference. "featheros-light" is the light glass of the light artboards.
 
 Every style also gets a "-solid" twin for Settings > Accessibility > Stronger
 text on glass, its glass most of the way to opaque by the same rule as
 Style.solid, so text in Start, the flyouts and tooltips no longer sits over
 whatever is behind them.
 
-wildos-auto-theme switches the style to match the theme, the mode and that
+featheros-auto-theme switches the style to match the theme, the mode and that
 setting.
 """
 
@@ -36,7 +36,7 @@ BAR = (24, 26, 34)        # the floating taskbar: glass-bar, Mica 0.92
 SHADOW = (10, 12, 16)       # the flyout shadow, at many alphas
 WHITE = (255, 255, 255)   # the panels' 0.093 edge and the taskbar's 0.12 edge
 
-# Style.solid in WildOS.UI: the glass goes this far towards opaque.
+# Style.solid in FeatherOS.UI: the glass goes this far towards opaque.
 SOLID = 0.8
 
 FILL = re.compile(r'fill="rgb\((\d+),(\d+),(\d+)\)" fill-opacity="([0-9.]+)"')
@@ -117,7 +117,7 @@ def build(source, dest, name, title, light, glass, taskbar, panel=None, solid=Fa
         shutil.rmtree(target)
     shutil.copytree(source, target)
     for svg in target.rglob("*.svg"):
-        # The task manager's frames are Plasma's own, which Wild OS does not
+        # The task manager's frames are Plasma's own, which FeatherOS does not
         # show; they keep their colours.
         if svg.name == "tasks.svg":
             continue
@@ -134,25 +134,25 @@ def main():
     source, themes, dest = (Path(p) for p in sys.argv[1:4])
     dest.mkdir(parents=True, exist_ok=True)
     styles = [
-        ("wildos", "Wild OS", False, DARK_REFERENCE, None, None),
-        ("wildos-light", "Wild OS Light", True, LIGHT_REFERENCE, None, None),
+        ("featheros", "FeatherOS", False, DARK_REFERENCE, None, None),
+        ("featheros-light", "FeatherOS Light", True, LIGHT_REFERENCE, None, None),
     ]
-    named = {"wildos", "wildos-light"}
+    named = {"featheros", "featheros-light"}
     for path in sorted(themes.glob("*.json")):
         theme = json.loads(path.read_text())
-        name = theme.get("desktopTheme", "wildos")
+        name = theme.get("desktopTheme", "featheros")
         if name in named:
             continue
         light = theme["mode"] == "light"
         glass = hex_colour(theme["glass"])
         taskbar = hex_colour(theme["taskbarGlass"]) if "taskbarGlass" in theme else None
         panel = hex_colour(theme["panelGlass"]) if "panelGlass" in theme else None
-        styles.append((name, "Wild OS " + theme["name"], light, glass, taskbar, panel))
+        styles.append((name, "FeatherOS " + theme["name"], light, glass, taskbar, panel))
         named.add(name)
 
     for name, title, light, glass, taskbar, panel in styles:
         # The plain dark style is the source itself, installed as it is.
-        if name != "wildos":
+        if name != "featheros":
             build(source, dest, name, title, light, glass, taskbar, panel)
         build(source, dest, name + "-solid", title + " Solid", light, glass, taskbar, panel, solid=True)
 

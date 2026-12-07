@@ -4,14 +4,14 @@
 #include <QStandardPaths>
 #include <QString>
 
-// Where Backup keeps things. The app and the scheduled run (wildos-backup
+// Where Backup keeps things. The app and the scheduled run (featheros-backup
 // --run) are separate processes, so both find each other through these.
 namespace Paths
 {
 // The folder made on each backup drive for its restic repository.
 inline QString repoFolder()
 {
-    return QStringLiteral("WildOS Backup");
+    return QStringLiteral("FeatherOS Backup");
 }
 
 inline QString home()
@@ -26,7 +26,7 @@ inline QString runtimeDir()
     if (base.isEmpty()) {
         base = QDir::tempPath();
     }
-    return base + QStringLiteral("/wildos-backup");
+    return base + QStringLiteral("/featheros-backup");
 }
 inline QString statusFile()
 {
@@ -41,7 +41,7 @@ inline QString lockFile()
 // missed run waiting for the drive.
 inline QString stateDir()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos-backup");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros-backup");
 }
 inline QString historyFile()
 {
@@ -54,34 +54,34 @@ inline QString pendingFile()
 
 inline QString settingsFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos/backup.conf");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featheros/backup.conf");
 }
 
 inline QString sizesCache()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-backup/sizes.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-backup/sizes.json");
 }
 
 // The schedule the app sets, as a drop-in over the packaged timer.
 inline QString timerDropIn()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/systemd/user/wildos-backup.timer.d/schedule.conf");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/systemd/user/featheros-backup.timer.d/schedule.conf");
 }
 
 inline QString windowsHelper()
 {
-    return QStringLiteral("/usr/libexec/wildos-backup/windows-disk");
+    return QStringLiteral("/usr/libexec/featheros-backup/windows-disk");
 }
 
 // Makes the repository folder on a drive whose top folder is root's.
 inline QString folderHelper()
 {
-    return QStringLiteral("/usr/libexec/wildos-backup/make-folder");
+    return QStringLiteral("/usr/libexec/featheros-backup/make-folder");
 }
 
 inline const char *keyringService()
 {
-    return "Wild OS Backup";
+    return "FeatherOS Backup";
 }
 inline const char *keyringKey()
 {

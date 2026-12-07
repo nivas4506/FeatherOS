@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// The Wild OS desktop (DesktopIcons.dc): icons in a Windows-style column
+// The FeatherOS desktop (DesktopIcons.dc): icons in a Windows-style column
 // grid down the left, the desktop's right-click menu, and everything the
 // icons do (open, drag and drop, rename, delete to the Recycle Bin, undo the
 // last of those with Ctrl+Z, select with a rubber band, keyboard
@@ -58,7 +58,7 @@ FocusScope {
     property bool dragging: false
     property int dragAnchorRow: -1
     property point dragStart
-    readonly property string dragToken: "wildos-desktop-" + Date.now() + "-" + Math.floor(Math.random() * 1e9)
+    readonly property string dragToken: "featheros-desktop-" + Date.now() + "-" + Math.floor(Math.random() * 1e9)
     property string typed: ""
 
     function conf(key, fallback) {
@@ -192,7 +192,7 @@ FocusScope {
         dragAnchorRow = tile.index;
         dragStart = pressPoint;
         dragging = true;
-        const mime = { "application/x-wildos-desktop": dragToken };
+        const mime = { "application/x-featheros-desktop": dragToken };
         if (urls.length > 0) {
             mime["text/uri-list"] = urls.map(u => u.toString()).join("\r\n");
         }
@@ -208,8 +208,8 @@ FocusScope {
     }
 
     function isOurs(drop) {
-        return drop.formats.indexOf("application/x-wildos-desktop") >= 0
-            && drop.getDataAsString("application/x-wildos-desktop") === dragToken;
+        return drop.formats.indexOf("application/x-featheros-desktop") >= 0
+            && drop.getDataAsString("application/x-featheros-desktop") === dragToken;
     }
 
     function dropOnDesktop(drop) {
@@ -302,7 +302,7 @@ FocusScope {
             { separator: true },
             { text: qsTr("Open in Terminal"), icon: "terminal", run: () => DeskOps.openTerminal(desktopModel.folder) }
         ];
-        // Wild OS's widgets along the screen edges, above Display settings.
+        // FeatherOS's widgets along the screen edges, above Display settings.
         if (DeskOps.edgeWidgets) {
             entries.splice(entries.length - 4, 0, { text: qsTr("Edit widgets"), icon: "pencil", run: () => DeskOps.editEdgeWidgets() });
         }

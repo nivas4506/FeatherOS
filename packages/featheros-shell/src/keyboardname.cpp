@@ -59,7 +59,7 @@ void KeyboardName::update()
     const uint index = reply.arguments().constFirst().toUInt();
     // Read afresh each time: Settings changes the list while this runs.
     const KConfig kxkbrc(QStringLiteral("kxkbrc"), KConfig::NoGlobals);
-    const QStringList methods = kxkbrc.group(QStringLiteral("Layout")).readEntry("WildOSInputMethods", QString()).split(QLatin1Char(','));
+    const QStringList methods = kxkbrc.group(QStringLiteral("Layout")).readEntry("FeatherOSInputMethods", QString()).split(QLatin1Char(','));
     const QString method = index < uint(methods.size()) ? methods.at(index) : QString();
     const QString name = method == QLatin1String("telex") ? tr("Vietnamese (Telex)")
         : method == QLatin1String("vni")                  ? tr("Vietnamese (VNI)")

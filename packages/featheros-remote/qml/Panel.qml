@@ -2,9 +2,9 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// A dialog of Remote's own size and layout, on the Wild OS dialog glass
+// A dialog of Remote's own size and layout, on the FeatherOS dialog glass
 // (radius 18, the dialog glass and edge, the menu shadow, the scrim
 // behind). For the forms and questions the boards draw larger than
 // UI.Dialog's two sizes.

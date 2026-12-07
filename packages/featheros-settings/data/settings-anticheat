@@ -1,7 +1,7 @@
 #!/bin/sh
 # Settings > Gaming > Anti-cheat: signs the drivers built on this PC (NVIDIA's
 # above all) with a key made for this PC, and asks the firmware to trust that
-# key. Runs as root through pkexec (org.wildos.settings.anticheat).
+# key. Runs as root through pkexec (org.featheros.settings.anticheat).
 #
 #   sign    make the key if there is none, tell dkms to sign with it, and
 #           build every dkms driver again for the installed kernels so each
@@ -13,7 +13,7 @@
 #
 # Settings reads "step key|nvidia|driver|startup|enrol|done" lines while it
 # works and says each in the person's language. dkms and mokutil's output
-# goes to /var/log/wildos/anticheat.log.
+# goes to /var/log/featheros/anticheat.log.
 #
 # Why not dkms's own key in /var/lib/dkms: it is made by whichever dkms run
 # first needs one, beside dkms's build trees, and is named "DKMS module
@@ -25,11 +25,11 @@ set -eu
 umask 077
 export LC_ALL=C.UTF-8
 
-DIR=/var/lib/wildos/driver-signing
+DIR=/var/lib/featheros/driver-signing
 KEY=$DIR/key.priv
 CERT=$DIR/cert.der
-CONF=/etc/dkms/framework.conf.d/50-wildos-driver-signing.conf
-LOG=/var/log/wildos/anticheat.log
+CONF=/etc/dkms/framework.conf.d/50-featheros-driver-signing.conf
+LOG=/var/log/featheros/anticheat.log
 
 # Closing Settings must not stop a rebuild halfway: a driver unbuilt and not
 # yet built again is a black screen at the next start-up.
@@ -53,7 +53,7 @@ make_key() {
     # The name shows on the blue screen and in the firmware's key list. It
     # says whose key it is without naming the PC or the person.
     run openssl req -new -x509 -nodes -days 36500 -sha256 \
-        -subj "/CN=Wild OS drivers built on this PC" \
+        -subj "/CN=FeatherOS drivers built on this PC" \
         -newkey rsa:2048 -keyout "$KEY.new" -outform DER -out "$CERT.new"
     chmod 600 "$KEY.new"
     chmod 644 "$CERT.new"
@@ -78,7 +78,7 @@ sign)
     make_key
     mkdir -p "$(dirname "$CONF")"
     umask 022
-    printf '%s\n' '# Written by Wild OS Settings (Anti-cheat): drivers built here are signed' \
+    printf '%s\n' '# Written by FeatherOS Settings (Anti-cheat): drivers built here are signed' \
         '# with this PC'"'"'s own key, which the firmware is asked to trust.' \
         "mok_signing_key=$KEY" \
         "mok_certificate=$CERT" > "$CONF"

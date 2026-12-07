@@ -4,7 +4,7 @@
 
 AppsConfig::AppsConfig(QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("featherosedgewidgetsrc")))
     , m_watcher(KConfigWatcher::create(m_config))
 {
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &changedGroup) {

@@ -13,7 +13,7 @@ namespace WinMode
 {
 bool installedOnThisPc()
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty();
 }
 
 Status status()
@@ -22,8 +22,8 @@ Status status()
     if (!installedOnThisPc()) {
         return s;
     }
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("/org/wildos/WindowsMode1"),
-                                                       QStringLiteral("org.wildos.WindowsMode1.Host"), QStringLiteral("Status"));
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("/org/featheros/WindowsMode1"),
+                                                       QStringLiteral("org.featheros.WindowsMode1.Host"), QStringLiteral("Status"));
     // Never starts the service only to ask: Task Manager refreshes often,
     // and a service that isn't running means Windows mode isn't either.
     call.setAutoStartService(false);
@@ -52,14 +52,14 @@ Status status()
 QList<App> installed()
 {
     QList<App> apps;
-    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/winmode/apps.json"));
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros/winmode/apps.json"));
     if (!file.open(QIODevice::ReadOnly)) {
         return apps;
     }
     const QJsonObject registry = QJsonDocument::fromJson(file.readAll()).object();
     for (auto it = registry.constBegin(); it != registry.constEnd(); ++it) {
         const QJsonObject a = it.value().toObject();
-        apps << App{it.key(), a.value(QStringLiteral("name")).toString(it.key()), QStringLiteral("wildos-winmode-") + it.key(),
+        apps << App{it.key(), a.value(QStringLiteral("name")).toString(it.key()), QStringLiteral("featheros-winmode-") + it.key(),
                     a.value(QStringLiteral("target")).toString()};
     }
     return apps;

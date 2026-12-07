@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A label and its value on one line (Disk encryption's facts, the TPM's
 // rules), with a hairline under it when `rule` is set.

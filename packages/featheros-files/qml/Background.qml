@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Files
+import FeatherOS.Files
 
 // The empty space behind the items: a click clears the selection, a drag
 // draws a selection box, a right click gives the folder's menu, and files

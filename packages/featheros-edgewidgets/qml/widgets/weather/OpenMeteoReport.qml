@@ -8,13 +8,13 @@ import QtQuick
 Item {
     id: openMeteo
 
-    // "wildos-openmeteo|lat|lon|name"
+    // "featheros-openmeteo|lat|lon|name"
     property string weatherSource: ""
     property bool live: true
     property var report: null
 
     readonly property var parts: weatherSource.split("|")
-    readonly property bool ours: parts.length >= 4 && parts[0] === "wildos-openmeteo"
+    readonly property bool ours: parts.length >= 4 && parts[0] === "featheros-openmeteo"
 
     // Later, once the bindings above have caught up with the new source.
     onWeatherSourceChanged: {

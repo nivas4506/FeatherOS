@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
-import WildOS.WinMode.Setup
+import FeatherOS.UI as UI
+import FeatherOS.WinMode.Setup
 
 // 9.6, Ready (WinModeReady.dc): the Start entries setup made, and what
 // Windows reports about itself.
@@ -88,7 +88,7 @@ Page {
                             width: 28
                             height: 28
                             name: tile.program ? "" : tile.modelData.icon
-                            fallback: "wildos-windows-app"
+                            fallback: "featheros-windows-app"
                         }
 
                         UI.Icon {

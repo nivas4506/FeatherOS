@@ -272,7 +272,7 @@ TopApps::App TopApps::appForProgram(const QString &program)
                 static const QStringList helpers = {
                     QStringLiteral("env"), QStringLiteral("flatpak"), QStringLiteral("kstart"), QStringLiteral("kstart6"), QStringLiteral("sh"),
                     QStringLiteral("bash"), QStringLiteral("python3"), QStringLiteral("python"), QStringLiteral("java"), QStringLiteral("perl"),
-                    QStringLiteral("wildos-winmode"), QStringLiteral("wildos-appbridge"),
+                    QStringLiteral("featheros-winmode"), QStringLiteral("featheros-appbridge"),
                 };
                 if (helpers.contains(name)) {
                     continue;

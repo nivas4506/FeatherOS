@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A button on Capture's toolbars (AppCapture.dc, AppCaptureEdit.dc), after
 // PDF's: a tool (36 by 32, radius 6, 17px icon), an icon alone (34 by 34,

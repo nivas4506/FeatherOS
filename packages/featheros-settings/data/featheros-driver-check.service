@@ -1,0 +1,16 @@
+[Unit]
+Description=Get drivers this PC's hardware needs from the internet
+Documentation=file:///usr/libexec/featheros/driver-check
+ConditionKernelCommandLine=!featheros.mode=recovery
+ConditionKernelCommandLine=!featheros.snapshot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# A plugged-in device asks for its firmware just after udev starts this.
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/libexec/featheros/driver-check scan
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=30min

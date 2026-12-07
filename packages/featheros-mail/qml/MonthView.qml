@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // Month (CalMsMonth.dc): six weeks under the day names, each day with as

@@ -26,8 +26,8 @@
 
 namespace
 {
-const QString appBridgeList = QStringLiteral("/usr/share/wildos-appbridge/alternatives.json");
-const QString ownList = QStringLiteral("/usr/share/wildos-welcome/windows-programs.json");
+const QString appBridgeList = QStringLiteral("/usr/share/featheros-appbridge/alternatives.json");
+const QString ownList = QStringLiteral("/usr/share/featheros-welcome/windows-programs.json");
 
 // Windows paths are case-insensitive and the drive is read as Linux sees
 // it, so each step of a path is looked up ignoring case.
@@ -326,7 +326,7 @@ void WindowsPrograms::scan(const QString &windowsRoot, const QString &userHome)
 void WindowsPrograms::classify(const Scan &scan)
 {
     const QJsonArray bridge = loadList(appBridgeList, {}, "apps");
-    const QJsonArray own = loadList(ownList, QStringLiteral(":/qt/qml/WildOS/Welcome/data/windows-programs.json"), "programs");
+    const QJsonArray own = loadList(ownList, QStringLiteral(":/qt/qml/FeatherOS/Welcome/data/windows-programs.json"), "programs");
     m_registryRead = scan.registryRead;
     m_product = scan.product;
     m_productKeyEnd = scan.productKeyEnd;
@@ -367,24 +367,24 @@ void WindowsPrograms::classify(const Scan &scan)
             row.insert(QStringLiteral("installer"), mine.value(QStringLiteral("installer")).toObject().toVariantMap());
             set(QStringLiteral("desktop"), QStringLiteral("download"), QCoreApplication::translate("WindowsPrograms", "A fresh installer from its makers, set up with Windows app support"));
         } else if (!storeId.isEmpty()) {
-            // "Discord has a Wild OS version..." says no more than the chip;
+            // "Discord has a FeatherOS version..." says no more than the chip;
             // "Pinta, free in the Store, works a lot like Paint.NET" names
             // what is installed instead, so it stays.
             QString native = theirs.value(QStringLiteral("native")).toString();
-            if (native.startsWith(theirs.value(QStringLiteral("name")).toString() + QStringLiteral(" has a Wild OS version"))) {
-                native = QCoreApplication::translate("WindowsPrograms", "Its Wild OS version, from the Store");
+            if (native.startsWith(theirs.value(QStringLiteral("name")).toString() + QStringLiteral(" has a FeatherOS version"))) {
+                native = QCoreApplication::translate("WindowsPrograms", "Its FeatherOS version, from the Store");
             }
             if (storeAppInstalled(storeId)) {
-                set(QStringLiteral("desktop"), QString(), native.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Already on Wild OS") : native);
+                set(QStringLiteral("desktop"), QString(), native.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Already on FeatherOS") : native);
             } else {
                 set(QStringLiteral("desktop"), QStringLiteral("store"), native);
             }
         } else if (runs == QLatin1String("no")) {
             set(QStringLiteral("unsupported"), QString(), theirs.value(QStringLiteral("reason")).toString());
         } else if (runs == QLatin1String("well") || runs == QLatin1String("some")) {
-            set(QStringLiteral("desktop"), QString(), QCoreApplication::translate("WindowsPrograms", "Open its Windows installer on Wild OS to set it up"));
+            set(QStringLiteral("desktop"), QString(), QCoreApplication::translate("WindowsPrograms", "Open its Windows installer on FeatherOS to set it up"));
         } else {
-            set(QStringLiteral("unknown"), QString(), size.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "Wild OS hasn't tried this one yet") : QCoreApplication::translate("WindowsPrograms", "%1 · Wild OS hasn't tried this one yet").arg(size));
+            set(QStringLiteral("unknown"), QString(), size.isEmpty() ? QCoreApplication::translate("WindowsPrograms", "FeatherOS hasn't tried this one yet") : QCoreApplication::translate("WindowsPrograms", "%1 · FeatherOS hasn't tried this one yet").arg(size));
         }
         rows << row;
     }
@@ -460,7 +460,7 @@ void WindowsPrograms::checkLicence()
     setLicence(QStringLiteral("checking"), QCoreApplication::translate("WindowsPrograms", "Looking for your Windows licence."));
     // Only the setup service can read the firmware's key; without the
     // system bus it cannot be asked, and the drive is all there is.
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Setup1"), QStringLiteral("/org/wildos/Setup1"), QStringLiteral("org.wildos.Setup1"),
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Setup1"), QStringLiteral("/org/featheros/Setup1"), QStringLiteral("org.featheros.Setup1"),
                                                        QStringLiteral("FirmwareLicence"));
     const auto found = [this](const QString &firmware) {
         if (!firmware.isEmpty()) {
@@ -474,7 +474,7 @@ void WindowsPrograms::checkLicence()
                            .arg(m_product.isEmpty() ? QStringLiteral("Windows") : m_product, m_productKeyEnd));
         } else {
             setLicence(QStringLiteral("none"),
-                       QCoreApplication::translate("WindowsPrograms", "Windows mode needs a Windows licence, and Wild OS didn't find one in this computer or on its Windows drive. "
+                       QCoreApplication::translate("WindowsPrograms", "Windows mode needs a Windows licence, and FeatherOS didn't find one in this computer or on its Windows drive. "
                                       "Nothing was set up."));
         }
     };

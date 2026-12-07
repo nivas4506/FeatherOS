@@ -6,7 +6,7 @@
 
 // Protect this PC (Privacy and security > Advanced protection): the card
 // that rates how hard this PC is to get into, and the guided set-up behind
-// it. Everything goes through wildos-protectd (org.wildos.Protect on the
+// it. Everything goes through featheros-protectd (org.featheros.Protect on the
 // system bus), which reads the PC's state for anyone and asks for the
 // administrator password once before it changes anything. PINs, passwords
 // and recovery keys pass straight through to it and are kept nowhere here.
@@ -17,7 +17,7 @@ class ProtectPC : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(bool available READ available NOTIFY changed)
-    // wildos-protectd's Check: disk, tpm, secure_boot, fido2, power and the rest.
+    // featheros-protectd's Check: disk, tpm, secure_boot, fido2, power and the rest.
     Q_PROPERTY(QVariantMap state READ state NOTIFY changed)
     // rung (none, weak, fair, strong, very-strong), level 0 to 4, of 4, next.
     Q_PROPERTY(QVariantMap strength READ strength NOTIFY changed)

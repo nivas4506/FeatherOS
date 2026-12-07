@@ -6,11 +6,11 @@
 # Enabled so it runs on every start, but never restarted on upgrade: it only
 # makes sense before the sign-in screen starts.
 override_dh_installsystemd:
-	dh_installsystemd --no-restart-on-upgrade --no-start wildos-setup-boot.service
-	dh_installsystemd --no-enable --no-start --no-restart-on-upgrade wildos-setup-helper.service
-	dh_installsystemd --no-enable --no-start --no-restart-on-upgrade wildos-wallet-keys.service
+	dh_installsystemd --no-restart-on-upgrade --no-start featheros-setup-boot.service
+	dh_installsystemd --no-enable --no-start --no-restart-on-upgrade featheros-setup-helper.service
+	dh_installsystemd --no-enable --no-start --no-restart-on-upgrade featheros-wallet-keys.service
 
-# Not in the compat 13 sequence yet. Creates the wildos-setup account from
+# Not in the compat 13 sequence yet. Creates the featheros-setup account from
 # debian/featheros-setup.sysusers, before tmpfiles gives that account its home.
 execute_before_dh_installtmpfiles:
 	dh_installsysusers

@@ -19,7 +19,7 @@
 
 namespace
 {
-const QString objectPath = QStringLiteral("/org/wildos/PolicyKit1/AuthenticationAgent");
+const QString objectPath = QStringLiteral("/org/featheros/PolicyKit1/AuthenticationAgent");
 constexpr int triesBeforeWait = 3;
 constexpr int triesBeforeNo = 6;
 constexpr int waitLength = 30;
@@ -59,7 +59,7 @@ void Agent::start()
 {
     bool registered = false;
     // The rig has no logind; it names the one process to answer for.
-    const qint64 processPid = qEnvironmentVariableIntValue("WILDOS_POLKIT_PROCESS");
+    const qint64 processPid = qEnvironmentVariableIntValue("FEATHEROS_POLKIT_PROCESS");
     if (processPid > 0) {
         registered = registerListener(PolkitQt1::UnixProcessSubject(processPid), objectPath);
     } else {
@@ -68,15 +68,15 @@ void Agent::start()
                                   : registerListener(PolkitQt1::UnixSessionSubject(id), objectPath);
     }
     if (!registered) {
-        qWarning("wildos-dialogs: polkit did not accept the permission prompt yet, trying again");
+        qWarning("featheros-dialogs: polkit did not accept the permission prompt yet, trying again");
         m_retry.start();
         return;
     }
-    // Tells pam_wildos_phone that this session's prompt answers its
+    // Tells pam_featheros_phone that this session's prompt answers its
     // question. A prompt from before phone approvals were installed, still
     // running until the next sign-in, would show the question as a text box
     // and never reach the fingerprint reader.
-    QFile marker(QStringLiteral("/run/user/%1/wildos-phone-prompts").arg(getuid()));
+    QFile marker(QStringLiteral("/run/user/%1/featheros-phone-prompts").arg(getuid()));
     if (marker.open(QIODevice::WriteOnly)) {
         marker.close();
     }
@@ -91,8 +91,8 @@ void Agent::initiateAuthentication(const QString &actionId, const QString &messa
     for (const QString &key : details.keys()) {
         request.details.insert(key, details.lookup(key));
     }
-    if (qEnvironmentVariableIsSet("WILDOS_DIALOGS_DEBUG")) {
-        qInfo() << "wildos-dialogs: request" << actionId << request.details;
+    if (qEnvironmentVariableIsSet("FEATHEROS_DIALOGS_DEBUG")) {
+        qInfo() << "featheros-dialogs: request" << actionId << request.details;
     }
     request.cookie = cookie;
     request.identities = identities;
@@ -218,7 +218,7 @@ void Agent::begin(const Request &request)
 
 namespace
 {
-// pam_wildos_phone's question, word for word.
+// pam_featheros_phone's question, word for word.
 const QString PhoneQuestion = QStringLiteral("Approve on your phone? Type y, or press Enter to use your password:");
 
 bool isPhoneQuestion(const QString &text)
@@ -229,8 +229,8 @@ bool isPhoneQuestion(const QString &text)
 // A phone key in the system's approvers list for this account.
 bool phoneApproves(uint uid)
 {
-    const QDir dir(QStringLiteral("/etc/wildos/link-approvers/%1").arg(uid));
-    return QFile::exists(QStringLiteral("/usr/libexec/wildos/wildos-link-approve")) && !dir.entryList({QStringLiteral("*.pub")}, QDir::Files).isEmpty();
+    const QDir dir(QStringLiteral("/etc/featheros/link-approvers/%1").arg(uid));
+    return QFile::exists(QStringLiteral("/usr/libexec/featheros/featheros-link-approve")) && !dir.entryList({QStringLiteral("*.pub")}, QDir::Files).isEmpty();
 }
 }
 
@@ -346,7 +346,7 @@ void Agent::dropSession()
 }
 
 // Answers polkit's password question with an empty password, which the
-// wildos-fingerprint PAM profile takes as "use my finger", while leaving
+// featheros-fingerprint PAM profile takes as "use my finger", while leaving
 // the field free to type in.
 void Agent::listen()
 {
@@ -434,7 +434,7 @@ void Agent::onMessage(const QString &text, bool error)
 // password down, so listening for a finger would only cost a failed try.
 static bool fingerprintForAdmin()
 {
-    QFile conf(QStringLiteral("/etc/wildos/fingerprint.conf"));
+    QFile conf(QStringLiteral("/etc/featheros/fingerprint.conf"));
     if (!conf.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return true;
     }
@@ -684,17 +684,17 @@ void Agent::demo(const QString &kind)
         m_verdict.appName = QStringLiteral("printer-setup.sh");
         m_verdict.iconName = QStringLiteral("application-x-shellscript");
         m_verdict.purpose = QStringLiteral("Wants to run printer-setup.sh as administrator, with full access to this computer.");
-        m_verdict.why = QStringLiteral("The script isn't part of Wild OS.");
+        m_verdict.why = QStringLiteral("The script isn't part of FeatherOS.");
         m_verdict.caller = QStringLiteral("/usr/bin/bash");
         m_trust = QStringLiteral("unverified");
     } else {
         m_request.details.insert(QStringLiteral("polkit.subject-pid"), QStringLiteral("2214"));
         m_verdict.appName = QStringLiteral("Updates");
-        m_verdict.iconName = QStringLiteral("wildos-updates");
+        m_verdict.iconName = QStringLiteral("featheros-updates");
         m_verdict.purpose = QStringLiteral("Wants to install a security update for the system.");
-        m_verdict.caller = QStringLiteral("/usr/bin/wildos-settings");
-        m_verdict.package = QStringLiteral("wildos-settings");
-        m_verdict.origin = QStringLiteral("Wild OS");
+        m_verdict.caller = QStringLiteral("/usr/bin/featheros-settings");
+        m_verdict.package = QStringLiteral("featheros-settings");
+        m_verdict.origin = QStringLiteral("FeatherOS");
         m_verdict.vendor = QStringLiteral("The PackageKit Project");
         m_trust = QStringLiteral("verified");
     }

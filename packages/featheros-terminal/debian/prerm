@@ -2,7 +2,7 @@
 set -e
 
 if [ "$1" = "remove" ] || [ "$1" = "deconfigure" ]; then
-    update-alternatives --remove x-terminal-emulator /usr/bin/wildos-terminal
+    update-alternatives --remove x-terminal-emulator /usr/bin/featheros-terminal
 fi
 
 #DEBHELPER#

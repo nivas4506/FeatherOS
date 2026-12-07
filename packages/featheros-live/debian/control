@@ -25,6 +25,6 @@ Description: FeatherOS live session
  installer removes this package from the installed system, which also removes
  the live user.
  .
- With wildos.dev=1 on the boot command line, which only the developer
+ With featheros.dev=1 on the boot command line, which only the developer
  tools pass, it also starts the QEMU guest agent so they can install
  rebuilt packages into a test machine.

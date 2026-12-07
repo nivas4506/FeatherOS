@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The playing song's mark in place of its number: the board's six level
 // bars, moving while it plays and still while it is paused.

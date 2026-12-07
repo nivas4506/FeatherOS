@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // Whether a part follows the effect chosen for the whole PC or has one of
 // its own, and the button that changes it (10.15, 10.16).

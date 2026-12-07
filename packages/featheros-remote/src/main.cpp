@@ -1,9 +1,9 @@
-// wildos-remote: Remote, Wild OS's app for other computers. Remote Desktop
+// featheros-remote: Remote, FeatherOS's app for other computers. Remote Desktop
 // to Windows PCs and servers on the Windows mode engine, and SSH to
 // servers with a terminal, files and a keychain.
 //
-//   wildos-remote [ssh://user@host:port | rdp://host | user@host]
-//   wildos-remote /args-from:stdin
+//   featheros-remote [ssh://user@host:port | rdp://host | user@host]
+//   featheros-remote /args-from:stdin
 //
 // The second is how Windows mode opens the whole Windows desktop with
 // Remote: FreeRDP's arguments as xfreerdp3 takes them, one per line on
@@ -35,7 +35,7 @@
 
 namespace
 {
-const QString serviceName = QStringLiteral("org.wildos.Remote");
+const QString serviceName = QStringLiteral("org.featheros.Remote");
 const QString objectPath = QStringLiteral("/Remote");
 }
 
@@ -43,7 +43,7 @@ const QString objectPath = QStringLiteral("/Remote");
 class Bus : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Remote")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Remote")
 
 public:
     using QObject::QObject;
@@ -57,18 +57,18 @@ public Q_SLOTS:
 
 int main(int argc, char *argv[])
 {
-    if (qEnvironmentVariableIsSet("WILDOS_REMOTE_ASKPASS_TOKEN") && argc >= 1) {
+    if (qEnvironmentVariableIsSet("FEATHEROS_REMOTE_ASKPASS_TOKEN") && argc >= 1) {
         QCoreApplication helper(argc, argv);
         return AskPass::ask(argc > 1 ? QString::fromLocal8Bit(argv[1]) : QString());
     }
 
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-remote"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-remote"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Remote"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_REMOTE_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.remote"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.remote")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_REMOTE_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.remote"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.remote")));
     // Closing the home window while a terminal or desktop is open leaves
     // those running.
     app.setQuitOnLastWindowClosed(true);
@@ -97,8 +97,8 @@ int main(int argc, char *argv[])
         QQuickWindow::setDefaultAlphaBuffer(true);
         App::instance()->setDesktopOnly(true);
         QQmlApplicationEngine engine;
-        engine.loadFromModule("WildOS.Remote", "Main");
-        // Translated only now: the translators come with WildOS.UI.
+        engine.loadFromModule("FeatherOS.Remote", "Main");
+        // Translated only now: the translators come with FeatherOS.UI.
         if (title.isEmpty()) {
             title = QCoreApplication::translate("main", "Windows desktop");
         }
@@ -112,7 +112,7 @@ int main(int argc, char *argv[])
     }
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Remote"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Remote"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("address"), QStringLiteral("An ssh:// or rdp:// link, or user@host, to connect to."));
@@ -138,7 +138,7 @@ int main(int argc, char *argv[])
     // The splash loads first and the home window after it, asynchronously:
     // loaded the usual way, the home window would hold the event loop and
     // the splash could never appear while it waited.
-    engine.loadFromModule("WildOS.Remote", "Splash");
+    engine.loadFromModule("FeatherOS.Remote", "Splash");
     auto *splash = engine.rootObjects().isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
     if (splash) {
         engine.setIncubationController(splash->incubationController());
@@ -205,7 +205,7 @@ int main(int argc, char *argv[])
             poll.start();
         }
     });
-    home.loadFromModule("WildOS.Remote", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Remote", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
         poll.start();

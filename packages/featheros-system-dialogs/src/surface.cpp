@@ -16,7 +16,7 @@ Surface::Surface(QObject *parent)
 
 bool Surface::layerShell()
 {
-    return KWindowSystem::isPlatformWayland() && qEnvironmentVariableIsEmpty("WILDOS_DIALOGS_PREVIEW");
+    return KWindowSystem::isPlatformWayland() && qEnvironmentVariableIsEmpty("FEATHEROS_DIALOGS_PREVIEW");
 }
 
 void Surface::setWindow(QQuickWindow *window)

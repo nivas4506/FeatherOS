@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to FeatherOS
+Comment=Set up your taskbar, colours, privacy and apps, and bring your files across from Windows
+Exec=featheros-welcome
+Icon=featheros
+Categories=System;
+NoDisplay=true
+StartupNotify=false
+X-KDE-StartupNotify=false

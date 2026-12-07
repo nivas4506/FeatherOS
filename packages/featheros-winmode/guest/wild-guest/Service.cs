@@ -9,23 +9,23 @@ using System.ServiceProcess;
 using System.Text;
 using System.Threading;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     // The wild-guest Windows service. It runs as LocalSystem in session 0
-    // and owns the virtio-serial port org.wildos.guest.0 to Wild OS. Work
+    // and owns the virtio-serial port org.featheros.guest.0 to FeatherOS. Work
     // that has to happen inside the person's own session (their windows,
     // starting programs, their colours) goes to the session helper, a copy
     // of this program started in each session of the Windows mode account,
-    // over the pipe \\.\pipe\wildos-guest.
+    // over the pipe \\.\pipe\featheros-guest.
     //
     // The protocol, one JSON object per line, is described in
-    // winmode/guestlink.py on the Wild OS side.
+    // winmode/guestlink.py on the FeatherOS side.
     sealed class GuestService : ServiceBase
     {
         public const string Version = "1";
-        const string PortName = @"\\.\Global\org.wildos.guest.0";
-        const string PipeName = "wildos-guest";
-        const string SettingsFile = @"C:\ProgramData\WildOS\settings.json";
+        const string PortName = @"\\.\Global\org.featheros.guest.0";
+        const string PipeName = "featheros-guest";
+        const string SettingsFile = @"C:\ProgramData\FeatherOS\settings.json";
 
         readonly QueuedWriter host = new QueuedWriter();
         readonly Dictionary<uint, SessionClient> sessions = new Dictionary<uint, SessionClient>();
@@ -68,7 +68,7 @@ namespace WildOS.Guest
             new Thread(SessionWatch) { IsBackground = true, Name = "sessions" }.Start();
         }
 
-        // Control code 128, sent by Wild OS through the guest agent right
+        // Control code 128, sent by FeatherOS through the guest agent right
         // after Windows is restored from disk: the channel's other end is a
         // new one, which a read already waiting would never hear from.
         public const int ReopenPort = 128;
@@ -122,9 +122,9 @@ namespace WildOS.Guest
                     current = port;
                     var lines = new Lines(port);
                     host.SetTarget(lines, port);
-                    // When Wild OS's end of the channel closes and opens again,
+                    // When FeatherOS's end of the channel closes and opens again,
                     // a read already waiting never sees what it sends next.
-                    // Wild OS pings every 20 seconds, so a port that has been
+                    // FeatherOS pings every 20 seconds, so a port that has been
                     // silent for longer is opened afresh.
                     DateTime opened = DateTime.UtcNow;
                     var watchdog = new Timer(delegate
@@ -192,7 +192,7 @@ namespace WildOS.Guest
         }
 
         // A request that fails answers with its error. Thrown out of here it
-        // would end the read loop and drop the channel to Wild OS.
+        // would end the read loop and drop the channel to FeatherOS.
         void HandleHost(Dictionary<string, object> m)
         {
             object id;
@@ -299,7 +299,7 @@ namespace WildOS.Guest
             }
         }
 
-        const string PackagedCache = @"C:\ProgramData\WildOS\packaged-apps.json";
+        const string PackagedCache = @"C:\ProgramData\FeatherOS\packaged-apps.json";
 
         // The account's Store apps, from its session helper, since only the
         // account itself can see them. With no session open (Windows has
@@ -347,8 +347,8 @@ namespace WildOS.Guest
         int asking;
 
         // A request of the service's own to a session helper. Its id is a
-        // string, which Wild OS's never are, so FromSession can tell the
-        // reply from one meant for Wild OS.
+        // string, which FeatherOS's never are, so FromSession can tell the
+        // reply from one meant for FeatherOS.
         Dictionary<string, object> Ask(SessionClient client, Dictionary<string, object> m, int timeoutMs)
         {
             string id = "service-" + Interlocked.Increment(ref asking);
@@ -543,7 +543,7 @@ namespace WildOS.Guest
 
         // Any signed-in account can open the pipe. Only this program, in a
         // session of the Windows mode account, is a session helper: anything
-        // else would be handed the programs Wild OS starts and could answer
+        // else would be handed the programs FeatherOS starts and could answer
         // for the session.
         bool IsHelper(NamedPipeServerStream pipe, uint session)
         {

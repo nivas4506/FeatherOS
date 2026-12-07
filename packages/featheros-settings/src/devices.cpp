@@ -38,9 +38,9 @@ Q_DECLARE_METATYPE(ManagedObjects)
 
 namespace
 {
-const QString socketPath = QStringLiteral("/run/wildos-devices.sock");
+const QString socketPath = QStringLiteral("/run/featheros-devices.sock");
 // What the shield's "Allow once" runs for a device USB protection blocked.
-const QString allowHelper = QStringLiteral("/usr/libexec/wildos/usb-devices");
+const QString allowHelper = QStringLiteral("/usr/libexec/featheros/usb-devices");
 
 // The order the page lists devices in: what people look for first.
 const QStringList kindOrder = {
@@ -78,7 +78,7 @@ struct Dev {
     // The device, or the USB interface, that wants a driver and has none.
     QString unboundPath;
     bool virtualHardware = false;
-    // Ahead of others of its kind: the drive Wild OS runs from.
+    // Ahead of others of its kind: the drive FeatherOS runs from.
     bool first = false;
     bool builtIn = false;
     // Interfaces of a USB device that should have a driver and have none.
@@ -709,7 +709,7 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
             d.driver = QStringLiteral("libfprint");
             if (fprint.unsupported.contains(id)) {
                 d.state = QStringLiteral("attention");
-                d.problem = QCoreApplication::translate("Devices", "Wild OS has no driver for this reader yet.");
+                d.problem = QCoreApplication::translate("Devices", "FeatherOS has no driver for this reader yet.");
                 d.badge = QCoreApplication::translate("Devices", "Needs a driver");
                 d.action = QStringLiteral("report");
                 d.actionLabel = QCoreApplication::translate("Devices", "Report it");
@@ -1240,7 +1240,7 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
             d.extra << QVariantMap{{QStringLiteral("label"), QCoreApplication::translate("Devices", "Firmware it asked for")}, {QStringLiteral("value"), firmwareFiles.join(QStringLiteral(", "))}};
         } else if (wantsDriver) {
             // settings-devices resolves the driver (the kernel's module list
-            // is root's on Wild OS) and says whether something switched it off.
+            // is root's on FeatherOS) and says whether something switched it off.
             const QJsonObject why = unbound.value(d.unboundPath).toObject();
             const bool known = unbound.contains(d.unboundPath);
             QStringList modules;
@@ -1254,7 +1254,7 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
                 d.line = QCoreApplication::translate("Devices", "Switched off for security");
                 d.badge = QCoreApplication::translate("Devices", "Off");
                 d.extra << QVariantMap{{QStringLiteral("label"), QCoreApplication::translate("Devices", "Why it's off")},
-                                       {QStringLiteral("value"), QCoreApplication::translate("Devices", "Wild OS keeps its driver, %1, switched off: it is rarely needed and has been used to attack PCs.").arg(security)}};
+                                       {QStringLiteral("value"), QCoreApplication::translate("Devices", "FeatherOS keeps its driver, %1, switched off: it is rarely needed and has been used to attack PCs.").arg(security)}};
             } else if (d.kind == QLatin1String("usb") && modules.isEmpty() && !d.unboundInterface) {
                 // A device apps talk to directly, with no kernel driver to want.
             } else {
@@ -1273,9 +1273,9 @@ QVariantList scanAll(const QJsonObject &root, bool rootAnswered)
                     d.problem = d.kind == QLatin1String("graphics") ? QCoreApplication::translate("Devices", "No driver is running it, so the screen runs on a basic stand-in.")
                                                                     : QCoreApplication::translate("Devices", "No driver is running it.");
                 } else if (d.kind == QLatin1String("graphics")) {
-                    d.problem = QCoreApplication::translate("Devices", "Wild OS has no driver for it, so the screen runs on a basic stand-in.");
+                    d.problem = QCoreApplication::translate("Devices", "FeatherOS has no driver for it, so the screen runs on a basic stand-in.");
                 } else {
-                    d.problem = QCoreApplication::translate("Devices", "Wild OS has no driver for it yet.");
+                    d.problem = QCoreApplication::translate("Devices", "FeatherOS has no driver for it yet.");
                 }
             }
         } else if (d.functionMissing) {
@@ -1367,14 +1367,14 @@ void Devices::allow(const QString &port)
 
 bool Devices::openBackup() const
 {
-    // Started by name: Exec in org.wildos.backup.desktop, and gtk-launch
+    // Started by name: Exec in org.featheros.backup.desktop, and gtk-launch
     // isn't in the image.
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-backup"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-backup"));
     return !program.isEmpty() && QProcess::startDetached(program, {});
 }
 
 bool Devices::openReport() const
 {
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-report"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-report"));
     return !program.isEmpty() && QProcess::startDetached(program, {});
 }

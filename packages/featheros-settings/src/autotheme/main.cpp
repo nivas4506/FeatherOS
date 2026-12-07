@@ -1,4 +1,4 @@
-// wildos-auto-theme: switches between the light and dark themes at sunrise
+// featheros-auto-theme: switches between the light and dark themes at sunrise
 // and sunset while Settings' theme is Automatic, and keeps the window title
 // bars, the icons and the Plasma style (the glass of Start and the flyouts)
 // in step with the colour scheme, the theme and stronger text on glass
@@ -26,19 +26,19 @@
 
 namespace
 {
-const QString darkScheme = QStringLiteral("WildOS");
-const QString lightScheme = QStringLiteral("WildOSLight");
-const QString contrastScheme = QStringLiteral("WildOSHighContrast");
+const QString darkScheme = QStringLiteral("FeatherOS");
+const QString lightScheme = QStringLiteral("FeatherOSLight");
+const QString contrastScheme = QStringLiteral("FeatherOSHighContrast");
 
 const QString decorationGroup = QStringLiteral("org.kde.kdecoration2");
-const QString darkDecoration = QStringLiteral("__aurorae__svg__WildOS");
-const QString lightDecoration = QStringLiteral("__aurorae__svg__WildOSLight");
+const QString darkDecoration = QStringLiteral("__aurorae__svg__FeatherOS");
+const QString lightDecoration = QStringLiteral("__aurorae__svg__FeatherOSLight");
 
-const QString darkIcons = QStringLiteral("WildOS-dark");
-const QString lightIcons = QStringLiteral("WildOS");
+const QString darkIcons = QStringLiteral("FeatherOS-dark");
+const QString lightIcons = QStringLiteral("FeatherOS");
 
-const QString darkStyle = QStringLiteral("wildos");
-const QString lightStyle = QStringLiteral("wildos-light");
+const QString darkStyle = QStringLiteral("featheros");
+const QString lightStyle = QStringLiteral("featheros-light");
 
 bool hasStyle(const QString &name)
 {
@@ -46,7 +46,7 @@ bool hasStyle(const QString &name)
 }
 
 // Light or dark goes by the window colour of the scheme applied, the rule
-// the Wild OS apps and the Kvantum theme use: the scheme's name is only a
+// the FeatherOS apps and the Kvantum theme use: the scheme's name is only a
 // label, and can be missing while its colours are there.
 bool schemeIsLight(const KSharedConfigPtr &globals)
 {
@@ -59,7 +59,7 @@ bool schemeIsLight(const KSharedConfigPtr &globals)
 
 bool automatic()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     return config->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
 }
@@ -71,9 +71,9 @@ class Switcher : public QObject
 public:
     Switcher()
     {
-        m_wildos = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
-        connect(m_wildos.data(), &KConfigWatcher::configChanged, this, &Switcher::check);
-        connect(m_wildos.data(), &KConfigWatcher::configChanged, this, &Switcher::matchStyle);
+        m_featheros = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc")));
+        connect(m_featheros.data(), &KConfigWatcher::configChanged, this, &Switcher::check);
+        connect(m_featheros.data(), &KConfigWatcher::configChanged, this, &Switcher::matchStyle);
         m_globals = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kdeglobals")));
         connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Switcher::matchDecoration);
         connect(m_globals.data(), &KConfigWatcher::configChanged, this, &Switcher::matchIcons);
@@ -102,7 +102,7 @@ public:
     }
 
     // Applying a colour scheme copies its colours into the user's own
-    // kdeglobals, so an update that changes a Wild OS scheme (design v3 took
+    // kdeglobals, so an update that changes a FeatherOS scheme (design v3 took
     // them from navy to neutral grey) never reaches anyone who applied it
     // before. plasma-apply-colorscheme will not reapply the scheme already
     // set, so when the user's window colour no longer matches the installed
@@ -113,7 +113,7 @@ public:
         KSharedConfigPtr globals = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
         KConfigGroup general = globals->group(QStringLiteral("General"));
         const QString scheme = general.readEntry("ColorScheme");
-        if (!scheme.startsWith(QLatin1String("WildOS"))) {
+        if (!scheme.startsWith(QLatin1String("FeatherOS"))) {
             return;
         }
         const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/%1.colors").arg(scheme));
@@ -168,7 +168,7 @@ public:
 
     // Start, the flyouts and tooltips are drawn by the Plasma style, whose
     // glass is fixed in its frames, so each theme glass has a style of its
-    // own (wildos-branding builds them) and the style follows the theme and
+    // own (featheros-branding builds them) and the style follows the theme and
     // the mode: the theme's while the session is in the theme's mode, the
     // plain dark or light one otherwise, and its solid twin while stronger
     // text on glass is on. A style someone picked themselves is left alone.
@@ -185,10 +185,10 @@ public:
         const bool light = schemeIsLight(globals) && globals->group(QStringLiteral("General")).readEntry("ColorScheme") != contrastScheme;
 
         QString wanted = light && hasStyle(lightStyle) ? lightStyle : darkStyle;
-        KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-        wildos->reparseConfiguration();
-        const QString id = wildos->group(QStringLiteral("Theme")).readEntry("Id", QStringLiteral("dawn"));
-        QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wildos/themes/%1.json").arg(id)));
+        KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+        featheros->reparseConfiguration();
+        const QString id = featheros->group(QStringLiteral("Theme")).readEntry("Id", QStringLiteral("dawn"));
+        QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("featheros/themes/%1.json").arg(id)));
         if (file.open(QIODevice::ReadOnly)) {
             const QJsonObject theme = QJsonDocument::fromJson(file.readAll()).object();
             const QString style = theme.value(QStringLiteral("desktopTheme")).toString();
@@ -198,7 +198,7 @@ public:
         }
         // Settings > Accessibility > Stronger text on glass: the same style
         // with its glass made nearly solid.
-        if (wildos->group(QStringLiteral("Accessibility")).readEntry("StrongerText", false) && hasStyle(wanted + QStringLiteral("-solid"))) {
+        if (featheros->group(QStringLiteral("Accessibility")).readEntry("StrongerText", false) && hasStyle(wanted + QStringLiteral("-solid"))) {
             wanted += QStringLiteral("-solid");
         }
 
@@ -243,11 +243,11 @@ public:
     }
 
     // Fluent draws its small action and panel glyphs in one colour per
-    // variant, so the Wild OS icons come as a light and a dark theme on the
+    // variant, so the FeatherOS icons come as a light and a dark theme on the
     // matching Fluent one and swap with the scheme. High contrast is dark.
     // Icons someone picked themselves are left alone. A folder colour from
     // Settings > Colours is a small theme named after the light or dark one
-    // (WildOS-blue, WildOS-dark-blue), and keeps its colour across the swap.
+    // (FeatherOS-blue, FeatherOS-dark-blue), and keeps its colour across the swap.
     Q_SLOT void matchIcons()
     {
         if (m_iconing) {
@@ -318,7 +318,7 @@ public:
 private:
     // As Settings does it: the tool resets the accent key, so the accent
     // goes back on afterwards with the tool's own accent option, and then
-    // the key Wild OS widgets read.
+    // the key FeatherOS widgets read.
     void apply(const QString &scheme, const QString &accent)
     {
         m_applying = true;
@@ -347,7 +347,7 @@ private:
         process->start(QStringLiteral("plasma-apply-colorscheme"), {scheme});
     }
 
-    KConfigWatcher::Ptr m_wildos;
+    KConfigWatcher::Ptr m_featheros;
     KConfigWatcher::Ptr m_globals;
     QTimer m_tick;
     bool m_applying = false;
@@ -360,7 +360,7 @@ private:
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-auto-theme"));
+    app.setApplicationName(QStringLiteral("featheros-auto-theme"));
     Switcher switcher;
     return app.exec();
 }

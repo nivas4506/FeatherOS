@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One of the status shortcuts beside the PC name on Home (Network, Updates):
 // a line icon, what it is and how it stands, opening its page.

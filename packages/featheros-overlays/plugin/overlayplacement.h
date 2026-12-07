@@ -114,7 +114,7 @@ private:
     QMargins m_margins;
     Layer m_layer = Overlay;
     Keyboard m_keyboard = NoKeyboard;
-    QString m_scope = QStringLiteral("wildos-overlay");
+    QString m_scope = QStringLiteral("featheros-overlay");
     Edge m_slide = NoEdge;
     bool m_fromScreenEdge = false;
     bool m_complete = false;

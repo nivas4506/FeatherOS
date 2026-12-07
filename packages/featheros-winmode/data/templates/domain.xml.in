@@ -1,6 +1,6 @@
 <!--
   The Windows mode VM (brief 5.3), filled in by winmode-proof.sh. The device
-  set follows the old builder's generator (packages/wildos-winmode/src/
+  set follows the old builder's generator (packages/featheros-winmode/src/
   domain.cpp), moved to the brief's network, disk and firmware-key choices.
 -->
 <domain type='kvm'>
@@ -108,7 +108,7 @@
     </channel>
     <!-- For the wild-guest helper in phase 2. -->
     <channel type='unix'>
-      <target type='virtio' name='org.wildos.guest.0'/>
+      <target type='virtio' name='org.featheros.guest.0'/>
     </channel>
     <tpm model='tpm-crb'>
       <backend type='emulator' version='2.0'/>

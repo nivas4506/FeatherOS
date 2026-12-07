@@ -4,7 +4,7 @@
 #include <QQmlEngine>
 
 // The running app as QML and the rest of the session see it. On the
-// session bus it is org.wildos.EdgeWidgets at /org/wildos/EdgeWidgets:
+// session bus it is org.featheros.EdgeWidgets at /org/featheros/EdgeWidgets:
 //
 //   Edit()            show every display's edges and the tray (the
 //                     desktop's and a widget's "Edit widgets")
@@ -16,7 +16,7 @@
 class EdgeApp : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.EdgeWidgets")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.EdgeWidgets")
     QML_ELEMENT
     QML_SINGLETON
 

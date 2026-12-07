@@ -23,7 +23,7 @@
         "colour": "#141418",
         "alpha": 0.92
     },
-    "wallpaper": "/usr/share/wallpapers/WildOS-white-dunes",
+    "wallpaper": "/usr/share/wallpapers/FeatherOS-white-dunes",
     "underglow": false,
-    "desktopTheme": "wildos-ember"
+    "desktopTheme": "featheros-ember"
 }

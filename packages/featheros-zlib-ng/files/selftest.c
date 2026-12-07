@@ -22,7 +22,7 @@ int main(void)
      * path are used. */
     for (size_t i = 0; i < N; i++) {
         seed = seed * 1103515245u + 12345u;
-        in[i] = i < N / 2 ? (unsigned char)(seed >> 16) : (unsigned char)("wildos"[i % 6]);
+        in[i] = i < N / 2 ? (unsigned char)(seed >> 16) : (unsigned char)("featheros"[i % 6]);
     }
 
     for (level = 0; level <= 9; level++) {

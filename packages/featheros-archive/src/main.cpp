@@ -1,10 +1,10 @@
-// wildos-archive: Archive, the Wild OS archive manager. Opens ZIP, 7z,
+// featheros-archive: Archive, the FeatherOS archive manager. Opens ZIP, 7z,
 // RAR and TAR archives and GZ, XZ, BZ2 and ZST files, and makes ZIP and 7z
 // archives, on libarchive. Nothing goes online.
 //
-//   wildos-archive [ARCHIVE...]
-//   wildos-archive --extract-here ARCHIVE...    Files' Extract here
-//   wildos-archive --compress FILE...           Files' Compress...
+//   featheros-archive [ARCHIVE...]
+//   featheros-archive --extract-here ARCHIVE...    Files' Extract here
+//   featheros-archive --compress FILE...           Files' Compress...
 //
 // One process: a second start hands its command line to the running one.
 
@@ -61,11 +61,11 @@ private:
 // read.
 QObject *makeSplash(QQmlEngine *engine, const QString &fileName)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const bool opening = !fileName.isEmpty();
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Archive")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-archive.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-archive.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#e3ac6c"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#93592a"))},
         {QStringLiteral("status"),
@@ -87,28 +87,28 @@ QObject *makeSplash(QQmlEngine *engine, const QString &fileName)
 int main(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand open and save dialogs to the Wild OS file dialog.
+    // platform theme hand open and save dialogs to the FeatherOS file dialog.
     QApplication app(argc, argv);
     // libarchive converts names with the C library's character set; names
     // in archives are UTF-8 nearly always, and new ZIPs mark them so.
     if (!std::setlocale(LC_CTYPE, "") || std::strcmp(nl_langinfo(CODESET), "UTF-8") != 0) {
         std::setlocale(LC_CTYPE, "C.UTF-8");
     }
-    // KDBusService takes the D-Bus name org.wildos.archive from this domain
+    // KDBusService takes the D-Bus name org.featheros.archive from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("archive"));
     app.setApplicationDisplayName(QStringLiteral("Archive"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_ARCHIVE_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.archive"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-archive")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_ARCHIVE_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.archive"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-archive")));
     // Extract here runs with no window until it takes long enough to show
     // one, so the app ends when its jobs do, not when a window closes.
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Archive"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Archive"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("extract-here"), QStringLiteral("Extract each archive beside it.")});
@@ -198,7 +198,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Archive", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Archive", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

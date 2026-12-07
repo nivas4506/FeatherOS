@@ -18,7 +18,7 @@ Description: FeatherOS phone link
  local network, each side trusting only the key it paired with.
  .
  It runs only while something asks for it or a phone is paired. Other
- parts of FeatherOS reach it through the org.wildos.Link D-Bus interface.
+ parts of FeatherOS reach it through the org.featheros.Link D-Bus interface.
  .
- wildos-link-peer, a stand-in phone for the command line, is included for
+ featheros-link-peer, a stand-in phone for the command line, is included for
  testing.

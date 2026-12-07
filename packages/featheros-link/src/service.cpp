@@ -29,7 +29,7 @@ namespace
 constexpr quint16 PairingPort = 1717;
 constexpr int PairingMs = 2 * 60 * 1000;
 constexpr int MaxApprovalSeconds = 60;
-const QString ErrorPrefix = QStringLiteral("org.wildos.Link.Error.");
+const QString ErrorPrefix = QStringLiteral("org.featheros.Link.Error.");
 
 QString defaultName(const QString &type)
 {
@@ -88,7 +88,7 @@ bool Service::start(bool onBus)
         }
     });
     if (!m_server->listen(QHostAddress::Any, m_port)) {
-        qWarning("wildos-link: could not listen on port %u: %s", m_port, qPrintable(m_server->errorString()));
+        qWarning("featheros-link: could not listen on port %u: %s", m_port, qPrintable(m_server->errorString()));
     }
 
     m_dialTimer = new QTimer(this);
@@ -107,10 +107,10 @@ bool Service::start(bool onBus)
         return true;
     }
     QDBusConnection bus = m_deviceType == QLatin1String("phone") ? QDBusConnection::systemBus() : QDBusConnection::sessionBus();
-    if (!bus.registerObject(QStringLiteral("/org/wildos/Link"), this,
+    if (!bus.registerObject(QStringLiteral("/org/featheros/Link"), this,
                             QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals | QDBusConnection::ExportAllProperties)
-        || !bus.registerService(QStringLiteral("org.wildos.Link"))) {
-        qWarning("wildos-link: org.wildos.Link is taken or the bus is not there");
+        || !bus.registerService(QStringLiteral("org.featheros.Link"))) {
+        qWarning("featheros-link: org.featheros.Link is taken or the bus is not there");
         return false;
     }
     return true;
@@ -122,28 +122,28 @@ QString Service::featureOf(const QString &type)
         {QStringLiteral("kdeconnect.notification"), QStringLiteral("notifications")},
         {QStringLiteral("kdeconnect.sms"), QStringLiteral("sms")},
         {QStringLiteral("kdeconnect.telephony"), QStringLiteral("telephony")},
-        {QStringLiteral("wildos.call."), QStringLiteral("telephony")},
+        {QStringLiteral("featheros.call."), QStringLiteral("telephony")},
         {QStringLiteral("kdeconnect.clipboard"), QStringLiteral("clipboard")},
         {QStringLiteral("kdeconnect.share"), QStringLiteral("share")},
-        {QStringLiteral("wildos.files."), QStringLiteral("share")},
-        {QStringLiteral("wildos.hotspot."), QStringLiteral("hotspot")},
-        {QStringLiteral("wildos.camera."), QStringLiteral("camera")},
+        {QStringLiteral("featheros.files."), QStringLiteral("share")},
+        {QStringLiteral("featheros.hotspot."), QStringLiteral("hotspot")},
+        {QStringLiteral("featheros.camera."), QStringLiteral("camera")},
         {QStringLiteral("kdeconnect.findmyphone"), QStringLiteral("findmyphone")},
         {QStringLiteral("kdeconnect.mpris"), QStringLiteral("mpris")},
         {QStringLiteral("kdeconnect.battery"), QStringLiteral("battery")},
         {QStringLiteral("kdeconnect.connectivity_report"), QStringLiteral("telephony")},
-        {QStringLiteral("wildos.approve."), QStringLiteral("approve")},
-        {QStringLiteral("wildos.lock."), QStringLiteral("lock")},
-        {QStringLiteral("wildos.duress"), QStringLiteral("lock")},
-        {QStringLiteral("wildos.live."), QStringLiteral("live")},
-        {QStringLiteral("wildos.handoff."), QStringLiteral("handoff")},
-        {QStringLiteral("wildos.appstream."), QStringLiteral("appstream")},
-        {QStringLiteral("wildos.sync."), QStringLiteral("sync")},
-        {QStringLiteral("wildos.backup."), QStringLiteral("backup")},
-        {QStringLiteral("wildos.manage."), QStringLiteral("manage")},
-        {QStringLiteral("wildos.automations."), QStringLiteral("automations")},
+        {QStringLiteral("featheros.approve."), QStringLiteral("approve")},
+        {QStringLiteral("featheros.lock."), QStringLiteral("lock")},
+        {QStringLiteral("featheros.duress"), QStringLiteral("lock")},
+        {QStringLiteral("featheros.live."), QStringLiteral("live")},
+        {QStringLiteral("featheros.handoff."), QStringLiteral("handoff")},
+        {QStringLiteral("featheros.appstream."), QStringLiteral("appstream")},
+        {QStringLiteral("featheros.sync."), QStringLiteral("sync")},
+        {QStringLiteral("featheros.backup."), QStringLiteral("backup")},
+        {QStringLiteral("featheros.manage."), QStringLiteral("manage")},
+        {QStringLiteral("featheros.automations."), QStringLiteral("automations")},
         // A small picture of the phone's screen for the Phone widget.
-        {QStringLiteral("wildos.screen"), QStringLiteral("screen")},
+        {QStringLiteral("featheros.screen"), QStringLiteral("screen")},
     };
     for (const auto &[prefix, feature] : prefixes) {
         if (type.startsWith(prefix)) {
@@ -442,7 +442,7 @@ void Service::dialPairing(const QHostAddress &address, quint16 port)
         return;
     }
     m_pairingDials.insert(key);
-    qInfo("wildos-link: dialling %s for pairing", qPrintable(key));
+    qInfo("featheros-link: dialling %s for pairing", qPrintable(key));
     auto *socket = new QTcpSocket(this);
     connect(socket, &QTcpSocket::connected, this, [this, socket, key] {
         m_pairingDials.remove(key);
@@ -461,7 +461,7 @@ void Service::dialPairing(const QHostAddress &address, quint16 port)
     socket->connectToHost(address, port);
 }
 
-// Wild OS Mobile's USB network (wildos-link-usb) is a /30 with the phone at
+// FeatherOS Mobile's USB network (featheros-link-usb) is a /30 with the phone at
 // one end and the computer at the other, so the computer's address follows
 // from the phone's.
 void Service::dialUsbPeer()
@@ -551,9 +551,9 @@ void Service::forget(const QString &id, bool tellPeer)
     // A phone that may approve admin prompts stops being able to the
     // moment it is unpaired, from either side (no password needed to take
     // that away), so pairing it again never brings the approval back.
-    const QString approver = QStringLiteral("/etc/wildos/link-approvers/%1/%2.pub").arg(::getuid()).arg(id);
+    const QString approver = QStringLiteral("/etc/featheros/link-approvers/%1/%2.pub").arg(::getuid()).arg(id);
     if (m_deviceType == QLatin1String("desktop") && QFile::exists(approver)) {
-        QProcess::startDetached(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/wildos/wildos-link-approvers-remove"), id});
+        QProcess::startDetached(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/featheros/featheros-link-approvers-remove"), id});
     }
     Q_EMIT DeviceRemoved(id);
 }
@@ -597,7 +597,7 @@ qint64 Service::Send(const QString &id, const QString &type, const QString &body
         error(QStringLiteral("NotReachable"), id);
         return 0;
     }
-    if (type == PacketType::Identity || type == PacketType::Unpair || type.startsWith(QLatin1String("wildos.pair.")) || type.startsWith(QLatin1String("wildos.approve."))) {
+    if (type == PacketType::Identity || type == PacketType::Unpair || type.startsWith(QLatin1String("featheros.pair.")) || type.startsWith(QLatin1String("featheros.approve."))) {
         error(QStringLiteral("InvalidArgument"), QStringLiteral("%1 is sent by the daemon itself").arg(type));
         return 0;
     }
@@ -730,7 +730,7 @@ void Service::openStream(const QString &id, const Packet &first, std::function<v
     QTimer::singleShot(10000, socket, [finish] {
         finish(false);
     });
-    socket->connectToHostEncrypted(connection->peerAddress(), port, QStringLiteral("wildos-link"));
+    socket->connectToHostEncrypted(connection->peerAddress(), port, QStringLiteral("featheros-link"));
 }
 
 qint64 Service::SendPayload(const QString &id, const QString &type, const QString &body, const QDBusUnixFileDescriptor &payload, qint64 size)

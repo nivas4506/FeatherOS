@@ -1,10 +1,10 @@
-# The Wild OS Aurorae decoration draws the design's 42px title bar, thin
+# The FeatherOS Aurorae decoration draws the design's 42px title bar, thin
 # glyphs, calm red close and 14px corners, which Breeze cannot be configured
 # to do. Breeze settings in breezerc remain as the fallback.
 # Windows order: minimise, maximise, close on the right, nothing on the left.
 [org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
-theme=__aurorae__svg__WildOS
+theme=__aurorae__svg__FeatherOS
 # Tiny is the size at which Aurorae uses the theme's own 1px glass edge.
 BorderSize=Tiny
 BorderSizeAuto=false
@@ -17,29 +17,29 @@ ShowToolTips=false
 [Plugins]
 blurEnabled=true
 contrastEnabled=true
-org.wildos.snapEnabled=true
-org.wildos.launchEnabled=true
-# Picture-in-picture videos from browsers stay on top (org.wildos.pip).
-org.wildos.pipEnabled=true
+org.featheros.snapEnabled=true
+org.featheros.launchEnabled=true
+# Picture-in-picture videos from browsers stay on top (org.featheros.pip).
+org.featheros.pipEnabled=true
 # The taskbar's peek fades the windows out where they stand, as on Windows,
 # instead of sliding them off to the screen edges. Both effects animate
 # showing the desktop, so only one may run.
 windowapertureEnabled=false
-org.wildos.peekfadeEnabled=true
-org.wildos.flyoutslideEnabled=true
-org.wildos.snapglideEnabled=true
+org.featheros.peekfadeEnabled=true
+org.featheros.flyoutslideEnabled=true
+org.featheros.snapglideEnabled=true
 # Minimise, restore, maximise and restore down as Windows 11 draws them
-# (wildos-shell's org.wildos.windowmotion). KWin's squash pinches a window
+# (featheros-shell's org.featheros.windowmotion). KWin's squash pinches a window
 # to the shape of its taskbar button and its maximise runs a little long,
 # and each would animate the same change as ours.
-org.wildos.windowmotionEnabled=true
+org.featheros.windowmotionEnabled=true
 squashEnabled=false
 magiclampEnabled=false
 maximizeEnabled=false
 # Every window, whoever draws its frame, resizes from just outside its
-# edges (wildos-shell's wildos_edges).
-wildos_edgesEnabled=true
-# wildos-shell's fade between the old and new colours when the theme or
+# edges (featheros-shell's featheros_edges).
+featheros_edgesEnabled=true
+# featheros-shell's fade between the old and new colours when the theme or
 # accent changes takes the place of KWin's, which flashed a darker shadow
 # round each window. Both answer the same D-Bus call, so only one may run.
 blendchangesEnabled=false
@@ -49,16 +49,16 @@ shakecursorEnabled=false
 
 # Mica, as on Windows 11: the wallpaper behind glass is blurred until no shapes
 # show, only a soft gradient of its colours, under a mostly opaque tint
-# (WildOS.UI's Style). The contrast effect above adds Mica's slight lift in
+# (FeatherOS.UI's Style). The contrast effect above adds Mica's slight lift in
 # saturation. KWin's noise would show as grain on the smooth gradient.
 [Effect-blur]
 BlurStrength=12
 NoiseStrength=0
 
-# The Wild OS window switcher, with a plain dim behind it instead of KWin
+# The FeatherOS window switcher, with a plain dim behind it instead of KWin
 # fading the other windows.
 [TabBox]
-LayoutName=org.wildos.switcher
+LayoutName=org.featheros.switcher
 HighlightWindows=false
 
 # Window open and close, as on Windows 11: a short fade with a slight grow

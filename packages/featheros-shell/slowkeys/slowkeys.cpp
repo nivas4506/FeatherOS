@@ -1,6 +1,6 @@
 /*
     SPDX-FileCopyrightText: 2025 Martin Riethmayer <ripper@freakmail.de>
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
 */
@@ -10,7 +10,7 @@
 #include <effect/effect.h>
 #include <effect/effecthandler.h>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 SlowKeys::SlowKeys()

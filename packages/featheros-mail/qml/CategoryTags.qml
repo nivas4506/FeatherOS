@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A message's categories as small coloured tags, in the list and over the
 // open message.

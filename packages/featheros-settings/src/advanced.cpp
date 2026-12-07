@@ -7,11 +7,11 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-advanced");
-const QString storeDir = QStringLiteral("/etc/wildos");
-const QString storeFile = QStringLiteral("/etc/wildos/advanced-protection");
-const QString chosenFile = QStringLiteral("/etc/wildos/advanced-protection.chosen");
-const QString hookDir = QStringLiteral("/usr/lib/wildos/advanced-protection.d");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-advanced");
+const QString storeDir = QStringLiteral("/etc/featheros");
+const QString storeFile = QStringLiteral("/etc/featheros/advanced-protection");
+const QString chosenFile = QStringLiteral("/etc/featheros/advanced-protection.chosen");
+const QString hookDir = QStringLiteral("/usr/lib/featheros/advanced-protection.d");
 
 // The board defaults, which a missing key stands for (settings-advanced
 // keeps the same list).

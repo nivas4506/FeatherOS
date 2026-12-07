@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Settings, Writing and signatures (MailMsSetSignatures.dc): named
 // signatures with an editor, which one each account adds to new messages

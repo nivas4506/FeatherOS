@@ -6,8 +6,8 @@
 #include <QQmlEngine>
 
 // Keep awake from a hot corner, for the cup in the taskbar corner. KWin's
-// hot corners (org.wildos.hotcorners) hold the block on dimming, sleep and
-// locking and keep wildosrc [KeepAwake] Active in step with it; the cup shows
+// hot corners (org.featheros.hotcorners) hold the block on dimming, sleep and
+// locking and keep featherosrc [KeepAwake] Active in step with it; the cup shows
 // while it is true, and clicking it sets it false, which KWin sees and lets
 // go of the block.
 class KeepAwake : public QObject

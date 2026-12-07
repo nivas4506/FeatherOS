@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // Mail's settings (MailMsSetAccounts.dc, MailMsSetMail.dc,
@@ -149,7 +149,7 @@ Rectangle {
                     text: page.section === "accounts" ? qsTr("Mail, calendar and contacts accounts on this PC")
                         : page.section === "mail" ? qsTr("Layout, reading and how messages are sorted")
                         : page.section === "writing" ? qsTr("Signatures for each account, and how new messages start")
-                        : page.section === "transfer" ? qsTr("Move mail, contacts and calendars in and out of Wild OS")
+                        : page.section === "transfer" ? qsTr("Move mail, contacts and calendars in and out of FeatherOS")
                         : page.section === "replies" ? qsTr("A reply that sends itself while you are away")
                         : page.section === "rules" ? qsTr("Sort, tag and tidy mail as it arrives")
                         : page.section === "privacy" ? qsTr("What senders can learn about you, and what leaves this PC")

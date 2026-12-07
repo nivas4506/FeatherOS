@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import WildOS.UI as UI
-import WildOS.SystemDialogs.Backend
+import FeatherOS.UI as UI
+import FeatherOS.SystemDialogs.Backend
 
-// The permission prompt (DialogPermission.dc): "Wild OS security" over a
+// The permission prompt (DialogPermission.dc): "FeatherOS security" over a
 // 20px question, the asking app with its verified state and what it wants
 // in one line, the password, "Show more details", and Yes and No side by
 // side with Yes first, as Windows' prompt has them. 500 wide, radius 16,
@@ -90,7 +90,7 @@ Item {
 
                 UI.Label {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Wild OS security")
+                    text: qsTr("FeatherOS security")
                     size: 13
                     color: UI.Style.accentText
                 }
@@ -157,7 +157,7 @@ Item {
 
                             UI.Label {
                                 Layout.fillWidth: true
-                                text: Agent.trust === "verified" ? qsTr("Verified: part of Wild OS")
+                                text: Agent.trust === "verified" ? qsTr("Verified: part of FeatherOS")
                                     : Agent.trust === "unverified" ? qsTr("Not verified. %1").arg(Agent.why)
                                     : qsTr("Checking where it comes from")
                                 size: 12

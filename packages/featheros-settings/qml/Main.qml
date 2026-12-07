@@ -2,15 +2,15 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The Settings window as Settings.dc.html draws it: one rounded glass sheet
 // with its own 42px title bar (back button, "Settings", window buttons),
 // navigation with the account and search on the left and the current page
 // on the right. The title bar is drawn here rather than by KWin because the
 // back button belongs in it; KWin's snap layouts find its maximise button by
-// the app id org.wildos.settings (46px buttons on a 42px bar).
+// the app id org.featheros.settings (46px buttons on a 42px bar).
 UI.AppWindow {
     id: window
 
@@ -46,7 +46,7 @@ UI.AppWindow {
     deep: true
     transparency: System.transparency
 
-    // For the D-Bus call from a second "wildos-settings --page x".
+    // For the D-Bus call from a second "featheros-settings --page x".
     function showPage(id) {
         openPage(id, false);
     }
@@ -104,9 +104,9 @@ UI.AppWindow {
         currentId = id;
         pageLoader.sourceComponent = null;
         pageLoader.source = "";
-        // A Wild OS page that cannot load says so, rather than quietly
+        // A FeatherOS page that cannot load says so, rather than quietly
         // showing KDE's module for the same setting in its place.
-        let page = p.component ? Qt.createComponent("WildOS.Settings", p.component) : null;
+        let page = p.component ? Qt.createComponent("FeatherOS.Settings", p.component) : null;
         pageError = "";
         if (page && page.status === Component.Error) {
             console.warn(page.errorString());
@@ -126,7 +126,7 @@ UI.AppWindow {
     }
 
     // KDE labels its actions in title case with a trailing ellipsis ("Add
-    // New..."); beside a Wild OS title they read as sentence case instead.
+    // New..."); beside a FeatherOS title they read as sentence case instead.
     // Words in capitals, such as VPN, keep them.
     function houseStyle(label) {
         const words = label.replace("&", "").replace(/(\.\.\.|…)$/, "").trim().split(" ");

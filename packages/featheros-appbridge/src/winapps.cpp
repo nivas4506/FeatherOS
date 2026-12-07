@@ -11,7 +11,7 @@
 
 namespace
 {
-const QString settingsFile = QStringLiteral("wildos-appbridgerc");
+const QString settingsFile = QStringLiteral("featheros-appbridgerc");
 
 QString applicationsDir()
 {
@@ -23,7 +23,7 @@ namespace WinApps
 {
 QString root()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/windows-apps");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros/windows-apps");
 }
 
 QString appDir(const QString &id)
@@ -106,7 +106,7 @@ int tidy()
 {
     int removed = 0;
     const QDir applications(applicationsDir());
-    const auto files = applications.entryList({QStringLiteral("wildos-winapp-*.desktop")}, QDir::Files);
+    const auto files = applications.entryList({QStringLiteral("featheros-winapp-*.desktop")}, QDir::Files);
     for (const QString &name : files) {
         if (QFile::remove(applications.filePath(name))) {
             ++removed;

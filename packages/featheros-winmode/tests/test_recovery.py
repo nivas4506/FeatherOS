@@ -31,7 +31,7 @@ def online_as(answers):
 
 class Svc:
     def __init__(self, rec=None):
-        self.cfg = {"domain": "wildos-windows", "account": "wild", "share_root": "/nonexistent-share"}
+        self.cfg = {"domain": "featheros-windows", "account": "wild", "share_root": "/nonexistent-share"}
         self.state = {"setup": rec or {"running": True, "options": {"office": False}, "licence": {"source": "none"},
                                        "stages": {}, "done": []}}
 
@@ -335,7 +335,7 @@ class Files(unittest.TestCase):
         self.touch(setup.DISK)
         self.s.save(install_started=1)
         self.s.define = lambda: self.made.append("define")
-        st = self.s.prepare_start("wildos-windows")
+        st = self.s.prepare_start("featheros-windows")
         self.assertEqual(st, "shut off")
         self.assertEqual(self.made, ["licence", "payload", "network", "define"])
         self.assertTrue(os.path.exists(setup.PAYLOAD))
@@ -344,18 +344,18 @@ class Files(unittest.TestCase):
         self.touch(setup.VIRTIO, iso=True)
         self.touch(setup.PAYLOAD)
         self.s.define = lambda: self.made.append("define")
-        self.s.prepare_start("wildos-windows")
+        self.s.prepare_start("featheros-windows")
         self.assertEqual(self.made[0], "media")
 
     def test_running_virtual_pc_is_left_alone(self):
         self.domain["state"] = "running"
-        self.assertEqual(self.s.prepare_start("wildos-windows"), "running")
+        self.assertEqual(self.s.prepare_start("featheros-windows"), "running")
         self.assertEqual(self.made, [])
 
     def test_missing_disk_after_install_redoes_install(self):
         self.s.mark("install")
         with self.assertRaises(setup.Redo) as caught:
-            self.s.prepare_start("wildos-windows")
+            self.s.prepare_start("featheros-windows")
         self.assertEqual(caught.exception.stage, "install")
 
     @unittest.skipUnless(os.path.exists("/proc/cpuinfo"), "Linux only")
@@ -366,8 +366,8 @@ class Files(unittest.TestCase):
         self.touch(setup.PAYLOAD)
         self.touch(setup.DISK)
         self.s.save(install_started=1, copied_at=2)
-        self.s.cfg.update(network="wildos-win", share_root=os.path.join(self.tmp, "share"))
-        self.s.prepare_start("wildos-windows")
+        self.s.cfg.update(network="featheros-win", share_root=os.path.join(self.tmp, "share"))
+        self.s.prepare_start("featheros-windows")
         self.assertNotIn("media", self.made)
         self.assertNotIn(setup.WINDOWS_ISO, self.defined)
         self.assertIn(setup.VIRTIO, self.defined)
@@ -388,7 +388,7 @@ class Files(unittest.TestCase):
         for kept in (setup.WINDOWS_ISO, setup.VIRTIO, os.path.join(self.tmp, "network.xml"),
                      os.path.join(share, "letter.docx")):
             self.assertTrue(os.path.exists(kept), kept)
-        self.assertIn(("undefine", "wildos-windows", "--nvram", "--managed-save"), self.calls)
+        self.assertIn(("undefine", "featheros-windows", "--nvram", "--managed-save"), self.calls)
         self.assertFalse(self.s.rec.get("install_started"))
         self.assertFalse(self.s.rec.get("copied_at"))
 

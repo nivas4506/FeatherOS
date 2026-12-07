@@ -76,7 +76,7 @@ def used_bytes(path):
 
 
 def drive_folder(folders, data_dir, home=None, config_home=None):
-    """The folder FreeRDP shares into Windows as the "wildos" redirected
+    """The folder FreeRDP shares into Windows as the "featheros" redirected
     drive (Z: in Windows): one link per shared folder to the folder itself, kept in step
     with user-dirs.dirs. Shared by the user's own RemoteApp connection, so
     Windows reaches exactly what the user can, with no mounts and nothing

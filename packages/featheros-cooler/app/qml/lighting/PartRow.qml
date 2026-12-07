@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One row of the list of parts (10.11): 54px, the part's icon, its name
 // over a line saying what it has, and four blocks in its lights' colours

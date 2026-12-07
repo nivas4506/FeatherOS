@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
-// P02 Check this PC: what wildos-protectd's Check found, one row each.
+// P02 Check this PC: what featheros-protectd's Check found, one row each.
 // Green is in place already, blue is something this set-up takes care of,
 // amber is a problem worth knowing about before going on.
 ProtectPage {
@@ -84,7 +84,7 @@ ProtectPage {
         if (nv.present) {
             if (nv.driver_loaded && !wizard.secureBootOn) {
                 out.push({ icon: "bolt", title: qsTr("Graphics"), kind: "problem", status: qsTr("Check"),
-                           sub: qsTr("NVIDIA's own driver needs Wild OS's key in the firmware before Secure Boot goes on") });
+                           sub: qsTr("NVIDIA's own driver needs FeatherOS's key in the firmware before Secure Boot goes on") });
             } else {
                 out.push({ icon: "bolt", title: qsTr("Graphics"), kind: "ready", status: qsTr("Ready"),
                            sub: nv.driver_loaded ? qsTr("NVIDIA, with its own driver running") : qsTr("NVIDIA, on the open driver") });

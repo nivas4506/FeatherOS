@@ -1,6 +1,6 @@
 #!/bin/sh
 # Whether Kicksecure's live-mode-apparmor.service has anything to do (its
-# ExecCondition, see live-mode-apparmor.service.d/wildos-live-only.conf).
+# ExecCondition, see live-mode-apparmor.service.d/featheros-live-only.conf).
 # It turns a line in the AppArmor home folder settings on in live mode and
 # off otherwise. On an installed system that line is already off, and the
 # check alone held AppArmor, and with it the sign-in screen, up by a tenth

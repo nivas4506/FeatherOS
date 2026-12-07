@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Overall / Each core switch (TaskManagerPerf.dc): a 34px pill track
 // at 0.06 holding 28px pills; the chosen one is lifted to 0.14 in weight

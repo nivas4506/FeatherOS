@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
 // A video in the library: its still with the length and how far it was
 // watched, the name, and under it "Watched", or `detail` (where it is).

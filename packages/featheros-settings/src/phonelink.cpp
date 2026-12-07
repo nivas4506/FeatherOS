@@ -19,9 +19,9 @@
 
 namespace
 {
-const QString Service = QStringLiteral("org.wildos.Link");
-const QString Path = QStringLiteral("/org/wildos/Link");
-const QString Interface = QStringLiteral("org.wildos.Link");
+const QString Service = QStringLiteral("org.featheros.Link");
+const QString Path = QStringLiteral("/org/featheros/Link");
+const QString Interface = QStringLiteral("org.featheros.Link");
 
 QVariantMap unwrap(const QVariant &value)
 {
@@ -62,7 +62,7 @@ QString reasonText(const QString &reason)
 
 PhoneLink::PhoneLink(QObject *parent)
     : QObject(parent)
-    , m_installed(QFile::exists(QStringLiteral("/usr/libexec/wildos/wildos-link")))
+    , m_installed(QFile::exists(QStringLiteral("/usr/libexec/featheros/featheros-link")))
 {
 }
 
@@ -285,7 +285,7 @@ void PhoneLink::sendFiles(const QString &id, const QList<QUrl> &urls)
 
 bool PhoneLink::approver(const QString &id) const
 {
-    return QFile::exists(QStringLiteral("/etc/wildos/link-approvers/%1/%2.pub").arg(::getuid()).arg(id));
+    return QFile::exists(QStringLiteral("/etc/featheros/link-approvers/%1/%2.pub").arg(::getuid()).arg(id));
 }
 
 void PhoneLink::setApprover(const QString &id, bool on)
@@ -302,8 +302,8 @@ void PhoneLink::setApprover(const QString &id, bool on)
         return;
     }
     auto *process = new QProcess(this);
-    const QStringList args = on ? QStringList{QStringLiteral("/usr/libexec/wildos/wildos-link-approvers-add"), id, key}
-                                : QStringList{QStringLiteral("/usr/libexec/wildos/wildos-link-approvers-remove"), id};
+    const QStringList args = on ? QStringList{QStringLiteral("/usr/libexec/featheros/featheros-link-approvers-add"), id, key}
+                                : QStringList{QStringLiteral("/usr/libexec/featheros/featheros-link-approvers-remove"), id};
     connect(process, &QProcess::finished, this, [this, process, id, on] {
         process->deleteLater();
         // The phone answers approval requests only with approve switched on

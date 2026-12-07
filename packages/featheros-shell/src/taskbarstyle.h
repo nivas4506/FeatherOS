@@ -12,7 +12,7 @@
 
 // The taskbar style chosen in Settings > Personalisation: docked along the
 // bottom of the screen (the default, as Windows does it) or floating glass
-// panels. Settings writes wildosrc [Taskbar] Style; the panel follows the
+// panels. Settings writes featherosrc [Taskbar] Style; the panel follows the
 // change straight away. The same group holds the show desktop sliver at the
 // bar's right end (ShowDesktop) and whether hovering it peeks (PeekDesktop),
 // the clock and battery choices (ClockSeconds, ClockLongDate,

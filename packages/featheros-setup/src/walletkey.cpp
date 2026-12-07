@@ -19,13 +19,13 @@
 
 namespace
 {
-const char storeDir[] = "/var/lib/wildos/wallet";
-const char pinDir[] = "/var/lib/wildos/pin";
-const char pinSignInDir[] = "/run/wildos-pin";
+const char storeDir[] = "/var/lib/featheros/wallet";
+const char pinDir[] = "/var/lib/featheros/pin";
+const char pinSignInDir[] = "/run/featheros-pin";
 // fprintd's saved fingers, /var/lib/fprint/NAME/DRIVER/DEVICE/FINGER.
 const char printsDir[] = "/var/lib/fprint";
-// signin-note's notes (wildos-system-dialogs).
-const char fingerSignInDir[] = "/run/wildos-signin";
+// signin-note's notes (featheros-system-dialogs).
+const char fingerSignInDir[] = "/run/featheros-signin";
 // How long a fingerprint sign-in's note counts: the session it starts asks
 // for the key within seconds.
 constexpr long fingerNoteSeconds = 120;
@@ -48,7 +48,7 @@ void syncDir(const char *path)
 // folder) means the store cannot be trusted.
 bool ensureStoreDir()
 {
-    ::mkdir("/var/lib/wildos", 0755);
+    ::mkdir("/var/lib/featheros", 0755);
     if (::mkdir(storeDir, 0700) != 0 && errno != EEXIST) {
         return false;
     }

@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -33,7 +33,7 @@
 
 #include <cmath>
 
-Q_LOGGING_CATEGORY(WILDOS_BLURINACTIVE, "wildos.blurinactive", QtWarningMsg)
+Q_LOGGING_CATEGORY(FEATHEROS_BLURINACTIVE, "featheros.blurinactive", QtWarningMsg)
 
 static void ensureResources()
 {
@@ -64,10 +64,10 @@ static constexpr Strength s_strengths[] = {
     {4, 6.0f, 0.20},
 };
 
-static const QString s_configGroup = QStringLiteral("Effect-wildos_blurinactive");
+static const QString s_configGroup = QStringLiteral("Effect-featheros_blurinactive");
 
 // KWin's fade between the old and new look of every window when the colours
-// or the accent change. Wild OS turns it off for its own (crossfade), which
+// or the accent change. FeatherOS turns it off for its own (crossfade), which
 // sits before this effect; this keeps the blur right if KWin's is turned
 // back on. KWin's sits after this effect, so for its length a window drawn
 // through the rest of the chain comes back as its snapshot from before,
@@ -89,7 +89,7 @@ BlurInactiveEffect::BlurInactiveEffect()
     reconfigure(ReconfigureAll);
 
     connect(effects, &EffectsHandler::windowActivated, this, [this](EffectWindow *w) {
-        setFocus(WildOS::focusAfterActivation(w, m_focus));
+        setFocus(FeatherOS::focusAfterActivation(w, m_focus));
     });
     connect(effects, &EffectsHandler::windowAdded, this, [this](EffectWindow *w) {
         const auto refresh = [this]() {
@@ -111,11 +111,11 @@ BlurInactiveEffect::BlurInactiveEffect()
         if (m_focus == w) {
             // KWin hands focus to the next window as this one goes; wait for
             // that rather than blurring everything for a frame.
-            m_focus = WildOS::focusAfterClosing(w);
+            m_focus = FeatherOS::focusAfterClosing(w);
             QMetaObject::invokeMethod(
                 this,
                 [this] {
-                    m_focus = WildOS::focusAfterActivation(effects->activeWindow(), m_focus);
+                    m_focus = FeatherOS::focusAfterActivation(effects->activeWindow(), m_focus);
                     updateTargets();
                 },
                 Qt::QueuedConnection);
@@ -128,7 +128,7 @@ BlurInactiveEffect::BlurInactiveEffect()
         effects->addRepaintFull();
     });
 
-    m_focus = WildOS::focusAfterActivation(effects->activeWindow(), nullptr);
+    m_focus = FeatherOS::focusAfterActivation(effects->activeWindow(), nullptr);
     updateTargets();
 }
 
@@ -138,7 +138,7 @@ BlurInactiveEffect::~BlurInactiveEffect()
     for (auto &[w, state] : m_windows) {
         disconnect(state->damaged);
         disconnect(state->resized);
-        w->setData(WildOS::BlurProgressRole, QVariant());
+        w->setData(FeatherOS::BlurProgressRole, QVariant());
     }
     m_windows.clear();
     m_downsample.reset();
@@ -185,17 +185,17 @@ bool BlurInactiveEffect::shouldBlur(EffectWindow *w) const
     }
     // Full screen video and windows kept above the rest (picture in
     // picture) are being watched even when another window has focus.
-    if (!WildOS::isWorkWindow(w) || w->isFullScreen() || w->keepAbove()) {
+    if (!FeatherOS::isWorkWindow(w) || w->isFullScreen() || w->keepAbove()) {
         return false;
     }
     // Whatever has the keyboard is never blurred, even if the window in
     // use was worked out wrong: typing into a blurred window is worse than
     // a sharp one too many.
     EffectWindow *active = effects->activeWindow();
-    if (active && WildOS::isWorkWindow(active) && WildOS::belongTogether(w, active)) {
+    if (active && FeatherOS::isWorkWindow(active) && FeatherOS::belongTogether(w, active)) {
         return false;
     }
-    return !WildOS::belongTogether(w, m_focus);
+    return !FeatherOS::belongTogether(w, m_focus);
 }
 
 void BlurInactiveEffect::updateTargets()
@@ -286,7 +286,7 @@ void BlurInactiveEffect::prePaintScreen(ScreenPrePaintData &data, std::chrono::m
             } else if (state->progress > state->target) {
                 state->progress = std::max(state->target, state->progress - step);
             }
-            w->setData(WildOS::BlurProgressRole, state->progress);
+            w->setData(FeatherOS::BlurProgressRole, state->progress);
         }
         m_lastPresent = presentTime;
     }
@@ -307,7 +307,7 @@ void BlurInactiveEffect::postPaintScreen()
         if (state.progress <= 0.0 && state.target <= 0.0) {
             disconnect(state.damaged);
             disconnect(state.resized);
-            it->first->setData(WildOS::BlurProgressRole, QVariant());
+            it->first->setData(FeatherOS::BlurProgressRole, QVariant());
             it = m_windows.erase(it);
         } else {
             ++it;
@@ -348,14 +348,14 @@ bool BlurInactiveEffect::ensureShaders()
     }
 
     const auto load = [&header](const QString &name, ShaderTraits traits) -> std::unique_ptr<GLShader> {
-        QFile file(QStringLiteral(":/wildos/blurinactive/") + name);
+        QFile file(QStringLiteral(":/featheros/blurinactive/") + name);
         if (!file.open(QIODevice::ReadOnly)) {
-            qCWarning(WILDOS_BLURINACTIVE) << "Could not read" << name;
+            qCWarning(FEATHEROS_BLURINACTIVE) << "Could not read" << name;
             return nullptr;
         }
         auto shader = ShaderManager::instance()->generateCustomShader(traits, QByteArray(), header + file.readAll());
         if (!shader || !shader->isValid()) {
-            qCWarning(WILDOS_BLURINACTIVE) << name << "failed to build";
+            qCWarning(FEATHEROS_BLURINACTIVE) << name << "failed to build";
             return nullptr;
         }
         return shader;

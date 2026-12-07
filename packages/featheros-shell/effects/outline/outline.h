@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -30,7 +30,7 @@ class EffectWindow;
 // accent colour round the window in use.
 //
 // It is drawn by KWin round each window's frame rather than by the title
-// bar theme, so windows that draw their own title bar (Wild OS apps, GTK
+// bar theme, so windows that draw their own title bar (FeatherOS apps, GTK
 // apps, browsers, Windows mode) get the same outline as the rest.
 class OutlineEffect : public Effect
 {

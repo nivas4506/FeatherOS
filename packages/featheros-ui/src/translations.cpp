@@ -1,7 +1,7 @@
-// Loads the translations every Wild OS package installs into
-// /usr/share/wildos/translations as <package>_<language>.qm, for the
-// language chosen in Settings. Every Wild OS app, the taskbar and Start
-// import WildOS.UI, so loading them here covers all of them without each
+// Loads the translations every FeatherOS package installs into
+// /usr/share/featheros/translations as <package>_<language>.qm, for the
+// language chosen in Settings. Every FeatherOS app, the taskbar and Start
+// import FeatherOS.UI, so loading them here covers all of them without each
 // app's main() having to do it.
 
 #include <QCoreApplication>
@@ -12,14 +12,14 @@
 
 namespace {
 
-constexpr auto kDir = "/usr/share/wildos/translations";
+constexpr auto kDir = "/usr/share/featheros/translations";
 
-void loadWildOSTranslations()
+void loadFeatherOSTranslations()
 {
     auto *app = QCoreApplication::instance();
-    if (!app || app->property("wildosTranslationsLoaded").toBool())
+    if (!app || app->property("featherosTranslationsLoaded").toBool())
         return;
-    app->setProperty("wildosTranslationsLoaded", true);
+    app->setProperty("featherosTranslationsLoaded", true);
 
     // The display language (LANGUAGE, from Settings) can differ from the
     // regional format (LANG), so this goes by uiLanguages, not language().
@@ -50,4 +50,4 @@ void loadWildOSTranslations()
 
 // Runs when the plugin is loaded, which is after the application object
 // exists and before any of the app's QML is created.
-Q_COREAPP_STARTUP_FUNCTION(loadWildOSTranslations)
+Q_COREAPP_STARTUP_FUNCTION(loadFeatherOSTranslations)

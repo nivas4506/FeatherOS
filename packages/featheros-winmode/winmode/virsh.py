@@ -130,5 +130,5 @@ def memory_stats(domain):
 
 def set_memory(domain, kib):
     """Inflates or deflates the balloon, live: memory Windows gives up goes
-    back to Wild OS."""
+    back to FeatherOS."""
     run("setmem", domain, str(int(kib)), "--live", timeout=30)

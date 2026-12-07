@@ -167,13 +167,13 @@ Window {
                 width: 22
                 height: 22
                 anchors.verticalCenter: parent.verticalCenter
-                source: "data/wildos-mark.svg"
+                source: "data/featheros-mark.svg"
                 sourceSize.width: 44
                 sourceSize.height: 44
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Wild OS"
+                text: "FeatherOS"
                 font.family: Style.fontFamily
                 font.letterSpacing: Style.tracking(13)
                 font.pixelSize: 13

@@ -28,7 +28,7 @@ JsonFile::JsonFile(const QString &name, QObject *parent)
 
 QString JsonFile::directory()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos/launch");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros/launch");
 }
 
 QJsonObject JsonFile::read(const QString &name)

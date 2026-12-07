@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Capture's Scan tab (CaptureScan.dc, board 15.30): Screenshot, Record and
 // Scan along the toolbar with Rotate, Crop, Mark up and Remove page; the
@@ -206,7 +206,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Capture/data/wildos-capture.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Capture/data/featheros-capture.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

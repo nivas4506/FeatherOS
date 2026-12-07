@@ -1,10 +1,10 @@
-# Wild OS Windows mode: keeps Windows lean. The machine-wide policies,
+# FeatherOS Windows mode: keeps Windows lean. The machine-wide policies,
 # services, scheduled tasks, apps and features Windows mode does without.
 #
 # setup.ps1 runs it with -Install, and the host runs it the same way when a
 # Windows setup gave it to has an older $version (a Windows set up before
 # this existed is left as it is). -Install
-# puts a copy in C:\Program Files\Wild OS and a start-up task that runs it at
+# puts a copy in C:\Program Files\FeatherOS and a start-up task that runs it at
 # every boot, because Windows and its apps switch things back: Office turns
 # Windows Search on for Outlook, and services setup had disabled were found
 # back on Automatic. After every Windows update the boot run also clears the
@@ -22,8 +22,8 @@ $version = '3'
 $featuresVersion = '2'
 $ErrorActionPreference = 'Continue'
 $ProgressPreference = 'SilentlyContinue'
-$dir = 'C:\Program Files\Wild OS'
-$stateDir = 'C:\ProgramData\WildOS'
+$dir = 'C:\Program Files\FeatherOS'
+$stateDir = 'C:\ProgramData\FeatherOS'
 $stateFile = "$stateDir\tune.json"
 $taskName = 'Keep Windows lean'
 New-Item -ItemType Directory -Force -Path $stateDir | Out-Null
@@ -64,7 +64,7 @@ if ($Install) {
     $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Hours 1) -Priority 7 -StartWhenAvailable `
         -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
     $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
-    Register-ScheduledTask -TaskPath '\Wild OS\' -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings `
+    Register-ScheduledTask -TaskPath '\FeatherOS\' -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings `
         -Principal $principal -Force | Out-Null
 }
 
@@ -95,7 +95,7 @@ Set-Policy 'HKLM:\SOFTWARE\Policies\Microsoft\Edge' 'BackgroundModeEnabled' 0
 # that account into a Microsoft account (activation's troubleshooter, the
 # Store and Office all offer to) swaps the password for the Microsoft one,
 # and Windows 11 then allows only Windows Hello for it, so every sign-in
-# from Wild OS stops at "The username or password is incorrect". Office and
+# from FeatherOS stops at "The username or password is incorrect". Office and
 # the Store can still sign in to a Microsoft account for themselves.
 # While Windows mode activates Windows with a licence on a Microsoft account
 # (Settings, issue 56), the policy is off for a second account made only for
@@ -194,7 +194,7 @@ if (((dism /Online /Get-ReservedStorageState) -join ' ') -notmatch 'Disabled') {
     $changes.Add('reserved storage off')
 }
 # Restore points cannot be reached in Windows mode, which has no desktop;
-# Wild OS keeps Windows' disk itself.
+# FeatherOS keeps Windows' disk itself.
 $restore = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore' -ErrorAction SilentlyContinue
 if ($restore -and $restore.RPSessionInterval -ne 0) {
     Disable-ComputerRestore -Drive 'C:\' -ErrorAction SilentlyContinue
@@ -231,7 +231,7 @@ if ($state.features -ne "$featuresVersion/$buildId") {
 # start-up rather than when the host installs this (it takes up to 12
 # minutes), and never with a restart pending, when DISM refuses anyway.
 # /ResetBase means an update can no longer be uninstalled from inside
-# Windows; Wild OS has no way to reach that in Windows mode anyway.
+# Windows; FeatherOS has no way to reach that in Windows mode anyway.
 $pending = Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'
 if (-not $Install -and -not $pending -and $state.cleaned -ne $buildId) {
     $sw = [Diagnostics.Stopwatch]::StartNew()

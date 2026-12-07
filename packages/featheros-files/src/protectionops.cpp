@@ -15,8 +15,8 @@
 
 namespace
 {
-const QString removeDetailsTool = QStringLiteral("/usr/libexec/wildos/remove-details");
-const QString safeBoxTool = QStringLiteral("/usr/bin/wildos-safebox");
+const QString removeDetailsTool = QStringLiteral("/usr/libexec/featheros/remove-details");
+const QString safeBoxTool = QStringLiteral("/usr/bin/featheros-safebox");
 
 // The kinds remove-details can clean; the script has the same lists.
 const QSet<QString> &cleanable()
@@ -161,7 +161,7 @@ void FileOps::openInSafeBox(const QUrl &url)
     prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Open in safe box?");
     prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "%1 sealed off from your files and the network, with no sound or camera. "
                                                                             "Anything it saves is gone when it closes. This stops most harm, but a program "
-                                                                            "made to attack Wild OS itself could still break out.")
+                                                                            "made to attack FeatherOS itself could still break out.")
                                          .arg(lead);
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Open in safe box");
     ask(prompt, [protection, launch](const QString &choice, bool) {

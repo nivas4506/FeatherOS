@@ -4,7 +4,7 @@
 #include <QString>
 #include <QStringList>
 
-// What Settings' keyboard page and wildos-access share about typing methods
+// What Settings' keyboard page and featheros-access share about typing methods
 // (see keyboard.h): where the list is kept and what each method needs.
 namespace TypingMethods
 {
@@ -12,7 +12,7 @@ namespace TypingMethods
 // a plain one. KDE's keyboard module leaves keys it doesn't know alone.
 inline const char *configKey()
 {
-    return "WildOSInputMethods";
+    return "FeatherOSInputMethods";
 }
 
 inline bool installed(const QString &engine)
@@ -41,7 +41,7 @@ inline QString engine(const QString &method)
     return {};
 }
 
-// The engine a method runs on here: Lotus, or Bamboo (what Wild OS used
+// The engine a method runs on here: Lotus, or Bamboo (what FeatherOS used
 // before Lotus) on a PC that has not downloaded Lotus yet, so typing keeps
 // working until it has.
 inline QString engineInUse(const QString &method)
@@ -56,7 +56,7 @@ inline QString engineInUse(const QString &method)
     return {};
 }
 
-// Engines Wild OS sets up itself. Fcitx running any other one was set up by
+// Engines FeatherOS sets up itself. Fcitx running any other one was set up by
 // the person using it, and is left alone.
 inline bool ours(const QString &engine)
 {
@@ -77,14 +77,14 @@ inline QString fcitxDesktopFile()
 }
 
 // Settings says on this when the typing methods in the list change, so
-// wildos-access hands KWin to Fcitx or back without waiting for a restart.
+// featheros-access hands KWin to Fcitx or back without waiting for a restart.
 inline QString signalPath()
 {
-    return QStringLiteral("/org/wildos/TypingMethods");
+    return QStringLiteral("/org/featheros/TypingMethods");
 }
 
 inline QString signalInterface()
 {
-    return QStringLiteral("org.wildos.TypingMethods");
+    return QStringLiteral("org.featheros.TypingMethods");
 }
 }

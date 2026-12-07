@@ -14,7 +14,7 @@
 
 namespace
 {
-const QString keychainService = QStringLiteral("Wild OS Mail");
+const QString keychainService = QStringLiteral("FeatherOS Mail");
 
 QString passwordFile()
 {

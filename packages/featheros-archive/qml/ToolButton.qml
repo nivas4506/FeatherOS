@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A button from the board's toolbar and pane (AppArchive.dc): 32px tall,
 // radius 6, a 16px line icon and 13px text 7px after it; `accent` fills it

@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.private.battery
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Power and battery, after Windows 11: the battery, the power mode, and when
 // the screen turns off and the computer sleeps. The mode is powerdevil's

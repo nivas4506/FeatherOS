@@ -10,7 +10,7 @@
 class Restic;
 class QSocketNotifier;
 
-// `wildos-backup --run`: one backup with no window, started by the timer,
+// `featheros-backup --run`: one backup with no window, started by the timer,
 // the drive watcher or Back up now. It backs up to the first of the
 // person's drives that is plugged in (the default first), then Windows
 // mode's disk if that is on and Windows is shut down, then tidies old

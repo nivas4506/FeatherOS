@@ -32,7 +32,7 @@ bool isNetwork(const QUrl &url)
 // Read from the file, so Files never starts the phone link itself.
 QString linkedPhone()
 {
-    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link/devices.json"));
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link/devices.json"));
     if (!file.open(QIODevice::ReadOnly)) {
         return {};
     }
@@ -68,7 +68,7 @@ PlacesModel::PlacesModel(QObject *parent)
     reload();
     connect(Drives::instance(), &Drives::changed, this, &PlacesModel::reload);
     // A phone paired or unpaired while Files is open.
-    const QString linkDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link");
+    const QString linkDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link");
     if (QFileInfo::exists(linkDir)) {
         auto *watcher = new QFileSystemWatcher({linkDir}, this);
         connect(watcher, &QFileSystemWatcher::directoryChanged, this, [this] {

@@ -4,9 +4,9 @@ using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
-    // The programs in Windows' Start menu, for Wild OS's Start entries.
+    // The programs in Windows' Start menu, for FeatherOS's Start entries.
     // Shortcuts are read through the Shell's own WScript.Shell object, the
     // same reading Explorer does. The skip list is the old builder's.
     // Microsoft Store apps have no shortcut; the session helper lists them
@@ -92,7 +92,7 @@ namespace WildOS.Guest
         }
 
         // The session helper's Store apps, after the shortcuts: one with the
-        // same name as a shortcut is the same app. Only the fields Wild OS
+        // same name as a shortcut is the same app. Only the fields FeatherOS
         // reads go on, each checked, since the list comes from a program
         // running as the account.
         public static void AddPackaged(List<object> result, List<object> packaged)

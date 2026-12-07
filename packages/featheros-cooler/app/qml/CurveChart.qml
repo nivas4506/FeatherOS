@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The speed curve (10.10): speed in per cent against the liquid's
 // temperature from 20 to 60 degrees, the line running from the accent to

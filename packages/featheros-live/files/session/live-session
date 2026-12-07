@@ -1,10 +1,10 @@
 #!/bin/sh
-# The live session, started by SDDM for the live user (90-wildos-live.conf).
+# The live session, started by SDDM for the live user (90-featheros-live.conf).
 #
-# The USB start-up menu passes wildos.mode=install or wildos.mode=try. In
+# The USB start-up menu passes featheros.mode=install or featheros.mode=try. In
 # install mode the installer comes up straight away, alone in KWin, with no
 # desktop behind it (it draws the wallpaper itself). When it closes, the
-# normal live desktop starts, with the "Install Wild OS" launcher on it. Try
+# normal live desktop starts, with the "Install FeatherOS" launcher on it. Try
 # mode, or no mode at all, is the live desktop as before.
 #
 # The installer opens this way once per start, so signing out and back in
@@ -14,14 +14,14 @@ desktop() {
     exec /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
 }
 
-mode=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^wildos\.mode=//p' | tail -n 1)
-once="${XDG_RUNTIME_DIR:-/tmp}/wildos-installer-opened"
+mode=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^featheros\.mode=//p' | tail -n 1)
+once="${XDG_RUNTIME_DIR:-/tmp}/featheros-installer-opened"
 
-# Start-up recovery (wildos-recovery): this image started from the reset
+# Start-up recovery (featheros-recovery): this image started from the reset
 # copy inside an installed PC's encrypted disk. Its recovery screens come up
 # alone in KWin, with the installed PC's keyboard layout, and never the
 # desktop.
-if [ "$mode" = recovery ] && [ -x /usr/libexec/wildos/recovery-session ]; then
+if [ "$mode" = recovery ] && [ -x /usr/libexec/featheros/recovery-session ]; then
     layout=gb
     for keyboard in /run/initramfs/live/@/etc/default/keyboard /run/initramfs/live/etc/default/keyboard; do
         if [ -r "$keyboard" ]; then
@@ -37,7 +37,7 @@ if [ "$mode" = recovery ] && [ -x /usr/libexec/wildos/recovery-session ]; then
     export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORMTHEME=kde
     exec /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed \
         kwin_wayland --drm --xwayland --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
-        --exit-with-session /usr/libexec/wildos/recovery-session
+        --exit-with-session /usr/libexec/featheros/recovery-session
 fi
 
 if [ "$mode" = install ] && [ ! -e "$once" ]; then
@@ -52,6 +52,6 @@ if [ "$mode" = install ] && [ ! -e "$once" ]; then
     export XDG_SESSION_TYPE=wayland XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORMTHEME=kde
     /usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed \
         kwin_wayland --drm --xwayland --locale1 --no-lockscreen --no-global-shortcuts --no-kactivities \
-        --exit-with-session /usr/bin/install-wildos
+        --exit-with-session /usr/bin/install-featheros
 fi
 desktop

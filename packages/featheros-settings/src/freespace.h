@@ -27,7 +27,7 @@ class FreeSpace : public QObject
     Q_PROPERTY(double diskTotal READ diskTotal NOTIFY changed)
     Q_PROPERTY(double diskFree READ diskFree NOTIFY changed)
     // The person's ticks (never Downloads, which is chosen in Review each
-    // time) and Tidy up automatically, from ~/.config/wildos/free-space.json.
+    // time) and Tidy up automatically, from ~/.config/featheros/free-space.json.
     Q_PROPERTY(bool hasSavedItems READ hasSavedItems NOTIFY prefsChanged)
     Q_PROPERTY(QStringList savedItems READ savedItems NOTIFY prefsChanged)
     Q_PROPERTY(bool autoOn READ autoOn NOTIFY prefsChanged)

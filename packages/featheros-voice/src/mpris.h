@@ -9,7 +9,7 @@
 // The recording being played back in the media controls (the taskbar's
 // media flyout, the lock screen, the keyboard's media keys), through MPRIS
 // 2 on /org/mpris/MediaPlayer2. The bus name
-// org.mpris.MediaPlayer2.wildosvoice is held only while a recording is
+// org.mpris.MediaPlayer2.featherosvoice is held only while a recording is
 // open for playback, so the media keys stay with Music or Videos the rest
 // of the time, and while Voice records.
 class Mpris : public QObject

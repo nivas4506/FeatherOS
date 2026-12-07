@@ -3,7 +3,7 @@
 #include "backend.h"
 
 // A cooler that is not there, for rendering the pages and for tests:
-// WILDOS_COOLER_FAKE=kraken is the cooler the boards draw (three fans,
+// FEATHEROS_COOLER_FAKE=kraken is the cooler the boards draw (three fans,
 // 640 pixel screen, lighting), =krakenz a Kraken Z as it is often fitted
 // (320 pixels, fans on the motherboard, no lights), =none no cooler at all.
 // It answers with the boards' example values and keeps every change it is

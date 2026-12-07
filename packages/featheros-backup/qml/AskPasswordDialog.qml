@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A drive that already has backups, but the keyring doesn't hold their
 // password: the one written down when they were set up, on this PC or

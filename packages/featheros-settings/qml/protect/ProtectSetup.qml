@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.Settings
+import FeatherOS.Settings
 
 // Opens Protect this PC's guided set-up from Advanced protection. One
 // window at a time: a second click brings the open one forward. Closing
@@ -18,7 +18,7 @@ QtObject {
             setupWindow.requestActivate();
             return;
         }
-        const component = Qt.createComponent("WildOS.Settings", "ProtectWindow");
+        const component = Qt.createComponent("FeatherOS.Settings", "ProtectWindow");
         if (component.status !== Component.Ready) {
             console.warn(component.errorString());
             return;

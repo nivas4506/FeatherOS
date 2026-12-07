@@ -8,8 +8,8 @@
 
 namespace
 {
-const QString statusHelper = QStringLiteral("/usr/libexec/wildos/startup-status");
-const QString helper = QStringLiteral("/usr/libexec/wildos/startup-ctl");
+const QString statusHelper = QStringLiteral("/usr/libexec/featheros/startup-status");
+const QString helper = QStringLiteral("/usr/libexec/featheros/startup-ctl");
 }
 
 StartupDisk::StartupDisk(QObject *parent)

@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The rounded icon tile the set-up's boards use beside headings and rows:
 // the icon in a colour, on that colour at 14%.

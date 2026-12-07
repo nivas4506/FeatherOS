@@ -19,7 +19,7 @@ struct _GObject;
 struct _GAsyncResult;
 
 // Today's events for the Calendar widget, from evolution-data-server's
-// calendar service, the one Wild OS Mail's Calendar reads and syncs: the
+// calendar service, the one FeatherOS Mail's Calendar reads and syncs: the
 // calendars ticked in Calendar, with repeating events expanded, the same
 // way Calendar's CalendarEngine fetches them. Any change in those
 // calendars, and midnight, fetches the day again.
@@ -28,7 +28,7 @@ class TodayEvents : public QObject
     Q_OBJECT
     QML_ELEMENT
 
-    // Calendar (wildos-mail) is installed.
+    // Calendar (featheros-mail) is installed.
     Q_PROPERTY(bool available READ available CONSTANT)
     // The calendar service answered and every calendar has been read once.
     Q_PROPERTY(bool ready READ ready NOTIFY eventsChanged)

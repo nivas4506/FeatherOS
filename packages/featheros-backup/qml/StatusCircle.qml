@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The round badge at the start of the status card: 56px, the status
 // colour at a sixth behind its icon.

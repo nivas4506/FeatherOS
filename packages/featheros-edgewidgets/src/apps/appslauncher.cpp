@@ -28,7 +28,7 @@ void AppsLauncher::openSettings(const QString &page) const
     if (!page.isEmpty()) {
         arguments << QStringLiteral("--page") << page;
     }
-    QProcess::startDetached(QStringLiteral("wildos-settings"), arguments);
+    QProcess::startDetached(QStringLiteral("featheros-settings"), arguments);
 }
 
 bool AppsLauncher::run(const QString &program, const QStringList &arguments) const

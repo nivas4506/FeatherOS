@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A window of its own for a desktop dialog. The desktop sits under every
 // other window, so a dialog drawn inside it would be hidden whenever an app

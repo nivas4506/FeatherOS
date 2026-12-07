@@ -2,7 +2,7 @@ import QtQuick
 
 // The design's trust chip: a small rounded label for what something can
 // reach, accent tinted when it is granted and plain when held back
-// (WinAppsSettings.dc). From wildos-settings Chip. `tone` "success" or
+// (WinAppsSettings.dc). From featheros-settings Chip. `tone` "success" or
 // "warning" makes it a status chip instead (Recommended, Activated,
 // Experimental in WinModeHome.dc and WinModeSettings.dc).
 Rectangle {

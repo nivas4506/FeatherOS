@@ -1,8 +1,8 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The page header's buttons (TaskManager.dc "Run new task", "End task"):
-// the small Wild OS button with a 16px icon and 12px padding.
+// the small FeatherOS button with a 16px icon and 12px padding.
 UI.Button {
     size: "small"
     leftPadding: 12

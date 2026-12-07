@@ -7,15 +7,15 @@
 
 #include "wifi.h"
 
-/* The first boot setup session (wildos-welcome --setup): steps 1 to 3,
+/* The first boot setup session (featheros-welcome --setup): steps 1 to 3,
  * region and language, Wi-Fi and the account (FirstRegion, FirstWifi and
  * FirstAccount), and the end of step 7, which hands everything to the new
  * account and signs in to it.
  *
- * It runs as the locked wildos-setup account. The time zone goes through
+ * It runs as the locked featheros-setup account. The time zone goes through
  * systemd-timedated and Wi-Fi through NetworkManager, both allowed for that
  * account by polkit; the language, the account and the hand-over go through
- * the org.wildos.Setup1 service in wildos-setup.
+ * the org.featheros.Setup1 service in featheros-setup.
  */
 class FirstBoot : public QObject
 {
@@ -44,7 +44,7 @@ class FirstBoot : public QObject
     // every network the computer joins sees it.
     Q_PROPERTY(QString suggestedComputerName READ suggestedComputerName CONSTANT)
     Q_PROPERTY(bool encrypted READ encrypted CONSTANT)
-    // The pictures an account can start with: Wild OS's own, then the
+    // The pictures an account can start with: FeatherOS's own, then the
     // photos that come with the desktop.
     Q_PROPERTY(QStringList pictures READ pictures CONSTANT)
 

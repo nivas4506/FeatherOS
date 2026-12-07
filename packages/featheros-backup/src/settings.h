@@ -11,7 +11,7 @@
 class QSettings;
 
 // What the person chose: their drives, what goes in, what is kept and when
-// it runs. Kept in ~/.config/wildos/backup.conf, which the scheduled run
+// it runs. Kept in ~/.config/featheros/backup.conf, which the scheduled run
 // reads too.
 class Settings : public QObject
 {

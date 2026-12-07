@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A page's 26px title (AppBackup.dc "Overview") with a line under it.
 ColumnLayout {

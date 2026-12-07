@@ -1,8 +1,8 @@
-// wildos-music: Music, the Wild OS music player. Plays the songs in the
+// featheros-music: Music, the FeatherOS music player. Plays the songs in the
 // Music folder; playlists are .m3u8 files beside them. Nothing goes online.
 //
-//   wildos-music              the Music window
-//   wildos-music FILE...      plays songs or playlists, as Files opens them
+//   featheros-music              the Music window
+//   featheros-music FILE...      plays songs or playlists, as Files opens them
 //
 // One instance: a second start hands its arguments to the running one.
 
@@ -55,10 +55,10 @@ private:
 // The launch splash (SplashDaily.dc), in the icon's pink.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Music")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-music.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-music.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#ff7fb8"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#c8246f"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -79,20 +79,20 @@ QObject *makeSplash(QQmlEngine *engine)
 int main(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand dialogs to the Wild OS ones.
+    // platform theme hand dialogs to the FeatherOS ones.
     QApplication app(argc, argv);
-    // KDBusService takes the D-Bus name org.wildos.music from this domain
+    // KDBusService takes the D-Bus name org.featheros.music from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("music"));
     app.setApplicationDisplayName(QStringLiteral("Music"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_MUSIC_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.music"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-music")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_MUSIC_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.music"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-music")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Music"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Music"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("files"), QStringLiteral("Songs or playlists to play."), QStringLiteral("[files...]"));
@@ -183,7 +183,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Music", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Music", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

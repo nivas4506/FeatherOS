@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // One message in the list (MailMicrosoft.dc): the sender's initials, name,
 // subject and time, and a line of preview. Unread mail is bold with its
@@ -97,7 +97,7 @@ Item {
         height: 1
         property bool dragging: false
         Drag.active: dragging
-        Drag.keys: ["wildos-mail-messages"]
+        Drag.keys: ["featheros-mail-messages"]
         Drag.mimeData: ({ "text/plain": row.subject })
         Drag.hotSpot.x: 0
         Drag.hotSpot.y: 0

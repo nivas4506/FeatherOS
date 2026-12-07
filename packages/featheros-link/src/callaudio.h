@@ -11,11 +11,11 @@ struct OpusDecoder;
 // One call's audio, both ways, on its own TLS stream: 48 kHz mono Opus in
 // 20 ms frames, each sent as a 2-byte big-endian length and the packet.
 // Before the frames, the side that accepted the stream sends one line,
-// wildos.stream.start; the side that opened it skips lines until then.
+// featheros.stream.start; the side that opened it skips lines until then.
 //
 // Sound comes from and goes to the computer's default microphone and
 // speakers through PipeWire's pw-record and pw-play, which run only for
-// the call. WILDOS_LINK_RECORD and WILDOS_LINK_PLAY replace those two
+// the call. FEATHEROS_LINK_RECORD and FEATHEROS_LINK_PLAY replace those two
 // commands (raw 48 kHz mono s16 on stdout and stdin) for tests.
 class CallAudio : public QObject
 {
@@ -28,7 +28,7 @@ public:
 
     void start();
     void stop();
-    // Loopback for wildos-link-peer: frames received are sent straight
+    // Loopback for featheros-link-peer: frames received are sent straight
     // back, with no sound devices.
     void setEcho(bool echo) { m_echo = echo; }
     qint64 framesReceived() const { return m_framesIn; }

@@ -11,7 +11,7 @@ class AlternativesModel;
 }
 
 // Share on a screenshot or recording toast: the system's share targets
-// (email, Bluetooth, image hosts) for one file, as wildos-files' Share
+// (email, Bluetooth, image hosts) for one file, as featheros-files' Share
 // button does, limited to targets that need no setup form, since the
 // Share window draws the choice itself.
 class Sharer : public QObject

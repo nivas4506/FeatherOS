@@ -10,9 +10,9 @@
 /* NetworkManager for the setup session's Wi-Fi step, through nmcli. The same
  * logic the installer's Wi-Fi step used.
  *
- * The setup session runs as the wildos-setup account, which polkit lets
- * scan, turn Wi-Fi on and add system connections (10-wildos-setup.rules in
- * wildos-setup). A system connection belongs to the computer, not to the
+ * The setup session runs as the featheros-setup account, which polkit lets
+ * scan, turn Wi-Fi on and add system connections (10-featheros-setup.rules in
+ * featheros-setup). A system connection belongs to the computer, not to the
  * setup account, so the new account is online from its first sign-in.
  * Device state is polled every few seconds; the network list only while the
  * Wi-Fi page asks for it (see active).

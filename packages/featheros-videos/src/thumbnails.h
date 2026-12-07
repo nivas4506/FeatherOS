@@ -9,7 +9,7 @@
 
 // A still from each video and its length, made on this PC by a headless
 // libmpv that writes one frame a tenth of the way in as a JPEG. They are
-// kept in ~/.cache/wildos-videos under a name made from the file's path,
+// kept in ~/.cache/featheros-videos under a name made from the file's path,
 // size and date, so a changed file gets a new one.
 class Thumbnails : public QObject
 {

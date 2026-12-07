@@ -12,7 +12,7 @@
 
 namespace
 {
-const QString serviceName = QStringLiteral("org.wildos.TaskManager");
+const QString serviceName = QStringLiteral("org.featheros.TaskManager");
 const QString objectPath = QStringLiteral("/TaskManager");
 }
 
@@ -21,7 +21,7 @@ const QString objectPath = QStringLiteral("/TaskManager");
 class Remote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.TaskManager")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.TaskManager")
 
 public:
     explicit Remote(QQmlApplicationEngine *engine)
@@ -73,15 +73,15 @@ private:
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-taskmanager"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-taskmanager"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Task Manager"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_TASKMANAGER_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.taskmanager"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.taskmanager")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_TASKMANAGER_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.taskmanager"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.taskmanager")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Task Manager"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Task Manager"));
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption pageOption(QStringLiteral("page"),
@@ -108,7 +108,7 @@ int main(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] {
         QCoreApplication::exit(1);
     }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.TaskManager", "Main");
+    engine.loadFromModule("FeatherOS.TaskManager", "Main");
 
     if (bus.isConnected()) {
         bus.registerObject(objectPath, new Remote(&engine), QDBusConnection::ExportScriptableSlots);

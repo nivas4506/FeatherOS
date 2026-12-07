@@ -24,9 +24,9 @@
 
 namespace
 {
-const QString logDir = QStringLiteral("/var/lib/wildos/firewall");
-const QString logFile = QStringLiteral("/var/lib/wildos/firewall/blocked.log");
-const QString stateFile = QStringLiteral("/run/wildos/firewall-state.json");
+const QString logDir = QStringLiteral("/var/lib/featheros/firewall");
+const QString logFile = QStringLiteral("/var/lib/featheros/firewall/blocked.log");
+const QString stateFile = QStringLiteral("/run/featheros/firewall-state.json");
 // settings-firewall's LOG_GROUP.
 constexpr quint16 logGroup = 47;
 constexpr qint64 keepSeconds = 7 * 24 * 3600;

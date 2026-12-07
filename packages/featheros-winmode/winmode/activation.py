@@ -5,7 +5,7 @@ Microsoft moves such a licence to new hardware only through activation's
 troubleshooter ("I changed hardware on this device"), and only for a
 Microsoft account that is an administrator on the PC. Windows mode's own
 account must never become one: that swaps its password for the Microsoft
-one and every sign-in from Wild OS fails (issue 12), so tune.ps1 sets
+one and every sign-in from FeatherOS fails (issue 12), so tune.ps1 sets
 NoConnectedUser. Instead, for the length of one activation, a second local
 administrator ("activate") is made, the policy is lifted, and the person
 does the troubleshooter in a Windows desktop signed in to that account.
@@ -14,7 +14,7 @@ back. The activation belongs to the virtual PC, so it stays.
 
 The record in the service's state (state["activation"]) is written before
 anything changes in Windows and removed only once everything is back, so a
-restart of Wild OS or of Windows mode part way through still ends with the
+restart of FeatherOS or of Windows mode part way through still ends with the
 clean-up (Service.slow_check resumes it).
 """
 
@@ -30,7 +30,7 @@ HOLD = "activation"
 # The policy is off for at most this long; past it the clean-up runs even
 # with the desktop still open.
 LIMIT = 3600
-MARKER = r"C:\ProgramData\WildOS\activation.json"
+MARKER = r"C:\ProgramData\FeatherOS\activation.json"
 POLICY_KEY = r"HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
 LICENSE_STATUS_SCRIPT = (
     "(Get-CimInstance SoftwareLicensingProduct -Filter \"ApplicationID='55c92734-d682-4d71-983e-d6ec3f16059f'"
@@ -60,7 +60,7 @@ if ($name -ieq $keep) {{ throw 'refusing the Windows mode account' }}
 $u = Get-LocalUser -Name $name -ErrorAction SilentlyContinue
 if (-not $u) {{
     $u = New-LocalUser -Name $name -NoPassword -AccountNeverExpires -FullName 'Activation' `
-        -Description 'Wild OS: for activating Windows, then removed'
+        -Description 'FeatherOS: for activating Windows, then removed'
 }}
 Set-LocalUser -Name $name -PasswordNeverExpires $true
 if (-not (Get-LocalGroupMember -SID 'S-1-5-32-544' | Where-Object {{ $_.SID -eq $u.SID }})) {{

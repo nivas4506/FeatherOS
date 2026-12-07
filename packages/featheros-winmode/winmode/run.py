@@ -14,14 +14,14 @@ import sys
 
 from . import compat
 
-APPBRIDGE = "wildos-appbridge"
+APPBRIDGE = "featheros-appbridge"
 
 
 def host_facts():
     """What decides whether this PC can run it in Windows mode: memory,
     the edition Windows mode has, and whether it is set up. Asked of the
     Windows mode agent when it is installed; nothing is started for it."""
-    facts = {"memory": 0, "edition": None, "installed": bool(shutil.which("wildos-winmode")), "state": "unknown"}
+    facts = {"memory": 0, "edition": None, "installed": bool(shutil.which("featheros-winmode")), "state": "unknown"}
     try:
         with open("/proc/meminfo") as f:
             for line in f:
@@ -34,11 +34,11 @@ def host_facts():
     try:
         from gi.repository import Gio
         bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
-        agent = json.loads(bus.call_sync("org.wildos.WindowsMode1", "/org/wildos/WindowsMode1", "org.wildos.WindowsMode1",
+        agent = json.loads(bus.call_sync("org.featheros.WindowsMode1", "/org/featheros/WindowsMode1", "org.featheros.WindowsMode1",
                                          "Status", None, None, Gio.DBusCallFlags.NONE, 10000, None).unpack()[0])
         facts["state"] = agent.get("state", "")
         system = Gio.bus_get_sync(Gio.BusType.SYSTEM, None)
-        host = json.loads(system.call_sync("org.wildos.WindowsMode1", "/org/wildos/WindowsMode1", "org.wildos.WindowsMode1.Host",
+        host = json.loads(system.call_sync("org.featheros.WindowsMode1", "/org/featheros/WindowsMode1", "org.featheros.WindowsMode1.Host",
                                            "Status", None, None, Gio.DBusCallFlags.NONE, 10000, None).unpack()[0])
         edition = (host.get("edition") or "").lower()
         facts["edition"] = "home" if edition in ("core", "home", "corecountryspecific", "coresinglelanguage") else (edition or None)
@@ -63,7 +63,7 @@ def main(argv):
         print(json.dumps(decision(argv[1]), indent=1))
         return 0
     if argv[0] == "--install" and len(argv) == 2:
-        os.execvp("wildos-winmode", ["wildos-winmode", "run-installer", argv[1]])
+        os.execvp("featheros-winmode", ["featheros-winmode", "run-installer", argv[1]])
     path = argv[0]
     if path.startswith("file://"):
         from urllib.parse import unquote, urlparse
@@ -73,6 +73,6 @@ def main(argv):
         os.execvp(APPBRIDGE, [APPBRIDGE, path])
     d = decision(path)
     if d["action"] == "windows-mode":
-        os.execvp("wildos-winmode", ["wildos-winmode", "run-installer", path])
+        os.execvp("featheros-winmode", ["featheros-winmode", "run-installer", path])
     print(d.get("reason") or "Windows mode isn't set up on this PC.", file=sys.stderr)
     return 1

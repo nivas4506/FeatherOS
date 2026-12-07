@@ -88,13 +88,13 @@ void Spelling::save()
 }
 
 // Brave takes its spelling languages from a policy only root can write;
-// wildos-brave-spelling asks for it. One at a time, so quick changes in a
+// featheros-brave-spelling asks for it. One at a time, so quick changes in a
 // row cannot land out of order.
 void Spelling::followInBrave()
 {
     if (!m_brave) {
         m_brave = new QProcess(this);
-        m_brave->setProgram(QStringLiteral("/usr/libexec/wildos/wildos-brave-spelling"));
+        m_brave->setProgram(QStringLiteral("/usr/libexec/featheros/featheros-brave-spelling"));
         connect(m_brave, &QProcess::finished, this, [this] {
             if (m_braveAgain) {
                 m_braveAgain = false;

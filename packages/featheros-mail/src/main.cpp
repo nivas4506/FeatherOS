@@ -36,12 +36,12 @@
 
 namespace
 {
-const QString serviceName = QStringLiteral("org.wildos.Mail");
+const QString serviceName = QStringLiteral("org.featheros.Mail");
 const QString objectPath = QStringLiteral("/Mail");
-const QString calendarService = QStringLiteral("org.wildos.Calendar");
+const QString calendarService = QStringLiteral("org.featheros.Calendar");
 const QString calendarPath = QStringLiteral("/Calendar");
-const QString remindersService = QStringLiteral("org.wildos.CalendarReminders");
-const QString backgroundService = QStringLiteral("org.wildos.MailBackground");
+const QString remindersService = QStringLiteral("org.featheros.CalendarReminders");
+const QString backgroundService = QStringLiteral("org.featheros.MailBackground");
 const QString backgroundPath = QStringLiteral("/MailBackground");
 
 bool registered(const QString &name)
@@ -102,7 +102,7 @@ QVariantMap fromMailto(const QString &arg)
 class Remote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Mail")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Mail")
 
 public:
     explicit Remote(QQmlApplicationEngine *engine)
@@ -145,7 +145,7 @@ public Q_SLOTS:
         }
         raise(m_engine);
     }
-    // wildos-mail --people or --tasks, or a task's reminder: that tab.
+    // featheros-mail --people or --tasks, or a task's reminder: that tab.
     Q_SCRIPTABLE void showSection(const QString &section)
     {
         const auto roots = m_engine->rootObjects();
@@ -175,7 +175,7 @@ private:
 class CalendarRemote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Calendar")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Calendar")
 
 public:
     explicit CalendarRemote(QQmlApplicationEngine *engine)
@@ -214,7 +214,7 @@ private:
 class BackgroundRemote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.MailBackground")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.MailBackground")
 
 public:
     using QObject::QObject;
@@ -283,7 +283,7 @@ void stopBackground()
 // Started as its own app unit instead, as Start starts apps.
 void openWindow(const QStringList &arguments)
 {
-    const QString unit = QStringLiteral("app-org.wildos.mail@%1.service").arg(QUuid::createUuid().toString(QUuid::Id128));
+    const QString unit = QStringLiteral("app-org.featheros.mail@%1.service").arg(QUuid::createUuid().toString(QUuid::Id128));
     QStringList run{QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("--collect"),
                     QStringLiteral("--unit=") + unit};
     // A notification's click passes on its token, so the window opens in
@@ -307,7 +307,7 @@ void openWindow(const QStringList &arguments)
     window.startDetached();
 }
 
-// wildos-mail --background: no window; watches every account's Inbox and
+// featheros-mail --background: no window; watches every account's Inbox and
 // shows the same new mail notifications as the open window, from sign-in
 // and whenever Mail's window closes, until the window opens again.
 int runBackground(int argc, char *argv[])
@@ -315,9 +315,9 @@ int runBackground(int argc, char *argv[])
     // Nothing is drawn; the notification server shows the notifications.
     qputenv("QT_QPA_PLATFORM", "offscreen");
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-mail"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.mail"));
+    app.setApplicationName(QStringLiteral("featheros-mail"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
+    app.setDesktopFileName(QStringLiteral("org.featheros.mail"));
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (!bus.isConnected() || registered(serviceName) || registered(backgroundService) || !backgroundWanted()) {
         return 0;
@@ -343,12 +343,12 @@ int runBackground(int argc, char *argv[])
     return app.exec();
 }
 
-// wildos-calendar --reminders: no window, just the reminders, from sign-in.
+// featheros-calendar --reminders: no window, just the reminders, from sign-in.
 int runReminders(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-mail"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-mail"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     if (registered(remindersService)) {
         return 0;
     }
@@ -363,17 +363,17 @@ int runReminders(int argc, char *argv[])
 int runCalendar(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand open and save dialogs to the Wild OS file dialog.
+    // platform theme hand open and save dialogs to the FeatherOS file dialog.
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-mail"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-mail"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Calendar"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_MAIL_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.calendar"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.calendar")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_MAIL_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.calendar"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.calendar")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Calendar"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Calendar"));
     parser.addHelpOption();
     parser.addVersionOption();
     const QCommandLineOption event(QStringLiteral("event"), QStringLiteral("An event to open."), QStringLiteral("key"));
@@ -395,7 +395,7 @@ int runCalendar(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() {
         QCoreApplication::exit(1);
     }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.Mail", "CalendarMain");
+    engine.loadFromModule("FeatherOS.Mail", "CalendarMain");
 
     auto *remote = new CalendarRemote(&engine);
     QDBusConnection bus = QDBusConnection::sessionBus();
@@ -418,12 +418,12 @@ int runCalendar(int argc, char *argv[])
 // while Mail starts. Returns null if it could not be made.
 QObject *showSplash(QQmlApplicationEngine *engine, bool calendar)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QString icons = QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/");
     QVariantMap properties = calendar
         ? QVariantMap{
               {QStringLiteral("appName"), QCoreApplication::translate("Splash", "Calendar")},
-              {QStringLiteral("iconSource"), QUrl(icons + QStringLiteral("org.wildos.calendar.svg"))},
+              {QStringLiteral("iconSource"), QUrl(icons + QStringLiteral("org.featheros.calendar.svg"))},
               {QStringLiteral("accent"), QColor(QStringLiteral("#ff8a6e"))},
               {QStringLiteral("accentDeep"), QColor(QStringLiteral("#d9362b"))},
               {QStringLiteral("status"), QCoreApplication::translate("Splash", "Opening your calendar")},
@@ -432,7 +432,7 @@ QObject *showSplash(QQmlApplicationEngine *engine, bool calendar)
           }
         : QVariantMap{
               {QStringLiteral("appName"), QCoreApplication::translate("Splash", "Mail")},
-              {QStringLiteral("iconSource"), QUrl(icons + QStringLiteral("org.wildos.mail.svg"))},
+              {QStringLiteral("iconSource"), QUrl(icons + QStringLiteral("org.featheros.mail.svg"))},
               {QStringLiteral("accent"), QColor(QStringLiteral("#3fb6ff"))},
               {QStringLiteral("accentDeep"), QColor(QStringLiteral("#0a63d1"))},
               {QStringLiteral("status"), QCoreApplication::translate("Splash", "Opening your inbox")},
@@ -468,10 +468,10 @@ int main(int argc, char *argv[])
     if (!qEnvironmentVariableIsSet("QV4_GC_TIMELIMIT")) {
         qputenv("QV4_GC_TIMELIMIT", "0");
     }
-    // One program: wildos-calendar is a link to it, and opens Mail's window
+    // One program: featheros-calendar is a link to it, and opens Mail's window
     // on its Calendar tab; --new-window gives Calendar a window of its own
     // (the rail's Open in new window), --reminders runs without a window.
-    bool calendar = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName() == QLatin1String("wildos-calendar");
+    bool calendar = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName() == QLatin1String("featheros-calendar");
     for (int i = 1; i < argc; ++i) {
         if (qstrcmp(argv[i], "--reminders") == 0) {
             return runReminders(argc, argv);
@@ -486,17 +486,17 @@ int main(int argc, char *argv[])
     }
 
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand open and save dialogs to the Wild OS file dialog.
+    // platform theme hand open and save dialogs to the FeatherOS file dialog.
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-mail"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-mail"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Mail"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_MAIL_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.mail"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.mail")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_MAIL_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.mail"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.mail")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Mail"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Mail"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("mailto"), QStringLiteral("A mailto: link to start a message from."));
@@ -564,7 +564,7 @@ int main(int argc, char *argv[])
     if (splash) {
         engine.setInitialProperties({{QStringLiteral("visible"), false}});
     }
-    engine.loadFromModule("WildOS.Mail", "Main");
+    engine.loadFromModule("FeatherOS.Mail", "Main");
     engine.setInitialProperties({});
     if (splash) {
         auto *window = qobject_cast<QWindow *>(engine.rootObjects().value(engine.rootObjects().size() - 1));

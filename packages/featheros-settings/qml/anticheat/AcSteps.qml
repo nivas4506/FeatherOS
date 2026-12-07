@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // "What to look for" on a firmware or blue screen step (AcSecureBoot.dc,
 // AcSign3.dc): numbered lines of 13.5 px text whose firmware words are bold,

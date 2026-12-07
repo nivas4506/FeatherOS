@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One wallpaper to pick: the thumbnail inset in a hairline frame that
 // brightens under the pointer; the current one has a 2px accent edge and a

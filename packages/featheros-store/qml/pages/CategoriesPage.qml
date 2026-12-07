@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Every category of apps and of games, each opening the full list.
 PageFlick {

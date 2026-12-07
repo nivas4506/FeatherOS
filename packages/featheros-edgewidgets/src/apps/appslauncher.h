@@ -16,7 +16,7 @@ class AppsLauncher : public QObject
 public:
     explicit AppsLauncher(QObject *parent = nullptr);
 
-    // An app by its desktop entry ("org.wildos.mail" or "org.wildos.mail.desktop"),
+    // An app by its desktop entry ("org.featheros.mail" or "org.featheros.mail.desktop"),
     // as the clock flyout opens a notification's app.
     Q_INVOKABLE void openApp(const QString &desktopEntry) const;
     // A Settings page by its id ("privacy", "update", "windowsmode").

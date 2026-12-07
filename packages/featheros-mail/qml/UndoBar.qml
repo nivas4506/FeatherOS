@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // The bar after deleting, archiving or moving (MailMsDelete.dc): what
 // happened, Undo, and the Ctrl Z that does the same. It rises from the

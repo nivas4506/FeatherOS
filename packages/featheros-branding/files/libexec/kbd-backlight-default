@@ -26,7 +26,7 @@ else
     led=$1
 fi
 dir=/sys/class/leds/$led
-marks=/run/wildos/kbd-backlight
+marks=/run/featheros/kbd-backlight
 
 [ -n "$led" ] && [ -e "$dir/brightness" ] || exit 0
 if [ -z "$restored" ]; then

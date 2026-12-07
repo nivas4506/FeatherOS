@@ -3,10 +3,10 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Window
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
-// Wild OS Videos (AppVideos.dc): the title bar with the file's name, the
+// FeatherOS Videos (AppVideos.dc): the title bar with the file's name, the
 // picture with its controls, and the other videos in the folder down the
 // right. Opened without a video it shows the library of the Videos folder.
 // Full screen leaves only the picture; picture in picture shrinks the
@@ -306,7 +306,7 @@ UI.AppWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 20
                         height: 20
-                        source: "qrc:/qt/qml/WildOS/Videos/data/wildos-videos.svg"
+                        source: "qrc:/qt/qml/FeatherOS/Videos/data/featheros-videos.svg"
                         sourceSize.width: 40
                         sourceSize.height: 40
                     }

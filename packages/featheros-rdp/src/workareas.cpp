@@ -14,7 +14,7 @@
 
 namespace
 {
-const char *objectPath = "/org/wildos/RemoteApp/WorkArea";
+const char *objectPath = "/org/featheros/RemoteApp/WorkArea";
 
 // KWin's Workspace has no signal for its work area changing, so the script
 // listens for what changes it: screens coming, going or changing, and a
@@ -72,7 +72,7 @@ Item {
         id: reporter
         service: root.target.service
         path: root.target.path
-        dbusInterface: "org.wildos.RemoteApp.WorkArea"
+        dbusInterface: "org.featheros.RemoteApp.WorkArea"
         method: "Report"
     }
 
@@ -126,7 +126,7 @@ QDBusMessage scripting(const QString &method, const QVariantList &args)
 
 WorkAreas::WorkAreas(QObject *parent)
     : QObject(parent)
-    , m_plugin(QStringLiteral("wildos-rdp-workarea-%1").arg(QCoreApplication::applicationPid()))
+    , m_plugin(QStringLiteral("featheros-rdp-workarea-%1").arg(QCoreApplication::applicationPid()))
 {
 }
 
@@ -169,7 +169,7 @@ void WorkAreas::start()
         call->deleteLater();
         const QDBusPendingReply<int> reply = *call;
         if (reply.isError() || reply.value() < 0) {
-            qInfo("wildos-rdp: KWin did not take the work area script; Windows keeps the whole screen until a window is maximised");
+            qInfo("featheros-rdp: KWin did not take the work area script; Windows keeps the whole screen until a window is maximised");
             return;
         }
         QDBusMessage run = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Scripting/Script%1").arg(reply.value()),

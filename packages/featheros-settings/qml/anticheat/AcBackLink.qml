@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // "Back to Anti-cheat" under a step's title (AcSecureBoot.dc): accent
 // words after a small arrow.

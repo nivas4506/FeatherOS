@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // How strong the password being chosen looks: three bars and a line of
 // text that says the same thing, so the colour is never the only signal.

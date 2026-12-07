@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // An icon button from the board (AppNotes.dc): 30 by 30 on the formatting
 // bar, 34 by 34 beside the list heading and on the right of the bar, radius

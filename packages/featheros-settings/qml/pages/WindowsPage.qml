@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Docked windows: off, windows float as they always have; on, they fill
 // the screen side by side in tab rows that can become groups. Both
-// switches write kwinrc and load, unload or refresh wildos-shell's KWin
+// switches write kwinrc and load, unload or refresh featheros-shell's KWin
 // effect, so they apply at once.
 PageScroll {
     id: page

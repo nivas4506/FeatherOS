@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
 // A colour scheme as a small live terminal: a prompt, a listing in the
 // scheme's own colours and its sixteen colour palette, in the font and
@@ -74,7 +74,7 @@ T.AbstractButton {
             Text {
                 textFormat: Text.StyledText
                 font: card.mono
-                text: card.span("you@wildos", card.c[10], true) + card.span(":", card.scheme.foreground) + card.span("~", card.c[12], true) + card.span("$ ls", card.scheme.foreground)
+                text: card.span("you@featheros", card.c[10], true) + card.span(":", card.scheme.foreground) + card.span("~", card.c[12], true) + card.span("$ ls", card.scheme.foreground)
             }
 
             Text {
@@ -89,7 +89,7 @@ T.AbstractButton {
                 Text {
                     textFormat: Text.StyledText
                     font: card.mono
-                    text: card.span("you@wildos", card.c[10], true) + card.span(":", card.scheme.foreground) + card.span("~", card.c[12], true) + card.span("$ ", card.scheme.foreground)
+                    text: card.span("you@featheros", card.c[10], true) + card.span(":", card.scheme.foreground) + card.span("~", card.c[12], true) + card.span("$ ", card.scheme.foreground)
                 }
 
                 Rectangle {

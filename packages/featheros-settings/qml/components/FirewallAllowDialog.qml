@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Allow an app or port (FirewallAllow.dc). An app is one of the programs
 // waiting for connections right now that the firewall turns away (asked of
-// wildos-network, which can name them all); a port is any number. Who can
+// featheros-network, which can name them all); a port is any number. Who can
 // connect is the devices on this network, one device, or anyone; for how
 // long is until it is turned off, until the next restart or for an hour.
 // Allowed rules never apply on a public network (settings-firewall).

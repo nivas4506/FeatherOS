@@ -4,4 +4,4 @@ add_executable(shutdown-guard
     desktopname.cpp
 )
 target_link_libraries(shutdown-guard PRIVATE Qt6::Core Qt6::DBus)
-install(TARGETS shutdown-guard RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
+install(TARGETS shutdown-guard RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/featheros)

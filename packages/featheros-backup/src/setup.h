@@ -7,7 +7,7 @@
 class Restic;
 
 // Setting a drive up: open it, then either make a new encrypted
-// repository in a "WildOS Backup" folder on it, with a password made here
+// repository in a "FeatherOS Backup" folder on it, with a password made here
 // and kept in the keyring, or join the backups already on it (asking for
 // their password if the keyring doesn't have it, as on a new PC). Also
 // showing the password, and checking that backups can still be read.

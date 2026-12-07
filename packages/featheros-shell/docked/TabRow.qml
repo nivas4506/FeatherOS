@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One tab row of docked windows: its tabs, the buttons at its right (group,
 // fill the screen, float) and, for a group, the pane its windows are drawn in at reduced size
@@ -27,7 +27,7 @@ Window {
 
     flags: Qt.FramelessWindowHint | Qt.BypassWindowManagerHint | Qt.WindowDoesNotAcceptFocus
     color: "transparent"
-    title: "Wild OS docked tab row"
+    title: "FeatherOS docked tab row"
 
     readonly property bool _q_showWithoutActivating: true
 

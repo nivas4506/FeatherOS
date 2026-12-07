@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // The card at the top of the Overview: how the backups stand and what to
 // do about it. It reads one of five ways:

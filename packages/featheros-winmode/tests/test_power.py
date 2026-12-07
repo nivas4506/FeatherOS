@@ -1,5 +1,5 @@
 """Save to disk, Resume, Start, Restart and Shut down, and the question
-asked before Windows or Wild OS shuts down with work open."""
+asked before Windows or FeatherOS shuts down with work open."""
 
 import base64
 import json
@@ -60,7 +60,7 @@ class Documents(unittest.TestCase):
 
 class SaveToDisk(unittest.TestCase):
     OLD = """<domain type='kvm'>
-  <name>wildos-windows</name>
+  <name>featheros-windows</name>
   <memoryBacking>
     <source type='memfd'/>
     <access mode='shared'/>
@@ -70,11 +70,11 @@ class SaveToDisk(unittest.TestCase):
     <filesystem type='mount' accessmode='passthrough'>
       <driver type='virtiofs' queue='1024'/>
       <binary path='/usr/libexec/virtiofsd'/>
-      <source dir='/var/lib/wildos/winmode/share'/>
-      <target dir='wildos'/>
+      <source dir='/var/lib/featheros/winmode/share'/>
+      <target dir='featheros'/>
     </filesystem>
     <filesystem type='mount'><source dir='/other'/><target dir='9p'/></filesystem>
-    <channel type='unix'><target type='virtio' name='org.wildos.guest.0'/></channel>
+    <channel type='unix'><target type='virtio' name='org.featheros.guest.0'/></channel>
   </devices>
 </domain>"""
 
@@ -86,7 +86,7 @@ class SaveToDisk(unittest.TestCase):
         self.assertNotIn("memoryBacking", new)
         # Everything else stays, another kind of shared folder included.
         self.assertIn("target dir='9p'", new)
-        self.assertIn("org.wildos.guest.0", new)
+        self.assertIn("org.featheros.guest.0", new)
         self.assertIn("/x.qcow2", new)
         with open(os.path.join(DATA, "templates", "domain.xml.in"), encoding="utf-8") as f:
             template = f.read()

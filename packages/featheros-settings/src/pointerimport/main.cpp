@@ -358,7 +358,7 @@ QByteArray indexTheme(const QString &source, const QString &stamp)
 {
     QString clean = source;
     clean.remove(QRegularExpression(QStringLiteral("[\\x00-\\x1f\\x7f\\[\\]]")));
-    QByteArray out = "[Icon Theme]\nName=Your own\nComment=A pointer added in Settings\nInherits=Breeze_Light\n\n[Wild OS]\n";
+    QByteArray out = "[Icon Theme]\nName=Your own\nComment=A pointer added in Settings\nInherits=Breeze_Light\n\n[FeatherOS]\n";
     if (!clean.isEmpty()) {
         out += "Source=" + clean.toUtf8() + '\n';
     }
@@ -486,7 +486,7 @@ bool takeBytes(const QByteArray &in, qsizetype &at, qint64 cap, QByteArray &byte
     return true;
 }
 
-const QByteArray streamMagic = QByteArrayLiteral("WildOS pointer 1\n");
+const QByteArray streamMagic = QByteArrayLiteral("FeatherOS pointer 1\n");
 
 int exportTheme(const QString &theme)
 {

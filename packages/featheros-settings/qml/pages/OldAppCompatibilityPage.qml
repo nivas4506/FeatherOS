@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Old app compatibility: how much older apps may see of what you type in
 // other apps, the keyboard half of KDE's Legacy X11 App Support. Each choice

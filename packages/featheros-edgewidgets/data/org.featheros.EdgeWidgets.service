@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.featheros.EdgeWidgets
+Exec=/usr/bin/featheros-edgewidgets
+SystemdService=featheros-edgewidgets.service

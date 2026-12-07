@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The left column (ReportDescribe.dc): the three steps, each a 26px
 // numbered disc that turns into a green tick once done.

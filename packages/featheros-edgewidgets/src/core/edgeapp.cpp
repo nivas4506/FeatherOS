@@ -8,8 +8,8 @@
 
 namespace
 {
-const QString busName = QStringLiteral("org.wildos.EdgeWidgets");
-const QString objectPath = QStringLiteral("/org/wildos/EdgeWidgets");
+const QString busName = QStringLiteral("org.featheros.EdgeWidgets");
+const QString objectPath = QStringLiteral("/org/featheros/EdgeWidgets");
 const QString screenSaver = QStringLiteral("org.freedesktop.ScreenSaver");
 const QString screenSaverPath = QStringLiteral("/ScreenSaver");
 }

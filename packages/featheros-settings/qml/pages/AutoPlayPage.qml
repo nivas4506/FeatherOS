@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // AutoPlay, after Windows 11: one switch for every drive and memory card,
 // then when it applies, and the drives this PC has seen. "Ready" here is

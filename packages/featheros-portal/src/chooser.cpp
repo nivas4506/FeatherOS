@@ -89,7 +89,7 @@ QString filterLabel(const Portal::Filter &filter)
     }
     QString name = filter.name.trimmed();
     // Qt keeps the patterns in the name ("Text files (*.txt)"); they are
-    // written the Wild OS way below instead.
+    // written the FeatherOS way below instead.
     const int bracket = name.indexOf(QStringLiteral(" ("));
     if (bracket > 0 && name.endsWith(QLatin1Char(')'))) {
         name = name.left(bracket);
@@ -136,7 +136,7 @@ QString purposeOf(const Portal::Filters &filters)
 // file, so the dialog reopens where the person left off, as on Windows.
 QString recentFoldersFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos/file-dialog-folders.ini");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros/file-dialog-folders.ini");
 }
 
 // Apps with no folder of their own to suggest send their working folder,

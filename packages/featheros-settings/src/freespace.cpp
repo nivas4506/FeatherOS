@@ -13,15 +13,15 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-free-space");
-const QString timer = QStringLiteral("wildos-free-space.timer");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-free-space");
+const QString timer = QStringLiteral("featheros-free-space.timer");
 // The items settings-free-space clears as root; the rest are the person's.
 const QStringList systemItems = {QStringLiteral("restorePoints"), QStringLiteral("updates"), QStringLiteral("leftovers"),
                                  QStringLiteral("winmode")};
 
 QString prefsPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos/free-space.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featheros/free-space.json");
 }
 }
 

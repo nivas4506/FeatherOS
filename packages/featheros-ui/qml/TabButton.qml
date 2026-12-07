@@ -8,8 +8,8 @@ import QtQuick.Templates as T
 // Middle click closes; holding a dragged file over a tab for half a second
 // switches to it. A title too long for the tab shows in full in a tooltip.
 // A right click or the Menu key emits contextMenuRequested, here with the
-// place in the tab and on a WildOS.UI TabBar with the tab's index. From
-// wildos-files TitleBar.
+// place in the tab and on a FeatherOS.UI TabBar with the tab's index. From
+// featheros-files TitleBar.
 T.TabButton {
     id: control
 

@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The values the board gives Archive that the system tokens do not have,
 // as neutral shades of the window glass (AppArchive.dc, AppArchiveLight.dc).
@@ -34,5 +34,5 @@ QtObject {
     readonly property color fileInk: UI.Style.inkMuted
     readonly property color thumbBlank: UI.Style.surfaceTile
 
-    readonly property string icon: "qrc:/qt/qml/WildOS/Archive/data/wildos-archive.svg"
+    readonly property string icon: "qrc:/qt/qml/FeatherOS/Archive/data/featheros-archive.svg"
 }

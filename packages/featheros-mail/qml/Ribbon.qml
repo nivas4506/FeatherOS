@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The ribbon of People and Tasks (MailPeople.dc, MailTasks.dc), drawn as
 // Mail's and Calendar's: Home, View and Help over a 46px card. Each tab's

@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.overlays
+import FeatherOS.UI as UI
+import org.featheros.overlays
 
 // One screen frozen under a dimmed layer (AppCapture.dc). Area: drag one
 // out, then move it or pull its handles, and Enter or Capture takes it;
@@ -60,7 +60,7 @@ Window {
         edges: OverlayPlacement.Top | OverlayPlacement.Bottom | OverlayPlacement.Left | OverlayPlacement.Right
         layer: OverlayPlacement.Overlay
         keyboard: overlay.primary ? OverlayPlacement.Exclusive : OverlayPlacement.OnDemand
-        scope: "wildos-capture"
+        scope: "featheros-capture"
     }
 
     Connections {

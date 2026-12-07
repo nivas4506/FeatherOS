@@ -16,7 +16,7 @@ class QLibrary;
 // start(), and nothing after stop(), so a program that is showing nothing
 // costs nothing.
 //
-// WILDOS_COOLER_SYSROOT puts a folder in front of /sys and /proc, for tests.
+// FEATHEROS_COOLER_SYSROOT puts a folder in front of /sys and /proc, for tests.
 namespace Cooler
 {
 class Sensors : public QObject

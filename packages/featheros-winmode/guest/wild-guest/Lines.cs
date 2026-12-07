@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     // One JSON object per line over a stream, both ways. Reading and writing
     // happen on different threads; the stream must be opened for overlapped
@@ -12,7 +12,7 @@ namespace WildOS.Guest
     sealed class Lines
     {
         // An icon list is the largest thing that travels; anything bigger is
-        // not something Wild OS sent.
+        // not something FeatherOS sent.
         const int MaxLine = 8 * 1024 * 1024;
 
         readonly Stream stream;
@@ -65,7 +65,7 @@ namespace WildOS.Guest
             }
         }
 
-        // For the virtio-serial port: a write to a port nobody on Wild OS has
+        // For the virtio-serial port: a write to a port nobody on FeatherOS has
         // open waits in the driver for ever, so one that has not finished
         // in time is cancelled and reported, and the port is opened again.
         public bool Write(object message, int timeoutMs)
@@ -82,16 +82,16 @@ namespace WildOS.Guest
         }
     }
 
-    // Writes to Wild OS through a queue on a thread of its own, so a host
+    // Writes to FeatherOS through a queue on a thread of its own, so a host
     // that is not reading never stalls the helper. Nothing is written until
-    // Wild OS has spoken on this port in the last minute (it says hello on
+    // FeatherOS has spoken on this port in the last minute (it says hello on
     // connecting and pings while connected), since a write nobody reads
-    // only waits. What is dropped meanwhile is state Wild OS asks for again
+    // only waits. What is dropped meanwhile is state FeatherOS asks for again
     // when it connects.
     sealed class QueuedWriter
     {
         readonly List<object> queue = new List<object>();
-        // The newest window list of each session, kept while Wild OS is not
+        // The newest window list of each session, kept while FeatherOS is not
         // listening and sent the moment it is, so a list that changed while
         // the channel was reconnecting is not lost.
         readonly Dictionary<string, object> held = new Dictionary<string, object>();
@@ -202,7 +202,7 @@ namespace WildOS.Guest
     static class Log
     {
         static readonly object gate = new object();
-        public static string FilePath = @"C:\ProgramData\WildOS\wild-guest.log";
+        public static string FilePath = @"C:\ProgramData\FeatherOS\wild-guest.log";
 
         public static void Write(string line)
         {

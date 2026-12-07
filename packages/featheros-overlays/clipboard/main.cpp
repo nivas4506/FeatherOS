@@ -14,10 +14,10 @@ int main(int argc, char *argv[])
     // The history model comes from Plasma's clipboard module, a widgets-era
     // library that wants a QApplication.
     QApplication app(argc, argv);
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
     app.setApplicationName(QStringLiteral("clipboard"));
     app.setApplicationDisplayName(QStringLiteral("Clipboard and emoji"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.clipboard"));
+    app.setDesktopFileName(QStringLiteral("org.featheros.clipboard"));
     app.setQuitOnLastWindowClosed(false);
     // It decides itself when to end; finished background jobs (previews,
     // share plugins) must not end it while it waits hidden.
@@ -36,7 +36,7 @@ int main(int argc, char *argv[])
     // The one instance, which D-Bus activation also reaches.
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextProperty(QStringLiteral("PanelApp"), &panel);
-    engine.loadFromModule("WildOS.Clipboard", "Main");
+    engine.loadFromModule("FeatherOS.Clipboard", "Main");
     if (engine.rootObjects().isEmpty()) {
         return 1;
     }

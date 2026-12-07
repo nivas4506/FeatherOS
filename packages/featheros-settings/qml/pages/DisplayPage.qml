@@ -3,9 +3,9 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
 import org.kde.plasma.private.brightnesscontrolplugin
-import WildOS.Settings
-import WildOS.UI as UI
-import org.wildos.overlays
+import FeatherOS.Settings
+import FeatherOS.UI as UI
+import org.featheros.overlays
 
 // Display (SettingsDisplay.dc): the screens as they sit on the desk, then
 // everything about the screen picked there, with brightness and night light
@@ -622,7 +622,7 @@ PageScroll {
             UI.SettingRow {
                 iconName: "display"
                 title: qsTr("Screen settings are not available")
-                description: qsTr("Wild OS could not read the screens from the display service.")
+                description: qsTr("FeatherOS could not read the screens from the display service.")
             }
         }
     }
@@ -774,7 +774,7 @@ PageScroll {
                 layer: OverlayPlacement.Overlay
                 keyboard: OverlayPlacement.NoKeyboard
                 fromScreenEdge: true
-                scope: "wildos-identify"
+                scope: "featheros-identify"
             }
 
             UI.Glass {

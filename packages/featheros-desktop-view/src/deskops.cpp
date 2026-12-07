@@ -154,12 +154,12 @@ QVariantMap appEntry(const KService::Ptr &service)
 
 QString filesConfigPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildosfilesrc");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featherosfilesrc");
 }
 
 QString edgeConfigPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildosedgewidgetsrc");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featherosedgewidgetsrc");
 }
 }
 
@@ -317,7 +317,7 @@ void DeskUntrustedAsker::showUntrustedProgramWarning(KJob *, const QString &prog
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("DeskOps", "Run %1?").arg(programName);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This shortcut starts a program and did not come with FeatherOS or the Store. Only run it if you know where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("DeskOps", "Run");
     DeskOps::instance()->ask(prompt, [this](const QString &choice, bool) {
         Q_EMIT result(choice == QStringLiteral("primary"));
@@ -396,7 +396,7 @@ DeskOps::DeskOps(QObject *parent)
 void DeskOps::readEdgeStacks()
 {
     QVariantMap stacks;
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig);
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosedgewidgetsrc"), KConfig::SimpleConfig);
     config->reparseConfiguration();
     const KConfigGroup general(config, QStringLiteral("General"));
     // With Reserve on the stacks take their space from the screen like the
@@ -406,7 +406,7 @@ void DeskOps::readEdgeStacks()
         for (const QString &display : displays.groupList()) {
             const KConfigGroup group = displays.group(display);
             // A side stack is 232 wide and a strip along the top or bottom
-            // 110 high, gaps included (wildos-edgewidgets EdgeMetrics).
+            // 110 high, gaps included (featheros-edgewidgets EdgeMetrics).
             const auto reach = [&group](const char *key, int size) {
                 return group.readEntry(key, QStringList()).isEmpty() ? 0 : size;
             };
@@ -426,7 +426,7 @@ void DeskOps::readEdgeStacks()
 
 void DeskOps::readView()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosfilesrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosfilesrc"));
     config->reparseConfiguration();
     const KConfigGroup group(config, QStringLiteral("View"));
     const bool extensions = group.readEntry("ShowExtensions", false);
@@ -490,11 +490,11 @@ void DeskOps::watchJob(KJob *job, const QString &verb)
 void DeskOps::open(const QList<QUrl> &urls)
 {
     for (const QUrl &url : urls) {
-        // wildos: addresses (This computer) are pages inside Files, not
+        // featheros: addresses (This computer) are pages inside Files, not
         // places KIO can reach, so they go straight to Files.
-        if (url.scheme() == QLatin1String("wildos")) {
-            auto job = new KIO::CommandLauncherJob(QStringLiteral("wildos-files"), {url.toString()});
-            job->setDesktopName(QStringLiteral("org.wildos.files"));
+        if (url.scheme() == QLatin1String("featheros")) {
+            auto job = new KIO::CommandLauncherJob(QStringLiteral("featheros-files"), {url.toString()});
+            job->setDesktopName(QStringLiteral("org.featheros.files"));
             job->setUiDelegate(delegate());
             job->start();
             continue;
@@ -545,7 +545,7 @@ void DeskOps::askToRun(const QUrl &url)
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("DeskOps", "Run %1?").arg(name);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This is a program that did not come with Wild OS or the Store, and nothing has checked it. "
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("DeskOps", "This is a program that did not come with FeatherOS or the Store, and nothing has checked it. "
                                                     "It can open and change any of your files. Only run it if you trust where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("DeskOps", "Run");
     prompt[QStringLiteral("cancelDefault")] = true;
@@ -578,27 +578,27 @@ void DeskOps::openInFiles(const QList<QUrl> &urls)
     if (urls.isEmpty()) {
         return;
     }
-    const KService::Ptr files = KService::serviceByDesktopName(QStringLiteral("org.wildos.files"));
+    const KService::Ptr files = KService::serviceByDesktopName(QStringLiteral("org.featheros.files"));
     if (!files) {
         open(urls);
         return;
     }
-    // wildos: addresses are pages inside Files that KIO cannot reach, and
+    // featheros: addresses are pages inside Files that KIO cannot reach, and
     // handing one to a launcher job sends it to kioexec to download, which
     // fails and leaves Files never opening. They go to Files as arguments.
     QStringList pages;
     for (const QUrl &url : urls) {
-        if (url.scheme() == QLatin1String("wildos")) {
+        if (url.scheme() == QLatin1String("featheros")) {
             pages.append(url.toString());
         }
     }
     if (!pages.isEmpty()) {
         QStringList arguments;
         for (const QUrl &url : urls) {
-            arguments.append(url.scheme() == QLatin1String("wildos") ? url.toString() : url.toString(QUrl::PreferLocalFile));
+            arguments.append(url.scheme() == QLatin1String("featheros") ? url.toString() : url.toString(QUrl::PreferLocalFile));
         }
-        auto job = new KIO::CommandLauncherJob(QStringLiteral("wildos-files"), arguments);
-        job->setDesktopName(QStringLiteral("org.wildos.files"));
+        auto job = new KIO::CommandLauncherJob(QStringLiteral("featheros-files"), arguments);
+        job->setDesktopName(QStringLiteral("org.featheros.files"));
         job->setUiDelegate(delegate());
         job->start();
         return;
@@ -666,17 +666,17 @@ void DeskOps::openWith(const QList<QUrl> &urls, const QString &appId, bool makeD
 
 void DeskOps::openTerminal(const QUrl &folder)
 {
-    // The terminal chosen in kdeglobals: Wild OS sets its own, which is
+    // The terminal chosen in kdeglobals: FeatherOS sets its own, which is
     // started with --workdir. KTerminalLauncherJob only passes the folder to
     // Konsole, and falls back to Konsole whenever the TerminalService entry
-    // is not in the app cache yet, so Wild OS Terminal is started directly.
+    // is not in the app cache yet, so FeatherOS Terminal is started directly.
     const QString path = folder.toLocalFile();
     const KConfigGroup general(KSharedConfig::openConfig(QStringLiteral("kdeglobals")), QStringLiteral("General"));
-    const bool ours = general.readEntry("TerminalService") == QLatin1String("org.wildos.terminal.desktop")
-        || general.readEntry("TerminalApplication").section(QLatin1Char(' '), 0, 0).endsWith(QLatin1String("wildos-terminal"));
-    if (ours && !QStandardPaths::findExecutable(QStringLiteral("wildos-terminal")).isEmpty()) {
-        auto job = new KIO::CommandLauncherJob(QStringLiteral("wildos-terminal"), {QStringLiteral("--workdir"), path});
-        job->setDesktopName(QStringLiteral("org.wildos.terminal"));
+    const bool ours = general.readEntry("TerminalService") == QLatin1String("org.featheros.terminal.desktop")
+        || general.readEntry("TerminalApplication").section(QLatin1Char(' '), 0, 0).endsWith(QLatin1String("featheros-terminal"));
+    if (ours && !QStandardPaths::findExecutable(QStringLiteral("featheros-terminal")).isEmpty()) {
+        auto job = new KIO::CommandLauncherJob(QStringLiteral("featheros-terminal"), {QStringLiteral("--workdir"), path});
+        job->setDesktopName(QStringLiteral("org.featheros.terminal"));
         job->setWorkingDirectory(path);
         reportLaunch(job);
         job->start();
@@ -690,8 +690,8 @@ void DeskOps::openTerminal(const QUrl &folder)
 
 void DeskOps::openSettings(const QString &page)
 {
-    auto job = new KIO::CommandLauncherJob(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), page});
-    job->setDesktopName(QStringLiteral("org.wildos.settings"));
+    auto job = new KIO::CommandLauncherJob(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), page});
+    job->setDesktopName(QStringLiteral("org.featheros.settings"));
     connect(job, &KJob::result, this, [this, job] {
         if (job->error()) {
             Q_EMIT failed(QCoreApplication::translate("DeskOps", "Settings could not be opened. It may not be installed."));
@@ -702,13 +702,13 @@ void DeskOps::openSettings(const QString &page)
 
 bool DeskOps::edgeWidgets() const
 {
-    return QFile::exists(QStringLiteral("/usr/bin/wildos-edgewidgets"));
+    return QFile::exists(QStringLiteral("/usr/bin/featheros-edgewidgets"));
 }
 
 void DeskOps::editEdgeWidgets()
 {
     // Written first: the widgets' service only starts while this is on.
-    KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig);
+    KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("featherosedgewidgetsrc"), KConfig::SimpleConfig);
     KConfigGroup general = config->group(QStringLiteral("General"));
     if (!general.readEntry("Enabled", false)) {
         general.writeEntry("Enabled", true, KConfig::Notify);
@@ -716,9 +716,9 @@ void DeskOps::editEdgeWidgets()
     }
     // The app's D-Bus activation file starts its user service if it is not
     // running yet.
-    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.wildos.EdgeWidgets"),
-                                                                           QStringLiteral("/org/wildos/EdgeWidgets"),
-                                                                           QStringLiteral("org.wildos.EdgeWidgets"), QStringLiteral("Edit")));
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.featheros.EdgeWidgets"),
+                                                                           QStringLiteral("/org/featheros/EdgeWidgets"),
+                                                                           QStringLiteral("org.featheros.EdgeWidgets"), QStringLiteral("Edit")));
 }
 
 bool DeskOps::canPaste() const
@@ -1137,7 +1137,7 @@ void DeskOps::reportLaunch(KJob *job)
         if (job->error() == KIO::ERR_DOES_NOT_EXIST) {
             message = QCoreApplication::translate("DeskOps", "The item is no longer there. It may have been moved or deleted.");
         } else if (message.isEmpty()) {
-            message = QCoreApplication::translate("DeskOps", "Wild OS could not open this.");
+            message = QCoreApplication::translate("DeskOps", "FeatherOS could not open this.");
         }
         Q_EMIT failed(message);
     });

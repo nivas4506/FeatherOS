@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
-// The scrolling body every Wild OS settings page sits in, with the design's
+// The scrolling body every FeatherOS settings page sits in, with the design's
 // content margins and the 22px gap between blocks.
 Flickable {
     id: flick

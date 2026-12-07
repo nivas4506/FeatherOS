@@ -131,14 +131,14 @@ void Reminders::show(const EReminderData *data)
                                  QStringLiteral("snooze"), tr("Snooze for 5 minutes"),
                                  QStringLiteral("dismiss"), tr("Dismiss")};
     const QVariantMap hints = {
-        {QStringLiteral("desktop-entry"), task ? QStringLiteral("org.wildos.mail") : QStringLiteral("org.wildos.calendar")},
-        {QStringLiteral("category"), QStringLiteral("x-wildos.calendar.reminder")},
+        {QStringLiteral("desktop-entry"), task ? QStringLiteral("org.featheros.mail") : QStringLiteral("org.featheros.calendar")},
+        {QStringLiteral("category"), QStringLiteral("x-featheros.calendar.reminder")},
         {QStringLiteral("resident"), true},
         {QStringLiteral("urgency"), QVariant::fromValue<uchar>(1)},
     };
     // "Calendar  in 5 minutes" over the event, as the board has it.
     const QString heading = allDay || task ? title : tr("%1, %2").arg(title, whenText(start));
-    call << (task ? tr("Tasks") : tr("Calendar")) << uint(0) << (task ? QStringLiteral("org.wildos.mail") : QStringLiteral("org.wildos.calendar")) << heading << body.toHtmlEscaped() << actions << hints << int(0);
+    call << (task ? tr("Tasks") : tr("Calendar")) << uint(0) << (task ? QStringLiteral("org.featheros.mail") : QStringLiteral("org.featheros.calendar")) << heading << body.toHtmlEscaped() << actions << hints << int(0);
     EReminderData *copy = e_reminder_data_copy(data);
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, copy]() {
@@ -176,10 +176,10 @@ void Reminders::onAction(uint id, const QString &action)
         // Opening it counts as having seen it.
         e_reminder_watcher_dismiss_sync(m_watcher, rd, nullptr, nullptr);
         if (task) {
-            QProcess::startDetached(QStringLiteral("wildos-mail"), {QStringLiteral("--tasks")});
+            QProcess::startDetached(QStringLiteral("featheros-mail"), {QStringLiteral("--tasks")});
             return;
         }
-        QProcess::startDetached(QStringLiteral("wildos-calendar"),
+        QProcess::startDetached(QStringLiteral("featheros-calendar"),
                                 {QStringLiteral("--event"), str(e_reminder_data_get_source_uid(rd)) + QChar(0x1f) + uid,
                                  QStringLiteral("--day"), QDateTime::fromSecsSinceEpoch(start).date().toString(Qt::ISODate)});
     }

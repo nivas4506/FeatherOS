@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-settings VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-settings VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -31,8 +31,8 @@ find_package(PolkitQt6-1 REQUIRED)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-settings src/main.cpp)
-target_compile_definitions(wildos-settings PRIVATE WILDOS_SETTINGS_VERSION="${PROJECT_VERSION}")
+qt_add_executable(featheros-settings src/main.cpp)
+target_compile_definitions(featheros-settings PRIVATE FEATHEROS_SETTINGS_VERSION="${PROJECT_VERSION}")
 
 file(GLOB_RECURSE QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 set_source_files_properties(qml/components/Metrics.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -43,8 +43,8 @@ set_source_files_properties(qml/components/Protection.qml PROPERTIES QT_QML_SING
 set_source_files_properties(qml/components/HistoryWords.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 set_source_files_properties(qml/protect/ProtectSetup.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(wildos-settings
-    URI WildOS.Settings
+qt_add_qml_module(featheros-settings
+    URI FeatherOS.Settings
     QML_FILES ${QML_SOURCES}
     SOURCES
         src/kcmhost.cpp src/kcmhost.h
@@ -107,17 +107,17 @@ qt_add_qml_module(wildos-settings
         src/accesscore.cpp src/accesscore.h
 )
 
-target_include_directories(wildos-settings PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(featheros-settings PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
 # Fingerprint setup's print, Fluent UI System Icons' fingerprint_48_regular
 # exactly as Microsoft publishes it (MIT, data/fluent/LICENSE).
-qt_add_resources(wildos-settings "fluent"
+qt_add_resources(featheros-settings "fluent"
     PREFIX "/fluent"
     BASE data/fluent
     FILES data/fluent/fingerprint_48_regular.svg
 )
 
-target_link_libraries(wildos-settings PRIVATE
+target_link_libraries(featheros-settings PRIVATE
     Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::PrintSupport
     KF6::KCMUtils KF6::KCMUtilsQuick KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::I18n KF6::ColorScheme KF6::SonnetCore
     KF6::WindowSystem
@@ -134,127 +134,127 @@ target_link_libraries(wildos-settings PRIVATE
     util
 )
 
-install(TARGETS wildos-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES data/org.wildos.settings.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(TARGETS featheros-settings RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/org.featheros.settings.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 # The helpers are looked up by these exact paths (polkit pins the update
 # helper to it), so they do not follow the distribution's libexec layout.
-install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-32bit data/settings-game-overlay data/settings-graphics-driver data/settings-anticheat data/anticheat-check data/settings-wifi-driver data/settings-input-method data/graphics-driver-trial data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/org.wildos.settings.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
+install(PROGRAMS data/settings-update-policy data/settings-users data/settings-locale data/settings-protection data/settings-firewall data/settings-firewall-off data/settings-history data/settings-devices data/settings-network data/settings-cpu-threads data/settings-32bit data/settings-game-overlay data/settings-graphics-driver data/settings-anticheat data/anticheat-check data/settings-wifi-driver data/settings-input-method data/graphics-driver-trial data/nvidia-kernel-check data/settings-brave-spelling data/settings-fingerprint data/settings-free-space data/settings-advanced data/advanced-protection-apply data/settings-time-source DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/org.featheros.settings.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
 # Not in polkit's own folder: settings-32bit links it in while Steam and
 # 32-bit apps are on.
-install(FILES data/50-wildos-gamemode.rules DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/gamemode)
+install(FILES data/50-featheros-gamemode.rules DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/gamemode)
 # Privacy and security > Advanced protection: the hooks settings-advanced
 # runs for the choices Settings carries out itself, and the services behind
 # them. Other packages add hooks of their own to the same folder.
 install(PROGRAMS data/advanced-protection.d/usb_locked data/advanced-protection.d/radios_idle_off data/advanced-protection.d/dns
     data/advanced-protection.d/dns_provider data/advanced-protection.d/dns_strict data/advanced-protection.d/vpn_only
-    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/wildos/advanced-protection.d)
-install(PROGRAMS data/wildos-radios-idle DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/wildos-usb-lock.service data/wildos-radios-idle.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
-install(FILES data/wildos-advanced-session.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+    DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/featheros/advanced-protection.d)
+install(PROGRAMS data/featheros-radios-idle DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/featheros-usb-lock.service data/featheros-radios-idle.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/featheros-advanced-session.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 # Opened from About > Credits. Not under /usr/share/doc, which the ISO
 # leaves out.
-install(FILES data/fluent/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-settings/licences RENAME fluent-ui-system-icons.txt)
+install(FILES data/fluent/LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros-settings/licences RENAME fluent-ui-system-icons.txt)
 
 # The automatic theme runs in every session and must not pull in the
 # Settings app's QML and KCM dependencies.
-qt_add_executable(wildos-auto-theme src/autotheme/main.cpp src/autotheme/sun.h)
-target_link_libraries(wildos-auto-theme PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
-install(TARGETS wildos-auto-theme RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES data/org.wildos.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
+qt_add_executable(featheros-auto-theme src/autotheme/main.cpp src/autotheme/sun.h)
+target_link_libraries(featheros-auto-theme PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore)
+install(TARGETS featheros-auto-theme RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/org.featheros.auto-theme.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
 # The accessibility shortcuts: a service in every session and the switches
 # the lock and sign-in screens run. It shares AccessCore with Settings so a
 # shortcut and its switch do the same thing.
-qt_add_executable(wildos-access src/access/main.cpp src/access/osklanguages.cpp src/access/osklanguages.h src/access/typingfollower.cpp src/access/typingfollower.h src/typingmethods.h src/osklangs.cpp src/osklangs.h src/accesscore.cpp src/accesscore.h)
-target_include_directories(wildos-access PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildos-access PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore KF6::GlobalAccel)
-install(TARGETS wildos-access RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES data/org.wildos.access.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
-# How Fcitx 5 behaves once a Wild OS typing method brings it in: copied into
+qt_add_executable(featheros-access src/access/main.cpp src/access/osklanguages.cpp src/access/osklanguages.h src/access/typingfollower.cpp src/access/typingfollower.h src/typingmethods.h src/osklangs.cpp src/osklangs.h src/accesscore.cpp src/accesscore.h)
+target_include_directories(featheros-access PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featheros-access PRIVATE Qt6::Core Qt6::Gui Qt6::DBus KF6::ConfigCore KF6::GlobalAccel)
+install(TARGETS featheros-access RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/org.featheros.access.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
+# How Fcitx 5 behaves once a FeatherOS typing method brings it in: copied into
 # the person's own Fcitx settings then (typingfollower.cpp), never put in
 # /etc/xdg, where it took the switching keys and tray icon from anyone who
 # set up Fcitx themselves. Keeping KDE's layout list to itself (#79) helps
 # everyone, so that one is system-wide.
-install(FILES data/fcitx5/config DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/fcitx5)
+install(FILES data/fcitx5/config DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/fcitx5)
 install(FILES data/fcitx5/conf/wayland.conf DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/fcitx5/conf)
-# Lotus's own unit stays as upstream wrote it; Wild OS's limits go beside it.
+# Lotus's own unit stays as upstream wrote it; FeatherOS's limits go beside it.
 install(FILES data/fcitx5-lotus-server-hardening.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/fcitx5-lotus-server@.service.d
-    RENAME 50-wildos-hardening.conf)
+    RENAME 50-featheros-hardening.conf)
 # The on-screen keyboard's language key (over Maliit's own, see debian/preinst)
 # and the handler for the settings link its language menu opens.
 install(FILES data/maliit/LanguageKey.qml DESTINATION ${CMAKE_INSTALL_LIBDIR}/maliit/keyboard2/qml/keys)
-install(FILES data/org.wildos.settings-link.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.featheros.settings-link.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 # Hands Typing's spelling languages to Brave, from Settings and once a session.
-qt_add_executable(wildos-brave-spelling src/bravespelling/main.cpp)
-target_link_libraries(wildos-brave-spelling PRIVATE Qt6::Core KF6::SonnetCore)
-install(TARGETS wildos-brave-spelling RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/org.wildos.brave-spelling.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
+qt_add_executable(featheros-brave-spelling src/bravespelling/main.cpp)
+target_link_libraries(featheros-brave-spelling PRIVATE Qt6::Core KF6::SonnetCore)
+install(TARGETS featheros-brave-spelling RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/org.featheros.brave-spelling.desktop DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart)
 # Turns a Windows pointer, pointer pack or picture into the "Your own"
 # pointer theme, and copies it to the sign-in screen for greeter-access. A
 # process of its own, so an untrusted file can never take Settings down.
 qt_add_executable(pointer-import src/pointerimport/main.cpp src/pointerimport/wincursor.cpp src/pointerimport/xcursor.cpp src/pointerimport/cursor.h)
 target_link_libraries(pointer-import PRIVATE Qt6::Gui Qt6::Svg KF6::Archive)
-install(TARGETS pointer-import RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+install(TARGETS pointer-import RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
 # Mono audio: a PipeWire filter run as its own user service.
-install(FILES data/wildos-mono-audio.conf DESTINATION ${CMAKE_INSTALL_DATADIR}/pipewire)
-install(FILES data/wildos-mono-audio.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(FILES data/featheros-mono-audio.conf DESTINATION ${CMAKE_INSTALL_DATADIR}/pipewire)
+install(FILES data/featheros-mono-audio.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 # Loads the firewall for a Strict or Maximum protection level at start-up.
-install(FILES data/wildos-protection.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
-install(FILES data/wildos-firewall-modules.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/modules-load.d RENAME wildos-firewall.conf)
+install(FILES data/featheros-protection.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/featheros-firewall-modules.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/modules-load.d RENAME featheros-firewall.conf)
 # System > History's records: brought up to date every hour and whenever
 # the page opens (settings-history).
-install(FILES data/wildos-history.socket data/wildos-history@.service data/wildos-history.service data/wildos-history.timer
+install(FILES data/featheros-history.socket data/featheros-history@.service data/featheros-history.service data/featheros-history.timer
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 # Free up space's Tidy up automatically, switched on per person from
 # Settings with systemctl --user.
-install(FILES data/wildos-free-space.service data/wildos-free-space.timer
+install(FILES data/featheros-free-space.service data/featheros-free-space.timer
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 # The first start-up after NVIDIA's driver is installed: back to the open
 # driver when no desktop appears (graphics-driver-trial).
-install(FILES data/wildos-graphics-driver-trial.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/featheros-graphics-driver-trial.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
 # NVIDIA's driver rebuilt for a new kernel if dkms left it out: after the
 # kernel installs, and at start-up before the sign-in screen.
-install(FILES data/wildos-nvidia-kernel-check.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
-install(PROGRAMS data/zz-wildos-nvidia DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/kernel/postinst.d)
+install(FILES data/featheros-nvidia-kernel-check.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(PROGRAMS data/zz-featheros-nvidia DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/kernel/postinst.d)
 # System > Devices: the kernel's firmware complaints and the drives' own
 # health checks, which only root can read (settings-devices).
-install(FILES data/wildos-devices.socket data/wildos-devices@.service
+install(FILES data/featheros-devices.socket data/featheros-devices@.service
     DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
-install(FILES data/fprintd-wildos-history.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/fprintd.service.d
-    RENAME wildos-history.conf)
+install(FILES data/fprintd-featheros-history.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/fprintd.service.d
+    RENAME featheros-history.conf)
 # Printer drivers from the internet the first time a printer needs one
 # (printer-driver): before and after CUPS's own set-up of a plugged-in
 # printer, and from Printers and scanners for one added by hand.
-install(PROGRAMS data/printer-driver DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/printer-drivers.tsv data/printer-catalogue.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
-install(FILES data/configure-printer-wildos.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/configure-printer@.service.d
-    RENAME wildos-printer-driver.conf)
-install(FILES data/71-wildos-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
+install(PROGRAMS data/printer-driver DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/printer-drivers.tsv data/printer-catalogue.tsv DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros)
+install(FILES data/configure-printer-featheros.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system/configure-printer@.service.d
+    RENAME featheros-printer-driver.conf)
+install(FILES data/71-featheros-printers.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 # Firmware and vendor drivers from the internet for the hardware a PC has
 # (driver-check), a minute after start-up and when a device is plugged in.
-install(PROGRAMS data/driver-check DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/firmware-packages.tsv data/nvidia-supported.ids DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos)
+install(PROGRAMS data/driver-check DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/firmware-packages.tsv data/nvidia-supported.ids DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros)
 # NVIDIA's key for its own Debian 13 repository (fingerprint 0218 2E60 104F
 # CDC2 6EAE 1B85 97A5 D4CB 8793 F200), for settings-graphics-driver nvidia-own.
-install(FILES data/nvidia-debian13.gpg DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/nvidia)
-install(FILES data/wildos-driver-check.service data/wildos-driver-check.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
-install(FILES data/72-wildos-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
+install(FILES data/nvidia-debian13.gpg DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/nvidia)
+install(FILES data/featheros-driver-check.service data/featheros-driver-check.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/72-featheros-driver-check.rules DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/udev/rules.d)
 
 # The root half of Advanced network settings and the firewall: encrypted DNS
 # for each new network, the VPN kill switch, loading the firewall again as
 # networks change and keeping the list of what it blocked. A system
 # service, so it carries none of the Settings app's QML or KDE dependencies.
-qt_add_executable(wildos-network src/networkd/main.cpp src/networkd/blocked.cpp src/networkd/blocked.h src/netshared.h)
-target_include_directories(wildos-network PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildos-network PRIVATE Qt6::Core Qt6::DBus Qt6::Network)
-install(TARGETS wildos-network RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/wildos-network.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
-install(FILES data/org.wildos.Network.conf DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/system.d)
-install(FILES data/90-wildos-network.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/NetworkManager/conf.d)
-install(FILES data/60-wildos-resolved.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/resolved.conf.d)
+qt_add_executable(featheros-network src/networkd/main.cpp src/networkd/blocked.cpp src/networkd/blocked.h src/netshared.h)
+target_include_directories(featheros-network PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featheros-network PRIVATE Qt6::Core Qt6::DBus Qt6::Network)
+install(TARGETS featheros-network RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/featheros-network.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/system)
+install(FILES data/org.featheros.Network.conf DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/system.d)
+install(FILES data/90-featheros-network.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/NetworkManager/conf.d)
+install(FILES data/60-featheros-resolved.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/resolved.conf.d)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -268,4 +268,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

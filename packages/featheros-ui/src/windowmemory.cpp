@@ -95,7 +95,7 @@ KConfigGroup WindowMemory::entry() const
     // Made from the shared pointer, so the group keeps the file open: a
     // group taken from the file itself is left pointing at nothing once
     // the pointer goes.
-    return KConfigGroup(KSharedConfig::openConfig(QStringLiteral("wildoswindowsrc"), KConfig::SimpleConfig), app)
+    return KConfigGroup(KSharedConfig::openConfig(QStringLiteral("featheroswindowsrc"), KConfig::SimpleConfig), app)
         .group(m_key.isEmpty() ? QStringLiteral("main") : m_key);
 }
 

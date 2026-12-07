@@ -110,9 +110,9 @@ QString quoted(const QString &name)
     return QLatin1Char('\'') + name + QLatin1Char('\'');
 }
 
-KConfigGroup wildos()
+KConfigGroup featheros()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"), KConfig::NoGlobals);
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"), KConfig::NoGlobals);
     config->reparseConfiguration();
     return config->group(QStringLiteral("Accessibility"));
 }
@@ -216,12 +216,12 @@ QStringList fromLayouts()
 
 bool chosen()
 {
-    return wildos().readEntry("OskLanguagesChosen", false);
+    return featheros().readEntry("OskLanguagesChosen", false);
 }
 
 void setChosen()
 {
-    KConfigGroup group = wildos();
+    KConfigGroup group = featheros();
     group.writeEntry("OskLanguagesChosen", true);
     group.sync();
 }

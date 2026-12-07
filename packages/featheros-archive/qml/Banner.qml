@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A note above the table (AppArchive.dc): 36px, radius 8, a 15px icon and
 // 12.5px text. The read only note is tinted with the accent; `warning`

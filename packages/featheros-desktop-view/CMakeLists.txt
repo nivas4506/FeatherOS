@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-desktop-view VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-desktop-view VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -24,10 +24,10 @@ foreach(file ${QML_SOURCES})
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
 
-qt_add_qml_module(wildosdesktop
-    URI WildOS.Desktop
+qt_add_qml_module(featherosdesktop
+    URI FeatherOS.Desktop
     VERSION 1.0
-    PLUGIN_TARGET wildosdesktop
+    PLUGIN_TARGET featherosdesktop
     NO_PLUGIN_OPTIONAL
     QML_FILES ${QML_SOURCES}
     SOURCES
@@ -39,22 +39,22 @@ qt_add_qml_module(wildosdesktop
         src/thumbnail.cpp src/thumbnail.h
 )
 
-target_include_directories(wildosdesktop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildosdesktop PRIVATE
+target_include_directories(featherosdesktop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featherosdesktop PRIVATE
     Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick
     KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::WindowSystem
 )
 
-set(WILDOS_DESKTOP_QML_DIR ${QT6_INSTALL_QML}/WildOS/Desktop)
-install(TARGETS wildosdesktop LIBRARY DESTINATION ${WILDOS_DESKTOP_QML_DIR})
+set(FEATHEROS_DESKTOP_QML_DIR ${QT6_INSTALL_QML}/FeatherOS/Desktop)
+install(TARGETS featherosdesktop LIBRARY DESTINATION ${FEATHEROS_DESKTOP_QML_DIR})
 install(FILES
-    ${CMAKE_BINARY_DIR}/qml/WildOS/Desktop/qmldir
-    ${CMAKE_BINARY_DIR}/qml/WildOS/Desktop/wildosdesktop.qmltypes
-    DESTINATION ${WILDOS_DESKTOP_QML_DIR})
-install(DIRECTORY plasmoid/ DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/plasmoids/org.wildos.desktop)
+    ${CMAKE_BINARY_DIR}/qml/FeatherOS/Desktop/qmldir
+    ${CMAKE_BINARY_DIR}/qml/FeatherOS/Desktop/featherosdesktop.qmltypes
+    DESTINATION ${FEATHEROS_DESKTOP_QML_DIR})
+install(DIRECTORY plasmoid/ DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/plasmoids/org.featheros.desktop)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -68,4 +68,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

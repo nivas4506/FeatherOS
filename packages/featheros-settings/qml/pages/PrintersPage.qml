@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Printers and scanners (SettingsPrinters.dc, board 6.23). Opening the page
 // looks for printers and scanners on the network; each one not added yet is
@@ -321,7 +321,7 @@ PageScroll {
 
                     // Printing through Windows mode (board 6.24) waits on a
                     // test with real hardware. Until then this leads to the
-                    // drivers Wild OS has, where a model from the same
+                    // drivers FeatherOS has, where a model from the same
                     // series often prints.
                     UI.SettingRow {
                         title: qsTr("It only has a Windows driver")

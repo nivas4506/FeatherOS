@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
-// Terminal's settings, opened as a tab, laid out as a Wild OS Settings
+// Terminal's settings, opened as a tab, laid out as a FeatherOS Settings
 // page: navigation on the left, the page title as large breadcrumbs, and
 // grouped cards of rows below.
 Item {

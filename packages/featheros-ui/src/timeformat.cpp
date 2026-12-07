@@ -10,9 +10,9 @@
 TimeFormat::TimeFormat(QObject *parent)
     : QObject(parent)
 {
-    // The sign-in screen runs as the sddm user, who has no wildosrc, so it
+    // The sign-in screen runs as the sddm user, who has no featherosrc, so it
     // keeps the regional format's own clock.
-    m_watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
+    m_watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc")));
     if (m_watcher) {
         connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
             if (group.name() == QLatin1String("Clock")) {
@@ -25,7 +25,7 @@ TimeFormat::TimeFormat(QObject *parent)
 
 void TimeFormat::read()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const int value = config->group(QStringLiteral("Clock")).readEntry("Hours", 0);
     const int hours = value == 12 || value == 24 ? value : 0;

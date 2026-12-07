@@ -1,12 +1,12 @@
-// wildos-link-peer: a command-line fake phone that speaks Protocol v1, so
+// featheros-link-peer: a command-line fake phone that speaks Protocol v1, so
 // every desktop feature can be tested without the real phone (and the
 // phone side can use it in reverse with --type desktop). It runs the same
 // service code as the daemon, without D-Bus.
 //
-//   wildos-link-peer pair <host>        pair with a device in pairing mode
+//   featheros-link-peer pair <host>        pair with a device in pairing mode
 //                                       (USB pairing, port 1717), accepting
 //                                       the code once both screens show it
-//   wildos-link-peer run [script]       connect to the paired device and
+//   featheros-link-peer run [script]       connect to the paired device and
 //                                       run a script, from a file or stdin
 //
 // Script lines (# starts a comment):
@@ -16,8 +16,8 @@
 //   wait <seconds>             wait, printing what arrives
 //   approve yes|no             answer approval requests from now on
 // Call audio the other side opens is echoed straight back. With --files DIR
-// it shares that folder read-only, as Wild OS Mobile does for phone:/.
-// With --screen FILE it answers wildos.screen.request with that JPEG as the
+// it shares that folder read-only, as FeatherOS Mobile does for phone:/.
+// With --screen FILE it answers featheros.screen.request with that JPEG as the
 // phone's screen (--screen-size WxH, default 160x346), and with
 // --screen unavailable it answers as a locked phone does.
 //   quit
@@ -71,11 +71,11 @@ public:
         connect(service, &Service::PacketReceived, this,
                 [this](const QString &type, const QString &id, const QString &body, qint64 packetId, bool hasPayload) {
                     say(QStringLiteral("<- %1 %2").arg(type, body));
-                    if (type == QLatin1String("wildos.screen.request") && !m_screen.isEmpty()) {
+                    if (type == QLatin1String("featheros.screen.request") && !m_screen.isEmpty()) {
                         answerScreen(id);
                         return;
                     }
-                    if (type.startsWith(QLatin1String("wildos.files.")) && !m_files.isEmpty()) {
+                    if (type.startsWith(QLatin1String("featheros.files.")) && !m_files.isEmpty()) {
                         serveFiles(id, type, QJsonDocument::fromJson(body.toUtf8()).object().value(QStringLiteral("path")).toString());
                         return;
                     }
@@ -133,8 +133,8 @@ private:
     void answerScreen(const QString &id)
     {
         if (m_screen == QLatin1String("unavailable")) {
-            m_service->sendPacket(id, Packet::make(QStringLiteral("wildos.screen"), {{QStringLiteral("unavailable"), true}}));
-            say(QStringLiteral("-> wildos.screen unavailable"));
+            m_service->sendPacket(id, Packet::make(QStringLiteral("featheros.screen"), {{QStringLiteral("unavailable"), true}}));
+            say(QStringLiteral("-> featheros.screen unavailable"));
             return;
         }
         auto *file = new QFile(m_screen);
@@ -146,14 +146,14 @@ private:
         const qint64 size = file->size();
         const QJsonObject body{{QStringLiteral("width"), m_screenSize.section(QLatin1Char('x'), 0, 0).toInt()},
                                {QStringLiteral("height"), m_screenSize.section(QLatin1Char('x'), 1, 1).toInt()}};
-        const qint64 sent = m_service->sendWithPayload(id, Packet::make(QStringLiteral("wildos.screen"), body), file, size);
-        say(sent ? QStringLiteral("-> wildos.screen with %1 bytes").arg(size) : QStringLiteral("!! wildos.screen not sent"));
+        const qint64 sent = m_service->sendWithPayload(id, Packet::make(QStringLiteral("featheros.screen"), body), file, size);
+        say(sent ? QStringLiteral("-> featheros.screen with %1 bytes").arg(size) : QStringLiteral("!! featheros.screen not sent"));
     }
 
     void serveFiles(const QString &id, const QString &type, const QString &path)
     {
         const QString full = local(path);
-        if (type == QLatin1String("wildos.files.browse")) {
+        if (type == QLatin1String("featheros.files.browse")) {
             QJsonObject reply{{QStringLiteral("path"), path}};
             if (full.isEmpty() || !QFileInfo(full).isDir()) {
                 reply.insert(QStringLiteral("error"), QStringLiteral("missing"));
@@ -167,16 +167,16 @@ private:
                 }
                 reply.insert(QStringLiteral("entries"), entries);
             }
-            m_service->sendPacket(id, Packet::make(QStringLiteral("wildos.files.listing"), reply));
-        } else if (type == QLatin1String("wildos.files.fetch")) {
+            m_service->sendPacket(id, Packet::make(QStringLiteral("featheros.files.listing"), reply));
+        } else if (type == QLatin1String("featheros.files.fetch")) {
             auto *file = new QFile(full);
             if (full.isEmpty() || !QFileInfo(full).isFile() || !file->open(QIODevice::ReadOnly)) {
                 delete file;
-                m_service->sendPacket(id, Packet::make(QStringLiteral("wildos.files.file"), {{QStringLiteral("path"), path}, {QStringLiteral("error"), QStringLiteral("missing")}}));
+                m_service->sendPacket(id, Packet::make(QStringLiteral("featheros.files.file"), {{QStringLiteral("path"), path}, {QStringLiteral("error"), QStringLiteral("missing")}}));
                 return;
             }
             const qint64 size = file->size();
-            m_service->sendWithPayload(id, Packet::make(QStringLiteral("wildos.files.file"), {{QStringLiteral("path"), path}, {QStringLiteral("size"), size}}), file, size);
+            m_service->sendWithPayload(id, Packet::make(QStringLiteral("featheros.files.file"), {{QStringLiteral("path"), path}, {QStringLiteral("size"), size}}), file, size);
         }
     }
 
@@ -233,10 +233,10 @@ int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("A fake phone for testing the Wild OS phone link"));
+    parser.setApplicationDescription(QStringLiteral("A fake phone for testing the FeatherOS phone link"));
     parser.addHelpOption();
     const QCommandLineOption dir(QStringLiteral("dir"), QStringLiteral("Where the fake device keeps its keys."), QStringLiteral("dir"),
-                                 QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link-peer"));
+                                 QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link-peer"));
     const QCommandLineOption type(QStringLiteral("type"), QStringLiteral("phone (default) or desktop."), QStringLiteral("type"),
                                   QStringLiteral("phone"));
     const QCommandLineOption port(QStringLiteral("port"), QStringLiteral("Port to listen on (default 1726)."), QStringLiteral("port"),

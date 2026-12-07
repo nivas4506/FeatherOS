@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.notificationmanager as NotificationManager
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Notifications, after Windows 11: do not disturb and how alerts behave.
 // These are the notification server's own settings, shared with the clock
@@ -49,16 +49,16 @@ PageScroll {
         now = Date.now();
     }
 
-    // Quiet hours live in wildosrc; the taskbar's quick settings checks them
+    // Quiet hours live in featherosrc; the taskbar's quick settings checks them
     // once a minute and turns do not disturb on until the end time, so it
     // still ends on time if Settings is closed.
     property int quietRevision: 0
-    readonly property bool quietHours: { quietRevision; return System.config("wildosrc", "QuietHours", "Enabled", false); }
-    readonly property string quietFrom: { quietRevision; return System.config("wildosrc", "QuietHours", "From", "2200"); }
-    readonly property string quietTo: { quietRevision; return System.config("wildosrc", "QuietHours", "To", "0700"); }
+    readonly property bool quietHours: { quietRevision; return System.config("featherosrc", "QuietHours", "Enabled", false); }
+    readonly property string quietFrom: { quietRevision; return System.config("featherosrc", "QuietHours", "From", "2200"); }
+    readonly property string quietTo: { quietRevision; return System.config("featherosrc", "QuietHours", "To", "0700"); }
 
     function setQuiet(key, value) {
-        System.setConfig("wildosrc", "QuietHours", key, value);
+        System.setConfig("featherosrc", "QuietHours", key, value);
         quietRevision++;
     }
 
@@ -230,7 +230,7 @@ PageScroll {
                 }
             }
 
-            // Windows always puts them bottom right; Wild OS's design puts
+            // Windows always puts them bottom right; FeatherOS's design puts
             // them top right, clear of the taskbar. Plasma's own default
             // (beside the notification widget) counts as top right.
             UI.SettingRow {

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Touchpad, after Windows 11: on or off, speed, taps, scrolling and a
 // link to gestures. KWin applies each change straight away and keeps it

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Generates the locales Settings > Time and language needs for a display
 # language or regional format. Runs as root through pkexec (see
-# org.wildos.settings.policy). Takes locale names such as de_DE.UTF-8 and
+# org.featheros.settings.policy). Takes locale names such as de_DE.UTF-8 and
 # only accepts ones glibc lists as supported, so nothing else reaches
 # /etc/locale.gen.
 
@@ -15,7 +15,7 @@ SUPPORTED=/usr/share/i18n/SUPPORTED
 
 for locale in "$@"; do
     line=$(grep -m1 -x -F "$locale UTF-8" "$SUPPORTED") ||
-        { echo "Wild OS doesn't know the language $locale." >&2; exit 2; }
+        { echo "FeatherOS doesn't know the language $locale." >&2; exit 2; }
     if grep -q -x -F "$line" "$GEN" 2>/dev/null; then
         continue
     fi

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The tinted card under a step's title: a 44px tile with a 22px line icon,
 // a 15px title and a 13px sentence, 16 / 18 padding, radius 12. "success"

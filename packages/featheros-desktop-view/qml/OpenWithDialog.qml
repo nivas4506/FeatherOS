@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Desktop
-import WildOS.UI as UI
+import FeatherOS.Desktop
+import FeatherOS.UI as UI
 
 // "Open with, choose another app": every installed app, the suggested ones
 // first, and a switch to make the choice stick for this kind of file.

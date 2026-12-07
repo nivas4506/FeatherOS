@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
 // Everything of a Terminal window that is not a terminal: the frame and
 // title bar, the settings, the menus and dialogs. It is a transparent
@@ -54,7 +54,7 @@ Item {
         glass: root.glass
     }
 
-    // The window's hairline edge, over everything, as on every Wild OS
+    // The window's hairline edge, over everything, as on every FeatherOS
     // window.
     Rectangle {
         anchors.fill: parent

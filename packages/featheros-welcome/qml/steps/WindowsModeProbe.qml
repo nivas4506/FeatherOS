@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.WinMode.Setup as WinMode
+import FeatherOS.WinMode.Setup as WinMode
 
 // Starts Windows mode's checks as the welcome opens, so they are done by
 // step 7, which only shows when Windows is found on this PC. Loaded by

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A day on the Schedule page: a 40 by 32 pill with the day's first
 // letters, accent filled when backups run that day.

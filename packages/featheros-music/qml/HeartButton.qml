@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // Like and unlike. A liked heart is filled in the board's pink; one not
 // liked is an outline in the row's quiet ink.

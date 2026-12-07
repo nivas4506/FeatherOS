@@ -33,9 +33,9 @@ TaskbarStyle *TaskbarStyle::create(QQmlEngine *, QJSEngine *)
 
 TaskbarStyle::TaskbarStyle(QObject *parent)
     : QObject(parent)
-    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc"))))
 {
-    // Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1), as WildOS.UI's
+    // FeatherOS's one ease out, cubic-bezier(.22, 1, .3, 1), as FeatherOS.UI's
     // Style.easeOut: quick, then landing without passing the new size.
     QEasingCurve curve(QEasingCurve::BezierSpline);
     curve.addCubicBezierSegment(QPointF(0.22, 1.0), QPointF(0.3, 1.0), QPointF(1.0, 1.0));
@@ -55,7 +55,7 @@ TaskbarStyle::TaskbarStyle(QObject *parent)
 
 void TaskbarStyle::read()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const KConfigGroup taskbar = config->group(QStringLiteral("Taskbar"));
     const bool floating = taskbar.readEntry("Style") == QLatin1String("floating");
@@ -167,7 +167,7 @@ void TaskbarStyle::updateShown()
 void TaskbarStyle::setSize(int size)
 {
     size = validSize(size);
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     KConfigGroup taskbar = config->group(QStringLiteral("Taskbar"));
     if (taskbar.readEntry("Size", int(Standard)) == size && size == m_size) {
         updateShown();
@@ -215,7 +215,7 @@ void TaskbarStyle::setEdge(const QString &edge)
     if (!edges.contains(edge)) {
         return;
     }
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->group(QStringLiteral("Taskbar")).writeEntry("Position", edge, KConfig::Notify);
     config->sync();
     read();

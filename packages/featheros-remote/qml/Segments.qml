@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A choice of two or three, side by side in one sunken track, the chosen
 // one raised (RemoteNew.dc: "Ask every time" or "Save in keyring", Window,

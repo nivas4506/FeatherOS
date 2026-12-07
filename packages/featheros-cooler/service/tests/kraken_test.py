@@ -10,7 +10,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from wildos_cooler import kraken  # noqa: E402
+from featheros_cooler import kraken  # noqa: E402
 
 kraken.HOLD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 

@@ -3,7 +3,7 @@
     "name": "Dawn",
     "order": 1,
     "default": true,
-    "description": "The Wild OS look. Calm and easy on the eyes, day or night.",
+    "description": "The FeatherOS look. Calm and easy on the eyes, day or night.",
     "mode": "dark",
     "accent": {
         "name": "Glacier",
@@ -16,12 +16,12 @@
         "alpha": 0.95
     },
     "taskbarGlass": {"colour": "#12141c", "alpha": 0.92},
-    "wallpaper": "/usr/share/wallpapers/WildOS",
+    "wallpaper": "/usr/share/wallpapers/FeatherOS",
     "moreWallpapers": [
-        "/usr/share/wallpapers/WildOS-fog-ridges",
-        "/usr/share/wallpapers/WildOS-fog-ridges-evening",
-        "/usr/share/wallpapers/WildOS-misty-lake-sunrise"
+        "/usr/share/wallpapers/FeatherOS-fog-ridges",
+        "/usr/share/wallpapers/FeatherOS-fog-ridges-evening",
+        "/usr/share/wallpapers/FeatherOS-misty-lake-sunrise"
     ],
     "underglow": false,
-    "desktopTheme": "wildos"
+    "desktopTheme": "featheros"
 }

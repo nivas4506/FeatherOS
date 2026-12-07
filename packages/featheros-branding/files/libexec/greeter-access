@@ -4,7 +4,7 @@
 # large pointer or sticky keys finds them already on at the next sign-in,
 # as on Windows. The sign-in screen runs as the sddm user with settings of
 # its own; this copies a fixed list of keys into them. Run as root by
-# pam_exec (the wildos-greeter-access PAM profile) when an SDDM session
+# pam_exec (the featheros-greeter-access PAM profile) when an SDDM session
 # starts and when it ends, so changes made during the session are there by
 # the time the sign-in screen comes back.
 #
@@ -88,7 +88,7 @@ copy_bool kaccessrc Keyboard BounceKeys false
 copy_int kaccessrc Keyboard BounceKeysDelay 500 50 10000
 copy_bool kaccessrc Bell VisibleBell false
 copy_bool kaccessrc ScreenReader Enabled false
-copy_bool wildosrc Accessibility OnScreenKeyboard false
+copy_bool featherosrc Accessibility OnScreenKeyboard false
 
 # The account's own pointer (Settings > Accessibility > Your own) lives in
 # the home folder, which the sign-in screen cannot read. pointer-import hands
@@ -97,15 +97,15 @@ copy_bool wildosrc Accessibility OnScreenKeyboard false
 # reach the sign-in screen. The stamp changes with each new pointer, so an
 # unchanged one is not copied again at every sign-in and sign-out.
 copy_custom_pointer() {
-    import=/usr/libexec/wildos/pointer-import
-    own="$home/.local/share/icons/WildOS-Custom"
-    target="$greeter_home/.local/share/icons/WildOS-Custom"
+    import=/usr/libexec/featheros/pointer-import
+    own="$home/.local/share/icons/FeatherOS-Custom"
+    target="$greeter_home/.local/share/icons/FeatherOS-Custom"
     [ -x "$import" ] || return 1
-    stamp=$(as_user kreadconfig6 --file "$own/index.theme" --group "Wild OS" --key Stamp --default "" 2>/dev/null)
+    stamp=$(as_user kreadconfig6 --file "$own/index.theme" --group "FeatherOS" --key Stamp --default "" 2>/dev/null)
     case $stamp in
         '' | *[!0-9a-f]*) return 1 ;;
     esac
-    have=$(as_greeter kreadconfig6 --file "$target/index.theme" --group "Wild OS" --key Stamp --default "" 2>/dev/null)
+    have=$(as_greeter kreadconfig6 --file "$target/index.theme" --group "FeatherOS" --key Stamp --default "" 2>/dev/null)
     [ "$stamp" = "$have" ] && return 0
     as_greeter mkdir -p "$greeter_home/.local/share/icons" || return 1
     as_user "$import" export "$own" | as_greeter "$import" import "$target" "$stamp"
@@ -116,14 +116,14 @@ theme=$(read_key kcminputrc Mouse cursorTheme "")
 case $theme in
     '' | *[!A-Za-z0-9_.-]* | .*) theme= ;;
 esac
-if [ "$theme" = WildOS-Custom ]; then
+if [ "$theme" = FeatherOS-Custom ]; then
     if copy_custom_pointer; then
-        write_key kcminputrc Mouse cursorTheme --type=string WildOS-Custom
+        write_key kcminputrc Mouse cursorTheme --type=string FeatherOS-Custom
     else
         write_key kcminputrc Mouse cursorTheme --type=string Breeze_Light
     fi
 else
-    as_greeter rm -rf "$greeter_home/.local/share/icons/WildOS-Custom"
+    as_greeter rm -rf "$greeter_home/.local/share/icons/FeatherOS-Custom"
     if [ -n "$theme" ] && [ -f "/usr/share/icons/$theme/index.theme" ]; then
         write_key kcminputrc Mouse cursorTheme --type=string "$theme"
     fi
@@ -136,15 +136,15 @@ copy_int kcminputrc Mouse cursorSize 24 16 256
 copy_int kcminputrc Keyboard NumLock 2 0 2
 # And at the disk unlock prompt, before any account can be read: kept in
 # GRUB's environment on the unencrypted /boot, which the start-up menu
-# passes on (wildos-base's 10_wildos, wildos-branding's 93wildos-numlock).
+# passes on (featheros-base's 10_featheros, featheros-branding's 93featheros-numlock).
 # Whoever signed in or out last decides, as with the sign-in screen.
 # Written only when it changes, so /boot is not touched at every sign-in.
 if [ -e /boot/grub/grubenv ] && command -v grub-editenv >/dev/null 2>&1; then
-    boot_numlock=$(grub-editenv /boot/grub/grubenv list 2>/dev/null | sed -n 's/^wildos_numlock=//p')
-    if [ "$value" = 0 ] && [ "$boot_numlock" != wildos.numlock=1 ]; then
-        grub-editenv /boot/grub/grubenv set wildos_numlock=wildos.numlock=1
+    boot_numlock=$(grub-editenv /boot/grub/grubenv list 2>/dev/null | sed -n 's/^featheros_numlock=//p')
+    if [ "$value" = 0 ] && [ "$boot_numlock" != featheros.numlock=1 ]; then
+        grub-editenv /boot/grub/grubenv set featheros_numlock=featheros.numlock=1
     elif [ "$value" != 0 ] && [ -n "$boot_numlock" ]; then
-        grub-editenv /boot/grub/grubenv unset wildos_numlock
+        grub-editenv /boot/grub/grubenv unset featheros_numlock
     fi
 fi
 
@@ -152,9 +152,9 @@ fi
 # kdeglobals is the scheme itself, or nothing.
 scheme=$(read_key kdeglobals General ColorScheme "")
 current=$(as_greeter kreadconfig6 --file "$greeter_home/.config/kdeglobals" --group General --key ColorScheme --default "" 2>/dev/null)
-if [ "$scheme" = WildOSHighContrast ] && [ -f /usr/share/color-schemes/WildOSHighContrast.colors ]; then
-    as_greeter cp /usr/share/color-schemes/WildOSHighContrast.colors "$greeter_home/.config/kdeglobals"
-elif [ "$current" = WildOSHighContrast ]; then
+if [ "$scheme" = FeatherOSHighContrast ] && [ -f /usr/share/color-schemes/FeatherOSHighContrast.colors ]; then
+    as_greeter cp /usr/share/color-schemes/FeatherOSHighContrast.colors "$greeter_home/.config/kdeglobals"
+elif [ "$current" = FeatherOSHighContrast ]; then
     as_greeter rm -f "$greeter_home/.config/kdeglobals"
 fi
 

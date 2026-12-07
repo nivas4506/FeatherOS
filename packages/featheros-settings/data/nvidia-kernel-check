@@ -10,7 +10,7 @@
 #
 # Run by the kernel's postinst hook (/etc/kernel/postinst.d, VERSION is the
 # new kernel) and at start-up before the sign-in screen for the running one
-# (wildos-nvidia-kernel-check.service). Does nothing without NVIDIA's driver
+# (featheros-nvidia-kernel-check.service). Does nothing without NVIDIA's driver
 # or when the module is there; otherwise builds it, fetching the kernel's
 # headers first if they are missing. What happens goes to the graphics
 # driver log.
@@ -22,7 +22,7 @@ if [ "${1:-}" = --boot ]; then
     shift
 fi
 kver=${1:-$(uname -r)}
-LOG=/var/log/wildos/graphics-driver.log
+LOG=/var/log/featheros/graphics-driver.log
 
 # Debian's build of the driver or NVIDIA's own (its open module).
 [ -e /var/lib/dpkg/info/nvidia-kernel-dkms.list ] || [ -e /var/lib/dpkg/info/nvidia-kernel-open-dkms.list ] || exit 0
@@ -65,7 +65,7 @@ fi
 if have; then
     log "built for $kver"
     # The display part loads before the sign-in screen as usual
-    # (wildos-nvidia-drm.service), which ran before this and found nothing.
+    # (featheros-nvidia-drm.service), which ran before this and found nothing.
     if [ -n "$boot" ]; then
         modprobe nvidia-drm >> "$LOG" 2>&1 || log "nvidia-drm did not load"
     fi

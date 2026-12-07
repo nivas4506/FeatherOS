@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The Screen page (10.9, and 10.14 in the Overclock theme): the cooler with
 // the chosen face on it, large and moving, the faces to choose from in
@@ -15,7 +15,7 @@ Page {
 
     signal message(string text)
 
-    // The ready-made ring colours. Theme follows the Wild OS accent.
+    // The ready-made ring colours. Theme follows the FeatherOS accent.
     readonly property var blends: [
         { name: qsTr("Dawn"), from: "#7fd0ff", to: "#8d7df0" },
         { name: qsTr("Dusk"), from: "#8d7df0", to: "#f08fb0" },
@@ -363,7 +363,7 @@ Page {
                 contentItem: Column {
                     OptionRow {
                         iconName: "mark"
-                        title: qsTr("Show the Wild OS mark")
+                        title: qsTr("Show the FeatherOS mark")
                         description: qsTr("A small W on the face")
 
                         UI.Toggle {

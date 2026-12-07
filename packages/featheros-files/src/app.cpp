@@ -75,7 +75,7 @@ QStringList toUris(const QStringList &paths, bool select)
     for (const QString &path : paths) {
         QUrl url = QUrl::fromLocalFile(path);
         if (select) {
-            url.setFragment(QStringLiteral("wildos-select"));
+            url.setFragment(QStringLiteral("featheros-select"));
         }
         uris.append(url.toString());
     }
@@ -143,7 +143,7 @@ void App::openWindow(const QList<QUrl> &urls, const QString &formatUdi)
         return;
     }
     if (!m_component) {
-        m_component = new QQmlComponent(m_engine, QStringLiteral("WildOS.Files"), QStringLiteral("FilesWindow"), this);
+        m_component = new QQmlComponent(m_engine, QStringLiteral("FeatherOS.Files"), QStringLiteral("FilesWindow"), this);
     }
     QVariantList list;
     for (const QUrl &url : urls) {
@@ -180,7 +180,7 @@ void App::ChooseRemovedDetails()
         KWindowSystem::activateWindow(m_choices);
         return;
     }
-    QQmlComponent component(m_engine, QStringLiteral("WildOS.Files"), QStringLiteral("RemoveDetailsWindow"));
+    QQmlComponent component(m_engine, QStringLiteral("FeatherOS.Files"), QStringLiteral("RemoveDetailsWindow"));
     QObject *object = component.create();
     auto window = qobject_cast<QQuickWindow *>(object);
     if (!window) {

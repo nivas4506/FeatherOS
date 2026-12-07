@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // Every album as a grid of covers, in title, artist, year or newest order.
 TileGrid {

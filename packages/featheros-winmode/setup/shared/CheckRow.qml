@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One row of a status list (9.1, 9.5, 9.6): a 22px circle, a 14px name
 // over a 12px muted line, and a 12px value at the right; 56px tall,

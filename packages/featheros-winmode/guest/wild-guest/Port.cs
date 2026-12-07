@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     // The virtio-serial port as a stream, with overlapped ReadFile and
     // WriteFile of its own. A read and a write can each be waiting at the

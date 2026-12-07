@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One face in the grid (10.9): the cooler at 92px with the face on it and
 // its name under it. The chosen one sits on the selected fill inside a 2px

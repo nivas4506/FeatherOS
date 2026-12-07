@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 
-hidden=/usr/share/wildos-base/grub.d-hidden
+hidden=/usr/share/featheros-base/grub.d-hidden
 
-# A package unpacked in the same run as wildos-base but before its preinst
+# A package unpacked in the same run as featheros-base but before its preinst
 # made the diversions (the image build installs everything in one go) leaves
 # its script as /etc/grub.d/NAME.dpkg-new. dpkg looks for it under the
 # diverted name instead, never finds it, and records the script as not yet
@@ -11,7 +11,7 @@ hidden=/usr/share/wildos-base/grub.d-hidden
 # /etc/grub.d executable for good, so each one moves to the name dpkg does
 # look for, NAME.dpkg-new in grub.d-hidden. A package not yet configured then
 # installs it there itself, the next update replaces it silently, and the
-# postrm can put it back if wildos-base goes. Moving it to the diverted name
+# postrm can put it back if featheros-base goes. Moving it to the diverted name
 # itself would make the package's next update stop and ask about a changed
 # configuration file, which unattended updates cannot answer.
 hand_over_unconfigured_scripts() {
@@ -34,7 +34,7 @@ disarm_hidden_scripts() {
     done
 }
 
-# wildos-base's brave.sources is the one source for Brave's repository. A
+# featheros-base's brave.sources is the one source for Brave's repository. A
 # second one with another key file (Brave's install guide adds
 # brave-browser-release.sources) makes apt refuse every source with
 # "Conflicting values set for option Signed-By", so updates would stop.
@@ -44,13 +44,13 @@ retire_other_brave_sources() {
     for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
         [ -f "$f" ] || continue
         if grep -q '^[[:space:]]*deb[^#]*brave-browser-apt-release\.s3\.brave\.com' "$f"; then
-            sed -i 's|^\([[:space:]]*deb[^#]*brave-browser-apt-release\.s3\.brave\.com.*\)$|# Wild OS: brave.sources has this now. \1|' "$f"
+            sed -i 's|^\([[:space:]]*deb[^#]*brave-browser-apt-release\.s3\.brave\.com.*\)$|# FeatherOS: brave.sources has this now. \1|' "$f"
         fi
     done
     for f in /etc/apt/sources.list.d/*.sources; do
         [ -f "$f" ] && [ "$f" != /etc/apt/sources.list.d/brave.sources ] || continue
         if grep -qi '^URIs:.*brave-browser-apt-release\.s3\.brave\.com' "$f"; then
-            mv -f "$f" "$f.wildos-off"
+            mv -f "$f" "$f.featheros-off"
         fi
     done
 }
@@ -58,11 +58,11 @@ retire_other_brave_sources() {
 if [ "$1" = "configure" ]; then
     retire_other_brave_sources
     # base-files owns /usr/lib/os-release. A diversion keeps its copy on disk
-    # under another name, so base-files upgrades never overwrite the Wild OS
+    # under another name, so base-files upgrades never overwrite the FeatherOS
     # identity.
     dpkg-divert --package featheros-base --add --rename \
         --divert /usr/lib/os-release.debian /usr/lib/os-release
-    ln -sfn wildos/os-release /usr/lib/os-release
+    ln -sfn featheros/os-release /usr/lib/os-release
 
     hand_over_unconfigured_scripts
     disarm_hidden_scripts
@@ -72,23 +72,23 @@ if [ "$1" = "configure" ]; then
     # and is built with the compression of its day, so it is rebuilt once.
     # The image build has no grub.cfg and makes its own.
     if [ -e /boot/grub/grub.cfg ]; then
-        speed=$(/usr/libexec/wildos/crypttab-speed || true)
-        if [ "$speed" = changed ] || [ ! -e /var/lib/wildos/initramfs-zstd ]; then
+        speed=$(/usr/libexec/featheros/crypttab-speed || true)
+        if [ "$speed" = changed ] || [ ! -e /var/lib/featheros/initramfs-zstd ]; then
             if command -v dracut >/dev/null && dracut --force --regenerate-all >/dev/null 2>&1; then
-                mkdir -p /var/lib/wildos
-                : > /var/lib/wildos/initramfs-zstd
+                mkdir -p /var/lib/featheros
+                : > /var/lib/featheros/initramfs-zstd
             else
                 echo "featheros-base: rebuilding the start-up image failed; it is rebuilt on the next update" >&2
             fi
         fi
     fi
     if [ -d /run/systemd/system ]; then
-        systemd-tmpfiles --create wildos-mglru.conf >/dev/null 2>&1 || true
+        systemd-tmpfiles --create featheros-mglru.conf >/dev/null 2>&1 || true
     fi
 
     # Settings used to write the processor thread choice as its own start-up
-    # file; 40_wildos.cfg reads /etc/wildos/cpu-threads itself now.
-    rm -f /etc/default/grub.d/41_wildos_cpu_threads.cfg
+    # file; 40_featheros.cfg reads /etc/featheros/cpu-threads itself now.
+    rm -f /etc/default/grub.d/41_featheros_cpu_threads.cfg
 
     # Installed systems pick up the new menu now. The image has no grub.cfg
     # (the installer makes one), so its build skips this.
@@ -103,8 +103,8 @@ if [ "$1" = "triggered" ]; then
 fi
 
 # Kicksecure's privleap only serves its own account names and the privleap
-# group, so leapctl failed at every sign-in for accounts Wild OS made. New
-# accounts get the group (wildos-setup, settings-users); everyone who can
+# group, so leapctl failed at every sign-in for accounts FeatherOS made. New
+# accounts get the group (featheros-setup, settings-users); everyone who can
 # sign in (the console group) gets it here.
 if [ "$1" = "configure" ] && getent group privleap >/dev/null && getent group console >/dev/null; then
     for account in $(getent group console | cut -d: -f4 | tr ',' ' '); do
@@ -118,32 +118,32 @@ fi
 # after the next restart. The image build has no running systemd, so there
 # it only enables oomd and the rest starts on first boot.
 if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
-    sysctl -q --load=/usr/lib/sysctl.d/999-wildos-performance.conf || true
+    sysctl -q --load=/usr/lib/sysctl.d/999-featheros-performance.conf || true
     udevadm trigger --subsystem-match=block --action=change || true
     systemctl daemon-reload || true
     systemctl start systemd-zram-setup@zram0.service || true
     systemctl enable --now systemd-oomd.service || true
-    # The guest session's sign-out rule (50-wildos-guest.conf).
+    # The guest session's sign-out rule (50-featheros-guest.conf).
     systemctl reload systemd-logind.service || true
     # systemd-timesyncd arrives with this update and starts itself when
     # installed. It stops again here unless a time server was chosen in
-    # Settings (systemd-timesyncd.service.d/wildos-time-source.conf).
+    # Settings (systemd-timesyncd.service.d/featheros-time-source.conf).
     systemctl try-restart systemd-timesyncd.service || true
     # Huge pages follow the power mode from now, not only after a restart.
-    systemctl start wildos-memory-mode.path wildos-memory-mode.service || true
+    systemctl start featheros-memory-mode.path featheros-memory-mode.service || true
 elif [ "$1" = "configure" ]; then
     systemctl enable systemd-oomd.service || true
 fi
 
 # The clock is set from a time server (systemd-timesyncd) unless Tor was
-# picked in Settings > Date and time (/etc/wildos/time-tor). Nothing else uses
+# picked in Settings > Date and time (/etc/featheros/time-tor). Nothing else uses
 # Tor, so it doesn't run in the background then. Before this, no choice meant
 # Tor, so the update moves those PCs over too.
-if [ "$1" = "configure" ] && [ ! -e /etc/wildos/time-tor ]; then
-    mkdir -p /etc/wildos
-    if [ ! -e /etc/wildos/time-server ]; then
-        : > /etc/wildos/time-server
-        chmod 644 /etc/wildos/time-server
+if [ "$1" = "configure" ] && [ ! -e /etc/featheros/time-tor ]; then
+    mkdir -p /etc/featheros
+    if [ ! -e /etc/featheros/time-server ]; then
+        : > /etc/featheros/time-server
+        chmod 644 /etc/featheros/time-server
     fi
     systemctl enable systemd-timesyncd.service >/dev/null 2>&1 || true
     systemctl disable tor.service >/dev/null 2>&1 || true
@@ -159,11 +159,11 @@ fi
 # stopped in emergency mode. Only the /boot/efi line is touched, once.
 if [ "$1" = "configure" ] && [ -f /etc/fstab ] &&
    awk '$1 !~ /^#/ && $2 == "/boot/efi" && $4 !~ /(^|,)nofail(,|$)/ { found = 1 } END { exit !found }' /etc/fstab; then
-    cp -p /etc/fstab /etc/fstab.wildos-before-nofail
+    cp -p /etc/fstab /etc/fstab.featheros-before-nofail
     awk 'BEGIN { OFS = "\t" }
          $1 !~ /^#/ && $2 == "/boot/efi" && $4 !~ /(^|,)nofail(,|$)/ { $4 = $4 ",nofail,x-systemd.device-timeout=10s" }
-         { print }' /etc/fstab.wildos-before-nofail > /etc/fstab.wildos-new &&
-        chmod 644 /etc/fstab.wildos-new && mv -f /etc/fstab.wildos-new /etc/fstab
+         { print }' /etc/fstab.featheros-before-nofail > /etc/fstab.featheros-new &&
+        chmod 644 /etc/fstab.featheros-new && mv -f /etc/fstab.featheros-new /etc/fstab
     [ -d /run/systemd/system ] && systemctl daemon-reload || true
 fi
 

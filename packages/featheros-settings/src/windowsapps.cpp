@@ -13,7 +13,7 @@
 
 namespace
 {
-const QString configName = QStringLiteral("wildos-appbridgerc");
+const QString configName = QStringLiteral("featheros-appbridgerc");
 
 KConfigGroup settings()
 {
@@ -54,13 +54,13 @@ WindowsApps::WindowsApps(QObject *parent)
 
 QString WindowsApps::root()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/windows-apps");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros/windows-apps");
 }
 
 bool WindowsApps::installed() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-appbridge")).isEmpty()
-        || !QStandardPaths::locate(QStandardPaths::ApplicationsLocation, QStringLiteral("org.wildos.appbridge.desktop")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-appbridge")).isEmpty()
+        || !QStandardPaths::locate(QStandardPaths::ApplicationsLocation, QStringLiteral("org.featheros.appbridge.desktop")).isEmpty();
 }
 
 bool WindowsApps::enabled() const

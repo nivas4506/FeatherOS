@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Sign pane's buttons (AppPdf.dc): 32px, radius 6, a 15px icon 8px
 // before 13px text. Secondary ones have the control fill and edge; the

@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // The reading pane (MailMicrosoft.dc): subject, sender, the pictures
 // notice, attachments, the message and the reply buttons under it.

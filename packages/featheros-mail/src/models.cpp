@@ -113,7 +113,7 @@ QString MessageModel::keywordFor(const QString &name)
     if (plain.match(name).hasMatch()) {
         return QString(name).replace(QLatin1Char(' '), QLatin1Char('_'));
     }
-    return QStringLiteral("wildos-cat-") + QString::fromLatin1(name.toUtf8().toHex());
+    return QStringLiteral("featheros-cat-") + QString::fromLatin1(name.toUtf8().toHex());
 }
 
 QVariantList MessageModel::categoriesFor(const MessageRow &r) const

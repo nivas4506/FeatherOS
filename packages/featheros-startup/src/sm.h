@@ -1,6 +1,6 @@
-/* The Wild OS start-up manager: shared declarations. */
-#ifndef WILDOS_SM_H
-#define WILDOS_SM_H
+/* The FeatherOS start-up manager: shared declarations. */
+#ifndef FEATHEROS_SM_H
+#define FEATHEROS_SM_H
 
 #include <cairo.h>
 #include <stdbool.h>
@@ -9,21 +9,21 @@
 #define SM_MAX_TARGETS 12
 #define SM_MAX_POINTS 24
 
-enum sm_kind { K_WILDOS, K_WINDOWS, K_LINUX, K_USB, K_RESTORE };
+enum sm_kind { K_FEATHEROS, K_WINDOWS, K_LINUX, K_USB, K_RESTORE };
 
 /* Something this PC can start. */
 struct sm_target {
     enum sm_kind kind;
     char name[64];
     char where[96];
-    /* "wildos", "restore", or the file system and loader: "efi:UUID:/path". */
+    /* "featheros", "restore", or the file system and loader: "efi:UUID:/path". */
     char id[200];
     char fs_uuid[48];
     char part_uuid[48];
     char path[128];
     char loader[8]; /* efi or ntldr */
     char disk[32];
-    int disk_rank; /* 0 is the disk Wild OS starts from */
+    int disk_rank; /* 0 is the disk FeatherOS starts from */
     uint64_t disk_bytes;
     int boot_num; /* the firmware's own entry for it, or -1 */
     bool bitlocker;

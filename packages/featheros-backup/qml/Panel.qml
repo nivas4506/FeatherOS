@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A card on Backup's pages (AppBackup.dc): radius 10, the raised fill, a
 // hairline edge and 16 by 18 of padding round what it holds.

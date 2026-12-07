@@ -1,13 +1,13 @@
 cmake_minimum_required(VERSION 3.25)
 
-# The faces of the cooler's screen: the QML module WildOS.Cooler.Faces and the
-# tool that renders a face to pictures. wildos-cooler takes this directory in
-# with add_subdirectory(faces) and links wildos-cooler-facesplugin; it also
+# The faces of the cooler's screen: the QML module FeatherOS.Cooler.Faces and the
+# tool that renders a face to pictures. featheros-cooler takes this directory in
+# with add_subdirectory(faces) and links featheros-cooler-facesplugin; it also
 # builds alone, for work on the faces:
 #
-#   cmake -S packages/wildos-cooler/faces -B build && cmake --build build
+#   cmake -S packages/featheros-cooler/faces -B build && cmake --build build
 if(NOT PROJECT_NAME)
-    project(wildos-cooler-faces VERSION 0.1.0 LANGUAGES CXX)
+    project(featheros-cooler-faces VERSION 0.1.0 LANGUAGES CXX)
     set(CMAKE_CXX_STANDARD 20)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
     include(GNUInstallDirs)
@@ -21,9 +21,9 @@ set_source_files_properties(Faces.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 # Static, so the app and the renderer carry the faces inside themselves and
 # nothing has to be installed for QML to find.
-qt_add_qml_module(wildos-cooler-faces
+qt_add_qml_module(featheros-cooler-faces
     STATIC
-    URI WildOS.Cooler.Faces
+    URI FeatherOS.Cooler.Faces
     RESOURCE_PREFIX /qt/qml
     QML_FILES
         Faces.qml
@@ -71,8 +71,8 @@ qt_add_qml_module(wildos-cooler-faces
         MatrixData.js
 )
 
-qt_add_shaders(wildos-cooler-faces "wildos-cooler-faces-shaders"
-    PREFIX /qt/qml/WildOS/Cooler/Faces
+qt_add_shaders(featheros-cooler-faces "featheros-cooler-faces-shaders"
+    PREFIX /qt/qml/FeatherOS/Cooler/Faces
     FILES
         shaders/round.frag
         shaders/hive.frag
@@ -81,16 +81,16 @@ qt_add_shaders(wildos-cooler-faces "wildos-cooler-faces-shaders"
         shaders/tint.frag
 )
 
-qt_add_executable(wildos-cooler-face-render
+qt_add_executable(featheros-cooler-face-render
     render/main.cpp
     render/facerenderer.cpp render/facerenderer.h
 )
-target_link_libraries(wildos-cooler-face-render PRIVATE
+target_link_libraries(featheros-cooler-face-render PRIVATE
     Qt6::Gui Qt6::OpenGL Qt6::Qml Qt6::Quick
-    wildos-cooler-facesplugin
+    featheros-cooler-facesplugin
 )
 # The faces' plugin is linked by name above and imported in main.cpp. Qt's
 # import scan would add nothing but a warning for each of Qt's own shared
 # QML plugins.
-set_target_properties(wildos-cooler-face-render PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN TRUE)
-install(TARGETS wildos-cooler-face-render RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+set_target_properties(featheros-cooler-face-render PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN TRUE)
+install(TARGETS featheros-cooler-face-render RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

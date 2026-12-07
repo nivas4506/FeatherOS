@@ -15,7 +15,7 @@
 
 namespace
 {
-const QString serviceName = QStringLiteral("org.wildos.Files");
+const QString serviceName = QStringLiteral("org.featheros.Files");
 const QString objectPath = QStringLiteral("/Files");
 }
 
@@ -24,17 +24,17 @@ int main(int argc, char *argv[])
     // Widgets are only for the few KIO dialogs Files has not replaced yet
     // (choosing an app for an unknown type, passwords for network places).
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-files"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-files"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Files"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_FILES_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.files"));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_FILES_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.files"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("system-file-manager")));
     // The last window closing ends the process, as with Explorer windows.
     app.setQuitOnLastWindowClosed(true);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Files"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Files"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("locations"), QStringLiteral("Folders to open, each in its own tab. A file opens its folder with it selected."), QStringLiteral("[locations...]"));
@@ -55,13 +55,13 @@ int main(int argc, char *argv[])
     for (const QString &arg : parser.positionalArguments()) {
         QUrl url = QUrl::fromUserInput(arg, QDir::currentPath(), QUrl::AssumeLocalFile);
         if (parser.isSet(selectOption)) {
-            url.setFragment(QStringLiteral("wildos-select"));
+            url.setFragment(QStringLiteral("featheros-select"));
         }
         locations.append(url.toString());
     }
 
     QDBusConnection bus = QDBusConnection::sessionBus();
-    const bool preview = qEnvironmentVariableIsSet("WILDOS_FILES_PREVIEW");
+    const bool preview = qEnvironmentVariableIsSet("FEATHEROS_FILES_PREVIEW");
     if (service && bus.isConnected() && bus.interface()->isServiceRegistered(serviceName)) {
         return 0;
     }
@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
         // The design rig: Files drawn over the wallpaper at the design's
         // size and place, for side by side comparison with the artboards.
         engine.setInitialProperties({{QStringLiteral("startUrls"), QVariantList{QUrl::fromUserInput(locations.value(0), QDir::currentPath(), QUrl::AssumeLocalFile)}}});
-        engine.loadFromModule("WildOS.Files", "PreviewStage");
+        engine.loadFromModule("FeatherOS.Files", "PreviewStage");
         return app.exec();
     }
 

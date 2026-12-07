@@ -13,12 +13,12 @@
 class Activation;
 class ActivationFeedback;
 
-// wildos-launchd: follows each app launch until the app's window appears.
+// featheros-launchd: follows each app launch until the app's window appears.
 //
 // KWin announces every launch through its activation feedback, but ends it
 // as soon as any other window is activated, while the app may still be on
 // its way. The daemon keeps following the launch until a window of the app
-// opens (the KWin script org.wildos.launch reports windows here over
+// opens (the KWin script org.featheros.launch reports windows here over
 // D-Bus), its process ends without one, or it gives up, and says so on
 // D-Bus so the taskbar's starting line lasts exactly as long as the start.
 //
@@ -28,7 +28,7 @@ class ActivationFeedback;
 class Launcher : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Launch")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Launch")
 
 public:
     explicit Launcher(QObject *parent = nullptr);
@@ -61,7 +61,7 @@ private:
         QString id;
         QString desktopId;
         QStringList keys;
-        // Runs in Windows mode (X-WildOS-Engine=windows-mode), which can
+        // Runs in Windows mode (X-FeatherOS-Engine=windows-mode), which can
         // take a while when Windows has to start first.
         bool windowsMode = false;
         QString unit;

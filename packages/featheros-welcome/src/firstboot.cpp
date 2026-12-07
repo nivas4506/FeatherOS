@@ -80,16 +80,16 @@ QString zoneText(const QString &zone)
 
 QDBusMessage setupCall(const QString &method)
 {
-    return QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Setup1"), QStringLiteral("/org/wildos/Setup1"), QStringLiteral("org.wildos.Setup1"), method);
+    return QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Setup1"), QStringLiteral("/org/featheros/Setup1"), QStringLiteral("org.featheros.Setup1"), method);
 }
 
 QString errorText(const QDBusError &error)
 {
     // The service's own errors are already one plain sentence.
-    if (error.name().startsWith(QLatin1String("org.wildos.Setup1."))) {
+    if (error.name().startsWith(QLatin1String("org.featheros.Setup1."))) {
         return error.message();
     }
-    return QCoreApplication::translate("FirstBoot", "Wild OS could not reach its setup service. Restart the computer to try again.");
+    return QCoreApplication::translate("FirstBoot", "FeatherOS could not reach its setup service. Restart the computer to try again.");
 }
 }
 
@@ -341,7 +341,7 @@ void FirstBoot::applyZone()
         const QDBusPendingReply<> reply = *watcher;
         if (reply.isError()) {
             qWarning("could not set the time zone: %s", qPrintable(reply.error().message()));
-            Q_EMIT regionApplied(false, tr("Wild OS could not set the time zone. You can set it later in Settings > Time and language."));
+            Q_EMIT regionApplied(false, tr("FeatherOS could not set the time zone. You can set it later in Settings > Time and language."));
         } else {
             Q_EMIT regionApplied(true, QString());
         }
@@ -350,14 +350,14 @@ void FirstBoot::applyZone()
 
 bool FirstBoot::encrypted() const
 {
-    return QFile::exists(QStringLiteral("/etc/wildos/encrypted"));
+    return QFile::exists(QStringLiteral("/etc/featheros/encrypted"));
 }
 
 QStringList FirstBoot::pictures() const
 {
     QStringList list;
-    if (QFile::exists(QStringLiteral("/usr/share/wildos/avatar-default.png"))) {
-        list << QStringLiteral("/usr/share/wildos/avatar-default.png");
+    if (QFile::exists(QStringLiteral("/usr/share/featheros/avatar-default.png"))) {
+        list << QStringLiteral("/usr/share/featheros/avatar-default.png");
     }
     const QDir photos(QStringLiteral("/usr/share/plasma/avatars/photos"));
     const auto names = photos.entryList({QStringLiteral("*.png")}, QDir::Files, QDir::Name);

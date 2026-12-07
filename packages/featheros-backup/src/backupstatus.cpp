@@ -36,7 +36,7 @@ bool isRunner(qint64 pid)
     const QByteArray line = stat.readAll();
     const qsizetype open = line.indexOf('(');
     const qsizetype close = line.lastIndexOf(')');
-    return open > 0 && close > open && line.mid(open + 1, close - open - 1).startsWith("wildos-backup") && line.mid(close + 2, 1) != "Z";
+    return open > 0 && close > open && line.mid(open + 1, close - open - 1).startsWith("featheros-backup") && line.mid(close + 2, 1) != "Z";
 }
 }
 

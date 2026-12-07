@@ -121,12 +121,12 @@ const QHash<QString, QString> &friendly()
         {QStringLiteral("switcheroo-control"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Graphics switching"))},
         {QStringLiteral("smartmontools"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Disk health"))},
         {QStringLiteral("flatpak-system-helper"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Sandboxed app installs"))},
-        {QStringLiteral("wildos-launch-preload"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Faster app starts"))},
+        {QStringLiteral("featheros-launch-preload"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Faster app starts"))},
         {QStringLiteral("pipewire"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Sound and video"))},
         {QStringLiteral("pipewire-pulse"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Sound for older apps"))},
         {QStringLiteral("wireplumber"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Sound devices"))},
         {QStringLiteral("plasma-ksystemstats"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "System monitor service"))},
-        {QStringLiteral("plasma-plasmashell"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Wild OS desktop"))},
+        {QStringLiteral("plasma-plasmashell"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "FeatherOS desktop"))},
         {QStringLiteral("plasma-kwin_wayland"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Window manager"))},
         {QStringLiteral("plasma-powerdevil"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Power management"))},
         {QStringLiteral("plasma-kglobalaccel"), QStringLiteral(QT_TRANSLATE_NOOP("Services", "Keyboard shortcuts"))},
@@ -152,7 +152,7 @@ bool plumbing(const QString &unit, const QString &fileState)
         QStringLiteral("rescue"), QStringLiteral("kmod"), QStringLiteral("modprobe@"), QStringLiteral("lvm2-"), QStringLiteral("dm-event"),
         QStringLiteral("keyboard-setup"), QStringLiteral("setvtrgb"), QStringLiteral("ifupdown"), QStringLiteral("e2scrub"),
         QStringLiteral("ldconfig"), QStringLiteral("quotaon"), QStringLiteral("rc-local"), QStringLiteral("dracut"), QStringLiteral("app-"),
-        QStringLiteral("wildos-winmode"), QStringLiteral("drkonqi"), QStringLiteral("dirmngr"), QStringLiteral("gpg-agent"),
+        QStringLiteral("featheros-winmode"), QStringLiteral("drkonqi"), QStringLiteral("dirmngr"), QStringLiteral("gpg-agent"),
         QStringLiteral("at-spi"), QStringLiteral("plasma-"), QStringLiteral("xdg-"), QStringLiteral("kde-"), QStringLiteral("kded"),
         QStringLiteral("ssh-agent"), QStringLiteral("keyboxd"), QStringLiteral("filter-chain"), QStringLiteral("grub-"),
         QStringLiteral("networking"), QStringLiteral("hwclock"), QStringLiteral("procps"), QStringLiteral("x11-common"),
@@ -366,7 +366,7 @@ void Services::act(const QString &unit, bool user, const QString &action)
         if (watcher->isError()) {
             const QString name = watcher->error().name();
             if (name == QLatin1String("org.freedesktop.DBus.Error.AccessDenied") || name.endsWith(QLatin1String("InteractiveAuthorizationRequired"))) {
-                Q_EMIT failed(QCoreApplication::translate("Services", "Wild OS needs an administrator's permission to change this service."));
+                Q_EMIT failed(QCoreApplication::translate("Services", "FeatherOS needs an administrator's permission to change this service."));
             } else {
                 Q_EMIT failed(QCoreApplication::translate("Services", "The service could not be changed. %1").arg(watcher->error().message()));
             }

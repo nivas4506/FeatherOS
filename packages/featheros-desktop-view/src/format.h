@@ -6,7 +6,7 @@
 
 // The house style for names, types, dates and sizes: extensions hidden for
 // known types, plain type words, day-first dates, sizes the way Windows
-// writes them. A copy of wildos-files/src/format.cpp, so the desktop names
+// writes them. A copy of featheros-files/src/format.cpp, so the desktop names
 // and describes things exactly as Files does; change the two together.
 namespace Format
 {

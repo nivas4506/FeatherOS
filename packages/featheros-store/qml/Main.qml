@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // The Store window as the StoreDiscover board draws it: a 248px sidebar
 // with the title, search and the sections, and the
@@ -40,15 +40,15 @@ UI.AppWindow {
     title: "Store"
     deep: true
 
-    readonly property var sections: ["discover", "wildos", "swap", "create", "work", "play", "develop", "categories", "windowsapps", "updates", "library"]
-    // Names other parts of Wild OS, the command line and D-Bus may still
+    readonly property var sections: ["discover", "featheros", "swap", "create", "work", "play", "develop", "categories", "windowsapps", "updates", "library"]
+    // Names other parts of FeatherOS, the command line and D-Bus may still
     // use for the pages these replaced.
     readonly property var aliases: ({ home: "discover", installed: "library", windows: "swap" })
 
     function titleOf(entry) {
         switch (entry.page) {
         case "discover": return qsTr("Discover");
-        case "wildos": return "Wild OS";
+        case "featheros": return "FeatherOS";
         case "swap": return qsTr("Swap from Windows");
         case "create": return qsTr("Create");
         case "work": return qsTr("Work");
@@ -79,7 +79,7 @@ UI.AppWindow {
         }
         const urls = {
             discover: "pages/DiscoverPage.qml",
-            wildos: "pages/WildOSPage.qml",
+            featheros: "pages/FeatherOSPage.qml",
             swap: "pages/SwapPage.qml",
             create: "pages/CategoryPage.qml",
             work: "pages/CategoryPage.qml",
@@ -464,9 +464,9 @@ UI.AppWindow {
 
                 NavItem {
                     mark: true
-                    text: "Wild OS"
-                    current: root.current.section === "wildos"
-                    onClicked: root.open("wildos")
+                    text: "FeatherOS"
+                    current: root.current.section === "featheros"
+                    onClicked: root.open("featheros")
                 }
 
                 NavItem {
@@ -604,7 +604,7 @@ UI.AppWindow {
         title: root.removing ? qsTr("Uninstall %1?").arg(root.removing.name) : ""
         text: root.removing && root.removing.source === "flatpak"
             ? qsTr("Your files stay where they are. Its settings stay too, in case you install it again.")
-            : qsTr("Your files stay where they are. Wild OS will ask for the administrator password.")
+            : qsTr("Your files stay where they are. FeatherOS will ask for the administrator password.")
         buttons: [
             UI.Button {
                 text: qsTr("Cancel")

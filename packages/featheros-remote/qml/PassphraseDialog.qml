@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A question from ssh, ssh-keygen or ssh-add (through AskPass): a
 // passphrase, a password, a yes or no, or "touch your security key", which

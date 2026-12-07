@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One copied thing (ClipboardEmoji.dc): a card, radius 10 on a 0.06 fill,
 // 12px by 14px inside. Text up to three lines, a picture 70px tall, a path

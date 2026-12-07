@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // App permissions, after Windows 11's Privacy and security list: one row
 // for each thing an app can reach, saying how many apps can, each opening

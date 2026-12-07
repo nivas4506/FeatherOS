@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Swap from Windows: each Windows app people know, and the free app that
 // does its job here.

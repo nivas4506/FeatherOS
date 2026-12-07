@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Templates as T
 
 // A slim bar that only shows while scrolling or hovered, like Windows 11:
-// a 3px thumb that widens to 6px under the pointer. From wildos-files and
-// wildos-store ThinScrollBar (the plasmoid copies stay 4px and never
+// a 3px thumb that widens to 6px under the pointer. From featheros-files and
+// featheros-store ThinScrollBar (the plasmoid copies stay 4px and never
 // widen). Attach it as `ScrollBar.vertical: UI.ScrollBar {}`.
 T.ScrollBar {
     id: control

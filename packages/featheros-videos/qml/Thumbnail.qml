@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
 // A still from a video with its length in the corner and, once it has
 // been watched in part, a bar along the foot for how far (AppVideos.dc:

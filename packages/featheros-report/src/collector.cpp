@@ -18,7 +18,7 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/report-logs");
+const QString helper = QStringLiteral("/usr/libexec/featheros/report-logs");
 
 // The journal's MESSAGE is text, or an array of bytes when it isn't UTF-8.
 QString message(const QJsonValue &value)
@@ -67,7 +67,7 @@ QList<Entry> parseJournal(const QByteArray &json, const std::function<bool(int u
         const qint64 usec = o.value(QStringLiteral("__REALTIME_TIMESTAMP")).toString().toLongLong();
         const QString time = QDateTime::fromMSecsSinceEpoch(usec / 1000).toString(QStringLiteral("HH:mm:ss"));
         QString source = kernel ? QStringLiteral("kernel") : program;
-        if (source.startsWith(QLatin1String("wildos-"))) {
+        if (source.startsWith(QLatin1String("featheros-"))) {
             source = source.mid(7);
         }
         QString text = message(o.value(QStringLiteral("MESSAGE")));
@@ -380,7 +380,7 @@ QString Collector::crashNotes(const QDateTime &since, const QDateTime &until, co
     }
     QStringList records;
     for (const QString &folder : {QStringLiteral("seen"), QStringLiteral("crashes")}) {
-        const QDir dir(runtime + QStringLiteral("/wildos-report/") + folder);
+        const QDir dir(runtime + QStringLiteral("/featheros-report/") + folder);
         for (const QString &name : dir.entryList({QStringLiteral("*.crash")}, QDir::Files, QDir::Name)) {
             QFile file(dir.filePath(name));
             if (!file.open(QIODevice::ReadOnly)) {

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One choice of 9.2, 9.3 and 9.10: 14 / 18 padding, radius 12, a 20px
 // radio at the top left, a 14px title with an optional status chip, a 13px

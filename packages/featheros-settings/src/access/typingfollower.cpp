@@ -194,8 +194,8 @@ QString lastEngine(const QString &group)
     return inGroup && name == group ? engine : QString();
 }
 
-// Wild OS's Fcitx settings (no switching keys of its own, no tray icon, one
-// state for every window), for someone using a Wild OS typing method.
+// FeatherOS's Fcitx settings (no switching keys of its own, no tray icon, one
+// state for every window), for someone using a FeatherOS typing method.
 // Settings they already have are left alone.
 void ensureConfig()
 {
@@ -203,7 +203,7 @@ void ensureConfig()
     if (QFile::exists(path)) {
         return;
     }
-    QFile source(QStringLiteral("/usr/share/wildos/fcitx5/config"));
+    QFile source(QStringLiteral("/usr/share/featheros/fcitx5/config"));
     if (source.open(QIODevice::ReadOnly)) {
         writeFile(path, source.readAll());
     }
@@ -268,7 +268,7 @@ bool setEngineMethod(const QString &engine, const QString &name)
 // which they look for at start-up; this reaches them from the next sign-in.
 QString xwaylandFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/environment.d/90-wildos-typing.conf");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/environment.d/90-featheros-typing.conf");
 }
 
 void setKeyboardEnabled(bool on)
@@ -329,12 +329,12 @@ void TypingFollower::sync()
     const bool wanted = !enginesWanted().isEmpty();
 
     const bool fcitx = kwinRunsFcitx();
-    // What was there before is only written when Wild OS hands typing to
+    // What was there before is only written when FeatherOS hands typing to
     // Fcitx, so Fcitx someone set up themselves is never taken away (it was,
     // from build 922, at every sign-in). KConfig leaves out an empty
     // InputMethodBefore (no input method before, the usual case), so the
     // on-screen keyboard's setting, always written, is what marks it.
-    const KConfigGroup before = fresh(QStringLiteral("wildosrc"))->group(QStringLiteral("TypingMethods"));
+    const KConfigGroup before = fresh(QStringLiteral("featherosrc"))->group(QStringLiteral("TypingMethods"));
     const bool ours = before.hasKey("InputMethodBefore") || before.hasKey("VirtualKeyboardBefore");
     if (wanted && !fcitx) {
         handToFcitx();
@@ -355,11 +355,11 @@ void TypingFollower::handToFcitx()
 
     // What the on-screen keyboard was, to put back when the last typing
     // method goes.
-    KSharedConfigPtr wildos = fresh(QStringLiteral("wildosrc"));
-    KConfigGroup before = wildos->group(QStringLiteral("TypingMethods"));
+    KSharedConfigPtr featheros = fresh(QStringLiteral("featherosrc"));
+    KConfigGroup before = featheros->group(QStringLiteral("TypingMethods"));
     before.writePathEntry("InputMethodBefore", wayland.readPathEntry("InputMethod", QString()));
     before.writeEntry("VirtualKeyboardBefore", wayland.readEntry("VirtualKeyboardEnabled", false));
-    wildos->sync();
+    featheros->sync();
 
     writeProfileIfNone(enginesWanted());
     ensureConfig();
@@ -374,15 +374,15 @@ void TypingFollower::handToFcitx()
 
 void TypingFollower::giveBack()
 {
-    const KConfigGroup before = fresh(QStringLiteral("wildosrc"))->group(QStringLiteral("TypingMethods"));
+    const KConfigGroup before = fresh(QStringLiteral("featherosrc"))->group(QStringLiteral("TypingMethods"));
     const QString inputMethod = before.readPathEntry("InputMethodBefore", QString());
     const bool enabled = before.readEntry("VirtualKeyboardBefore", false);
 
-    KSharedConfigPtr wildos = fresh(QStringLiteral("wildosrc"));
-    KConfigGroup group = wildos->group(QStringLiteral("TypingMethods"));
+    KSharedConfigPtr featheros = fresh(QStringLiteral("featherosrc"));
+    KConfigGroup group = featheros->group(QStringLiteral("TypingMethods"));
     group.deleteEntry("InputMethodBefore");
     group.deleteEntry("VirtualKeyboardBefore");
-    wildos->sync();
+    featheros->sync();
 
     KSharedConfigPtr kwin = fresh(QStringLiteral("kwinrc"));
     KConfigGroup wayland = kwin->group(QStringLiteral("Wayland"));
@@ -400,7 +400,7 @@ void TypingFollower::giveBack()
 // The engines the list needs, in Fcitx's group beside whatever the person
 // has there, through Fcitx itself: it keeps its profile in memory and writes
 // it back when it stops, so a change to the file would be lost. Bamboo,
-// which Wild OS put there before Lotus, gives its place to Lotus.
+// which FeatherOS put there before Lotus, gives its place to Lotus.
 void TypingFollower::addEngines()
 {
     const QStringList engines = enginesWanted();
@@ -491,7 +491,7 @@ void TypingFollower::fcitxStarted()
 void TypingFollower::follow(uint index)
 {
     m_current = index;
-    // Someone with no Wild OS typing method runs Fcitx their own way. While
+    // Someone with no FeatherOS typing method runs Fcitx their own way. While
     // KWin starts Fcitx again, fcitxStarted follows the layout.
     if (m_restarting || enginesWanted().isEmpty() || !fcitxRunning()) {
         return;

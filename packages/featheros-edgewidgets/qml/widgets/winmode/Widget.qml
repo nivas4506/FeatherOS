@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // Windows mode in Settings' words (Windows apps > Windows mode): whether it
 // is set up, then running, paused, saved to disk or off, and which Windows

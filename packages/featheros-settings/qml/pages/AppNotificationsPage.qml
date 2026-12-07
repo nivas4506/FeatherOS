@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Notifications from apps, after Windows 11's "Notifications from apps and
 // other senders": every app that can notify, by name, with its switch.

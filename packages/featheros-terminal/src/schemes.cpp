@@ -11,7 +11,7 @@ namespace
 {
 // Homebrew first: it is the default and leads the list in Settings.
 const QStringList order = {
-    QStringLiteral("Homebrew"), QStringLiteral("WildOS"), QStringLiteral("Campbell"),
+    QStringLiteral("Homebrew"), QStringLiteral("FeatherOS"), QStringLiteral("Campbell"),
     QStringLiteral("OneHalfDark"), QStringLiteral("SolarizedDark"), QStringLiteral("OneHalfLight"),
 };
 
@@ -69,11 +69,11 @@ QList<Scheme> load()
 QString Schemes::directory()
 {
     // A build run from its tree uses the schemes beside the sources.
-    const QString installed = QStringLiteral(WILDOS_TERMINAL_DATADIR "/schemes");
+    const QString installed = QStringLiteral(FEATHEROS_TERMINAL_DATADIR "/schemes");
     if (QFileInfo::exists(installed)) {
         return installed;
     }
-    return QStringLiteral(WILDOS_TERMINAL_SOURCEDIR "/schemes");
+    return QStringLiteral(FEATHEROS_TERMINAL_SOURCEDIR "/schemes");
 }
 
 const QList<Scheme> &Schemes::all()

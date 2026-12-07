@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Layouts
-import WildOS.Notes
-import WildOS.UI as UI
+import FeatherOS.Notes
+import FeatherOS.UI as UI
 
 // The middle column (AppNotes.dc): what the sidebar picked as a heading,
 // with search and sort, the accent New note button, then the notes.

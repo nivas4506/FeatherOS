@@ -22,8 +22,8 @@ bool runsInBox(const KService::Ptr &service)
     }
     // App Bridge's Windows programs and Windows mode itself live in the
     // Windows virtual PC, which a box can't reach.
-    if (service->storageId().startsWith(QLatin1String("wildos-winapp-")) || program.endsWith(QLatin1String("wild-run"))
-        || program.endsWith(QLatin1String("wildos-winmode"))) {
+    if (service->storageId().startsWith(QLatin1String("featheros-winapp-")) || program.endsWith(QLatin1String("wild-run"))
+        || program.endsWith(QLatin1String("featheros-winmode"))) {
         return false;
     }
     // Something that only opens a terminal has no window of its own here.

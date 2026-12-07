@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.featheros.WindowsMode1
+Exec=/usr/libexec/featheros/winmoded
+User=root
+SystemdService=featheros-winmoded.service

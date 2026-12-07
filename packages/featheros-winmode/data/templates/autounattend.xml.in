@@ -3,7 +3,7 @@
   Windows mode answer file (brief 5.4). winmode-proof.sh fills in the fields
   and puts it at the root of the setup payload ISO, where Windows Setup
   looks for autounattend.xml. Its structure follows the old builder's
-  generator, packages/wildos-winmode/src/unattend.cpp.
+  generator, packages/featheros-winmode/src/unattend.cpp.
 -->
 <unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
   <settings pass="windowsPE">
@@ -130,8 +130,8 @@
       <FirstLogonCommands>
         <SynchronousCommand wcm:action="add">
           <Order>1</Order>
-          <Description>Wild OS Windows mode setup</Description>
-          <CommandLine>cmd.exe /c for %d in (D E F G H I J K) do if exist %d:\wildos\setup.ps1 powershell.exe -NoProfile -ExecutionPolicy Bypass -File %d:\wildos\setup.ps1</CommandLine>
+          <Description>FeatherOS Windows mode setup</Description>
+          <CommandLine>cmd.exe /c for %d in (D E F G H I J K) do if exist %d:\featheros\setup.ps1 powershell.exe -NoProfile -ExecutionPolicy Bypass -File %d:\featheros\setup.ps1</CommandLine>
           <RequiresUserInput>false</RequiresUserInput>
         </SynchronousCommand>
       </FirstLogonCommands>

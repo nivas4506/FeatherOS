@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Thunderbolt: the docks, drives and screens plugged into a Thunderbolt or
 // USB4 port. A new device stays shut out until someone allows it, as a

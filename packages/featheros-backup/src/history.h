@@ -4,7 +4,7 @@
 #include <QJsonArray>
 #include <QJsonObject>
 
-// The runs so far, newest first, in ~/.local/state/wildos-backup, so the
+// The runs so far, newest first, in ~/.local/state/featheros-backup, so the
 // Overview can list them with the drive unplugged. Each entry:
 //   at          when the run started (ISO 8601)
 //   finished    when it ended

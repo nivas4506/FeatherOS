@@ -53,7 +53,7 @@ StoreNetworkAccessManager::StoreNetworkAccessManager(QObject *parent)
     // Icons and screenshots on Flathub and Debian live at addresses that
     // change whenever the picture does, so a copy on disk never goes stale.
     auto cache = new QNetworkDiskCache(this);
-    cache->setCacheDirectory(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-store/images"));
+    cache->setCacheDirectory(QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-store/images"));
     cache->setMaximumCacheSize(qint64(400) * 1024 * 1024);
     setCache(cache);
 }

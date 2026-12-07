@@ -7,7 +7,7 @@
 #include <functional>
 
 // Where every accessibility choice lives and how the desktop is told about
-// it, shared by Settings' Accessibility page and wildos-access (the
+// it, shared by Settings' Accessibility page and featheros-access (the
 // shortcuts in the session, on the lock screen and on the sign-in screen),
 // so a switch and its shortcut can never disagree. Each value is kept where
 // KDE keeps it, so Plasma's own modules and KWin read what is written here:
@@ -20,18 +20,18 @@
 //               outline and background blur effects with the blur's
 //               settings
 //   kcminputrc  the pointer theme and size
-//   wildosrc    what the lock and sign-in screens need to know, the theme
+//   featherosrc    what the lock and sign-in screens need to know, the theme
 //               to go back to when high contrast is turned off, and
 //               stronger text on glass
 namespace AccessCore
 {
-// Wild OS's high contrast scheme (wildos-branding).
+// FeatherOS's high contrast scheme (featheros-branding).
 QString highContrastScheme();
 
 bool stickyKeys();
 void setStickyKeys(bool on);
-// Shift pressed five times turns sticky keys on or off (wildos-shell's KWin
-// plugin, and WildOS.UI on the lock and sign-in screens).
+// Shift pressed five times turns sticky keys on or off (featheros-shell's KWin
+// plugin, and FeatherOS.UI on the lock and sign-in screens).
 bool stickyShortcut();
 void setStickyShortcut(bool on);
 bool slowKeys();
@@ -76,7 +76,7 @@ QVariantList pointerColours();
 // "custom" while the pointer is the account's own (customPointerTheme).
 QString pointerColour();
 // The account's own pointer, made by pointer-import from a Windows pointer
-// or a picture, in ~/.local/share/icons/WildOS-Custom.
+// or a picture, in ~/.local/share/icons/FeatherOS-Custom.
 QString customPointerTheme();
 QString customPointerDir();
 int pointerSize();
@@ -86,7 +86,7 @@ void setPointer(const QString &colourId, int size);
 bool monoAudio();
 void setMonoAudio(bool on);
 
-// wildos-shell's KWin effects, loaded and unloaded at once and kept for
+// featheros-shell's KWin effects, loaded and unloaded at once and kept for
 // the next sign-in. Supported is false where KWin draws without OpenGL.
 bool windowEffectsInstalled();
 bool windowEffectsSupported();
@@ -103,9 +103,9 @@ void setBlurStrength(int step);
 bool blurDesktop();
 void setBlurDesktop(bool on);
 
-// Glass behind text (the taskbar, Start, the flyouts, Wild OS apps) made
-// nearly solid and muted text brighter. WildOS.UI follows the key, and
-// wildos-auto-theme puts on the solid Plasma style that matches the theme.
+// Glass behind text (the taskbar, Start, the flyouts, FeatherOS apps) made
+// nearly solid and muted text brighter. FeatherOS.UI follows the key, and
+// featheros-auto-theme puts on the solid Plasma style that matches the theme.
 bool strongerText();
 void setStrongerText(bool on);
 }

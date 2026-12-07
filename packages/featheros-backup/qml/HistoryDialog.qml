@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Every run kept in the history, newest first.
 UI.Dialog {

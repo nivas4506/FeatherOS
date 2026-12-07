@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // One edge's widgets in their saved order: cards down a side, strips along
 // the top or bottom. A stack longer than the screen scrolls.

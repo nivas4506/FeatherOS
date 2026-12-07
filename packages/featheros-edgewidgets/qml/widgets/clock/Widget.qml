@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // The time and date in the model's large light numbers, and up to two
 // other cities the person picks (none until they do). The strip leaves the

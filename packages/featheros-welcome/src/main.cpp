@@ -15,15 +15,15 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-welcome"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-welcome"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Welcome"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_WELCOME_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.welcome"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_WELCOME_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.welcome"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS first-run welcome"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS first-run welcome"));
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption autostartOption(QStringLiteral("autostart"), QStringLiteral("Started at sign-in: only show if this account has not been set up yet."));
@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
     QCommandLineOption windowedOption(QStringLiteral("windowed"), QStringLiteral("Show in a 1440 by 900 window rather than over the whole screen."));
     QCommandLineOption stepOption(QStringLiteral("step"), QStringLiteral("Open on this step, 1 to 7 with --setup, else 1 to 4."), QStringLiteral("number"));
     QCommandLineOption setupOption(QStringLiteral("setup"),
-                                   QStringLiteral("Run the first boot setup session, all seven steps, before any account exists. Started by wildos-setup."));
+                                   QStringLiteral("Run the first boot setup session, all seven steps, before any account exists. Started by featheros-setup."));
     QCommandLineOption programsOption(QStringLiteral("programs"), QStringLiteral("Fetch the Windows installers listed in this job file."), QStringLiteral("file"));
     parser.addOptions({autostartOption, copyOption, installOption, programsOption, windowedOption, stepOption, setupOption});
     parser.process(app);
@@ -57,7 +57,7 @@ int main(int argc, char *argv[])
         const QString reason = Setup::reasonNotToRun();
         if (!reason.isEmpty() || Setup::alreadyDone()) {
             if (!reason.isEmpty()) {
-                QTextStream(stderr) << "wildos-welcome: not showing, " << reason << Qt::endl;
+                QTextStream(stderr) << "featheros-welcome: not showing, " << reason << Qt::endl;
             }
             return 0;
         }
@@ -66,7 +66,7 @@ int main(int argc, char *argv[])
     // One welcome at a time; a second start from Start or the autostart
     // entry would otherwise stack a second sheet on top.
     QDBusConnection bus = QDBusConnection::sessionBus();
-    if (bus.isConnected() && !bus.registerService(QStringLiteral("org.wildos.Welcome"))) {
+    if (bus.isConnected() && !bus.registerService(QStringLiteral("org.featheros.Welcome"))) {
         return 0;
     }
 
@@ -81,6 +81,6 @@ int main(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] {
         QCoreApplication::exit(1);
     }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.Welcome", "Main");
+    engine.loadFromModule("FeatherOS.Welcome", "Main");
     return app.exec();
 }

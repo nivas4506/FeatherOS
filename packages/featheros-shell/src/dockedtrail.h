@@ -5,7 +5,7 @@
 #include <QVariantMap>
 
 // The taskbar's end of Docked windows: the trail of groups each screen has
-// stepped into, read from the KWin effect over org.wildos.Docked, and the
+// stepped into, read from the KWin effect over org.featheros.Docked, and the
 // calls back to step out or tell it where the trail's names are drawn.
 class DockedTrail : public QObject
 {

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+    http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="icon" type="String">
+            <label>Icon shown on the Start button.</label>
+            <default>featheros-start</default>
+        </entry>
+        <entry name="favorites" type="StringList">
+            <label>Apps pinned the first time this Start menu runs. Afterwards the pins live in the activity manager, so changing this has no effect once favoritesPortedToKAstats is true. Apps that are not installed are skipped.</label>
+            <default>org.featheros.mail.desktop,org.featheros.files.desktop,org.featheros.calendar.desktop,libreoffice-writer.desktop,libreoffice-calc.desktop,libreoffice-impress.desktop,brave-browser.desktop,mullvad-browser.desktop,org.featheros.store.desktop,org.featheros.settings.desktop,org.featheros.terminal.desktop,org.kde.kcalc.desktop,org.featheros.notes.desktop,org.featheros.music.desktop,org.featheros.videos.desktop,org.kde.okular.desktop,org.kde.gwenview.desktop,org.keepassxc.KeePassXC.desktop,org.featheros.report.desktop</default>
+        </entry>
+        <entry name="pinsOffered" type="StringList">
+            <label>Default pins this account has already been given. A default added in an update is pinned once, at the end; one the user later unpins stays unpinned.</label>
+            <default></default>
+        </entry>
+        <entry name="pinFolders" type="String">
+            <label>Folders on the pinned grid, as JSON: a list of {id, name, apps}, apps being favourite ids in the folder's order. The apps stay pinned; a folder sits where its first app is among the pins.</label>
+            <default></default>
+        </entry>
+        <entry name="favoritesPortedToKAstats" type="Bool">
+            <label>Whether the default pins have been copied into the activity manager.</label>
+            <default>false</default>
+        </entry>
+    </group>
+</kcfg>

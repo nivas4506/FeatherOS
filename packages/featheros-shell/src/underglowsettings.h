@@ -6,7 +6,7 @@
 
 // The rules behind the taskbar underglow (Settings > Personalisation >
 // Taskbar underglow), kept apart from KConfig and D-Bus so they can be
-// tested on their own. Settings writes wildosrc [Underglow] as plain strings;
+// tested on their own. Settings writes featherosrc [Underglow] as plain strings;
 // anything it does not recognise falls back to the default rather than to no
 // glow at all.
 namespace UnderglowSettings

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-store VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-store VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,10 +15,10 @@ pkg_check_modules(FLATPAK REQUIRED IMPORTED_TARGET flatpak)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-store src/main.cpp)
-target_compile_definitions(wildos-store PRIVATE
-    WILDOS_STORE_VERSION="${PROJECT_VERSION}"
-    WILDOS_STORE_DATADIR="${CMAKE_INSTALL_FULL_DATADIR}/wildos-store"
+qt_add_executable(featheros-store src/main.cpp)
+target_compile_definitions(featheros-store PRIVATE
+    FEATHEROS_STORE_VERSION="${PROJECT_VERSION}"
+    FEATHEROS_STORE_DATADIR="${CMAKE_INSTALL_FULL_DATADIR}/featheros-store"
     # GLib headers use "signals" as an identifier.
     QT_NO_KEYWORDS
 )
@@ -26,8 +26,8 @@ target_compile_definitions(wildos-store PRIVATE
 file(GLOB_RECURSE QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 set_source_files_properties(qml/components/Metrics.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(wildos-store
-    URI WildOS.Store
+qt_add_qml_module(featheros-store
+    URI FeatherOS.Store
     QML_FILES ${QML_SOURCES}
     RESOURCES
         data/curated.json
@@ -39,7 +39,7 @@ qt_add_qml_module(wildos-store
         data/photos/swap-desk.jpg
         data/heroes/dusk-hills.jpg
         data/heroes/waves-green.jpg
-        data/org.wildos.store.svg
+        data/org.featheros.store.svg
     SOURCES
         src/catalog.cpp src/catalog.h
         src/storeapp.cpp src/storeapp.h
@@ -51,9 +51,9 @@ qt_add_qml_module(wildos-store
         src/themeiconprovider.h src/timing.h
 )
 
-target_include_directories(wildos-store PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(featheros-store PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(wildos-store PRIVATE
+target_link_libraries(featheros-store PRIVATE
     Qt6::Gui Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::KIOGui KF6::Service
     PK::packagekitqt6
@@ -61,18 +61,18 @@ target_link_libraries(wildos-store PRIVATE
     PkgConfig::FLATPAK
 )
 
-install(TARGETS wildos-store RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES data/org.wildos.store.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/curated.json DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-store)
-install(FILES data/org.wildos.store.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
-# Apps listed in the Wild OS section before they are installed need their
-# Wild OS theme icon to be here already (Ganger's package used to ship it).
-install(FILES data/icons/wildos-ganger.svg data/icons/wildos-cooler.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/WildOS/scalable/apps)
-install(FILES data/60wildos-store-icons DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/apt.conf.d)
-install(FILES data/wildos-store-update.service data/wildos-store-update.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(TARGETS featheros-store RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/org.featheros.store.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/curated.json DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros-store)
+install(FILES data/org.featheros.store.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+# Apps listed in the FeatherOS section before they are installed need their
+# FeatherOS theme icon to be here already (Ganger's package used to ship it).
+install(FILES data/icons/featheros-ganger.svg data/icons/featheros-cooler.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/FeatherOS/scalable/apps)
+install(FILES data/60featheros-store-icons DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/apt/apt.conf.d)
+install(FILES data/featheros-store-update.service data/featheros-store-update.timer DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -86,4 +86,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

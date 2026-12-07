@@ -1,10 +1,10 @@
 #!/usr/bin/python3 -I
 """The reset copy: the release's system image kept on the PC.
 
-/var/lib/wildos/reset holds the image (LiveOS/squashfs.img), its kernel and
+/var/lib/featheros/reset holds the image (LiveOS/squashfs.img), its kernel and
 live initramfs (live/), the installer's GRUB packages (pool/) and the
 release's list of their SHA-256 sums (LiveOS/reset.sha256), signed with the
-Wild OS updates key (LiveOS/reset.sha256.sig). It is what Reset Wild OS
+FeatherOS updates key (LiveOS/reset.sha256.sig). It is what Reset FeatherOS
 copies back, and what start-up recovery runs from.
 
     reset-copy status [--json]     present, verified, release, size
@@ -27,17 +27,17 @@ import tempfile
 import time
 import urllib.request
 
-RESET = "/var/lib/wildos/reset"
-BOOT = "/boot/wildos-recovery"
-KEYRING = "/usr/share/keyrings/wildos-updates-keyring.asc"
+RESET = "/var/lib/featheros/reset"
+BOOT = "/boot/featheros-recovery"
+KEYRING = "/usr/share/keyrings/featheros-updates-keyring.asc"
 MANIFEST = "LiveOS/reset.sha256"
 SIGNATURE = "LiveOS/reset.sha256.sig"
-RELEASE = "https://dl.wildos.io/latest/"
+RELEASE = "https://dl.featheros.io/latest/"
 STATE = "state.json"
-LOG = "/var/log/wildos-restore-points.log"
+LOG = "/var/log/featheros-restore-points.log"
 # The signed sum of a release whose reset files did not verify, so the same
 # 2 GB download is not tried again after every start-up.
-REJECTED = "/var/lib/wildos/reset-copy-rejected"
+REJECTED = "/var/lib/featheros/reset-copy-rejected"
 FILES = ["LiveOS/squashfs.img", "live/vmlinuz", "live/initrd.img"]
 
 
@@ -221,7 +221,7 @@ def metered():
 
 
 def fetch(url, path):
-    req = urllib.request.Request(url, headers={"User-Agent": "WildOS-reset-copy"})
+    req = urllib.request.Request(url, headers={"User-Agent": "FeatherOS-reset-copy"})
     with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
         shutil.copyfileobj(r, f, 1 << 20)
 
@@ -236,12 +236,12 @@ def update():
         fetch(RELEASE + "SHA256SUMS", os.path.join(work, "SHA256SUMS"))
         fetch(RELEASE + "SHA256SUMS.sig", os.path.join(work, "SHA256SUMS.sig"))
         if not signature_ok(os.path.join(work, "SHA256SUMS"), os.path.join(work, "SHA256SUMS.sig")):
-            log("the release's SHA256SUMS is not signed by Wild OS; not used")
+            log("the release's SHA256SUMS is not signed by FeatherOS; not used")
             return 1
         want = None
         for line in open(os.path.join(work, "SHA256SUMS")):
             parts = line.split()
-            if len(parts) == 2 and parts[1].lstrip("*") == "wildos-amd64.iso":
+            if len(parts) == 2 and parts[1].lstrip("*") == "featheros-amd64.iso":
                 want = parts[0]
         if not want:
             return 1
@@ -252,9 +252,9 @@ def update():
                 return 0
         except OSError:
             pass
-        iso = os.path.join(work, "wildos-amd64.iso")
+        iso = os.path.join(work, "featheros-amd64.iso")
         log("downloading the newest release for the reset copy")
-        fetch(RELEASE + "wildos-amd64.iso", iso)
+        fetch(RELEASE + "featheros-amd64.iso", iso)
         if sha256(iso) != want:
             log("downloaded release does not match its signed sum; not used")
             return 1

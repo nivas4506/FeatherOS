@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // The rail down the left of Mail, Calendar, People and Tasks
 // (MailMicrosoft.dc, CalendarMicrosoft.dc, MailPeople.dc, MailTasks.dc):

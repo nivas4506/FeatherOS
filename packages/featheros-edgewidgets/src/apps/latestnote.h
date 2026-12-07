@@ -6,8 +6,8 @@
 #include <QTimer>
 #include <QVariantList>
 
-// The newest note in Wild OS Notes, for the Notes widget. Notes keeps each
-// note as a Markdown file in a notebook folder under ~/Notes (wildos-notes
+// The newest note in FeatherOS Notes, for the Notes widget. Notes keeps each
+// note as a Markdown file in a notebook folder under ~/Notes (featheros-notes
 // NoteStore); the one changed last is the newest. Folders whose names start
 // with a dot are Notes' own and never notebooks.
 class LatestNote : public QObject

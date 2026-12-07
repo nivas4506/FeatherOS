@@ -11,7 +11,7 @@ bridge address only, for the shared folders over Samba (brief 5.7).
 
 import subprocess
 
-TABLE = "wildos_win"
+TABLE = "featheros_win"
 PRIVATE = "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, 224.0.0.0/4, 255.255.255.255"
 
 

@@ -8,7 +8,7 @@
 // What the keyboard and mouse lighting shows, and the openrgb command that
 // shows it, kept apart from processes and D-Bus so it can be tested alone.
 // The lighting copies the taskbar underglow: the same colour and effect from
-// wildosrc [Underglow], on the same rules as wildos-shell's
+// featherosrc [Underglow], on the same rules as featheros-shell's
 // underglowsettings.cpp, which the two packages cannot share.
 namespace Plan
 {

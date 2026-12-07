@@ -10,12 +10,12 @@
 class QProcess;
 
 // Settings > Privacy and security > Advanced protection. Reads the store the
-// root helper settings-advanced keeps (/etc/wildos/advanced-protection,
+// root helper settings-advanced keeps (/etc/featheros/advanced-protection,
 // world-readable, a missing key meaning its default) and the list of keys
 // set by hand; asks for every change through the helper, behind the admin
 // password. Each change runs that key's hook in
-// /usr/lib/wildos/advanced-protection.d, and a hook being installed is how
-// the page knows the part of Wild OS that carries a choice out is there.
+// /usr/lib/featheros/advanced-protection.d, and a hook being installed is how
+// the page knows the part of FeatherOS that carries a choice out is there.
 class Advanced : public QObject
 {
     Q_OBJECT

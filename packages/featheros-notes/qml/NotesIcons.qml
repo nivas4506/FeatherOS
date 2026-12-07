@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // Notes' own line icons, on the system set's 24px grid and stroke, taken
-// from the board (AppNotes.dc). Anything not here comes from WildOS.UI Icons.
+// from the board (AppNotes.dc). Anything not here comes from FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "all-notes": "M2 6h4M2 10h4M2 14h4M2 18h4M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2H6a2 2 0 0 1 -2 -2V4a2 2 0 0 1 2 -2zM9.5 8h5M9.5 12H16M9.5 16H14",

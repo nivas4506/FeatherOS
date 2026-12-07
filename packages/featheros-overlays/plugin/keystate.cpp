@@ -8,7 +8,7 @@ namespace
 {
 bool gaming()
 {
-    return QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/wildos-gaming"));
+    return QFileInfo::exists(qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/featheros-gaming"));
 }
 }
 

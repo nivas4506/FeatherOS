@@ -9,7 +9,7 @@ class QProcess;
 
 // Settings > System > Start-up disk: what this PC can start, which of them
 // starts by default, when the start-up manager shows and restarting
-// straight into another system. Everything is wildos-startup's: one helper
+// straight into another system. Everything is featheros-startup's: one helper
 // that only reads (startup-status, no password) and one that takes the
 // page's fixed requests behind the admin password (startup-ctl). After any
 // request the status is read again, so the page shows what the helper
@@ -20,7 +20,7 @@ class StartupDisk : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // wildos-startup is on this PC. Without it the page does not exist.
+    // featheros-startup is on this PC. Without it the page does not exist.
     Q_PROPERTY(bool installed READ installed CONSTANT)
     // The status has been read at least once.
     Q_PROPERTY(bool loaded READ loaded NOTIFY changed)

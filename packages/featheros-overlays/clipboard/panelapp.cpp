@@ -18,7 +18,7 @@ PanelApp *s_instance = nullptr;
 
 KConfigGroup settings()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosclipboardrc"))->group(QStringLiteral("Emoji"));
+    return KSharedConfig::openConfig(QStringLiteral("featherosclipboardrc"))->group(QStringLiteral("Emoji"));
 }
 
 // Long enough for KWin to hand the keyboard back to the app before the

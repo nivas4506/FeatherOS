@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(wildos-link VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-link VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,7 +12,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(OPUS REQUIRED IMPORTED_TARGET opus)
 include(GNUInstallDirs)
 
-# The protocol and the service, shared by the daemon and wildos-link-peer.
+# The protocol and the service, shared by the daemon and featheros-link-peer.
 add_library(linkcore STATIC
     src/beacon.cpp src/beacon.h
     src/callaudio.cpp src/callaudio.h
@@ -33,28 +33,28 @@ add_library(linkcore STATIC
 )
 target_link_libraries(linkcore PUBLIC Qt6::Core Qt6::DBus Qt6::Network qt6keychain OpenSSL::Crypto OpenSSL::SSL PkgConfig::OPUS)
 
-add_executable(wildos-link src/main.cpp)
-target_link_libraries(wildos-link PRIVATE linkcore)
+add_executable(featheros-link src/main.cpp)
+target_link_libraries(featheros-link PRIVATE linkcore)
 
-add_executable(wildos-link-peer tools/peer.cpp)
-target_link_libraries(wildos-link-peer PRIVATE linkcore)
+add_executable(featheros-link-peer tools/peer.cpp)
+target_link_libraries(featheros-link-peer PRIVATE linkcore)
 
 # Phone approval for root actions: the checker the PAM side runs, and the
 # registry of phones allowed to approve (installed under two names).
-add_executable(wildos-link-approve tools/approve.cpp)
-target_link_libraries(wildos-link-approve PRIVATE linkcore)
-add_executable(wildos-link-approvers tools/approvers.cpp)
-target_link_libraries(wildos-link-approvers PRIVATE linkcore)
+add_executable(featheros-link-approve tools/approve.cpp)
+target_link_libraries(featheros-link-approve PRIVATE linkcore)
+add_executable(featheros-link-approvers tools/approvers.cpp)
+target_link_libraries(featheros-link-approvers PRIVATE linkcore)
 
 # "Send to your phone" in Share menus, on the desktop only.
 find_package(Qt6 COMPONENTS Gui QUIET)
 find_package(KF6Purpose QUIET)
 find_package(KF6CoreAddons QUIET)
 if(KF6Purpose_FOUND AND KF6CoreAddons_FOUND)
-    add_library(wildoslinkplugin MODULE purpose/wildoslinkplugin.cpp)
-    set_target_properties(wildoslinkplugin PROPERTIES PREFIX "")
-    target_link_libraries(wildoslinkplugin PRIVATE KF6::Purpose KF6::CoreAddons Qt6::DBus)
-    install(TARGETS wildoslinkplugin DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/plugins/kf6/purpose)
+    add_library(featheroslinkplugin MODULE purpose/featheroslinkplugin.cpp)
+    set_target_properties(featheroslinkplugin PROPERTIES PREFIX "")
+    target_link_libraries(featheroslinkplugin PRIVATE KF6::Purpose KF6::CoreAddons Qt6::DBus)
+    install(TARGETS featheroslinkplugin DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/plugins/kf6/purpose)
 endif()
 
 # phone:/ for Files, on the desktop only.
@@ -66,15 +66,15 @@ if(KF6KIO_FOUND)
     install(TARGETS kio_phone DESTINATION ${CMAKE_INSTALL_LIBDIR}/qt6/plugins/kf6/kio)
 endif()
 
-install(TARGETS wildos-link DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
-install(TARGETS wildos-link-peer DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(TARGETS wildos-link-approve DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
-install(PROGRAMS $<TARGET_FILE:wildos-link-approvers> DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos RENAME wildos-link-approvers-add)
-install(PROGRAMS $<TARGET_FILE:wildos-link-approvers> DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos RENAME wildos-link-approvers-remove)
-install(FILES data/org.wildos.link.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
-install(FILES data/org.wildos.Link.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
-install(FILES data/wildos-link.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
-install(FILES data/org.wildos.Link.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+install(TARGETS featheros-link DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/featheros)
+install(TARGETS featheros-link-peer DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS featheros-link-approve DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/featheros)
+install(PROGRAMS $<TARGET_FILE:featheros-link-approvers> DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/featheros RENAME featheros-link-approvers-add)
+install(PROGRAMS $<TARGET_FILE:featheros-link-approvers> DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/featheros RENAME featheros-link-approvers-remove)
+install(FILES data/org.featheros.link.policy DESTINATION ${CMAKE_INSTALL_DATADIR}/polkit-1/actions)
+install(FILES data/org.featheros.Link.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/interfaces)
+install(FILES data/featheros-link.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(FILES data/org.featheros.Link.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 # NetworkManager ignores a profile anyone but root can read.
 install(FILES data/phone-link-usb.nmconnection DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/NetworkManager/system-connections
     PERMISSIONS OWNER_READ OWNER_WRITE)
@@ -82,7 +82,7 @@ install(FILES data/phone-link-usb.nmconnection DESTINATION ${CMAKE_INSTALL_PREFI
 option(BUILD_TESTING "Build the self-test" ON)
 if(BUILD_TESTING)
     enable_testing()
-    add_executable(wildos-link-selftest tests/selftest.cpp)
-    target_link_libraries(wildos-link-selftest PRIVATE linkcore)
-    add_test(NAME selftest COMMAND wildos-link-selftest)
+    add_executable(featheros-link-selftest tests/selftest.cpp)
+    target_link_libraries(featheros-link-selftest PRIVATE linkcore)
+    add_test(NAME selftest COMMAND featheros-link-selftest)
 endif()

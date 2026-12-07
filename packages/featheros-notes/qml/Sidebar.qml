@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Layouts
-import WildOS.Notes
-import WildOS.UI as UI
+import FeatherOS.Notes
+import FeatherOS.UI as UI
 
 // The left column (AppNotes.dc): All notes and Pinned with their counts,
 // the notebooks, the tags, New notebook, and the Quick note card at the

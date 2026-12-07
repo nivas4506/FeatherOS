@@ -26,7 +26,7 @@ namespace
 {
 KConfigGroup settings()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosscreenshotrc"))->group(QStringLiteral("Scan"));
+    return KSharedConfig::openConfig(QStringLiteral("featherosscreenshotrc"))->group(QStringLiteral("Scan"));
 }
 
 struct Paper {
@@ -77,7 +77,7 @@ bool writePdfPages(QIODevice *device, const QList<OutPage> &pages, const QString
         return false;
     }
     QPdfWriter writer(device);
-    writer.setCreator(QStringLiteral("Wild OS Capture"));
+    writer.setCreator(QStringLiteral("FeatherOS Capture"));
     writer.setTitle(title);
     QPainter painter;
     for (int i = 0; i < pages.size(); ++i) {
@@ -175,7 +175,7 @@ Scanner::Scanner(QObject *parent)
     m_colour = config.readEntry("Colour", QStringLiteral("colour"));
     m_dpi = config.readEntry("Resolution", 300);
     m_straighten = config.readEntry("Straighten", true);
-    m_workDir = QDir::tempPath() + QStringLiteral("/wildos-scan-") + QString::number(QCoreApplication::applicationPid());
+    m_workDir = QDir::tempPath() + QStringLiteral("/featheros-scan-") + QString::number(QCoreApplication::applicationPid());
 
     m_measureTimer.setSingleShot(true);
     m_measureTimer.setInterval(400);
@@ -304,7 +304,7 @@ void Scanner::startWorker()
 
 bool Scanner::canSign() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-pdf")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-pdf")).isEmpty();
 }
 
 void Scanner::saveSetting(const char *key, const QVariant &value)
@@ -885,7 +885,7 @@ void Scanner::writePdf(bool sign)
                 return;
             }
             if (sign) {
-                const QString pdf = QStandardPaths::findExecutable(QStringLiteral("wildos-pdf"));
+                const QString pdf = QStandardPaths::findExecutable(QStringLiteral("featheros-pdf"));
                 QProcess::startDetached(pdf, {QStringLiteral("--sign"), path});
                 Q_EMIT self->said(tr("Saved to %1 and opened in PDF").arg(placeName(QFileInfo(path).absolutePath())), path);
                 return;

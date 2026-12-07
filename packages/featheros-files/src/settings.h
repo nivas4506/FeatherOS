@@ -7,7 +7,7 @@
 #include <QUrl>
 
 // View options the user changes from the View menu, kept between sessions
-// in wildosfilesrc.
+// in featherosfilesrc.
 class Settings : public QObject
 {
     Q_OBJECT

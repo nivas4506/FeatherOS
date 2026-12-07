@@ -44,7 +44,7 @@ QString call(const QDBusConnection &bus, const QString &service, const QString &
 
 bool preview()
 {
-    return qEnvironmentVariableIsSet("WILDOS_DIALOGS_PREVIEW");
+    return qEnvironmentVariableIsSet("FEATHEROS_DIALOGS_PREVIEW");
 }
 
 bool registered(const QDBusConnection &bus, const QString &service)
@@ -157,12 +157,12 @@ void Security::refresh()
 
 bool Security::canChangePassword() const
 {
-    return preview() || !QStandardPaths::findExecutable(QStringLiteral("wildos-settings")).isEmpty();
+    return preview() || !QStandardPaths::findExecutable(QStringLiteral("featheros-settings")).isEmpty();
 }
 
 bool Security::canTaskManager() const
 {
-    return preview() || hasApp(QStringLiteral("org.wildos.taskmanager.desktop")) || hasApp(QStringLiteral("org.kde.plasma-systemmonitor.desktop"));
+    return preview() || hasApp(QStringLiteral("org.featheros.taskmanager.desktop")) || hasApp(QStringLiteral("org.kde.plasma-systemmonitor.desktop"));
 }
 
 void Security::lockSession()
@@ -237,13 +237,13 @@ void Security::shutdownCall(const QString &kdeMethod, const QString &logindMetho
 void Security::changePassword()
 {
     close();
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("signin")});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("signin")});
 }
 
 void Security::taskManager()
 {
     close();
-    startApp(hasApp(QStringLiteral("org.wildos.taskmanager.desktop")) ? QStringLiteral("org.wildos.taskmanager") : QStringLiteral("org.kde.plasma-systemmonitor"));
+    startApp(hasApp(QStringLiteral("org.featheros.taskmanager.desktop")) ? QStringLiteral("org.featheros.taskmanager") : QStringLiteral("org.kde.plasma-systemmonitor"));
 }
 
 void Security::sleep()
@@ -269,7 +269,7 @@ void Security::restart()
 void Security::networkSettings()
 {
     close();
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("network")});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("network")});
 }
 
 bool Security::stickyKeys() const

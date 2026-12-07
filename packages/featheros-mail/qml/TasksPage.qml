@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // Tasks (MailTasks.dc): the ribbon, then My day, Important, Planned, All
@@ -404,12 +404,12 @@ Item {
                     CommandButton {
                         text: qsTr("Help with Tasks")
                         iconName: "question"
-                        onClicked: Qt.openUrlExternally("https://help.wildos.io/using/tasks/")
+                        onClicked: Qt.openUrlExternally("https://help.featheros.io/using/tasks/")
                     }
                     CommandButton {
                         text: qsTr("Report a problem")
                         iconName: "warning"
-                        onClicked: Qt.openUrlExternally("wildos-report:mail")
+                        onClicked: Qt.openUrlExternally("featheros-report:mail")
                     }
                     CommandButton {
                         text: qsTr("Send feedback")

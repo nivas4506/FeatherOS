@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Templates as T
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // The places column from FilesDetails.dc.html: the Home folders, then
 // This computer and the drives, then the Recycle Bin.
@@ -286,7 +286,7 @@ Item {
     function open(place, inNewTab) {
         if (place.kind === "drive" && place.url.toString().length === 0) {
             if (inNewTab) {
-                view.newTab("wildos:computer");
+                view.newTab("featheros:computer");
             }
             view.folder.openDrive(place.udi);
             return;

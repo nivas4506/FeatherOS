@@ -242,7 +242,7 @@ void Report::handle(const QStringList &arguments)
     QString part;
     for (int i = 1; i < arguments.size(); ++i) {
         const QString &a = arguments.at(i);
-        if (a.startsWith(QLatin1String("wildos-report:"))) {
+        if (a.startsWith(QLatin1String("featheros-report:"))) {
             part = a.mid(14).section(QLatin1Char('?'), 0, 0).remove(QLatin1Char('/'));
         } else if (a == QLatin1String("--part") && i + 1 < arguments.size()) {
             part = arguments.at(++i);
@@ -300,7 +300,7 @@ QString Report::readEvent(const QString &path)
     Q_EMIT whenChanged();
     Q_EMIT itemsChanged();
 
-    // The part of Wild OS the event is about, so the logs gathered are its.
+    // The part of FeatherOS the event is about, so the logs gathered are its.
     const QString kind = o.value(QStringLiteral("kind")).toString();
     const QString program = o.value(QStringLiteral("program")).toString();
     if (!program.isEmpty()) {
@@ -475,7 +475,7 @@ void Report::takeScreenshot()
     // by then, minimise animation and all.
     QTimer::singleShot(450, this, [this]() {
         m_captureStarted = QDateTime::currentDateTime();
-        if (!QProcess::startDetached(QStringLiteral("wildos-capture"), {QStringLiteral("--to"), m_capturePath})) {
+        if (!QProcess::startDetached(QStringLiteral("featheros-capture"), {QStringLiteral("--to"), m_capturePath})) {
             QFile cancelled(m_capturePath + QStringLiteral(".cancelled"));
             if (cancelled.open(QIODevice::WriteOnly)) {
                 cancelled.close();
@@ -526,7 +526,7 @@ QString Report::describe() const
     const auto [since, until] = window();
     QStringList lines;
     lines << QStringLiteral("# Problem report") << QString();
-    lines << QStringLiteral("Part of Wild OS: %1").arg(partName());
+    lines << QStringLiteral("Part of FeatherOS: %1").arg(partName());
     if (m_crashTime.isValid()) {
         lines << QStringLiteral("Closed unexpectedly at: %1").arg(m_crashTime.toString(QStringLiteral("d MMMM yyyy, HH:mm:ss")));
     }
@@ -655,8 +655,8 @@ QVariantList Report::items() const
     }
     const QString v = SysInfo::version();
     add(QStringLiteral("about"), tr("About this PC"),
-        v.isEmpty() ? tr("Wild OS version, the PC's model, graphics and memory")
-                    : tr("Wild OS %1, the PC's model, graphics and memory").arg(v),
+        v.isEmpty() ? tr("FeatherOS version, the PC's model, graphics and memory")
+                    : tr("FeatherOS %1, the PC's model, graphics and memory").arg(v),
         QStringLiteral("cpu"));
     if (!waiting && !m_raw.crash.isEmpty()) {
         const QString app = m_crashApp.isEmpty() ? Parts::shownName(Parts::byId(m_part)) : m_crashApp;
@@ -855,7 +855,7 @@ QByteArray Report::zip(const QList<Section> &sections, const QStringList &shots,
                     files << QStringLiteral("- ") + other.file;
                 }
             }
-            text += QStringLiteral("\n\n## In this report\n\n%1\n\nWritten with Report a problem in Wild OS. Personal details were replaced "
+            text += QStringLiteral("\n\n## In this report\n\n%1\n\nWritten with Report a problem in FeatherOS. Personal details were replaced "
                                    "with placeholders such as [user] and [wifi-1] before anyone saw the report: %2 in all.\n")
                         .arg(files.join(QLatin1Char('\n')))
                         .arg(total);
@@ -881,7 +881,7 @@ QByteArray Report::zip(const QList<Section> &sections, const QStringList &shots,
 
 QString Report::suggestedName() const
 {
-    return QStringLiteral("wildos-report-%1.zip").arg(QTime::currentTime().toString(QStringLiteral("HHmm")));
+    return QStringLiteral("featheros-report-%1.zip").arg(QTime::currentTime().toString(QStringLiteral("HHmm")));
 }
 
 // The portal's own call rather than Qt's file dialog: Qt only passes the
@@ -902,7 +902,7 @@ void Report::chooseScreenshotFiles(QWindow *window)
         }();
         Q_UNUSED(registered)
         static int serial = 0;
-        const QString token = QStringLiteral("wildos_report_%1").arg(++serial);
+        const QString token = QStringLiteral("featheros_report_%1").arg(++serial);
         QString sender = QDBusConnection::sessionBus().baseService().mid(1);
         sender.replace(QLatin1Char('.'), QLatin1Char('_'));
         m_pickerRequest = QStringLiteral("/org/freedesktop/portal/desktop/request/%1/%2").arg(sender, token);
@@ -1126,7 +1126,7 @@ QString Report::issueBody(const QString &zipName, int budget) const
     }
     const auto [since, until] = window();
     QStringList lines{words, QString(), QStringLiteral("| | |"), QStringLiteral("|---|---|")};
-    lines << QStringLiteral("| Part of Wild OS | %1 |").arg(partName());
+    lines << QStringLiteral("| Part of FeatherOS | %1 |").arg(partName());
     lines << QStringLiteral("| When | %1 |").arg(m_crashTime.isValid() ? m_crashTime.toString(QStringLiteral("d MMMM yyyy, HH:mm"))
                                                   : m_eventTime.isValid() ? m_eventTime.toString(QStringLiteral("d MMMM yyyy, HH:mm"))
                                                                         : QStringLiteral("%1 to %2").arg(since.toString(QStringLiteral("d MMMM yyyy, HH:mm")),
@@ -1135,7 +1135,7 @@ QString Report::issueBody(const QString &zipName, int budget) const
         lines << QStringLiteral("| Happens | %1 |").arg(repeatText());
     }
     const QString v = SysInfo::version();
-    lines << QStringLiteral("| Wild OS | %1, %2 |").arg(v.isEmpty() ? QStringLiteral("unknown") : v, SysInfo::channel());
+    lines << QStringLiteral("| FeatherOS | %1, %2 |").arg(v.isEmpty() ? QStringLiteral("unknown") : v, SysInfo::channel());
     const Section *about = section(QStringLiteral("about"));
     if (about && about->included && !SysInfo::model().isEmpty()) {
         lines << QStringLiteral("| PC | %1 |").arg(SysInfo::model());
@@ -1259,7 +1259,7 @@ void Report::watchOnce()
         m_net = new QNetworkAccessManager(this);
     }
     QNetworkRequest request(QUrl(QStringLiteral("https://api.github.com/repos/wildorigins/wildos/issues?state=all&sort=created&direction=desc&per_page=30")));
-    request.setHeader(QNetworkRequest::UserAgentHeader, QByteArrayLiteral("Wild OS Report a problem"));
+    request.setHeader(QNetworkRequest::UserAgentHeader, QByteArrayLiteral("FeatherOS Report a problem"));
     request.setRawHeader("Accept", "application/vnd.github+json");
     request.setRawHeader("X-GitHub-Api-Version", "2022-11-28");
     if (!m_watchTag.isEmpty()) {

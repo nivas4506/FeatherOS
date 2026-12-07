@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // One task in the middle of Tasks (MailTasks.dc): the tick, the title, what

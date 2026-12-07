@@ -1,5 +1,5 @@
 # KWin for the first boot setup session, copied to the setup account's
-# home by wildos-setup-session. Global shortcuts are already off; this takes
+# home by featheros-setup-session. Global shortcuts are already off; this takes
 # away the screen corners and edges, which would otherwise open the
 # overview or move the one window.
 [ElectricBorders]

@@ -15,7 +15,7 @@ class Notifier : public QObject
 
     Q_PROPERTY(bool enabled MEMBER m_enabled NOTIFY enabledChanged)
     // Whether notifications carry on while Mail's window is closed
-    // (wildos-mail --background).
+    // (featheros-mail --background).
     Q_PROPERTY(bool background MEMBER m_background NOTIFY backgroundChanged)
 
 public:

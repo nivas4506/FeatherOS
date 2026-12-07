@@ -1,14 +1,14 @@
 #!/bin/sh
 # The panic key from Advanced protection, Ctrl+Alt+End while "Panic key" is
-# on (panic_key in /etc/wildos/advanced-protection, off unless set to on).
+# on (panic_key in /etc/featheros/advanced-protection, off unless set to on).
 #
-#   panic-key          the key itself (wildos-panic.service, which the
-#                      org.wildos.panickey KWin script starts)
+#   panic-key          the key itself (featheros-panic.service, which the
+#                      org.featheros.panickey KWin script starts)
 #   panic-key switch   load or unload that KWin script for this account, at
 #                      sign-in and whenever the switch changes
-#                      (wildos-panic-key.service and .path)
+#                      (featheros-panic-key.service and .path)
 #   panic-key offer    once the screen is unlocked, offer to turn the network
-#                      back on (wildos-panic-offer.service)
+#                      back on (featheros-panic-offer.service)
 #
 # The network stays off until the person turns it back on: after they
 # unlock, a notification offers to, and every sign-in offers again for as
@@ -16,9 +16,9 @@
 
 set -u
 
-state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
+state=${XDG_STATE_HOME:-$HOME/.local/state}/featheros
 cut=$state/panic-network
-store=/etc/wildos/advanced-protection
+store=/etc/featheros/advanced-protection
 
 panic() {
     # The screen locker answers once the lock screen is up. loginctl is the
@@ -29,10 +29,10 @@ panic() {
         loginctl lock-session ${session:+"$session"}
     fi
 
-    # The history Win+V shows lives in wildos-clipboard, which empties it
+    # The history Win+V shows lives in featheros-clipboard, which empties it
     # and its pins (kept on disk, pictures and all), then the clipboard and
     # the middle-click selection.
-    wildos-clipboard --clear >/dev/null 2>&1
+    featheros-clipboard --clear >/dev/null 2>&1
 
     # Only what this turns off comes back later, added to what an earlier
     # press turned off. NetworkManager lets the person at the screen switch
@@ -51,26 +51,26 @@ panic() {
     if [ "$networking" = yes ] || [ "$bluetooth" = yes ]; then
         mkdir -p "$state"
         printf 'networking=%s\nbluetooth=%s\n' "$networking" "$bluetooth" > "$cut"
-        systemctl --user start --no-block wildos-panic-offer.service
+        systemctl --user start --no-block featheros-panic-offer.service
     fi
 
     # Lockdown, when Protect this PC has it on: the finger and security keys
     # stop opening anything, and the PC goes cold (its disk key wiped). It
     # answers without a password and does nothing when Lockdown is off.
-    busctl --system call org.wildos.Protect /org/wildos/Protect org.wildos.Protect1 Lockdown >/dev/null 2>&1 || true
+    busctl --system call org.featheros.Protect /org/featheros/Protect org.featheros.Protect1 Lockdown >/dev/null 2>&1 || true
 }
 
 switch() {
     value=$(sed -n 's/^panic_key=//p' "$store" 2>/dev/null | tail -n 1 | tr -d "\"' ")
     if [ "$value" = on ]; then
-        kwriteconfig6 --file kwinrc --group Plugins --key org.wildos.panickeyEnabled true
+        kwriteconfig6 --file kwinrc --group Plugins --key org.featheros.panickeyEnabled true
         busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting start >/dev/null 2>&1
     else
-        kwriteconfig6 --file kwinrc --group Plugins --key org.wildos.panickeyEnabled false
-        busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s org.wildos.panickey >/dev/null 2>&1
+        kwriteconfig6 --file kwinrc --group Plugins --key org.featheros.panickeyEnabled false
+        busctl --user call org.kde.KWin /Scripting org.kde.kwin.Scripting unloadScript s org.featheros.panickey >/dev/null 2>&1
     fi
     if [ -e "$cut" ]; then
-        systemctl --user start --no-block wildos-panic-offer.service
+        systemctl --user start --no-block featheros-panic-offer.service
     fi
 }
 
@@ -100,7 +100,7 @@ offer() {
 
     # Critical, so it waits on screen until answered instead of timing out
     # into the history, where its button would no longer work.
-    answer=$(notify-send --app-name="Wild OS" --icon=network-offline --urgency=critical \
+    answer=$(notify-send --app-name="FeatherOS" --icon=network-offline --urgency=critical \
         --action=on="Turn back on" --wait \
         "The network is off" "The panic key cut it. Turn it back on when you are ready.")
     [ "$answer" = on ] || exit 0

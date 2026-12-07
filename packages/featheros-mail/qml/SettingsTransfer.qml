@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Settings, Import and export (MailMsSetImport.dc): mail brought in from
 // another mail app on this PC or from files, contacts and calendars from

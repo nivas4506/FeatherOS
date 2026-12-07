@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A row of the table (AppArchive.dc): 38px, 16px in from the list's edges
 // and 12px of padding, radius 6, the check box, an 18px icon or a 22px

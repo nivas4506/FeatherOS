@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
+            }
+        ],
+        "Description": "Live window previews on dark glass, as drawn in the FeatherOS Design System",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Id": "org.featheros.switcher",
+        "License": "GPL-3.0-or-later",
+        "Name": "FeatherOS",
+        "Version": "0.1.0",
+        "Website": "https://featheros.io"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

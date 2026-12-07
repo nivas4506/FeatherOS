@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Cooler
+import FeatherOS.Cooler
 
 // A run of lights drawn as a strip (10.11 "Edge lights", 10.15): squares
 // `unit` wide, 1.35 units apart, each in its live colour. A strip too long

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Voice
-import WildOS.UI as UI
+import FeatherOS.Voice
+import FeatherOS.UI as UI
 
 // A recording in the list (AppVoice.dc): a round waveform icon (a red
 // microphone while it records), the title, when it was made or "Recording

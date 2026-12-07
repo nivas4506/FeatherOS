@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The kernel's 32-bit layer, which Steam and older games need. A boot
 // option (settings-32bit), so a change offers a restart; Strict and
@@ -28,7 +28,7 @@ ColumnLayout {
         UI.LinkButton {
             text: qsTr("Learn more")
             Accessible.name: qsTr("Learn more about Steam and 32-bit apps")
-            onClicked: Qt.openUrlExternally("https://help.wildos.io/apps/steam-and-32-bit-apps/")
+            onClicked: Qt.openUrlExternally("https://help.featheros.io/apps/steam-and-32-bit-apps/")
         }
     }
 

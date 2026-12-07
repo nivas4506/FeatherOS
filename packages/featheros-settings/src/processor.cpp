@@ -6,8 +6,8 @@
 
 namespace
 {
-const QString wildosDir = QStringLiteral("/etc/wildos");
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-cpu-threads");
+const QString featherosDir = QStringLiteral("/etc/featheros");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-cpu-threads");
 
 QByteArray readFile(const QString &path)
 {
@@ -23,16 +23,16 @@ QByteArray readSmt(const char *name)
 // "on", "off", or empty while the kernel decides.
 QByteArray threadChoice()
 {
-    return readFile(QStringLiteral("/etc/wildos/cpu-threads"));
+    return readFile(QStringLiteral("/etc/featheros/cpu-threads"));
 }
 
 bool strictLevel()
 {
-    const QByteArray level = readFile(QStringLiteral("/etc/wildos/protection-level"));
+    const QByteArray level = readFile(QStringLiteral("/etc/featheros/protection-level"));
     return level == "strict" || level == "maximum";
 }
 
-// 40_wildos.cfg takes spectre_v2=on off the start-up options unless extra
+// 40_featheros.cfg takes spectre_v2=on off the start-up options unless extra
 // protection applies, so its presence says which the running kernel got.
 bool extraProtectionRunning()
 {
@@ -45,10 +45,10 @@ Processor::Processor(QObject *parent)
     : QObject(parent)
     , m_watcher(new QFileSystemWatcher(this))
 {
-    // The choices and the protection level all live in /etc/wildos, written
+    // The choices and the protection level all live in /etc/featheros, written
     // by root helpers, so the switches follow them without Settings asking.
-    if (QFile::exists(wildosDir)) {
-        m_watcher->addPath(wildosDir);
+    if (QFile::exists(featherosDir)) {
+        m_watcher->addPath(featherosDir);
     }
     connect(m_watcher, &QFileSystemWatcher::directoryChanged, this, &Processor::changed);
 }
@@ -99,7 +99,7 @@ bool Processor::everyThreadLocked() const
 
 bool Processor::extraProtection() const
 {
-    return strictLevel() || readFile(QStringLiteral("/etc/wildos/cpu-protection")) == "extra";
+    return strictLevel() || readFile(QStringLiteral("/etc/featheros/cpu-protection")) == "extra";
 }
 
 bool Processor::extraProtectionLocked() const

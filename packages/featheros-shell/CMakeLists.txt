@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-shell VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-shell VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,13 +11,13 @@ find_package(KF6Screen REQUIRED)
 find_package(KF6WindowSystem REQUIRED)
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_qml_module(wildosshell
-    URI org.wildos.shell
+qt_add_qml_module(featherosshell
+    URI org.featheros.shell
     VERSION 1.0
-    PLUGIN_TARGET wildosshell
-    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/wildos/shell
+    PLUGIN_TARGET featherosshell
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/org/featheros/shell
     NO_GENERATE_PLUGIN_SOURCE
-    CLASS_NAME WildOSShellPlugin
+    CLASS_NAME FeatherOSShellPlugin
     SOURCES src/pillmask.cpp src/pillmask.h src/plugin.cpp src/launchwatcher.cpp src/launchwatcher.h src/taskbarstyle.cpp src/taskbarstyle.h
             src/underglow.cpp src/underglow.h src/underglowsettings.cpp src/underglowsettings.h
             src/session.cpp src/session.h src/shellrequests.cpp src/shellrequests.h src/keepawake.cpp src/keepawake.h
@@ -28,28 +28,28 @@ qt_add_qml_module(wildosshell
             src/applauncher.cpp src/applauncher.h src/keyboardname.cpp src/keyboardname.h
             src/dockedtrail.cpp src/dockedtrail.h
 )
-target_include_directories(wildosshell PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildosshell PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::ConfigCore KF6::ScreenDpms KF6::WindowSystem)
+target_include_directories(featherosshell PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featherosshell PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::ConfigCore KF6::ScreenDpms KF6::WindowSystem)
 
-set(QML_DIR ${QT6_INSTALL_QML}/org/wildos/shell)
-install(TARGETS wildosshell LIBRARY DESTINATION ${QML_DIR})
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org/wildos/shell/qmldir DESTINATION ${QML_DIR})
+set(QML_DIR ${QT6_INSTALL_QML}/org/featheros/shell)
+install(TARGETS featherosshell LIBRARY DESTINATION ${QML_DIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org/featheros/shell/qmldir DESTINATION ${QML_DIR})
 
 # The underglow is a KWin script, not an effect: it uses only KWin's QML
 # scripting API, which holds across KWin releases, where a C++ effect has to
 # be rebuilt for each KWin version.
-install(DIRECTORY kwin/org.wildos.underglow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
-install(DIRECTORY kwin/org.wildos.appwindows DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
-install(DIRECTORY kwin/org.wildos.closewindow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
-install(DIRECTORY kwin/org.wildos.taskbarreveal DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
-install(DIRECTORY kwin/org.wildos.peekfade DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
-install(DIRECTORY kwin/org.wildos.flyoutslide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
-install(DIRECTORY kwin/org.wildos.snapglide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
-install(DIRECTORY kwin/org.wildos.windowmotion DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.featheros.underglow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.featheros.appwindows DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.featheros.closewindow DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.featheros.taskbarreveal DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.featheros.peekfade DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.featheros.flyoutslide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.featheros.snapglide DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
+install(DIRECTORY kwin/org.featheros.windowmotion DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/effects)
 # Overclock's Warp wallpaper with its live W. It lives here rather than in
-# wildos-branding because it reads the underglow's clock and pauses from
-# org.wildos.shell.
-install(DIRECTORY wallpaper/org.wildos.warp DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/wallpapers)
+# featheros-branding because it reads the underglow's clock and pauses from
+# org.featheros.shell.
+install(DIRECTORY wallpaper/org.featheros.warp DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/wallpapers)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -71,7 +71,7 @@ add_subdirectory(hotcorners)
 add_subdirectory(docked)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -85,4 +85,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

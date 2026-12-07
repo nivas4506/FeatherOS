@@ -10,14 +10,14 @@
 class QProcess;
 
 // Settings > Personalisation > Themes (SettingsThemes.dc). A theme is one
-// of /usr/share/wildos/themes/<id>.json (wildos-branding): the wallpaper,
+// of /usr/share/featheros/themes/<id>.json (featheros-branding): the wallpaper,
 // light or dark, the accent and the glass tint in one go. Applying one
-// writes the choice to wildosrc [Theme] Id, which WildOS.UI's Theme reads
-// for the glass and wildos-auto-theme for the Plasma style, and sets the
+// writes the choice to featherosrc [Theme] Id, which FeatherOS.UI's Theme reads
+// for the glass and featheros-auto-theme for the Plasma style, and sets the
 // scheme, accent and wallpaper through System like the pages for each.
 //
 // It also holds the taskbar underglow and RGB lighting settings, which the
-// underglow renderer (KWin) and the OpenRGB mirroring read from wildosrc:
+// underglow renderer (KWin) and the OpenRGB mirroring read from featherosrc:
 //   [Underglow] Enabled, Colour=accent|custom|rgb, Custom=#rrggbb,
 //               Effect=steady|breathing|flowing
 //   [Lighting]  Rgb

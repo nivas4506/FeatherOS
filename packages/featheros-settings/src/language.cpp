@@ -18,7 +18,7 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-locale");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-locale");
 const QString fallbackFormat = QStringLiteral("en_GB.UTF-8");
 const QString fallbackLanguage = QStringLiteral("en_GB");
 
@@ -108,7 +108,7 @@ Language::Language(QObject *parent)
     : QObject(parent)
 {
     // What this session started with, which is what apps use until the
-    // next sign-in; wildos.sh gives English sessions UK English text.
+    // next sign-in; featheros.sh gives English sessions UK English text.
     m_sessionLanguage = firstLanguage(qEnvironmentVariable("LANGUAGE"));
     m_sessionFormat = canonical(qEnvironmentVariable("LANG"));
     if (m_sessionFormat.isEmpty()) {
@@ -219,15 +219,15 @@ bool Language::needsSignOut() const
 
 QVariantList Language::languages() const
 {
-    // A language counts when the desktop shell and Wild OS's own apps are
+    // A language counts when the desktop shell and FeatherOS's own apps are
     // both translated into it. KDE has about 80 languages to our 43, and the
     // others gave a desktop half in English. US English has no translation
     // because it is the language KDE is written in, so it is added by hand.
     // Its list still falls back to UK English (see setLanguage), which keeps
-    // Wild OS's own wording, while apps with a US English translation, such
+    // FeatherOS's own wording, while apps with a US English translation, such
     // as the browser, use it. A language chosen before this rule stays
     // listed, so the box never shows a bare code.
-    const QString ours = QStringLiteral("/usr/share/wildos/translations/wildos-settings_%1.qm");
+    const QString ours = QStringLiteral("/usr/share/featheros/translations/featheros-settings_%1.qm");
     QSet<QString> codes = {fallbackLanguage, QStringLiteral("en_US")};
     if (!m_language.isEmpty()) {
         codes.insert(m_language);
@@ -371,7 +371,7 @@ void Language::setLanguage(const QString &code)
     auto config = KSharedConfig::openConfig(QStringLiteral("plasma-localerc"), KConfig::NoGlobals);
     KConfigGroup translations(config, QStringLiteral("Translations"));
     // UK English stands behind every other language, so anything a
-    // translation lacks reads in Wild OS's own words.
+    // translation lacks reads in FeatherOS's own words.
     const QString list = code == fallbackLanguage ? QStringLiteral("en_GB:en") : code + QStringLiteral(":en_GB:en");
     translations.writeEntry("LANGUAGE", list, KConfig::Notify);
     config->sync();
@@ -391,7 +391,7 @@ void Language::setFormat(const QString &locale)
         KConfigGroup formats(config, QStringLiteral("Formats"));
         formats.writeEntry("LANG", chosen, KConfig::Notify);
         // Every part is written out, not left to follow LANG: the LC_
-        // variables the installer set (and wildos.sh's LC_TIME for US
+        // variables the installer set (and featheros.sh's LC_TIME for US
         // English) outrank LANG, so only a value written here replaces them.
         for (const QString &key : categories) {
             formats.writeEntry(key, chosen, KConfig::Notify);

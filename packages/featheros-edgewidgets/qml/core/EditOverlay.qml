@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // Edit mode on one display: one surface above windows over the space the
 // taskbar leaves, drawing all four edges as drop areas and the tray of

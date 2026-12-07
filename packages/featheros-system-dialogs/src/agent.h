@@ -13,10 +13,10 @@
 #include <QTimer>
 #include <QVariantList>
 
-// The Wild OS permission prompt: a polkit authentication agent in place of
+// The FeatherOS permission prompt: a polkit authentication agent in place of
 // KDE's, for the session it runs in. Polkit hands it a request (an action
 // id, the identities that may approve it, a cookie); this works out who is
-// asking and whether Wild OS vouches for them, then runs the password
+// asking and whether FeatherOS vouches for them, then runs the password
 // through polkit's own helper. Requests that arrive while one is showing
 // wait their turn.
 //
@@ -26,8 +26,8 @@
 // password system itself (an account locked after too many tries, an
 // expired password) are shown as they come.
 //
-// Fingerprints: Wild OS's PAM profile (wildos-desktop's
-// wildos-fingerprint) takes an empty password as "use my finger" for an
+// Fingerprints: FeatherOS's PAM profile (featheros-desktop's
+// featheros-fingerprint) takes an empty password as "use my finger" for an
 // account with one enrolled. When the chosen person is you and fprintd has
 // your finger, the prompt answers polkit's first password question with an
 // empty one as soon as it opens, so a touch approves without a key press.
@@ -41,7 +41,7 @@
 //
 // Phones: with Approve with your phone on in Settings > Phone and the
 // person chosen being you, a second polkit session for the same request
-// runs beside the first and answers pam_wildos_phone's question with "y",
+// runs beside the first and answers pam_featheros_phone's question with "y",
 // so the phone is asked while the password or finger is taken. Whichever
 // session succeeds first completes the request. The password session
 // answers that question with nothing, so it never shows. A phone that says

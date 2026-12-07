@@ -49,8 +49,8 @@ constexpr int lateMinutes = 30;
 // After the 32-bit prompt closes, further requests are dropped for this
 // long, so a launcher that retries in a loop raises it once.
 constexpr int compat32QuietMinutes = 5;
-const QString compat32Helper = QStringLiteral("/usr/libexec/wildos/settings-32bit");
-const QString compat32Choice = QStringLiteral("/etc/wildos/32bit");
+const QString compat32Helper = QStringLiteral("/usr/libexec/featheros/settings-32bit");
+const QString compat32Choice = QStringLiteral("/etc/featheros/32bit");
 
 // UPower's states: 2 discharging, 6 pending discharge.
 bool discharging(uint state)
@@ -235,7 +235,7 @@ void Prompts::listen32bit()
     ::setsockopt(fd, SOL_SOCKET, SO_PASSCRED, &on, sizeof on);
     sockaddr_un addr{};
     addr.sun_family = AF_UNIX;
-    const QByteArray name = "wildos-32bit-" + QByteArray::number(::getuid());
+    const QByteArray name = "featheros-32bit-" + QByteArray::number(::getuid());
     memcpy(addr.sun_path + 1, name.constData(), size_t(name.size()));
     if (::bind(fd, reinterpret_cast<sockaddr *>(&addr), socklen_t(offsetof(sockaddr_un, sun_path) + 1 + name.size())) != 0) {
         ::close(fd);
@@ -279,7 +279,7 @@ void Prompts::read32bit()
 
 QString Prompts::state32bit() const
 {
-    QFile level(QStringLiteral("/etc/wildos/protection-level"));
+    QFile level(QStringLiteral("/etc/featheros/protection-level"));
     const QByteArray value = level.open(QIODevice::ReadOnly) ? level.readAll().trimmed() : QByteArray();
     if (value == "strict" || value == "maximum") {
         return QStringLiteral("locked");
@@ -320,7 +320,7 @@ void Prompts::turnOn32bit()
         return;
     }
     if (mode == QLatin1String("locked")) {
-        QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("privacy")});
+        QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("privacy")});
         dismiss();
         return;
     }
@@ -390,7 +390,7 @@ void Prompts::turnOnStickyKeys()
 void Prompts::openKeyboardSettings()
 {
     if (!m_demo) {
-        QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("accessibility")});
+        QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("accessibility")});
     }
     dismiss();
 }
@@ -559,10 +559,10 @@ void Prompts::showRestart()
     if (m_demo) {
         security = true;
     }
-    // What the Wild OS update waiting on this restart brings, in a few
+    // What the FeatherOS update waiting on this restart brings, in a few
     // words, left by Settings > Updates when it installed it.
     QString summary;
-    QFile summaryFile(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-update-summary"));
+    QFile summaryFile(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-update-summary"));
     if (!m_demo && summaryFile.open(QIODevice::ReadOnly)) {
         summary = QString::fromUtf8(summaryFile.readAll()).trimmed();
     } else if (m_demo) {
@@ -685,7 +685,7 @@ void Prompts::useWindowsMode()
 {
     if (!m_demo) {
         // The switch Settings > Windows apps shows as "Windows app support".
-        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("wildos-appbridgerc"))->group(QStringLiteral("General"));
+        KConfigGroup group = KSharedConfig::openConfig(QStringLiteral("featheros-appbridgerc"))->group(QStringLiteral("General"));
         group.writeEntry("Enabled", true, KConfig::Notify);
         group.sync();
         if (!m_windowsId.isEmpty()) {
@@ -693,7 +693,7 @@ void Prompts::useWindowsMode()
             if (!m_windowsTarget.isEmpty()) {
                 args << QStringLiteral("--target") << m_windowsTarget;
             }
-            QProcess::startDetached(QStringLiteral("wildos-appbridge"), args);
+            QProcess::startDetached(QStringLiteral("featheros-appbridge"), args);
         }
     }
     m_showing.clear();
@@ -727,7 +727,7 @@ void Prompts::askWindowsShutdown(const QString &action, const QString &appsJson,
             {QStringLiteral("app"), app},
             {QStringLiteral("document"), document.isEmpty() ? app : document},
             {QStringLiteral("state"), unsaved.isBool() ? (unsaved.toBool() ? QStringLiteral("unsaved") : QStringLiteral("saved")) : QStringLiteral("open")},
-            {QStringLiteral("icon"), QStringLiteral("wildos-winmode-") + id},
+            {QStringLiteral("icon"), QStringLiteral("featheros-winmode-") + id},
         };
         if (unsaved.toBool()) {
             // "Budget 2027.xlsx" reads as "Budget 2027" in a sentence.
@@ -751,7 +751,7 @@ void Prompts::askWindowsShutdown(const QString &action, const QString &appsJson,
         {QStringLiteral("apps"), apps},
         {QStringLiteral("reopen"), reopen},
     };
-    // Wild OS shutting down can't wait for ever, so after a minute the work
+    // FeatherOS shutting down can't wait for ever, so after a minute the work
     // is kept. Restarting or shutting down Windows alone can wait: nothing
     // happens until the person says.
     const bool windowsOnly = action.startsWith(QLatin1String("windows-"));
@@ -766,7 +766,7 @@ void Prompts::askWindowsShutdown(const QString &action, const QString &appsJson,
 
 QString Prompts::safeShutdownAnswer() const
 {
-    // Wild OS ending the session keeps the work; Windows' own restart or
+    // FeatherOS ending the session keeps the work; Windows' own restart or
     // shutdown simply doesn't happen.
     return m_shutdownAction.startsWith(QLatin1String("windows-")) ? QStringLiteral("back") : QStringLiteral("keep");
 }

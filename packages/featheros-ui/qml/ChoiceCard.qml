@@ -7,7 +7,7 @@ import QtQuick.Templates as T
 // installer, starter apps. The artboards agree on the look (Welcome.dc,
 // Personalisation.dc, Installer.dc, StarterApps.dc): rest 0.04 fill with a
 // 1px 0.12 edge, chosen 2px accent edge on accent at 0.10; radius 12 for
-// rows and 14 for tall cards. From wildos-welcome OptionCard, with
+// rows and 14 for tall cards. From featheros-welcome OptionCard, with
 // Settings RadioCard's radio dot and note chip as options.
 //
 // `exclusive` (the default) makes it a radio; set it false for a set of

@@ -1,4 +1,4 @@
-# Takes the place of KDE's file of the same name: /usr/share/wildos comes
+# Takes the place of KDE's file of the same name: /usr/share/featheros comes
 # first in XDG_DATA_DIRS, so the session bus starts the wallet from here.
 #
 # The wallet only ever draws its password and permission boxes, plain

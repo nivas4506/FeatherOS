@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Office
-import WildOS.UI as UI
+import FeatherOS.Office
+import FeatherOS.UI as UI
 
 // The Write, Tables and Slides start screen (WriteStart.dc): the rail with Home,
 // New from template and Open, the templates, Search documents, and the
@@ -42,7 +42,7 @@ UI.AppWindow {
             giveUp.restart();
             return;
         }
-        const component = Qt.createComponent("WildOS.Office", "Splash");
+        const component = Qt.createComponent("FeatherOS.Office", "Splash");
         if (component.status === Component.Ready) {
             splashWindow = component.createObject(null, { fileName: splashName });
             // The start screen keeps focus until the splash is up, so the
@@ -129,7 +129,7 @@ UI.AppWindow {
         name: Office.tables ? qsTr("Blank workbook") : Office.slides ? qsTr("Blank presentation") : qsTr("Blank document"),
         description: Office.tables ? qsTr("An empty workbook in Carlito 11, ready for anything.")
             : Office.slides ? qsTr("An empty widescreen slide, ready for a title.")
-            : qsTr("An empty A4 page with the Wild OS styles."),
+            : qsTr("An empty A4 page with the FeatherOS styles."),
         thumbnail: ""
     })
 

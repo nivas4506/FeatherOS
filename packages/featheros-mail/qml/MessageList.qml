@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // The message list (MailMicrosoft.dc, 392px): the folder's name and the
 // filter button over one list, newest first, grouped by day. No Focused
@@ -233,7 +233,7 @@ Rectangle {
         Image {
             Layout.alignment: Qt.AlignHCenter
             visible: !pane.inSearch && MailEngine.messages.filter === "all"
-            source: "qrc:/qt/qml/WildOS/Mail/data/caught-up.svg"
+            source: "qrc:/qt/qml/FeatherOS/Mail/data/caught-up.svg"
             sourceSize: Qt.size(120, 96)
         }
         UI.Label {

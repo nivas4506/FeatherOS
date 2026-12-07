@@ -1,7 +1,7 @@
-// wildos-cooler-faces: draws the face chosen in Cooler on the cooler's
-// screen. It runs in the person's session (wildos-cooler-faces.service),
-// reads the choices Cooler writes to wildoscoolerrc, and hands frames to
-// wildos-coolerd, which owns the cooler. Nothing goes online.
+// featheros-cooler-faces: draws the face chosen in Cooler on the cooler's
+// screen. It runs in the person's session (featheros-cooler-faces.service),
+// reads the choices Cooler writes to featheroscoolerrc, and hands frames to
+// featheros-coolerd, which owns the cooler. Nothing goes online.
 //
 // It needs OpenGL without a window, which it gets from the session's own
 // display: an offscreen surface on Wayland, or on X11 where a test runs it
@@ -20,7 +20,7 @@
 #include <csignal>
 #include <cstdio>
 
-Q_IMPORT_QML_PLUGIN(WildOS_Cooler_FacesPlugin)
+Q_IMPORT_QML_PLUGIN(FeatherOS_Cooler_FacesPlugin)
 
 int main(int argc, char **argv)
 {
@@ -28,8 +28,8 @@ int main(int argc, char **argv)
     // The one thing left to do is to take Cooler out of Start if a cooler
     // was there the last time anyone looked. A test's pretend cooler has no
     // device, so a test skips this.
-    const bool pretend = qEnvironmentVariable("WILDOS_COOLER_BUS") == QLatin1String("session");
-    if (!pretend && !checkLauncher() && !QFileInfo::exists(QStringLiteral("/dev/wildos-cooler"))) {
+    const bool pretend = qEnvironmentVariable("FEATHEROS_COOLER_BUS") == QLatin1String("session");
+    if (!pretend && !checkLauncher() && !QFileInfo::exists(QStringLiteral("/dev/featheros-cooler"))) {
         return 0;
     }
 
@@ -41,15 +41,15 @@ int main(int argc, char **argv)
         } else {
             // Started before the desktop is up, or outside one. The
             // session starts it again once it has a display.
-            std::fputs("wildos-cooler-faces: no display to draw the faces with yet; leaving the cooler on its own screen\n", stderr);
+            std::fputs("featheros-cooler-faces: no display to draw the faces with yet; leaving the cooler on its own screen\n", stderr);
             return 0;
         }
     }
 
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
     QGuiApplication app(argc, argv);
-    QCoreApplication::setOrganizationDomain(QStringLiteral("wildos.org"));
-    QCoreApplication::setApplicationName(QStringLiteral("wildos-cooler-faces"));
+    QCoreApplication::setOrganizationDomain(QStringLiteral("featheros.org"));
+    QCoreApplication::setApplicationName(QStringLiteral("featheros-cooler-faces"));
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
     Streamer streamer;

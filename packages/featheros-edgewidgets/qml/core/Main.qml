@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import org.wildos.edgewidgets
+import org.featheros.edgewidgets
 
 // The widgets on every display. A display plugged in later gets its own
 // stacks, empty until widgets are put on it.

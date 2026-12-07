@@ -18,7 +18,7 @@ private Q_SLOTS:
         QTest::newRow("escaped dash") << slice + "app-brave\\x2dbrowser@9.service" << QStringLiteral("brave-browser");
         QTest::newRow("background") << slice + "dbus.service" << QString();
         QTest::newRow("session") << QByteArray("0::/user.slice/user-1000.slice/session-2.scope") << QString();
-        QTest::newRow("system") << QByteArray("0::/system.slice/wildos-coolerd.service") << QString();
+        QTest::newRow("system") << QByteArray("0::/system.slice/featheros-coolerd.service") << QString();
         QTest::newRow("empty") << QByteArray() << QString();
     }
 

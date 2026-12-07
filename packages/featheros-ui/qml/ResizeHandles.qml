@@ -4,7 +4,7 @@ import QtQuick.Window
 // Resize grips just inside the edge of a frameless window, with larger
 // corners so they are easy to catch, as on Windows. The top edge stops
 // short of the window buttons so it never steals a click meant for close
-// (the Store's grips covered them). From wildos-files FilesWindow.
+// (the Store's grips covered them). From featheros-files FilesWindow.
 Item {
     id: handles
 

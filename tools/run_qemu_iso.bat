@@ -19,7 +19,7 @@ if not defined QEMU (
 )
 
 set "ISO_FILE="
-for /f "delims=" %%F in ('dir /b /o-d "out\featheros-*.iso" "out\wildos-*.iso" 2^>nul') do (
+for /f "delims=" %%F in ('dir /b /o-d "out\featheros-*.iso" "out\featheros-*.iso" 2^>nul') do (
     if not defined ISO_FILE set "ISO_FILE=out\%%F"
 )
 

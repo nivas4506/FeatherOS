@@ -9,20 +9,20 @@
 //
 // Your own name, picture and password hint go through AccountsService,
 // which lets an account change its own details without a password. Your
-// password goes through wildos-wallet-keys (in wildos-setup), which checks
+// password goes through featheros-wallet-keys (in featheros-setup), which checks
 // the current one and changes it as root through PAM's passwd rules: the
 // hardened system keeps passwd without setuid, so an account cannot run
 // it on itself, and AccountsService demands an administrator for any
 // password change. Adding, removing and promoting
 // people and automatic sign-in need root and go through
-// /usr/libexec/wildos/settings-users under pkexec, which also puts every
-// new account in the groups Wild OS needs (console above all, or the
+// /usr/libexec/featheros/settings-users under pkexec, which also puts every
+// new account in the groups FeatherOS needs (console above all, or the
 // console lockdown refuses to let them sign in).
 //
 // Your wallet (KWallet, where apps keep passwords) opens at sign-in with a
 // key pam_kwallet makes from your password. Turning automatic sign-in on
 // takes your password, so the system can keep that key and open the wallet
-// when no password is typed (wildos-wallet-keys, in wildos-setup). A
+// when no password is typed (featheros-wallet-keys, in featheros-setup). A
 // password change re-encrypts the wallet with the key from the new
 // password and refreshes the kept key, so all three keep agreeing.
 class Users : public QObject

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-voice VERSION 0.1.0 LANGUAGES C CXX)
+project(featheros-voice VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -42,8 +42,8 @@ unset(BUILD_SHARED_LIBS)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-voice src/main.cpp)
-target_compile_definitions(wildos-voice PRIVATE WILDOS_VOICE_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
+qt_add_executable(featheros-voice src/main.cpp)
+target_compile_definitions(featheros-voice PRIVATE FEATHEROS_VOICE_VERSION="${PROJECT_VERSION}" QT_NO_KEYWORDS)
 
 file(GLOB QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 set_source_files_properties(qml/VoiceIcons.qml qml/VoiceStyle.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -52,10 +52,10 @@ foreach(file ${QML_SOURCES})
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
 
-qt_add_qml_module(wildos-voice
-    URI WildOS.Voice
+qt_add_qml_module(featheros-voice
+    URI FeatherOS.Voice
     QML_FILES ${QML_SOURCES}
-    RESOURCES data/wildos-voice.svg
+    RESOURCES data/featheros-voice.svg
     SOURCES
         src/paths.h
         src/audio.cpp src/audio.h
@@ -72,22 +72,22 @@ qt_add_qml_module(wildos-voice
         src/voiceapp.cpp src/voiceapp.h
 )
 
-target_include_directories(wildos-voice PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildos-voice PRIVATE
+target_include_directories(featheros-voice PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featheros-voice PRIVATE
     Qt6::Widgets Qt6::Gui Qt6::DBus Qt6::Concurrent Qt6::Network Qt6::Multimedia Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::DBusAddons KF6::WindowSystem
     PkgConfig::OPUSENC PkgConfig::OPUSFILE
     whisper
 )
 
-install(TARGETS wildos-voice RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES data/org.wildos.voice.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/org.wildos.voice.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+install(TARGETS featheros-voice RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/org.featheros.voice.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.featheros.voice.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
 # The splash reads the icon from here, and it shows under any icon theme.
-install(FILES data/wildos-voice.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES data/featheros-voice.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -101,4 +101,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

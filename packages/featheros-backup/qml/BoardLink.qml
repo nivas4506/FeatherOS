@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Accent words that act ("Exclude a folder", "See them all"): the board
 // draws them in the accent itself on dark, where the system link is paler.

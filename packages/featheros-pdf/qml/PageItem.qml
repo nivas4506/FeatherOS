@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Window
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // One page: drawn by Poppler, with what the tools put over it. Everything
 // on it is placed in fractions of the page (0 to 1 across and down), as

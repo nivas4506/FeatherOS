@@ -5,4 +5,4 @@ featheros-helpers (0.1.0) trixie; urgency=medium
   * The camera and microphone lights show apps that record through
     PulseAudio, such as browsers.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 08:49:02 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 29 Nov 2026 08:49:02 +0000

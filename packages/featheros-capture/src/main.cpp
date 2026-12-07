@@ -1,10 +1,10 @@
-// wildos-capture: Capture, Wild OS's screenshot and screen recording app.
+// featheros-capture: Capture, FeatherOS's screenshot and screen recording app.
 //
-//   wildos-capture               the toolbar over a frozen screen
-//   wildos-capture --record      the same, ready to record
-//   wildos-capture --edit FILE   a picture in the editor
-//   wildos-capture --scan        the Scan tab, for paper on a scanner
-//   wildos-capture --to FILE     a screenshot written to FILE and nothing
+//   featheros-capture               the toolbar over a frozen screen
+//   featheros-capture --record      the same, ready to record
+//   featheros-capture --edit FILE   a picture in the editor
+//   featheros-capture --scan        the Scan tab, for paper on a scanner
+//   featheros-capture --to FILE     a screenshot written to FILE and nothing
 //                                else, for Report a problem; cancelling
 //                                writes FILE.cancelled instead
 //
@@ -51,14 +51,14 @@ int main(int argc, char *argv[])
 {
     // Widgets only for Purpose's share plugins, some of which show a dialog.
     QApplication app(argc, argv);
-    // The D-Bus name KDBusService takes is org.wildos.screenshot, from this
+    // The D-Bus name KDBusService takes is org.featheros.screenshot, from this
     // domain and name; KWin's window list script calls back on it.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
     app.setApplicationName(QStringLiteral("screenshot"));
     app.setApplicationDisplayName(QStringLiteral("Capture"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_CAPTURE_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.screenshot"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-capture")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_CAPTURE_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.screenshot"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-capture")));
     app.setQuitOnLastWindowClosed(false);
     // It decides itself when to end; finished background jobs (previews,
     // share plugins) must not end it while it waits hidden.
@@ -80,7 +80,7 @@ int main(int argc, char *argv[])
     engine.rootContext()->setContextProperty(QStringLiteral("CaptureApp"), &capture);
     engine.addImageProvider(QStringLiteral("frozen"), capture.frozen());
     engine.addImageProvider(QStringLiteral("scan"), capture.scanner()->images());
-    engine.loadFromModule("WildOS.Capture", "Main");
+    engine.loadFromModule("FeatherOS.Capture", "Main");
     if (engine.rootObjects().isEmpty()) {
         return 1;
     }

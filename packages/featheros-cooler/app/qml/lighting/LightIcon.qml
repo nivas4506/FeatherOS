@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 import "LightIcons.js" as LightIcons
 
 // One of the icons in LightIcons.js, drawn as CoolerIcon draws its own.

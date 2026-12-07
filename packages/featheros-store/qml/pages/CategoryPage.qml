@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Create, Work, Play and Develop, as StoreCreate.dc.html: the title and a
 // line about it, filters at the right, a feature card, the top picks
@@ -31,12 +31,12 @@ AppGrid {
             ],
             hero: {
                 eyebrow: qsTr("Office files"),
-                photo: "qrc:/qt/qml/WildOS/Store/data/heroes/contours.jpg",
+                photo: "qrc:/qt/qml/FeatherOS/Store/data/heroes/contours.jpg",
                 photoY: 0.5,
                 title: qsTr("Open Word, Excel and PowerPoint files"),
                 body: qsTr("Write, Tables and Slides open them and save back to them, so you can keep working with people who use Office."),
-                apps: ["org.wildos.write", "org.wildos.tables", "org.wildos.slides"],
-                section: "wildos"
+                apps: ["org.featheros.write", "org.featheros.tables", "org.featheros.slides"],
+                section: "featheros"
             }
         };
         case "play": return {
@@ -53,7 +53,7 @@ AppGrid {
             ],
             hero: {
                 eyebrow: qsTr("Your Steam games"),
-                photo: "qrc:/qt/qml/WildOS/Store/data/heroes/waves-green.jpg",
+                photo: "qrc:/qt/qml/FeatherOS/Store/data/heroes/waves-green.jpg",
                 photoY: 0.5,
                 title: qsTr("Bring your Steam library"),
                 body: qsTr("Steam plays most Windows games here. Sign in and your library is there."),
@@ -74,7 +74,7 @@ AppGrid {
             ],
             hero: {
                 eyebrow: qsTr("Start here"),
-                photo: "qrc:/qt/qml/WildOS/Store/data/heroes/dusk-hills.jpg",
+                photo: "qrc:/qt/qml/FeatherOS/Store/data/heroes/dusk-hills.jpg",
                 photoY: 0.4,
                 title: qsTr("Write code in a proper editor"),
                 body: qsTr("Free code editors, from quick and simple to full development environments."),
@@ -97,7 +97,7 @@ AppGrid {
             ],
             hero: {
                 eyebrow: qsTr("Get started"),
-                photo: "qrc:/qt/qml/WildOS/Store/data/photos/create-timeline.jpg",
+                photo: "qrc:/qt/qml/FeatherOS/Store/data/photos/create-timeline.jpg",
                 photoY: 0.5,
                 title: qsTr("Make your first video tonight"),
                 body: qsTr("Kdenlive and Shotcut are free and never put a watermark on your videos."),

@@ -11,7 +11,7 @@
 Prefs::Prefs(QObject *parent)
     : QObject(parent)
 {
-    KConfig config(QStringLiteral("wildos-taskmanagerrc"));
+    KConfig config(QStringLiteral("featheros-taskmanagerrc"));
     const KConfigGroup group = config.group(QStringLiteral("General"));
     m_startPage = group.readEntry("StartPage", m_startPage);
     m_updateSpeed = group.readEntry("UpdateSpeed", m_updateSpeed);
@@ -20,7 +20,7 @@ Prefs::Prefs(QObject *parent)
 
 void Prefs::save()
 {
-    KConfig config(QStringLiteral("wildos-taskmanagerrc"));
+    KConfig config(QStringLiteral("featheros-taskmanagerrc"));
     KConfigGroup group = config.group(QStringLiteral("General"));
     group.writeEntry("StartPage", m_startPage);
     group.writeEntry("UpdateSpeed", m_updateSpeed);
@@ -30,21 +30,21 @@ void Prefs::save()
 
 QString Prefs::sortColumn(const QString &table, const QString &fallback) const
 {
-    KConfig config(QStringLiteral("wildos-taskmanagerrc"));
+    KConfig config(QStringLiteral("featheros-taskmanagerrc"));
     const KConfigGroup group = config.group(QStringLiteral("Sort"));
     return group.readEntry(table + QStringLiteral("Column"), fallback);
 }
 
 bool Prefs::sortDescending(const QString &table) const
 {
-    KConfig config(QStringLiteral("wildos-taskmanagerrc"));
+    KConfig config(QStringLiteral("featheros-taskmanagerrc"));
     const KConfigGroup group = config.group(QStringLiteral("Sort"));
     return group.readEntry(table + QStringLiteral("Descending"), false);
 }
 
 void Prefs::setSort(const QString &table, const QString &column, bool descending)
 {
-    KConfig config(QStringLiteral("wildos-taskmanagerrc"));
+    KConfig config(QStringLiteral("featheros-taskmanagerrc"));
     KConfigGroup group = config.group(QStringLiteral("Sort"));
     if (group.readEntry(table + QStringLiteral("Column"), QString()) == column && group.readEntry(table + QStringLiteral("Descending"), false) == descending) {
         return;
@@ -103,7 +103,7 @@ QString Prefs::runTask(const QString &command)
         return QCoreApplication::translate("Prefs", "Check the name and try again.");
     }
     if (QStandardPaths::findExecutable(args.constFirst()).isEmpty() && !args.constFirst().contains(QLatin1Char('/'))) {
-        return QCoreApplication::translate("Prefs", "Wild OS cannot find “%1”. Check the name and try again.").arg(args.constFirst());
+        return QCoreApplication::translate("Prefs", "FeatherOS cannot find “%1”. Check the name and try again.").arg(args.constFirst());
     }
     // kstart gives it an app scope of its own, as Start does, so it shows
     // under Apps and can be ended as one.
@@ -117,5 +117,5 @@ QString Prefs::runTask(const QString &command)
 
 void Prefs::openSettings(const QString &page)
 {
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), page});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), page});
 }

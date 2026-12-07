@@ -24,7 +24,7 @@
 
 namespace
 {
-const QString windowMenuService = QStringLiteral("org.wildos.WindowMenu");
+const QString windowMenuService = QStringLiteral("org.featheros.WindowMenu");
 const QString graphicsService = QStringLiteral("net.hadess.SwitcherooControl");
 const QString graphicsPath = QStringLiteral("/net/hadess/SwitcherooControl");
 const QString desktopSuffix = QStringLiteral(".desktop");
@@ -81,7 +81,7 @@ QString graphicsEntry(const QString &target)
 
 KConfigGroup graphicsChoices()
 {
-    const KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    const KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     // Another app's menu may have changed the list since this one read it.
     config->reparseConfiguration();
     return config->group(QStringLiteral("Graphics"));
@@ -151,9 +151,9 @@ QString System::passwordHint(const QString &userName) const
 
 bool System::fingerprintReader() const
 {
-    // The signin= line wildos-desktop's fingerprint-turn reads; off means
+    // The signin= line featheros-desktop's fingerprint-turn reads; off means
     // the sign-in screen turns an empty password down.
-    QFile conf(QStringLiteral("/etc/wildos/fingerprint.conf"));
+    QFile conf(QStringLiteral("/etc/featheros/fingerprint.conf"));
     if (conf.open(QIODevice::ReadOnly | QIODevice::Text)) {
         bool on = true;
         while (!conf.atEnd()) {
@@ -180,7 +180,7 @@ bool System::pinSet() const
     if (!account || !account->pw_name || ::strchr(account->pw_name, '/')) {
         return false;
     }
-    return QFile::exists(QStringLiteral("/var/lib/wildos/pin/") + QString::fromLocal8Bit(account->pw_name));
+    return QFile::exists(QStringLiteral("/var/lib/featheros/pin/") + QString::fromLocal8Bit(account->pw_name));
 }
 
 bool System::pinSignIn(const QString &userName) const
@@ -188,10 +188,10 @@ bool System::pinSignIn(const QString &userName) const
     if (userName.isEmpty() || userName == QLatin1String(".") || userName == QLatin1String("..") || userName.contains(QLatin1Char('/'))) {
         return false;
     }
-    if (!QFile::exists(QStringLiteral("/var/lib/wildos/pin/") + userName)) {
+    if (!QFile::exists(QStringLiteral("/var/lib/featheros/pin/") + userName)) {
         return false;
     }
-    QFile store(QStringLiteral("/etc/wildos/advanced-protection"));
+    QFile store(QStringLiteral("/etc/featheros/advanced-protection"));
     int hours = 0;
     if (store.open(QIODevice::ReadOnly | QIODevice::Text)) {
         while (!store.atEnd()) {
@@ -217,7 +217,7 @@ int System::pinLength(const QString &userName) const
     if (name == QLatin1String(".") || name == QLatin1String("..") || name.contains(QLatin1Char('/'))) {
         return 0;
     }
-    QFile file(QStringLiteral("/var/lib/wildos/pin/") + name + QStringLiteral(".length"));
+    QFile file(QStringLiteral("/var/lib/featheros/pin/") + name + QStringLiteral(".length"));
     if (!file.open(QIODevice::ReadOnly)) {
         return 0;
     }
@@ -228,7 +228,7 @@ int System::pinLength(const QString &userName) const
 bool System::fingerprintAllowed(const QString &userName) const
 {
     int hours = 0;
-    QFile store(QStringLiteral("/etc/wildos/advanced-protection"));
+    QFile store(QStringLiteral("/etc/featheros/advanced-protection"));
     if (store.open(QIODevice::ReadOnly | QIODevice::Text)) {
         while (!store.atEnd()) {
             const QByteArray line = store.readLine().trimmed();
@@ -248,7 +248,7 @@ bool System::fingerprintAllowed(const QString &userName) const
         return false;
     }
     // Both in seconds since start-up, so changing the clock moves neither.
-    QFile stamp(QStringLiteral("/run/wildos/fingerprint/") + userName);
+    QFile stamp(QStringLiteral("/run/featheros/fingerprint/") + userName);
     QFile uptime(QStringLiteral("/proc/uptime"));
     if (!stamp.open(QIODevice::ReadOnly) || !uptime.open(QIODevice::ReadOnly)) {
         return false;

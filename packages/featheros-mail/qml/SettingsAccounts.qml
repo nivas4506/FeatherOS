@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Settings, Accounts (MailMsSetAccounts.dc, MailMsSetAccountsDrag.dc): Add
 // account and Import mail first, then the accounts in their order, which is

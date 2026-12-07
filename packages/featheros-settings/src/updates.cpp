@@ -68,20 +68,20 @@ constexpr int clockPollMs = 2000;
 // a restart: the runtime folder is emptied at every boot.
 QString restartMarker()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-restart-needed");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-restart-needed");
 }
 
 // What the update that asked for a restart brings, for the restart prompt
-// (wildos-system-dialogs), gone with the restart like the marker above.
+// (featheros-system-dialogs), gone with the restart like the marker above.
 QString summaryMarker()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-update-summary");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-update-summary");
 }
 
 // The last notes fetched, so Settings still has them offline.
 QString notesCache()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos/update-notes.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros/update-notes.json");
 }
 
 // The build a package version was made in: 0.1.0+r261 is build 261. Local
@@ -94,11 +94,11 @@ int buildOf(const QString &version)
 }
 
 // The notes come from the update site, so they go the way apt goes there:
-// through Tor when Wild OS's source is a tor+https one, through apt's proxy
+// through Tor when FeatherOS's source is a tor+https one, through apt's proxy
 // when it has one, and straight there otherwise.
 QNetworkProxy aptProxy()
 {
-    QFile sources(QStringLiteral("/etc/apt/sources.list.d/wildos.sources"));
+    QFile sources(QStringLiteral("/etc/apt/sources.list.d/featheros.sources"));
     if (sources.open(QIODevice::ReadOnly) && sources.readAll().contains("tor+http")) {
         // apt-transport-tor's own default.
         return QNetworkProxy(QNetworkProxy::Socks5Proxy, QStringLiteral("127.0.0.1"), 9050);
@@ -110,7 +110,7 @@ QNetworkProxy aptProxy()
     }
     // apt's settings by key: "https", "https::deb.wildos.io", "http", ...
     QHash<QString, QString> proxies;
-    static const QRegularExpression line(QStringLiteral("^Acquire::(https?)::Proxy(::deb\\.wildos\\.io)? \"(.*)\";$"));
+    static const QRegularExpression line(QStringLiteral("^Acquire::(https?)::Proxy(::deb\\.featheros\\.io)? \"(.*)\";$"));
     const auto lines = QString::fromUtf8(config.readAllStandardOutput()).split(QLatin1Char('\n'));
     for (const QString &text : lines) {
         const auto match = line.match(text);
@@ -137,7 +137,7 @@ QNetworkProxy aptProxy()
 }
 
 // Debian rarely says a restart is needed (no /run/reboot-required without
-// update-notifier, and PackageKit only for a few packages), so Wild OS
+// update-notifier, and PackageKit only for a few packages), so FeatherOS
 // decides from what was installed: anything that only takes effect at
 // start-up or sign-in. Apps pick their update up the next time they open.
 bool needsRestart(const QStringList &packageIds)
@@ -149,8 +149,8 @@ bool needsRestart(const QStringList &packageIds)
         QStringLiteral("plasma-desktop"), QStringLiteral("libplasma"), QStringLiteral("libkf6"), QStringLiteral("libqt6"),
         QStringLiteral("qt6-base"), QStringLiteral("qt-style-kvantum"), QStringLiteral("qt6-style-kvantum"), QStringLiteral("mesa"),
         QStringLiteral("libgl"), QStringLiteral("libegl"), QStringLiteral("xwayland"), QStringLiteral("pipewire"),
-        QStringLiteral("wireplumber"), QStringLiteral("security-misc"), QStringLiteral("apparmor"), QStringLiteral("wildos-base"),
-        QStringLiteral("wildos-branding"), QStringLiteral("wildos-shell"), QStringLiteral("wildos-ui"), QStringLiteral("wildos-desktop"),
+        QStringLiteral("wireplumber"), QStringLiteral("security-misc"), QStringLiteral("apparmor"), QStringLiteral("featheros-base"),
+        QStringLiteral("featheros-branding"), QStringLiteral("featheros-shell"), QStringLiteral("featheros-ui"), QStringLiteral("featheros-desktop"),
     };
     for (const QString &id : packageIds) {
         const QString name = Transaction::packageName(id);
@@ -180,11 +180,11 @@ QStringList hostsIn(const QString &path)
     return hosts;
 }
 
-// The servers Wild OS's own packages come from.
-QStringList wildosHosts()
+// The servers FeatherOS's own packages come from.
+QStringList featherosHosts()
 {
     QStringList hosts{QStringLiteral("deb.wildos.io")};
-    for (const QString &host : hostsIn(QStringLiteral("/etc/apt/sources.list.d/wildos.sources"))) {
+    for (const QString &host : hostsIn(QStringLiteral("/etc/apt/sources.list.d/featheros.sources"))) {
         if (!hosts.contains(host)) {
             hosts << host;
         }
@@ -192,13 +192,13 @@ QStringList wildosHosts()
     return hosts;
 }
 
-// Every server the system itself updates from: Wild OS's, and Debian's and
+// Every server the system itself updates from: FeatherOS's, and Debian's and
 // Kicksecure's, which Kicksecure lists in debian.sources and the image in
 // sources.list, mostly through Tor. Any other source was added by the
 // person or by an app's installer (Steam, Chrome, VS Code).
 QStringList ownHosts()
 {
-    QStringList hosts = wildosHosts();
+    QStringList hosts = featherosHosts();
     hosts << QStringLiteral("deb.debian.org") << QStringLiteral("security.debian.org") << QStringLiteral("fasttrack.debian.net")
           << QStringLiteral("deb.kicksecure.com");
     for (const QString &path : {QStringLiteral("/etc/apt/sources.list.d/debian.sources"), QStringLiteral("/etc/apt/sources.list")}) {
@@ -239,7 +239,7 @@ bool aboutSigning(const QString &line)
 
 // A signature from after the time the clock shows. Right after start-up
 // sdwdate can set the clock back a minute or two, and a source signed in
-// that gap (Wild OS's, right after a release) fails until the clock passes
+// that gap (FeatherOS's, right after a release) fails until the clock passes
 // the signing time again. Seen as sqv's "created after the --not-after
 // date" and "Not live until <time>"; the second is also what a clock hours
 // behind gives (a PC whose hardware clock kept local time for Windows).
@@ -297,7 +297,7 @@ qint64 secondsSinceStart()
 }
 
 // The check result Settings shares with the taskbar's Updates icon
-// (/usr/libexec/wildos/update-status), which reads and writes the same
+// (/usr/libexec/featheros/update-status), which reads and writes the same
 // files: "checking" names the process running a check (its pid, then its
 // name, then "clock N" while it waits for sdwdate to set a clock at least N
 // seconds behind), "failed" holds the last failed check (when the lists had
@@ -308,7 +308,7 @@ qint64 secondsSinceStart()
 // forgotten at the next start-up.
 QString sharedDir()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-updates");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-updates");
 }
 
 QString checkingFile()
@@ -330,7 +330,7 @@ QString checkedFile()
     if (state.isEmpty()) {
         state = QDir::homePath() + QStringLiteral("/.local/state");
     }
-    return state + QStringLiteral("/wildos/updates-checked");
+    return state + QStringLiteral("/featheros/updates-checked");
 }
 
 QString processName(qint64 pid)
@@ -740,11 +740,11 @@ void Updates::applyShared()
 
 // A source someone else added (Steam's, with a signing key Debian no
 // longer accepts) fails the whole refresh in PackageKit, though apt
-// refreshed every other source. That is no reason to say Wild OS could not
+// refreshed every other source. That is no reason to say FeatherOS could not
 // check: the check counts, and the page names what was skipped. Only Wild
 // OS's own server failing is an error.
 //
-// Kicksecure's server being down holds nothing back either: Wild OS
+// Kicksecure's server being down holds nothing back either: FeatherOS
 // republishes the Kicksecure packages it changes, and apt keeps Kicksecure's
 // last lists, so everything else installs and Kicksecure's own updates come
 // with a later check.
@@ -971,12 +971,12 @@ QString Updates::whyCheckFailed(Transaction::Error error, const QString &details
                                   .arg(SecureTime::durationText(behind));
         return clock + QLatin1Char('\n')
             + (SecureTime::settingNow()
-                   ? tr("Wild OS sets the clock through Tor after start-up and has not managed to yet. Set the date and time in Settings > Date and time, then try again.")
+                   ? tr("FeatherOS sets the clock through Tor after start-up and has not managed to yet. Set the date and time in Settings > Date and time, then try again.")
                    : tr("Set the date and time in Settings > Date and time, then try again."));
     }
-    const QStringList wildos = wildosHosts();
+    const QStringList featheros = featherosHosts();
     const QStringList own = ownHosts();
-    bool wildosDown = false;
+    bool featherosDown = false;
     bool debianDown = false;
     bool torDown = false;
     bool signing = error == Transaction::ErrorGpgFailure || error == Transaction::ErrorBadGpgSignature
@@ -1008,15 +1008,15 @@ QString Updates::whyCheckFailed(Transaction::Error error, const QString &details
             signing = signing || host.isEmpty() || own.contains(host);
         } else if (throughTor(line)) {
             torDown = true;
-        } else if (wildos.contains(host)) {
-            wildosDown = true;
+        } else if (featheros.contains(host)) {
+            featherosDown = true;
         } else if (own.contains(host)) {
             debianDown = true;
         }
     }
     QStringList reasons;
-    if (wildosDown) {
-        reasons << tr("Wild OS's update server could not be reached.");
+    if (featherosDown) {
+        reasons << tr("FeatherOS's update server could not be reached.");
     }
     if (torDown) {
         // Long after start-up, waiting for Tor is no longer the likely fix.
@@ -1080,7 +1080,7 @@ void Updates::readUpdates(bool quiet)
         if (status != Transaction::ExitSuccess) {
             m_installAfterList = false;
             if (m_state != QLatin1String("error")) {
-                setState(QStringLiteral("error"), tr("Wild OS could not read the list of updates."));
+                setState(QStringLiteral("error"), tr("FeatherOS could not read the list of updates."));
             }
             return;
         }
@@ -1099,7 +1099,7 @@ void Updates::readUpdates(bool quiet)
         m_pendingBuild = 0;
         for (const QVariant &update : std::as_const(m_updates)) {
             const auto map = update.toMap();
-            if (map.value(QStringLiteral("name")).toString().startsWith(QLatin1String("wildos"))) {
+            if (map.value(QStringLiteral("name")).toString().startsWith(QLatin1String("featheros"))) {
                 m_pendingBuild = std::max(m_pendingBuild, buildOf(map.value(QStringLiteral("version")).toString()));
             }
         }
@@ -1329,7 +1329,7 @@ QString Updates::errorText(Transaction::Error error, bool installing)
     case Transaction::ErrorNoCache:
     case Transaction::ErrorRepoNotAvailable:
     case Transaction::ErrorCannotFetchSources:
-        return tr("Wild OS could not reach the update servers. Check your internet connection and try again.");
+        return tr("FeatherOS could not reach the update servers. Check your internet connection and try again.");
     case Transaction::ErrorNotAuthorized:
         return installing ? tr("Installing needs the administrator password, and it was not given.")
                           : tr("Checking needs the administrator password, and it was not given.");
@@ -1390,8 +1390,8 @@ QVariantMap Updates::describe(const QString &package) const
     auto result = [](const char *group, const QString &title = {}) {
         return QVariantMap{{QStringLiteral("group"), QString::fromLatin1(group)}, {QStringLiteral("title"), title}};
     };
-    if (name.startsWith(QLatin1String("wildos"))) {
-        return result("wildos");
+    if (name.startsWith(QLatin1String("featheros"))) {
+        return result("featheros");
     }
     if (startsWithAny(name, {"brave-browser", "firefox", "chromium", "google-chrome"})) {
         return result("browser");
@@ -1423,7 +1423,7 @@ void Updates::readInstalledBuild()
     // A build stamps its number only on the packages it changed, so the
     // highest number among them is the build this computer has.
     QProcess query;
-    query.start(QStringLiteral("dpkg-query"), {QStringLiteral("-W"), QStringLiteral("-f=${Status}\t${Version}\n"), QStringLiteral("wildos-*")});
+    query.start(QStringLiteral("dpkg-query"), {QStringLiteral("-W"), QStringLiteral("-f=${Status}\t${Version}\n"), QStringLiteral("featheros-*")});
     if (!query.waitForFinished(3000)) {
         return;
     }

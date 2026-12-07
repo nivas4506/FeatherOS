@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A hover label over the picture, in the board's dark glass ("Chapter 2 ·
 // Sunrise", AppVideos.dc): 12px white text, radius 6, above the control,

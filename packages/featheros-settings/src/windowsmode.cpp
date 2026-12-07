@@ -20,8 +20,8 @@
 
 namespace
 {
-const QString service = QStringLiteral("org.wildos.WindowsMode1");
-const QString path = QStringLiteral("/org/wildos/WindowsMode1");
+const QString service = QStringLiteral("org.featheros.WindowsMode1");
+const QString path = QStringLiteral("/org/featheros/WindowsMode1");
 }
 
 WindowsMode::WindowsMode(QObject *parent)
@@ -45,9 +45,9 @@ WindowsMode::WindowsMode(QObject *parent)
 bool WindowsMode::setUp()
 {
     // What the service itself checks before it quits when unused
-    // (wildos-winmode, dbusutil.exit_when_unused).
-    return QFile::exists(QStringLiteral("/var/lib/wildos/winmode/domain.xml"))
-        || QFile::exists(QStringLiteral("/var/lib/wildos/winmode/setting-up"));
+    // (featheros-winmode, dbusutil.exit_when_unused).
+    return QFile::exists(QStringLiteral("/var/lib/featheros/winmode/domain.xml"))
+        || QFile::exists(QStringLiteral("/var/lib/featheros/winmode/setting-up"));
 }
 
 QDBusInterface *WindowsMode::serviceInterface() const
@@ -60,7 +60,7 @@ QDBusInterface *WindowsMode::serviceInterface() const
 
 bool WindowsMode::installed() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty();
 }
 
 void WindowsMode::refresh()
@@ -217,7 +217,7 @@ QString WindowsMode::repair()
 }
 
 // Windows mode's agent keeps the password it set in the keyring under these
-// attributes (wildos-winmode, agent.py SECRET_ATTRS). Without a keyring it
+// attributes (featheros-winmode, agent.py SECRET_ATTRS). Without a keyring it
 // only holds it in memory, and there is nothing to show.
 QString WindowsMode::windowsPassword(const QString &account) const
 {
@@ -226,7 +226,7 @@ QString WindowsMode::windowsPassword(const QString &account) const
         return QString();
     }
     QProcess p;
-    p.start(tool, {QStringLiteral("lookup"), QStringLiteral("service"), QStringLiteral("org.wildos.WindowsMode1"),
+    p.start(tool, {QStringLiteral("lookup"), QStringLiteral("service"), QStringLiteral("org.featheros.WindowsMode1"),
                    QStringLiteral("account"), account});
     if (!p.waitForFinished(10000) || p.exitCode() != 0) {
         return QString();
@@ -269,7 +269,7 @@ void WindowsMode::remove()
 
 void WindowsMode::openSetup()
 {
-    QProcess::startDetached(QStringLiteral("wildos-winmode"), {});
+    QProcess::startDetached(QStringLiteral("featheros-winmode"), {});
 }
 
 QString WindowsMode::size(double bytes) const

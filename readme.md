@@ -170,5 +170,4 @@ FeatherOS/
 
 FeatherOS is distributed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 
-- Desktop shell, installer, recovery, Windows mode, and Debian 13 build infrastructure are derived from **[Wild OS (`wildorigins/wildos`)](https://github.com/wildorigins/wildos)** (GPL-3.0); see [branding/CREDITS.md](branding/CREDITS.md) and [docs/wildos-upstream/](docs/wildos-upstream/).
-- Built upon **Debian GNU/Linux**, **KDE Plasma**, **Kicksecure**, and the **Linux Kernel**.
+- Built upon **Debian GNU/Linux (Trixie)**, **KDE Plasma 6**, **Kicksecure**, **Calamares**, **FreeRDP3**, and the **Linux 7.3.4 Kernel**. See [branding/CREDITS.md](branding/CREDITS.md) for font, icon, and artwork attributions.

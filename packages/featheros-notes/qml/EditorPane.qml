@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Notes
-import WildOS.UI as UI
+import FeatherOS.Notes
+import FeatherOS.UI as UI
 
 // The right-hand side (AppNotes.dc): the formatting bar with "Saved on this
 // PC", pin, share and more at its right, then the note: chips for its
@@ -226,7 +226,7 @@ Item {
                             { separator: true },
                             { text: qsTr("Delete"), icon: "delete", danger: true, run: () => pane.deleteRequested(pane.doc.path) },
                             { separator: true },
-                            { text: qsTr("Report a problem"), icon: "warning", run: () => Qt.openUrlExternally("wildos-report:notes") }
+                            { text: qsTr("Report a problem"), icon: "warning", run: () => Qt.openUrlExternally("featheros-report:notes") }
                         ]
                     }
                 }

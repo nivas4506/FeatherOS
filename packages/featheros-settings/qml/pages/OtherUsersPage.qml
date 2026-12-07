@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Other users, after Windows 11: Add account, then everyone else on this
 // computer with Change account type and Remove. Every account made here can
@@ -128,7 +128,7 @@ PageScroll {
     UI.Label {
         Layout.fillWidth: true
         visible: !Users.me.admin
-        text: qsTr("You are a standard user, so Wild OS will ask for an administrator's password before changing other accounts.")
+        text: qsTr("You are a standard user, so FeatherOS will ask for an administrator's password before changing other accounts.")
         color: UI.Style.inkMuted
         wrapMode: Text.Wrap
         elide: Text.ElideNone

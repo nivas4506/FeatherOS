@@ -1,8 +1,8 @@
 #!/bin/sh
 # Runs as root after systemd-coredump has recorded a crash (ExecStopPost of
-# systemd-coredump@.service, see wildos-report.conf). It leaves a short note
+# systemd-coredump@.service, see featheros-report.conf). It leaves a short note
 # in the crashed program's account's runtime folder, which the account's
-# wildos-report-crash.path picks up to show "<App> closed unexpectedly".
+# featheros-report-crash.path picks up to show "<App> closed unexpectedly".
 # The note holds the program's name and path, the signal and the time;
 # nothing from the program's memory. Notes live in /run/user, so they are
 # gone at sign-out.
@@ -52,7 +52,7 @@ note=$(printf 'comm=%s\nexe=%s\nsignal=%s\npid=%s\ntime=%s\n' "$comm" "$exe" "$s
 # never send root's write anywhere else.
 exec setpriv --reuid="$uid" --regid="$gid" --clear-groups -- sh -c '
     umask 077
-    top="/run/user/$1/wildos-report"
+    top="/run/user/$1/featheros-report"
     mkdir -p "$top/crashes" || exit 0
     printf "%s" "$3" > "$top/.$2" && mv -f "$top/.$2" "$top/crashes/$2.crash"
 ' sh "$uid" "$name" "$note"

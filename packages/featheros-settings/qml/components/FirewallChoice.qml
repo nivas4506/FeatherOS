@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One choice of a set in the firewall's dialog (FirewallAllow.dc): a 46px
 // row with an 18px radio, a 13px title over a 12px muted line, and an

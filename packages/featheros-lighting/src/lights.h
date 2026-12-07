@@ -16,15 +16,15 @@
 // The lights of the whole PC, for Cooler's Lighting page.
 //
 // It talks to the OpenRGB server through Sdk::Client and is the only
-// thing in Wild OS that sets a light: Cooler's window asks for everything
-// through the session bus (io.wildos.Lighting, /io/wildos/Lighting,
-// interface io.wildos.Lighting1) and writes nothing itself, so the effect
+// thing in FeatherOS that sets a light: Cooler's window asks for everything
+// through the session bus (io.featheros.Lighting, /io/featheros/Lighting,
+// interface io.featheros.Lighting1) and writes nothing itself, so the effect
 // carries on with the window closed and comes back after a restart.
 //
 // One effect runs across every part; a part can be given its own. Each
 // zone has a name, a shape it is drawn as, and, where the part cannot
 // count them, how many lights are plugged in and how many sections they
-// are in. All of that is kept in ~/.config/wildoslightingrc.
+// are in. All of that is kept in ~/.config/featheroslightingrc.
 //
 // Until something is chosen in Cooler this does not set a light: the
 // lighting follows the taskbar underglow through the openrgb command, as
@@ -40,7 +40,7 @@
 class Lights : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "io.wildos.Lighting1")
+    Q_CLASSINFO("D-Bus Interface", "io.featheros.Lighting1")
 
 public:
     enum class Server {
@@ -53,7 +53,7 @@ public:
 
     explicit Lights(QObject *parent = nullptr);
 
-    // Where wildos-openrgb.service listens on the loopback.
+    // Where featheros-openrgb.service listens on the loopback.
     static quint16 port();
 
     void setServer(Server state);

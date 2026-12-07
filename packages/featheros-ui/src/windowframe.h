@@ -9,14 +9,14 @@
 
 class KWindowShadow;
 
-// The parts of a window frame only the compositor can draw, for Wild OS
+// The parts of a window frame only the compositor can draw, for FeatherOS
 // apps that draw their own title bar: the soft drop shadow and the frosted
 // blur behind the rounded glass. Moving and resizing go through
 // QWindow::startSystemMove/startSystemResize, which QML calls directly.
 //
-// Based on wildos-settings/src/windowframe.cpp (the shadow is cut around
+// Based on featheros-settings/src/windowframe.cpp (the shadow is cut around
 // the rounded corners so nothing darkens the translucent glass, updates
-// are coalesced while resizing) plus wildos-files/src/windowframe.cpp
+// are coalesced while resizing) plus featheros-files/src/windowframe.cpp
 // (effects set again when the platform surface is recreated, none of
 // it while maximised).
 class WindowFrame : public QObject

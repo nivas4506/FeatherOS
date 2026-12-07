@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // More printer settings: what Printers and scanners leaves out. Each
 // printer opens its print queue, with Cancel per document and Pause, and
@@ -310,7 +310,7 @@ PageScroll {
         property var makeList: []
         property var modelList: []
         property string suggestedName
-        // A driver Wild OS can fetch for the printer chosen, by the device
+        // A driver FeatherOS can fetch for the printer chosen, by the device
         // ID it reports.
         readonly property var device: connection ? connection.device : null
         readonly property string toGet: device && device.deviceId && !Printers.loadingDrivers ? Printers.driverToGet(device.deviceId) : ""
@@ -437,7 +437,7 @@ PageScroll {
                         visible: add.toGet.length > 0
                         iconName: "download"
                         title: qsTr("Get its driver")
-                        description: qsTr("Wild OS doesn't have this printer's driver yet. It downloads from the internet.")
+                        description: qsTr("FeatherOS doesn't have this printer's driver yet. It downloads from the internet.")
 
                         UI.Button {
                             anchors.verticalCenter: parent.verticalCenter
@@ -476,7 +476,7 @@ PageScroll {
                         iconName: "printer"
                         title: qsTr("Model")
                         description: modelBox.currentIndex >= 0 && modelBox.currentIndex < add.modelList.length && add.modelList[modelBox.currentIndex].download
-                            ? qsTr("Wild OS downloads this driver when you add the printer")
+                            ? qsTr("FeatherOS downloads this driver when you add the printer")
                             : qsTr("Pick the exact model, or the nearest one from the same series")
 
                         UI.ComboBox {

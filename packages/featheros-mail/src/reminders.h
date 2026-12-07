@@ -8,7 +8,7 @@
 // Event and task reminders (MailCalMsNotify), from evolution-data-server's
 // reminder watcher, which knows every calendar's and task list's reminders,
 // snoozes and the ones missed while the PC was off. Runs at sign-in as
-// wildos-calendar --reminders, without a window, in place of
+// featheros-calendar --reminders, without a window, in place of
 // evolution-data-server's own GTK reminder program. Each shows as a
 // notification that stays until it is snoozed or dismissed; choosing it
 // opens Calendar at the event, or Tasks for a task.

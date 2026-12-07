@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P06 Start-up unlock: the ways the disk can open, strongest last. Ticking
 // a card switches its step in the plan. The password always stays as a

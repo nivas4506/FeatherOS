@@ -4,12 +4,12 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// Every WildOS.UI control in every state, on the window glass over the
+// Every FeatherOS.UI control in every state, on the window glass over the
 // wallpaper. Pages: "controls" (the default), "overlays" (menus, the
 // drop-down list, tooltip, toast) and "dialog". Run with
-// WILDOS_UI_THEME=light to see the light scheme and --text-size 12.5 to
+// FEATHEROS_UI_THEME=light to see the light scheme and --text-size 12.5 to
 // check the text size contract.
 Window {
     id: root
@@ -20,7 +20,7 @@ Window {
     height: page === "controls" ? 1560 : 900
     visible: true
     color: UI.Style.lakeNavy
-    title: "Wild OS controls"
+    title: "FeatherOS controls"
 
     Image {
         anchors.fill: parent
@@ -159,7 +159,7 @@ Window {
                         model: [UI.Style.weightLight, UI.Style.weightRegular, UI.Style.weightMedium, UI.Style.weightSemiBold, UI.Style.weightBold]
                         UI.Label {
                             required property int modelData
-                            text: "Wild OS " + modelData
+                            text: "FeatherOS " + modelData
                             size: 18
                             font.weight: modelData
                         }
@@ -591,7 +591,7 @@ Window {
 
             UI.Dialog {
                 title: "Install Invoice Maker?"
-                text: "This is a Windows app. Wild OS can run it in a sandbox, so it only reaches your Documents folder and cannot use the internet unless you allow it."
+                text: "This is a Windows app. FeatherOS can run it in a sandbox, so it only reaches your Documents folder and cannot use the internet unless you allow it."
                 size: "large"
                 iconName: "windowsapps"
                 modal: false

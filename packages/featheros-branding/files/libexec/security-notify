@@ -3,13 +3,13 @@
 # service with buttons. Waits for a choice and prints the name of the button
 # pressed, or nothing if the notification is closed or forgotten.
 #
-#   security-notify usb PORT        "Wild OS blocked a USB device".
+#   security-notify usb PORT        "FeatherOS blocked a USB device".
 #                                   Prints allow or keep.
 #   security-notify updates COUNT   Security updates waiting over a day.
 #                                   Prints install or later.
 
 export LC_ALL=C
-icon=/usr/share/plasma/plasmoids/org.wildos.protected/contents/images/shield.svg
+icon=/usr/share/plasma/plasmoids/org.featheros.protected/contents/images/shield.svg
 
 # The screen lock (kscreenlocker's org.freedesktop.ScreenSaver).
 locked() {
@@ -20,7 +20,7 @@ locked() {
 # A notification left unanswered for six hours has been seen and ignored;
 # the device simply stays blocked and the flyout still offers the choice.
 send() {
-    exec timeout 6h notify-send --app-name="Wild OS" --icon="$icon" --urgency=normal "$@"
+    exec timeout 6h notify-send --app-name="FeatherOS" --icon="$icon" --urgency=normal "$@"
 }
 
 case $1 in
@@ -28,7 +28,7 @@ case $1 in
         port=$2
         printf '%s' "$port" | grep -qE '^[0-9]+-[0-9]+(\.[0-9]+)*$' || exit 2
         # Nobody can answer from behind the lock screen, and while it is
-        # locked wildos-usb-lock holds every new device back anyway. At
+        # locked featheros-usb-lock holds every new device back anyway. At
         # sign-in it reconnects those, so the device is looked at again
         # once that has settled.
         if locked; then
@@ -37,7 +37,7 @@ case $1 in
             done
             sleep 3
         fi
-        line=$(/usr/libexec/wildos/usb-devices list | awk -F '\t' -v p="$port" '$1 == p')
+        line=$(/usr/libexec/featheros/usb-devices list | awk -F '\t' -v p="$port" '$1 == p')
         [ -n "$line" ] || exit 0
         kind=$(printf '%s' "$line" | cut -f2)
         name=$(printf '%s' "$line" | cut -f3)
@@ -48,7 +48,7 @@ case $1 in
             *) body="$name was plugged in. Allow it only if you recognise it." ;;
         esac
         send --action=allow="Allow once" --action=keep="Keep blocked" \
-            "Wild OS blocked a USB device" "$body"
+            "FeatherOS blocked a USB device" "$body"
         ;;
     updates)
         count=$2

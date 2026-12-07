@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The two facts under the description, whether the app runs well and who
 // made it, each with a tinted round badge (WinApp.dc.html).

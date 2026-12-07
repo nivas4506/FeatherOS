@@ -30,7 +30,7 @@ Settings *Settings::create(QQmlEngine *, QJSEngine *)
 
 Settings::Settings(QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("wildosfilesrc")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("featherosfilesrc")))
 {
     const KConfigGroup group(m_config, QStringLiteral("View"));
     m_showExtensions = group.readEntry("ShowExtensions", false);
@@ -175,7 +175,7 @@ QString Settings::viewFor(const QUrl &url) const
     QString fallback = QStringLiteral("icons");
     // This computer lists its drives as tiles with a space bar, as on
     // Windows.
-    if (url.scheme() == QLatin1String("wildos")) {
+    if (url.scheme() == QLatin1String("featheros")) {
         fallback = QStringLiteral("tiles");
     }
     if (url.isLocalFile()) {

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Dark translucent glass. When a backdrop item is given, the part of it behind
 // this surface is blurred first, which is what makes the tint read as glass

@@ -45,7 +45,7 @@ const QString settingKey = QStringLiteral("privacy/logos");
 
 QString cacheRoot()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-mail");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-mail");
 }
 
 QString logoDir()

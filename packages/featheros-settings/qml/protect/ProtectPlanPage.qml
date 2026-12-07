@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
-// P03 Your plan: wildos-protectd's plan for the chosen level, one switch
+// P03 Your plan: featheros-protectd's plan for the chosen level, one switch
 // per step. The footer adds up what is still switched on. Start asks for
 // the administrator password once, before any step runs.
 ProtectPage {

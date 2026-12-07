@@ -26,11 +26,11 @@ struct Packet {
 
 namespace PacketType
 {
-inline const QString Identity = QStringLiteral("wildos.identity");
+inline const QString Identity = QStringLiteral("featheros.identity");
 inline const QString Ping = QStringLiteral("kdeconnect.ping");
-inline const QString Unpair = QStringLiteral("wildos.unpair");
-inline const QString ApproveRequest = QStringLiteral("wildos.approve.request");
-inline const QString ApproveResponse = QStringLiteral("wildos.approve.response");
+inline const QString Unpair = QStringLiteral("featheros.unpair");
+inline const QString ApproveRequest = QStringLiteral("featheros.approve.request");
+inline const QString ApproveResponse = QStringLiteral("featheros.approve.response");
 inline const QString Battery = QStringLiteral("kdeconnect.battery");
 inline const QString Connectivity = QStringLiteral("kdeconnect.connectivity_report");
 }

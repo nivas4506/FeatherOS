@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A place on the start screen's rail (WriteStart.dc): 38px, radius 8, a
 // 17px line icon and 13.5px text, filled with the accent when current.

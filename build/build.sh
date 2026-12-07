@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Wild OS live ISO. Runs inside the builder container (see
+# Builds the FeatherOS live ISO. Runs inside the builder container (see
 # Dockerfile); use build.ps1 or build-iso.sh at the repo root to launch it.
 #
 #   /src    repo checkout, read-only
@@ -19,12 +19,12 @@ set -euo pipefail
 
 # bash reads scripts as it executes them, so editing the checkout during a
 # build changes the running build. Work from a snapshot instead.
-if [ -z "${WILDOS_SNAPSHOT:-}" ]; then
+if [ -z "${FEATHEROS_SNAPSHOT:-}" ]; then
     rm -rf /tmp/src && mkdir -p /tmp/src
     # site/ is the update repository publish-local.sh clones beside the
     # checkout: hundreds of megabytes the build never reads.
     tar -C /src --exclude=./out --exclude=./.git --exclude=./site --exclude=./legacy-v1 --exclude=./kernel/work --exclude=./src/kernel --exclude=./.vscode -cf - . | tar -C /tmp/src -xf -
-    WILDOS_SNAPSHOT=1 exec bash /tmp/src/build/build.sh "$@"
+    FEATHEROS_SNAPSHOT=1 exec bash /tmp/src/build/build.sh "$@"
 fi
 
 SRC=/tmp/src
@@ -68,17 +68,17 @@ if [ "${1:-}" = --incremental ]; then
     ROOTFS=$INC/rootfs
 fi
 
-# Builds take turns, one at a time on this PC unless WILDOS_BUILD_SLOTS allows
+# Builds take turns, one at a time on this PC unless FEATHEROS_BUILD_SLOTS allows
 # more. The cache is shared by every build, so locks in it make a further
 # build wait instead of slowing every build and starving the test VMs of
-# memory. A publish (WILDOS_PUBLISH=1) has a slot of its own, so an update
+# memory. A publish (FEATHEROS_PUBLISH=1) has a slot of its own, so an update
 # never queues behind work in progress; publishes take turns with each other.
 mkdir -p /cache
-if [ "${WILDOS_PUBLISH:-}" = 1 ]; then
+if [ "${FEATHEROS_PUBLISH:-}" = 1 ]; then
     slots=(.publish-lock)
 else
     slots=(.build-lock)
-    for ((n = 2; n <= ${WILDOS_BUILD_SLOTS:-1}; n++)); do slots+=(".build-lock-$n"); done
+    for ((n = 2; n <= ${FEATHEROS_BUILD_SLOTS:-1}; n++)); do slots+=(".build-lock-$n"); done
 fi
 slot=
 while [ -z "$slot" ]; do
@@ -102,16 +102,16 @@ while [ -z "$slot" ]; do
         sleep 5
     fi
 done
-echo "${WILDOS_ONLY:-every package} from ${WILDOS_CHECKOUT:-a checkout}, since $(date +%T)" > "/cache/$slot.who"
+echo "${FEATHEROS_ONLY:-every package} from ${FEATHEROS_CHECKOUT:-a checkout}, since $(date +%T)" > "/cache/$slot.who"
 # Which checkout this scratch volume belongs to, so volumes left behind by
 # deleted worktrees can be found and removed.
-[ -n "${WILDOS_CHECKOUT:-}" ] && echo "$WILDOS_CHECKOUT" > "$WORK/.checkout"
+[ -n "${FEATHEROS_CHECKOUT:-}" ] && echo "$FEATHEROS_CHECKOUT" > "$WORK/.checkout"
 
-log "Wild OS $VERSION"
+log "FeatherOS $VERSION"
 rm -rf "$WORK/pkgsrc" "$WORK/repo" "$WORK/rootfs" "$WORK/iso"
 mkdir -p "$WORK/pkgsrc" "$WORK/repo" "$WORK/iso" "$CACHE" "$OUT"
 
-log "Building Wild OS packages"
+log "Building FeatherOS packages"
 cp -r "$SRC/packages/." "$WORK/pkgsrc/"
 # Artwork has one master copy at the repo root; packages that ship it build
 # their sizes and formats from it.
@@ -141,30 +141,30 @@ chmod 0755 "$WORK"/pkgsrc/*/debian/rules
 # file's mtime to that date, and Qt's QML disk cache (plasmashell keeps one in
 # ~/.cache/plasmashell/qmlcache) only recompiles a file whose mtime changed,
 # so with a fixed date an update kept running the old compiled taskbar.
-# The version suffix of a Debian package Wild OS rebuilds with its own patches
+# The version suffix of a Debian package FeatherOS rebuilds with its own patches
 # (build/patches/<name>): +wildosN, where N counts the commits that changed
 # those patches, so a rebuild with changed patches is always a newer version.
 # With one version for two different builds, apt keeps the build a computer
 # has while PackageKit offers the published one as an update for ever.
 # build-iso.sh counts them (the builder has no git) and passes
-# WILDOS_PATCH_COUNTS="calamares=1 kvantum=2 ..."; without it the count is 1.
-wildos_suffix() {
+# FEATHEROS_PATCH_COUNTS="calamares=1 kvantum=2 ..."; without it the count is 1.
+featheros_suffix() {
     local entry n=
-    for entry in ${WILDOS_PATCH_COUNTS:-}; do
+    for entry in ${FEATHEROS_PATCH_COUNTS:-}; do
         [ "${entry%%=*}" = "$1" ] && n=${entry#*=}
     done
     echo "+wildos${n:-1}"
 }
 
-# A release image carries Wild OS's packages exactly as the update repository
+# A release image carries FeatherOS's packages exactly as the update repository
 # has them. Rebuilding them stamped every one with the release's own +rN,
 # higher than the published copies of unchanged packages, and a fresh install
 # was then offered dozens of "updates" to identical packages with lower
 # numbers (deb.wildos.io is pinned above everything). A source whose version
 # is published, every one of its packages, is taken from there and checked
 # against the repository's SHA-256 sums; anything not published is built.
-if [ -n "${WILDOS_PACKAGES_FROM:-}" ]; then
-    log "Taking published Wild OS packages from $WILDOS_PACKAGES_FROM"
+if [ -n "${FEATHEROS_PACKAGES_FROM:-}" ]; then
+    log "Taking published FeatherOS packages from $FEATHEROS_PACKAGES_FROM"
     # As tools/fetch-rebuilds.sh does: the builder has Python, not curl.
     fetch() {
         python3 -I -c 'import sys, urllib.request, shutil
@@ -172,7 +172,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     shutil.copyfileobj(r, f, 1 << 20)' "$1" "$2" || { echo "ERROR: could not download $1" >&2; exit 1; }
     }
     index="$WORK/published-Packages"
-    fetch "$WILDOS_PACKAGES_FROM/dists/stable/main/binary-amd64/Packages" "$index"
+    fetch "$FEATHEROS_PACKAGES_FROM/dists/stable/main/binary-amd64/Packages" "$index"
     published_srcs=
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
@@ -191,7 +191,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         for entry in "${files[@]}"; do
             file=${entry% *}
             sum=${entry#* }
-            fetch "$WILDOS_PACKAGES_FROM/$file" "$WORK/repo/$(basename "$file")"
+            fetch "$FEATHEROS_PACKAGES_FROM/$file" "$WORK/repo/$(basename "$file")"
             echo "$sum  $WORK/repo/$(basename "$file")" | sha256sum -c --quiet \
                 || { echo "ERROR: $file does not match the repository's checksum" >&2; exit 1; }
         done
@@ -202,24 +202,24 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
     for name in $published_srcs; do touch "$WORK/pkgsrc/$name/PUBLISHED"; done
 fi
 
-if [ -n "${WILDOS_REVISION:-}" ]; then
+if [ -n "${FEATHEROS_REVISION:-}" ]; then
     stamp=$(date -R)
     for changelog in "$WORK"/pkgsrc/*/debian/changelog; do
-        sed -i -e "1s/(\([^)]*\))/(\1+r$WILDOS_REVISION)/" \
+        sed -i -e "1s/(\([^)]*\))/(\1+r$FEATHEROS_REVISION)/" \
             -e "0,/^ -- /s/^\( -- .*>\)  .*/\1  $stamp/" "$changelog"
     done
 fi
-# wildos-shell's KWin effects load only into the exact KWin they were built
+# featheros-shell's KWin effects load only into the exact KWin they were built
 # against, and the builder image keeps the KWin it was made with. So KWin
 # is brought up to Debian's current version first: otherwise a Debian KWin
-# update left wildos-shell depending on the old one, which held KWin back on
+# update left featheros-shell depending on the old one, which held KWin back on
 # every PC and stopped the image from installing.
 if [ ! -e "$WORK/pkgsrc/featheros-shell/PUBLISHED" ]; then
     apt-get update -qq
     kwin_bins=$(dpkg-query -W -f='${binary:Package} ${source:Package}\n' | awk '$2 == "kwin" { print $1 }')
     # shellcheck disable=SC2086
     [ -z "$kwin_bins" ] || DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --only-upgrade $kwin_bins >/dev/null
-    log "KWin for wildos-shell: $(dpkg-query -W -f='${Version}' libkwin6 2>/dev/null)"
+    log "KWin for featheros-shell: $(dpkg-query -W -f='${Version}' libkwin6 2>/dev/null)"
 fi
 if [ "$INCREMENTAL" = 1 ]; then
     inc_build_packages
@@ -238,7 +238,7 @@ else
     for pkg in "$WORK"/pkgsrc/*/; do
         [ -e "$pkg/NOT-READY" ] && continue
         [ -e "$pkg/PUBLISHED" ] && continue
-        if [ -n "${WILDOS_ONLY+set}" ] && [[ " $WILDOS_ONLY " != *" $(basename "$pkg") "* ]]; then continue; fi
+        if [ -n "${FEATHEROS_ONLY+set}" ] && [[ " $FEATHEROS_ONLY " != *" $(basename "$pkg") "* ]]; then continue; fi
         todo=$((todo + 1))
     done
     if [ "$todo" -gt 0 ] && [ "$todo" -lt "$max_jobs" ]; then max_jobs=$todo; fi
@@ -250,11 +250,11 @@ else
     for pkg in "$WORK"/pkgsrc/*/; do
         # Work in progress is kept out of the image until it is ready.
         [ -e "$pkg/NOT-READY" ] && continue
-        # Already in the image as published (WILDOS_PACKAGES_FROM).
+        # Already in the image as published (FEATHEROS_PACKAGES_FROM).
         [ -e "$pkg/PUBLISHED" ] && continue
-        # WILDOS_ONLY, when set, names the packages to build (an update that
+        # FEATHEROS_ONLY, when set, names the packages to build (an update that
         # reuses the rest as published).
-        if [ -n "${WILDOS_ONLY+set}" ] && [[ " $WILDOS_ONLY " != *" $(basename "$pkg") "* ]]; then
+        if [ -n "${FEATHEROS_ONLY+set}" ] && [[ " $FEATHEROS_ONLY " != *" $(basename "$pkg") "* ]]; then
             continue
         fi
         if [ "$running" -ge "$max_jobs" ]; then
@@ -293,7 +293,7 @@ done
 # the console, and systemd systems no longer run that script. Republish
 # plymouth with only that line removed and a +wildos1 version so apt prefers
 # it. When Debian updates plymouth, this picks up the new version on the next
-# build, and installed systems get it from the Wild OS update repository.
+# build, and installed systems get it from the FeatherOS update repository.
 (
     cd "$WORK"
     # The builder image drops its package lists to stay small.
@@ -326,7 +326,7 @@ done
     dpkg-deb -b label-repack "$WORK/repo/" >/dev/null
     rm -rf label-repack "$deb"
 )
-# Calamares with Wild OS's patches from build/patches/calamares, versioned
+# Calamares with FeatherOS's patches from build/patches/calamares, versioned
 # +wildos1 so apt prefers it. Building Calamares takes several minutes, so
 # the result is kept in the cache and rebuilt only when Debian's version or
 # the patches change.
@@ -334,10 +334,10 @@ done
     cd "$WORK"
     version=$(apt-cache policy calamares | sed -n 's/^  Candidate: //p')
     stamp=$(cat "$SRC"/build/patches/calamares/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/calamares/$version$(wildos_suffix calamares)-$stamp"
+    cached="$REBUILDS/calamares/$version$(featheros_suffix calamares)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Calamares $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq calamares >/dev/null
         rm -rf calamares-src && mkdir calamares-src && cd calamares-src
@@ -353,9 +353,9 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'calamares (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix calamares)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/calamares" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'calamares (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix calamares)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/calamares" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -369,7 +369,7 @@ done
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# Kvantum, the engine that draws Qt and KDE apps with the WildOS theme, with
+# Kvantum, the engine that draws Qt and KDE apps with the FeatherOS theme, with
 # the patches from build/patches/kvantum (solid primary buttons, rounded
 # menus with tight padding, the accent from Settings). Cached like Calamares.
 (
@@ -380,10 +380,10 @@ done
         version=$(apt-cache policy qt-style-kvantum | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kvantum/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kvantum/$version$(wildos_suffix kvantum)-$stamp"
+    cached="$REBUILDS/kvantum/$version$(featheros_suffix kvantum)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Kvantum $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qt-style-kvantum=$version" >/dev/null
         rm -rf kvantum-src && mkdir kvantum-src && cd kvantum-src
@@ -395,9 +395,9 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kvantum (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kvantum)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kvantum" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kvantum (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix kvantum)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/kvantum" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -412,7 +412,7 @@ done
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# QTermWidget, the terminal inside Wild OS Terminal, with the patches from
+# QTermWidget, the terminal inside FeatherOS Terminal, with the patches from
 # build/patches/qtermwidget (the cursor follows a word an input method such
 # as Vietnamese Telex is still composing). Cached like Calamares.
 (
@@ -423,10 +423,10 @@ done
         version=$(apt-cache policy libqtermwidget6-2 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/qtermwidget/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/qtermwidget/$version$(wildos_suffix qtermwidget)-$stamp"
+    cached="$REBUILDS/qtermwidget/$version$(featheros_suffix qtermwidget)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched QTermWidget $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "qtermwidget=$version" >/dev/null
         rm -rf qtermwidget-src && mkdir qtermwidget-src && cd qtermwidget-src
@@ -438,9 +438,9 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'qtermwidget (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix qtermwidget)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/qtermwidget" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'qtermwidget (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix qtermwidget)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/qtermwidget" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -456,8 +456,8 @@ done
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # KIO, the file library every KDE app copies and moves files with, with the
-# patches from build/patches/kio: a name clash asks in the Wild OS clash
-# dialog (wildos-portal) instead of KIO's own. All of KIO's packages are
+# patches from build/patches/kio: a name clash asks in the FeatherOS clash
+# dialog (featheros-portal) instead of KIO's own. All of KIO's packages are
 # republished +wildos1, since they require each other's exact version.
 # Cached like Calamares.
 (
@@ -468,10 +468,10 @@ done
         version=$(apt-cache policy libkf6kiocore6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kio/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kio/$version$(wildos_suffix kio)-$stamp"
+    cached="$REBUILDS/kio/$version$(featheros_suffix kio)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KIO $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kio=$version" >/dev/null
         rm -rf kio-src && mkdir kio-src && cd kio-src
@@ -483,9 +483,9 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-kio (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kio)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kio" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-kio (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix kio)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/kio" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -512,10 +512,10 @@ done
         version=$(apt-cache policy plasma-workspace | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/plasma-workspace/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/plasma-workspace/$version$(wildos_suffix plasma-workspace)-$stamp"
+    cached="$REBUILDS/plasma-workspace/$version$(featheros_suffix plasma-workspace)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched Plasma workspace $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "plasma-workspace=$version" >/dev/null
         rm -rf plasma-workspace-src && mkdir plasma-workspace-src && cd plasma-workspace-src
@@ -527,9 +527,9 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'plasma-workspace (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix plasma-workspace)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-workspace" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'plasma-workspace (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix plasma-workspace)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-workspace" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -544,7 +544,7 @@ done
     cp "$cached"/*.deb "$WORK/repo/"
 )
 # LibreOffice, which Write, Tables and Slides are, with the patches from
-# build/patches/libreoffice: the Wild OS ribbon, style cards, Tables' formula
+# build/patches/libreoffice: the FeatherOS ribbon, style cards, Tables' formula
 # bar, sheet tabs and headings, the three apps' status bars, Slides' presenter
 # view, and no empty window while a document loads. The patched code is mostly in libmergedlo.so in libreoffice-core,
 # and every LibreOffice package built for the architecture requires that
@@ -579,7 +579,7 @@ done
         version=$held
     fi
     stamp=$(cat "$SRC"/build/patches/libreoffice/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libreoffice/$version$(wildos_suffix libreoffice)-$stamp"
+    cached="$REBUILDS/libreoffice/$version$(featheros_suffix libreoffice)-$stamp"
     if [ -n "$held" ]; then
         for pkg in libreoffice-common libreoffice-uiconfig-common; do
             if ! ls "$cached/${pkg}_${held#*:}_all.deb" >/dev/null 2>&1; then
@@ -590,8 +590,8 @@ done
     fi
     if [ ! -d "$cached" ]; then
         log "Building patched LibreOffice $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
-        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
+        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         profiles="nocheck nodoc noinsttest"
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq -P "${profiles// /,}" "libreoffice=$version" >/dev/null
@@ -603,14 +603,14 @@ done
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'libreoffice (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libreoffice)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libreoffice" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libreoffice (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix libreoffice)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/libreoffice" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
         # On amd64 Debian compiles everything twice, first without a GUI for
-        # the -nogui packages; Wild OS ships none of those. LibreOffice keeps
+        # the -nogui packages; FeatherOS ships none of those. LibreOffice keeps
         # a compiler cache of its own beside the shared one (its objects
         # alone would fill that and push out everything else's), so a patch
         # change recompiles only the files it touches rather than all of
@@ -638,7 +638,7 @@ done
             fresh=$PWD
             comm -13 <(sort "$tree/source.md5") <(sort "$WORK/lo-src.md5") | sed 's/^[0-9a-f]*  //' > "$WORK/lo-changed"
             # The kept tree has every patch applied, so a patch that changed
-            # (Wild OS's or a new one of Debian's) would never be applied
+            # (FeatherOS's or a new one of Debian's) would never be applied
             # again: the patches from the first one that differs on are
             # taken off first, from quilt's own copies of the files, and put
             # back once the new ones are in.
@@ -715,7 +715,7 @@ done
                 done
             fi
             (cd repack && find usr -type f -exec md5sum {} + > DEBIAN/md5sums)
-            sed -i "s/^Version: .*/Version: $version$(wildos_suffix libreoffice)/" repack/DEBIAN/control
+            sed -i "s/^Version: .*/Version: $version$(featheros_suffix libreoffice)/" repack/DEBIAN/control
             dpkg-deb -b repack "$part/" >/dev/null
             rm -rf repack "$deb"
         done
@@ -738,10 +738,10 @@ done
         version=$(apt-cache policy libfprint-2-2 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/libfprint/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libfprint/$version$(wildos_suffix libfprint)-$stamp"
+    cached="$REBUILDS/libfprint/$version$(featheros_suffix libfprint)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libfprint $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libfprint=$version" >/dev/null
         rm -rf libfprint-src && mkdir libfprint-src && cd libfprint-src
@@ -754,15 +754,15 @@ done
         done
         cat >> debian/copyright <<'COPYRIGHT'
 
-Added by Wild OS: libfprint/drivers/goodix53x5 and tests/test-goodix53x5-*,
+Added by FeatherOS: libfprint/drivers/goodix53x5 and tests/test-goodix53x5-*,
 from https://github.com/seaweeduk/goodix53x5-libfprint pull request 334.
 Copyright © 2024-2026 goodix-fp-linux-dev contributors, under the same
 licence as the rest of libfprint (LGPL 2.1 or any later version).
 COPYRIGHT
         {
-            printf 'libfprint (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libfprint)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libfprint" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libfprint (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix libfprint)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/libfprint" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -792,12 +792,12 @@ COPYRIGHT
         version=$(apt-cache policy libinput10 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/libinput/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libinput/$version$(wildos_suffix libinput)-$stamp"
+    cached="$REBUILDS/libinput/$version$(featheros_suffix libinput)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libinput $version"
         # libinput's updates reach Debian through the security archive
         # first, so its source is looked for there too.
-        printf 'deb-src http://deb.debian.org/debian %s main\ndeb-src http://deb.debian.org/debian-security %s-security main\n' "$SUITE" "$SUITE" > /etc/apt/sources.list.d/wildos-src.list
+        printf 'deb-src http://deb.debian.org/debian %s main\ndeb-src http://deb.debian.org/debian-security %s-security main\n' "$SUITE" "$SUITE" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libinput=$version" >/dev/null
         rm -rf libinput-src && mkdir libinput-src && cd libinput-src
@@ -810,19 +810,19 @@ COPYRIGHT
         done
         cat >> debian/copyright <<'COPYRIGHT'
 
-Added by Wild OS: src/evdev-mt-touchpad-edge-motion.c, based on the edge
+Added by FeatherOS: src/evdev-mt-touchpad-edge-motion.c, based on the edge
 motion in https://github.com/qwertysd-cmd/my_libinput (branch edge-motion).
-Copyright © 2014-2015 QWERTYSD-CMD, © 2026 Wild OS Developers, under the
+Copyright © 2014-2015 QWERTYSD-CMD, © 2026 FeatherOS Developers, under the
 same MIT licence as the rest of libinput.
 COPYRIGHT
         {
-            printf 'libinput (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libinput)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libinput" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libinput (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix libinput)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/libinput" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
-        # noudeb: the installer's udeb is no use to Wild OS.
+        # noudeb: the installer's udeb is no use to FeatherOS.
         DEB_BUILD_PROFILES=noudeb DEB_BUILD_OPTIONS="nocheck parallel=$BUILD_THREADS" dpkg-buildpackage -us -uc -b >/dev/null
         fill="$cached.part.$BASHPID"
         rm -rf "$fill" && mkdir -p "$fill"
@@ -834,7 +834,7 @@ COPYRIGHT
     fi
     cp "$cached"/*.deb "$WORK/repo/"
 )
-# FreeRDP, which Windows mode's own client (wildos-rdp) is built on, from
+# FreeRDP, which Windows mode's own client (featheros-rdp) is built on, from
 # trixie-backports with the patch from build/patches/freerdp3: 3.33 stopped
 # treating a link to a folder as a folder, and Windows mode's shared drive
 # (Z:) is a folder of links, so none of its folders opened in Windows.
@@ -843,7 +843,7 @@ COPYRIGHT
 # exact version. Cached like Calamares.
 (
     cd "$WORK"
-    grep -rqs "$SUITE-backports" /etc/apt/sources.list /etc/apt/sources.list.d/ || echo "deb http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/wildos-backports.list
+    grep -rqs "$SUITE-backports" /etc/apt/sources.list /etc/apt/sources.list.d/ || echo "deb http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/featheros-backports.list
     version=$(apt-cache madison libwinpr3-3 | awk -v s="$SUITE-backports" '$0 ~ s && /Packages/ {print $3; exit}')
     if [ -z "$version" ]; then
         apt-get update -qq
@@ -851,10 +851,10 @@ COPYRIGHT
     fi
     [ -n "$version" ] || { echo "no FreeRDP in $SUITE-backports" >&2; exit 1; }
     stamp=$(cat "$SRC"/build/patches/freerdp3/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/freerdp3/$version$(wildos_suffix freerdp3)-$stamp"
+    cached="$REBUILDS/freerdp3/$version$(featheros_suffix freerdp3)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched FreeRDP $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE-backports main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq -t "$SUITE-backports" "freerdp3=$version" >/dev/null
         rm -rf freerdp3-src && mkdir freerdp3-src && cd freerdp3-src
@@ -866,9 +866,9 @@ COPYRIGHT
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'freerdp3 (%s%s) %s-backports; urgency=medium\n\n' "$version" "$(wildos_suffix freerdp3)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/freerdp3" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'freerdp3 (%s%s) %s-backports; urgency=medium\n\n' "$version" "$(featheros_suffix freerdp3)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/freerdp3" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -893,7 +893,7 @@ COPYRIGHT
     read -r tag url sum < <(grep -v '^#' "$SRC/build/patches/fcitx5-lotus/source")
     version=${tag#v}-1
     stamp=$(cat "$SRC"/build/patches/fcitx5-lotus/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/fcitx5-lotus/$version$(wildos_suffix fcitx5-lotus)-$stamp"
+    cached="$REBUILDS/fcitx5-lotus/$version$(featheros_suffix fcitx5-lotus)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building Lotus $version"
         rm -rf lotus-src && mkdir lotus-src && cd lotus-src
@@ -909,9 +909,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         cp -r packaging/debian debian
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq ./ >/dev/null
         {
-            printf '%s (%s%s) %s; urgency=medium\n\n' "$package" "$version" "$(wildos_suffix fcitx5-lotus)" "$SUITE"
-            printf '  * Wild OS build of upstream %s, patches: %s\n\n' "$tag" "$(cd "$SRC/build/patches/fcitx5-lotus" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf '%s (%s%s) %s; urgency=medium\n\n' "$package" "$version" "$(featheros_suffix fcitx5-lotus)" "$SUITE"
+            printf '  * FeatherOS build of upstream %s, patches: %s\n\n' "$tag" "$(cd "$SRC/build/patches/fcitx5-lotus" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -936,10 +936,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libkf6xmlgui6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kxmlgui/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kxmlgui/$version$(wildos_suffix kxmlgui)-$stamp"
+    cached="$REBUILDS/kxmlgui/$version$(featheros_suffix kxmlgui)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KXmlGui $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kxmlgui=$version" >/dev/null
         rm -rf kxmlgui-src && mkdir kxmlgui-src && cd kxmlgui-src
@@ -951,9 +951,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-kxmlgui (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kxmlgui)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kxmlgui" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-kxmlgui (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix kxmlgui)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/kxmlgui" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -981,10 +981,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kwallet6 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kwallet/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kwallet/$version$(wildos_suffix kwallet)-$stamp"
+    cached="$REBUILDS/kwallet/$version$(featheros_suffix kwallet)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched KWallet $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kf6-kwallet=$version" >/dev/null
         rm -rf kwallet-src && mkdir kwallet-src && cd kwallet-src
@@ -996,9 +996,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kf6-kwallet (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kwallet)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kwallet" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kf6-kwallet (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix kwallet)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/kwallet" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -1025,10 +1025,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy kactivitymanagerd | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/kactivitymanagerd/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/kactivitymanagerd/$version$(wildos_suffix kactivitymanagerd)-$stamp"
+    cached="$REBUILDS/kactivitymanagerd/$version$(featheros_suffix kactivitymanagerd)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched kactivitymanagerd $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "kactivitymanagerd=$version" >/dev/null
         rm -rf kactivitymanagerd-src && mkdir kactivitymanagerd-src && cd kactivitymanagerd-src
@@ -1040,9 +1040,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'kactivitymanagerd (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix kactivitymanagerd)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/kactivitymanagerd" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'kactivitymanagerd (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix kactivitymanagerd)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/kactivitymanagerd" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -1069,10 +1069,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libksysguard-bin | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/libksysguard/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/libksysguard/$version$(wildos_suffix libksysguard)-$stamp"
+    cached="$REBUILDS/libksysguard/$version$(featheros_suffix libksysguard)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched libksysguard $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "libksysguard=$version" >/dev/null
         rm -rf libksysguard-src && mkdir libksysguard-src && cd libksysguard-src
@@ -1084,9 +1084,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'libksysguard (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix libksysguard)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/libksysguard" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'libksysguard (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix libksysguard)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/libksysguard" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -1103,7 +1103,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 )
 # Plasma's platform theme for Qt apps with the patch from
 # build/patches/plasma-integration: a Qt or KDE app's Open and Save dialog
-# (Wild OS's, through the desktop portal) is attached to the app's window on
+# (FeatherOS's, through the desktop portal) is attached to the app's window on
 # Wayland, with no taskbar button of its own. Republished +wildos1 like KIO.
 (
     cd "$WORK"
@@ -1113,10 +1113,10 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy plasma-integration | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(cat "$SRC"/build/patches/plasma-integration/*.patch | sha256sum | cut -c1-12)
-    cached="$REBUILDS/plasma-integration/$version$(wildos_suffix plasma-integration)-$stamp"
+    cached="$REBUILDS/plasma-integration/$version$(featheros_suffix plasma-integration)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building patched plasma-integration $version"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "plasma-integration=$version" >/dev/null
         rm -rf plasma-integration-src && mkdir plasma-integration-src && cd plasma-integration-src
@@ -1128,9 +1128,9 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             basename "$patch" >> debian/patches/series
         done
         {
-            printf 'plasma-integration (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix plasma-integration)" "$SUITE"
-            printf '  * Wild OS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-integration" && ls *.patch | tr '\n' ' ')"
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'plasma-integration (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix plasma-integration)" "$SUITE"
+            printf '  * FeatherOS patches: %s\n\n' "$(cd "$SRC/build/patches/plasma-integration" && ls *.patch | tr '\n' ' ')"
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -1148,7 +1148,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
 # evolution-data-server with Camel's mail modules (IMAP, SMTP and the rest)
 # split into evolution-data-server-camel-providers, which needs only
 # libcamel, and its calendar and contacts services into
-# evolution-data-server-core. Wild OS Mail, Calendar and People use those
+# evolution-data-server-core. FeatherOS Mail, Calendar and People use those
 # without the rest of EDS, whose package brings WebKitGTK, GTK and
 # gnome-keyring (a second Secret Service beside KWallet).
 # evolution-data-server itself depends on both, so Evolution works as
@@ -1163,11 +1163,11 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
         version=$(apt-cache policy libcamel-1.2-64t64 | sed -n 's/^  Candidate: //p')
     fi
     stamp=$(sed -n '/^# evolution-data-server with Camel/,/^)$/p' "$SRC/build/build.sh" | sha256sum | cut -c1-12)
-    cached="$REBUILDS/eds/$version$(wildos_suffix eds)-$stamp"
+    cached="$REBUILDS/eds/$version$(featheros_suffix eds)-$stamp"
     if [ ! -d "$cached" ]; then
         log "Building evolution-data-server $version with the Camel providers split out"
-        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/wildos-src.list
-        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/wildos-src.list
+        echo "deb-src http://deb.debian.org/debian $SUITE main" > /etc/apt/sources.list.d/featheros-src.list
+        echo "deb-src http://deb.debian.org/debian-security $SUITE-security main" >> /etc/apt/sources.list.d/featheros-src.list
         apt-get update -qq
         DEBIAN_FRONTEND=noninteractive apt-get build-dep -y -qq "evolution-data-server=$version" >/dev/null
         rm -rf eds-src && mkdir eds-src && cd eds-src
@@ -1182,7 +1182,7 @@ with urllib.request.urlopen(sys.argv[1], timeout=120) as r, open(sys.argv[2], "w
             > debian/evolution-data-server-camel-providers.install
         # The core: the source registry and the calendar and contacts
         # services with their backends, none of which link GTK or WebKit.
-        # Wild OS Calendar and People run on it, with KWallet's Secret
+        # FeatherOS Calendar and People run on it, with KWallet's Secret
         # Service holding their passwords.
         cat > debian/evolution-data-server-core.install <<'LIST'
 usr/libexec/evolution-addressbook-*
@@ -1260,9 +1260,9 @@ Description: Evolution Data Server's calendar and contacts services
  whichever Secret Service the desktop runs.
 STANZA
         {
-            printf 'evolution-data-server (%s%s) %s; urgency=medium\n\n' "$version" "$(wildos_suffix eds)" "$SUITE"
-            printf '  * Wild OS: Camel providers in evolution-data-server-camel-providers,\n    the calendar and contacts services in evolution-data-server-core.\n\n'
-            printf ' -- Wild OS Developers <dev@wildos.io>  %s\n\n' "$(date -R)"
+            printf 'evolution-data-server (%s%s) %s; urgency=medium\n\n' "$version" "$(featheros_suffix eds)" "$SUITE"
+            printf '  * FeatherOS: Camel providers in evolution-data-server-camel-providers,\n    the calendar and contacts services in evolution-data-server-core.\n\n'
+            printf ' -- FeatherOS Developers <dev@featheros.io>  %s\n\n' "$(date -R)"
             cat debian/changelog
         } > debian/changelog.new
         mv debian/changelog.new debian/changelog
@@ -1285,7 +1285,7 @@ STANZA
 #
 # The backend also asks Microsoft for Evolution's whole list of permissions
 # each time it renews its sign-in: mail through Graph, sending as the person,
-# other people's profiles and shared mailboxes, none of which Wild OS uses
+# other people's profiles and shared mailboxes, none of which FeatherOS uses
 # (mail goes over IMAP and SMTP). Microsoft refuses a renewal that asks for
 # more than the person allowed, so Mail's sign-in would have to ask for all
 # of it. The list is cut to calendars, contacts, task lists, mailbox
@@ -1321,7 +1321,7 @@ STANZA
 )
 # Six Kicksecure packages hard-depend on a compiler toolchain (gcc, make,
 # binutils, the C library headers, dkms, and equivs with debhelper), about
-# 260 MB of the image that nothing on a Wild OS computer uses. They are
+# 260 MB of the image that nothing on a FeatherOS computer uses. They are
 # republished without those dependencies, +wildos1 so apt prefers them, like
 # plymouth: Kicksecure's own updates to them reach computers when the next
 # update build picks them up, and its other packages keep coming from its
@@ -1437,7 +1437,7 @@ ks_repacks() {
     # but only when its program is missing.
     #
     # Its preinst also stops an install or upgrade when no account is in the sudo
-    # or console groups, to keep someone from locking themselves out. Wild OS makes
+    # or console groups, to keep someone from locking themselves out. FeatherOS makes
     # and manages the accounts (Settings keeps an administrator in sudo, and every
     # account that signs in is in console), so the check can only block updates,
     # as it did on a computer still at first-run setup.
@@ -1469,7 +1469,7 @@ ks_repacks() {
     # make and gcc in its postinst. It also took the place of every other time
     # service (time-daemon), which kept systemd-timesyncd from being installed
     # for the time server choice in Settings > Date and time. Only one of the
-    # two ever runs: wildos-base's drop-ins start each by /etc/wildos/time-server.
+    # two ever runs: featheros-base's drop-ins start each by /etc/featheros/time-server.
     REPACK_REVISION=2 repack_open sdwdate gcc libc6-dev
     (
         cd "$REPACK/pkg"
@@ -1515,7 +1515,7 @@ ks_repacks() {
     # helper-scripts and dist-general-cli depend on equivs, which builds
     # placeholder packages and brings debhelper, autotools, libtool and gcc. Its
     # only user is helper-scripts' dummy-dependency command, which Kicksecure's
-    # release upgrade runs on Qubes alone; nothing on Wild OS runs it.
+    # release upgrade runs on Qubes alone; nothing on FeatherOS runs it.
     for name in helper-scripts dist-general-cli; do
         repack_open "$name" equivs
         ! grep -rlw 'equivs' "$REPACK/pkg" --exclude=control --exclude=md5sums --exclude-dir=doc \
@@ -1525,7 +1525,7 @@ ks_repacks() {
     # anon-apt-sources-list is where Debian's own packages come from, and
     # Kicksecure sends all of it through Tor: a few hundred kB a second, so a
     # large install (NVIDIA's driver, a Store app from Debian) took half an hour,
-    # looked like a hang and kept every update waiting behind it. Wild OS
+    # looked like a hang and kept every update waiting behind it. FeatherOS
     # fetches them straight from the same servers, checked against Debian's
     # signatures as before. The Tor and onion entries stay in the file, switched
     # off, for anyone who wants them: set Enabled on those and off on these.
@@ -1550,11 +1550,11 @@ ks_repacks() {
 rm -rf "$KS_APT"
 (cd "$WORK/repo" && apt-ftparchive packages . > Packages)
 ls -1 "$WORK/repo"/*.deb
-# What the update repository publishes: the Wild OS packages and the Debian
-# and Kicksecure packages rebuilt or repacked with Wild OS changes, without
+# What the update repository publishes: the FeatherOS packages and the Debian
+# and Kicksecure packages rebuilt or repacked with FeatherOS changes, without
 # debug symbols.
 rm -rf "$OUT/debs" && mkdir -p "$OUT/debs"
-find "$WORK/repo" -maxdepth 1 \( -name 'wildos-*.deb' -o -name 'featheros-*.deb' -o -name 'linux-image-*featheros*.deb' -o -name '*+wildos[0-9]*.deb' \) ! -name '*-dbgsym_*' \
+find "$WORK/repo" -maxdepth 1 \( -name 'featheros-*.deb' -o -name 'featheros-*.deb' -o -name 'linux-image-*featheros*.deb' -o -name '*+wildos[0-9]*.deb' \) ! -name '*-dbgsym_*' \
     -exec cp {} "$OUT/debs/" \;
 if [ "$PACKAGES_ONLY" = 1 ]; then
     rm -rf "$WORK/pkgsrc" "$WORK/repo"
@@ -1572,10 +1572,10 @@ fi
 install -Dm644 "$SRC/build/keys/kicksecure.asc" "$KICKSECURE_KEY"
 
 # The browsers come from their makers' own repositories. Paths match what the
-# installed system uses: wildos-base ships both browsers' sources and keys
+# installed system uses: featheros-base ships both browsers' sources and keys
 # (Brave's own key file goes with brave-keyring, and its package adds no
 # source on a PC without cron).
-BRAVE_KEY=/usr/share/keyrings/wildos-brave-keyring.gpg
+BRAVE_KEY=/usr/share/keyrings/featheros-brave-keyring.gpg
 MULLVAD_KEY=/usr/share/keyrings/mullvad-keyring.asc
 install -Dm644 "$SRC/build/keys/brave-browser.gpg" "$BRAVE_KEY"
 install -Dm644 "$SRC/build/keys/mullvad.asc" "$MULLVAD_KEY"
@@ -1586,7 +1586,7 @@ if [ -n "${FEATHER_KERNEL_PKG:-}" ]; then
     log "Using custom FeatherOS kernel package: $FEATHER_KERNEL_PKG"
     PACKAGES=$(echo "$PACKAGES" | sed "s/\blinux-image-amd64\b/$FEATHER_KERNEL_PKG/g")
 fi
-# The image installs no Recommends, but those of Wild OS's own packages are
+# The image installs no Recommends, but those of FeatherOS's own packages are
 # the default apps and the helpers each package was written to use. Taken
 # from their control files so a new Recommends reaches the image without a
 # second list to keep in step. Windows mode's virtual PC is the exception:
@@ -1619,7 +1619,7 @@ log "Bootstrapping root filesystem"
 # adduser goes in straight after the essential packages: security-misc
 # creates groups in its preinst, which runs before apt has configured
 # adduser unless something else pulled adduser in earlier.
-# wildos-base's apt pins go in before anything is chosen, so the image gets
+# featheros-base's apt pins go in before anything is chosen, so the image gets
 # the same kernel, firmware, Mesa and FreeRDP versions as an updated PC
 # rather than trixie's own.
 mmdebstrap \
@@ -1631,9 +1631,9 @@ mmdebstrap \
     --aptopt='Acquire::Retries "5"' \
     --skip=download/empty \
     --skip=essential/unlink \
-    --setup-hook='mkdir -p "$1/var/cache/apt/archives" "$1/usr/share/keyrings" "$1/var/lib/security-misc" "$1/etc/dpkg/dpkg.cfg.d" "$1/etc/apt/preferences.d"' \
-    --setup-hook="copy-in $SRC/packages/featheros-base/files/apt/wildos-freerdp.pref /etc/apt/preferences.d/" \
-    --setup-hook="copy-in $SRC/packages/featheros-base/files/apt/wildos-newer.pref /etc/apt/preferences.d/" \
+    --setup-hook='mkdir -p "$1/var/cache/apt/archives" "$1/usr/share/keyrings" "$1/var/lib/security-misc" "$1/etc/dpkg/dpkg.cfg.d" "$1/etc/apt/preferences.d" "$1/lib/modules/7.3.4-featheros/kernel/fs/overlayfs"' \
+    --setup-hook="copy-in $SRC/packages/featheros-base/files/apt/featheros-freerdp.pref /etc/apt/preferences.d/" \
+    --setup-hook="copy-in $SRC/packages/featheros-base/files/apt/featheros-newer.pref /etc/apt/preferences.d/" \
     --setup-hook="copy-in $SRC/build/90-featheros-slim /etc/dpkg/dpkg.cfg.d/" \
     --essential-hook='APT_CONFIG="$MMDEBSTRAP_APT_CONFIG" apt-get install --yes -qq adduser >/dev/null' \
     --setup-hook='touch "$1/var/lib/security-misc/skip_install_check"' \
@@ -1682,12 +1682,12 @@ LANGUAGES="$SRC/packages/featheros-live/files/languages"
 # One entry per language: picking it shows the main menu again with that
 # language passed to the live system.
 grep -v '^#' "$LANGUAGES" | awk -F '\t' '{
-    printf "    menuentry \"%s\" --class wildos-lang-%s {\n        set wildos_lang=%s\n        export wildos_lang\n        configfile /boot/grub/grub.cfg\n    }\n", $3, $1, $1
+    printf "    menuentry \"%s\" --class featheros-lang-%s {\n        set featheros_lang=%s\n        export featheros_lang\n        configfile /boot/grub/grub.cfg\n    }\n", $3, $1, $1
 }' > "$WORK/grub-languages.cfg"
 sed "s/@VOLID@/$VOLID/g; s/@VERSION@/$VERSION/g" "$SRC/build/iso/grub.cfg" \
     | sed -e "/^@LANGUAGES@\$/{r $WORK/grub-languages.cfg" -e 'd}' > "$WORK/iso/boot/grub/grub.cfg"
-bash "$SRC/packages/featheros-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/wildos" \
-    "$SRC/branding/logo/wild-os-icon.svg" "$VERSION" "$LANGUAGES"
+bash "$SRC/packages/featheros-branding/tools/grub-theme.sh" usb "$WORK/iso/boot/grub/themes/featheros" \
+    "$SRC/branding/logo/featheros-icon.svg" "$VERSION" "$LANGUAGES"
 
 log "Compressing root filesystem"
 mksquashfs "$ROOTFS" "$WORK/iso/LiveOS/squashfs.img" \

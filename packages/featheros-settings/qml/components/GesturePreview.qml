@@ -1,9 +1,9 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A small touchpad with dots for the fingers, looping through one gesture:
-// the dots land, move and lift. help.wildos.io/using/touchpad-gestures/
-// draws the same thing in CSS (src/styles/gestures.css in wildos-help), so
+// the dots land, move and lift. help.featheros.io/using/touchpad-gestures/
+// draws the same thing in CSS (src/styles/gestures.css in featheros-help), so
 // the two must change together. With reduced motion the dots rest halfway
 // through the movement, which still shows its direction.
 Item {

@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // Everything of the terminal window that isn't a terminal (RemoteTerminal.dc,
 // RemoteFiles.dc): the tabs in the title bar, the snippets panel, the
@@ -108,7 +108,7 @@ Item {
         y: 13
         width: 20
         height: 20
-        source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+        source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
         sourceSize: Qt.size(40, 40)
         MouseArea {
             id: homeMouse

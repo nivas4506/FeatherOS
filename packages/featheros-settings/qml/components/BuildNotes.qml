@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// What one or more Wild OS builds changed, under New, Improved and Fixed,
+// What one or more FeatherOS builds changed, under New, Improved and Fixed,
 // one short line each. A computer several builds behind gets every build's
 // lines together. Past `limit` lines the rest wait behind "Show all".
 ColumnLayout {

@@ -8,8 +8,8 @@
 
 namespace
 {
-const QString storeDir = QStringLiteral("/etc/wildos");
-const QString storeFile = QStringLiteral("/etc/wildos/advanced-protection");
+const QString storeDir = QStringLiteral("/etc/featheros");
+const QString storeFile = QStringLiteral("/etc/featheros/advanced-protection");
 const QString hint = QStringLiteral("x-kde-passwordManagerHint");
 constexpr int forgetAfter = 60 * 1000;
 }

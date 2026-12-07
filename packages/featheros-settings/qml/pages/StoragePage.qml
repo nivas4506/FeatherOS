@@ -1,8 +1,8 @@
 import QtQuick
 import QtCore
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Storage: how full each disk is, and the way into Free up space.
 PageScroll {
@@ -87,7 +87,7 @@ PageScroll {
             Column {
                 width: parent.width
 
-                // Everything Wild OS can clear (SettingsFreeSpace.dc), the
+                // Everything FeatherOS can clear (SettingsFreeSpace.dc), the
                 // Recycle Bin included, on a page of its own.
                 UI.SettingRow {
                     iconName: "trash"
@@ -106,14 +106,14 @@ PageScroll {
                     onClicked: System.launch("partitionmanager")
                 }
 
-                // Wild OS's own File Explorer; Dolphin is hidden from people.
+                // FeatherOS's own File Explorer; Dolphin is hidden from people.
                 UI.SettingRow {
-                    visible: System.hasProgram("wildos-files")
+                    visible: System.hasProgram("featheros-files")
                     iconName: "folder"
                     title: qsTr("See what is taking up space")
                     description: qsTr("Open your Home folder in Files")
                     external: true
-                    onClicked: System.launch("wildos-files", [StandardPaths.writableLocation(StandardPaths.HomeLocation)])
+                    onClicked: System.launch("featheros-files", [StandardPaths.writableLocation(StandardPaths.HomeLocation)])
                 }
             }
         }

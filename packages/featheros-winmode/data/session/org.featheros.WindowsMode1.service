@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.featheros.WindowsMode1
+Exec=/usr/bin/featheros-winmode agent
+SystemdService=featheros-winmode-agent.service

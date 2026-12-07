@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the Wild OS icon themes, WildOS and WildOS-dark.
+"""Generate the FeatherOS icon themes, FeatherOS and FeatherOS-dark.
 
-They sit on the Fluent icon theme (wildos-fluent-icons), which draws the
-folders, the bin and the drives, and hold only what Wild OS draws itself.
+They sit on the Fluent icon theme (featheros-fluent-icons), which draws the
+folders, the bin and the drives, and hold only what FeatherOS draws itself.
 The document icons and a few app icons are drawn as inline SVG in the
 design mockups (Start, Taskbar, StartSearch and Main). They are copied here as
 source data because the design folder lives outside the repository. This
@@ -12,7 +12,7 @@ needed at run time, and writes one file per icon name Plasma and the shipped
 apps ask for.
 
 App icons the design hands over as files are copied from icons/apps: the
-Wild OS icon page's files where it has the app (Terminal, Calculator, Store,
+FeatherOS icon page's files where it has the app (Terminal, Calculator, Store,
 Settings and the everyday apps), board 16.9, "Facelift: system app icons",
 for Files, Web, Photos, Text editor and Calendar. The calendar's date is
 Albert Sans, as on the board, and is turned into outlines from the copy in
@@ -269,7 +269,7 @@ def small_drawings():
 
 
 # Every name the shipped apps and Plasma ask for, grouped by drawing. The
-# first group in each context is what Wild OS ships; the rest are the generic
+# first group in each context is what FeatherOS ships; the rest are the generic
 # and alternative names Plasma falls back to, or that a later install of a
 # KDE player would use.
 APPS = {
@@ -716,63 +716,63 @@ SYMBOLIC_ONLY = {
 
 # App icons the design draws as files (the icon page, and board 16.9 for
 # the system apps it does not cover), with every name the apps and Plasma ask
-# for. The first name is the app's own; the rest are the stock apps Wild OS
-# renames (wildos-app-names) or replaces, and the generic names Plasma falls
+# for. The first name is the app's own; the rest are the stock apps FeatherOS
+# renames (featheros-app-names) or replaces, and the generic names Plasma falls
 # back to. The board draws one set for light and dark.
 DRAWN_APPS = {
-    "wildos-files.svg": ["org.wildos.files", "system-file-manager", "org.kde.dolphin", "dolphin"],
-    "wildos-settings.svg": ["org.wildos.settings", "preferences-system", "systemsettings", "org.kde.systemsettings"],
-    "wildos-store.svg": ["org.wildos.store", "plasmadiscover", "org.kde.discover", "system-software-install"],
+    "featheros-files.svg": ["org.featheros.files", "system-file-manager", "org.kde.dolphin", "dolphin"],
+    "featheros-settings.svg": ["org.featheros.settings", "preferences-system", "systemsettings", "org.kde.systemsettings"],
+    "featheros-store.svg": ["org.featheros.store", "plasmadiscover", "org.kde.discover", "system-software-install"],
     # Brave and Mullvad Browser keep their own icons; this is for anything
     # that asks for the generic web browser.
-    "wildos-web.svg": ["web-browser", "internet-web-browser"],
-    "wildos-terminal.svg": ["wildos-terminal", "org.wildos.terminal", "utilities-terminal", "org.kde.konsole", "konsole"],
-    "wildos-photos.svg": ["gwenview", "org.kde.gwenview", "multimedia-photo-viewer"],
-    "wildos-text.svg": ["accessories-text-editor", "org.kde.kwrite", "kwrite", "text-editor"],
-    "wildos-calculator.svg": ["wildos-calculator", "accessories-calculator", "org.kde.kcalc", "kcalc"],
-    "wildos-calendar.svg": ["org.wildos.calendar", "office-calendar", "x-office-calendar"],
-    # The icon page names these wildos-<app>, which is what the apps'
+    "featheros-web.svg": ["web-browser", "internet-web-browser"],
+    "featheros-terminal.svg": ["featheros-terminal", "org.featheros.terminal", "utilities-terminal", "org.kde.konsole", "konsole"],
+    "featheros-photos.svg": ["gwenview", "org.kde.gwenview", "multimedia-photo-viewer"],
+    "featheros-text.svg": ["accessories-text-editor", "org.kde.kwrite", "kwrite", "text-editor"],
+    "featheros-calculator.svg": ["featheros-calculator", "accessories-calculator", "org.kde.kcalc", "kcalc"],
+    "featheros-calendar.svg": ["org.featheros.calendar", "office-calendar", "x-office-calendar"],
+    # The icon page names these featheros-<app>, which is what the apps'
     # launchers ask for. Without that name here the lookup skipped this theme
-    # for the app's own hicolor copy, or the Wild OS logo if that was missing.
+    # for the app's own hicolor copy, or the FeatherOS logo if that was missing.
     # Ark and the stock players take the same drawings.
-    "wildos-music.svg": ["wildos-music", "org.wildos.music", "multimedia-audio-player", "elisa", "org.kde.elisa"],
-    "wildos-videos.svg": ["wildos-videos", "org.wildos.videos", "multimedia-video-player", "dragonplayer",
+    "featheros-music.svg": ["featheros-music", "org.featheros.music", "multimedia-audio-player", "elisa", "org.kde.elisa"],
+    "featheros-videos.svg": ["featheros-videos", "org.featheros.videos", "multimedia-video-player", "dragonplayer",
                           "org.kde.dragonplayer", "haruna", "org.kde.haruna"],
-    "wildos-pdf.svg": ["wildos-pdf", "org.wildos.pdf"],
-    "wildos-archive.svg": ["wildos-archive", "org.wildos.archive", "ark", "org.kde.ark", "utilities-file-archiver"],
-    "wildos-backup.svg": ["wildos-backup", "org.wildos.backup"],
-    "wildos-capture.svg": ["wildos-capture", "org.wildos.capture"],
-    "wildos-notes.svg": ["wildos-notes", "org.wildos.notes"],
-    "wildos-voice.svg": ["wildos-voice", "org.wildos.voice"],
-    "wildos-report.svg": ["wildos-report", "org.wildos.report"],
+    "featheros-pdf.svg": ["featheros-pdf", "org.featheros.pdf"],
+    "featheros-archive.svg": ["featheros-archive", "org.featheros.archive", "ark", "org.kde.ark", "utilities-file-archiver"],
+    "featheros-backup.svg": ["featheros-backup", "org.featheros.backup"],
+    "featheros-capture.svg": ["featheros-capture", "org.featheros.capture"],
+    "featheros-notes.svg": ["featheros-notes", "org.featheros.notes"],
+    "featheros-voice.svg": ["featheros-voice", "org.featheros.voice"],
+    "featheros-report.svg": ["featheros-report", "org.featheros.report"],
 }
 
 # Apps that draw their own icon from a file (title bar, About, the media
 # controls), so their copy needs the same Qt-ready shadow as the theme's.
 # Written from the masters above; never edit these by hand.
 PACKAGE_COPIES = {
-    "wildos-capture.svg": "wildos-capture/data/wildos-capture.svg",
-    "wildos-pdf.svg": "wildos-pdf/data/wildos-pdf.svg",
-    "wildos-music.svg": "wildos-music/data/wildos-music.svg",
-    "wildos-report.svg": "wildos-report/data/wildos-report.svg",
-    "wildos-store.svg": "wildos-store/data/org.wildos.store.svg",
+    "featheros-capture.svg": "featheros-capture/data/featheros-capture.svg",
+    "featheros-pdf.svg": "featheros-pdf/data/featheros-pdf.svg",
+    "featheros-music.svg": "featheros-music/data/featheros-music.svg",
+    "featheros-report.svg": "featheros-report/data/featheros-report.svg",
+    "featheros-store.svg": "featheros-store/data/org.featheros.store.svg",
 }
 
 # Calendar files show the Calendar app's icon.
 DRAWN_MIMETYPES = {
-    "wildos-calendar.svg": ["text-calendar"],
+    "featheros-calendar.svg": ["text-calendar"],
 }
 
 # Apps that install their icon into hicolor themselves, with any generic
 # names that should show it too. The theme carries a copy so it holds every
-# Wild OS app icon; run this again after changing one. Board 16.9 draws Mail,
+# FeatherOS app icon; run this again after changing one. Board 16.9 draws Mail,
 # Write, Tables and Remote exactly as these files, and 12.17 Slides.
 PACKAGE_APPS = {
-    "wildos-mail/data/org.wildos.mail.svg": ["internet-mail"],
-    "wildos-office/data/org.wildos.write.svg": [],
-    "wildos-office/data/org.wildos.tables.svg": [],
-    "wildos-office/data/org.wildos.slides.svg": [],
-    "wildos-remote/data/org.wildos.remote.svg": [],
+    "featheros-mail/data/org.featheros.mail.svg": ["internet-mail"],
+    "featheros-office/data/org.featheros.write.svg": [],
+    "featheros-office/data/org.featheros.tables.svg": [],
+    "featheros-office/data/org.featheros.slides.svg": [],
+    "featheros-remote/data/org.featheros.remote.svg": [],
 }
 
 # Fluent's This computer with the dawn wallpaper on its screen. Folders, the
@@ -783,18 +783,18 @@ HERE = Path(__file__).resolve().parent
 SOURCES = HERE.parent / "icons"
 PACKAGES = HERE.parent.parent
 
-# Each Wild OS theme sits on the Fluent theme of the same brightness. Light
+# Each FeatherOS theme sits on the Fluent theme of the same brightness. Light
 # takes Fluent's -light variant: plain Fluent draws its panel glyphs light
 # for a dark taskbar, which would vanish on the light one.
 THEMES = {
-    "WildOS": ("Wild OS", "Fluent-yellow-light,breeze,hicolor"),
-    "WildOS-dark": ("Wild OS dark", "Fluent-yellow-dark,breeze-dark,hicolor"),
+    "FeatherOS": ("FeatherOS", "Fluent-yellow-light,breeze,hicolor"),
+    "FeatherOS-dark": ("FeatherOS dark", "Fluent-yellow-dark,breeze-dark,hicolor"),
 }
 
 
 INDEX = """[Icon Theme]
 Name={name}
-Comment=Wild OS app, document and interface icons on the Fluent icon theme
+Comment=FeatherOS app, document and interface icons on the Fluent icon theme
 Inherits={inherits}
 Example=folder
 DisplayDepth=32
@@ -926,7 +926,7 @@ def copy(src, dest):
 
 def main(parent):
     parent = Path(parent)
-    out = parent / "WildOS"
+    out = parent / "FeatherOS"
     full, small = drawings(), small_drawings()
 
     glyphs = symbolic_glyphs()

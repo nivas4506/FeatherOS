@@ -1,11 +1,11 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-ui VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-ui VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 
-option(WILDOS_UI_GALLERY "Build the gallery that shows every control in every state" ON)
+option(FEATHEROS_UI_GALLERY "Build the gallery that shows every control in every state" ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 DBus)
 find_package(KF6Config REQUIRED)
@@ -25,13 +25,13 @@ foreach(file ${QML_SOURCES})
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
 
-qt_add_qml_module(wildosui
-    URI WildOS.UI
+qt_add_qml_module(featherosui
+    URI FeatherOS.UI
     VERSION 1.0
-    PLUGIN_TARGET wildosui
+    PLUGIN_TARGET featherosui
     NO_PLUGIN_OPTIONAL
     QML_FILES ${QML_SOURCES}
-    RESOURCES data/wildos-mark.svg
+    RESOURCES data/featheros-mark.svg
     SOURCES
         src/theme.cpp src/theme.h
         src/windowframe.cpp src/windowframe.h
@@ -47,32 +47,32 @@ qt_add_qml_module(wildosui
         src/smoothwheel.cpp
 )
 
-target_include_directories(wildosui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildosui PRIVATE
+target_include_directories(featherosui PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featherosui PRIVATE
     Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
     KF6::ConfigCore KF6::WindowSystem
 )
 
-set(WILDOS_UI_QML_DIR ${QT6_INSTALL_QML}/WildOS/UI)
-install(TARGETS wildosui LIBRARY DESTINATION ${WILDOS_UI_QML_DIR})
+set(FEATHEROS_UI_QML_DIR ${QT6_INSTALL_QML}/FeatherOS/UI)
+install(TARGETS featherosui LIBRARY DESTINATION ${FEATHEROS_UI_QML_DIR})
 install(FILES
-    ${CMAKE_BINARY_DIR}/qml/WildOS/UI/qmldir
-    ${CMAKE_BINARY_DIR}/qml/WildOS/UI/wildosui.qmltypes
-    DESTINATION ${WILDOS_UI_QML_DIR})
-install(FILES gallery/Gallery.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-ui)
+    ${CMAKE_BINARY_DIR}/qml/FeatherOS/UI/qmldir
+    ${CMAKE_BINARY_DIR}/qml/FeatherOS/UI/featherosui.qmltypes
+    DESTINATION ${FEATHEROS_UI_QML_DIR})
+install(FILES gallery/Gallery.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros-ui)
 
-if(WILDOS_UI_GALLERY)
-    add_executable(wildos-ui-gallery gallery/main.cpp)
-    target_link_libraries(wildos-ui-gallery PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick)
-    target_compile_definitions(wildos-ui-gallery PRIVATE
-        WILDOS_UI_BUILD_QML="${CMAKE_BINARY_DIR}/qml"
-        WILDOS_UI_GALLERY_QML="${CMAKE_CURRENT_SOURCE_DIR}/gallery/Gallery.qml")
-    add_dependencies(wildos-ui-gallery wildosui)
-    install(TARGETS wildos-ui-gallery RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
+if(FEATHEROS_UI_GALLERY)
+    add_executable(featheros-ui-gallery gallery/main.cpp)
+    target_link_libraries(featheros-ui-gallery PRIVATE Qt6::Gui Qt6::Qml Qt6::Quick)
+    target_compile_definitions(featheros-ui-gallery PRIVATE
+        FEATHEROS_UI_BUILD_QML="${CMAKE_BINARY_DIR}/qml"
+        FEATHEROS_UI_GALLERY_QML="${CMAKE_CURRENT_SOURCE_DIR}/gallery/Gallery.qml")
+    add_dependencies(featheros-ui-gallery featherosui)
+    install(TARGETS featheros-ui-gallery RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
 endif()
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -86,4 +86,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

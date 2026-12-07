@@ -6,7 +6,7 @@
 Q_DECLARE_LOGGING_CATEGORY(lcStore)
 
 // Milliseconds since main() began. The timing lines are written at info
-// level, so they only show with QT_LOGGING_RULES="wildos.store.info=true".
+// level, so they only show with QT_LOGGING_RULES="featheros.store.info=true".
 inline qint64 storeClock()
 {
     static const QElapsedTimer clock = [] {

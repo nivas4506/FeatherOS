@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The words and colours the Lighting pages share (10.11, 10.15, 10.16).
 QtObject {
@@ -18,7 +18,7 @@ QtObject {
     readonly property color hub: "#0a0b0f"
     readonly property color unlit: "#1b1d23"
 
-    // The colours "Follow my theme" runs through, as wildos-lighting
+    // The colours "Follow my theme" runs through, as featheros-lighting
     // works them out from the accent.
     readonly property var themeStops: {
         const a = UI.Style.dark ? UI.Style.accent : UI.Style.systemAccent;

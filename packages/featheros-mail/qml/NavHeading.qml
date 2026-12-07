@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A heading in the left column of People and Tasks, Groups or Lists, that
 // folds its rows away.

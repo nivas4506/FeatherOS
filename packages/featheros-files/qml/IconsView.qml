@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // Every layout from the View menu except Details and Content, as on
 // Windows: extra large, large and medium icons (the design's 100 by 108

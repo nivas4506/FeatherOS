@@ -1,4 +1,4 @@
-# Which icon each LibreOffice command or image gets in the Wild OS theme.
+# Which icon each LibreOffice command or image gets in the FeatherOS theme.
 #
 #   target   icon   [tone]
 #
@@ -786,9 +786,9 @@ Hyphenation                 lucide/whole-word
 NewWindow                   lucide/app-window
 
 # Slides' presenter view (always dark, so always light strokes)
-sd/res/presenterscreen-WildOSBack.png@18      lucide/arrow-left     presenter
-sd/res/presenterscreen-WildOSNext.png@18      lucide/arrow-right    presenter
-sd/res/presenterscreen-WildOSPointer.png@18   lucide/mouse-pointer-click presenter
-sd/res/presenterscreen-WildOSPen.png@18       lucide/pencil         presenter
-sd/res/presenterscreen-WildOSBlack.png@18     lucide/square         presenter
-sd/res/presenterscreen-WildOSEnd.png@18       lucide/x              presenter-end
+sd/res/presenterscreen-FeatherOSBack.png@18      lucide/arrow-left     presenter
+sd/res/presenterscreen-FeatherOSNext.png@18      lucide/arrow-right    presenter
+sd/res/presenterscreen-FeatherOSPointer.png@18   lucide/mouse-pointer-click presenter
+sd/res/presenterscreen-FeatherOSPen.png@18       lucide/pencil         presenter
+sd/res/presenterscreen-FeatherOSBlack.png@18     lucide/square         presenter
+sd/res/presenterscreen-FeatherOSEnd.png@18       lucide/x              presenter-end

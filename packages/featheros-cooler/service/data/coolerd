@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 import sys
 
-sys.path.insert(0, "/usr/lib/wildos-cooler")
+sys.path.insert(0, "/usr/lib/featheros-cooler")
 
-from wildos_cooler.service import main
+from featheros_cooler.service import main
 
 main()

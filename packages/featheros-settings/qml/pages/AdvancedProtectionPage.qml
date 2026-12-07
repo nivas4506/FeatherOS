@@ -1,13 +1,13 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.notificationmanager as NotificationManager
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Privacy and security > Advanced protection (AdvancedProtection.dc,
 // AdvancedProtection2.dc): extra protection, none of it needed every day.
 // Every choice is kept by the root helper settings-advanced in one store
-// (Advanced), and the part of Wild OS that carries it out reads it or runs
+// (Advanced), and the part of FeatherOS that carries it out reads it or runs
 // a hook when it changes. A row whose part isn't installed is left out, so
 // no switch here does nothing.
 //
@@ -157,7 +157,7 @@ PageScroll {
 
         // How strong is this PC? (Protect this PC, board Main): how hard it
         // is to get into for someone holding it while it's off, from
-        // wildos-protectd's score, and the one step that helps most.
+        // featheros-protectd's score, and the one step that helps most.
         Rectangle {
             id: strengthCard
 
@@ -344,7 +344,7 @@ PageScroll {
                     UI.Button {
                         Layout.fillWidth: true
                         text: qsTr("What each level means")
-                        onClicked: Qt.openUrlExternally("https://help.wildos.io/security/protect-this-pc/")
+                        onClicked: Qt.openUrlExternally("https://help.featheros.io/security/protect-this-pc/")
                     }
                 }
             }
@@ -362,7 +362,7 @@ PageScroll {
 
                 // The same switch as Block new USB devices: USBGuard, plus
                 // holding back every new device while locked
-                // (wildos-usb-lock).
+                // (featheros-usb-lock).
                 OptionRow {
                     visible: page.usbShown
                     glyph: "usb-round"
@@ -381,8 +381,8 @@ PageScroll {
                     onSwitched: on => Advanced.set("quiet_lock", on)
                 }
 
-                // fingerprint-turn and pam_wildos_fingerprint read it, and the sign-in
-                // screen offers no PIN while it is on (WildOS.UI System.pinSignIn).
+                // fingerprint-turn and pam_featheros_fingerprint read it, and the sign-in
+                // screen offers no PIN while it is on (FeatherOS.UI System.pinSignIn).
                 OptionRow {
                     id: fingerprintRow
                     glyph: "fingerprint"
@@ -410,7 +410,7 @@ PageScroll {
                     }
                 }
 
-                // wildos-advanced-session, in the person's session.
+                // featheros-advanced-session, in the person's session.
                 OptionRow {
                     glyph: "power-round"
                     title: qsTr("Restart when left locked")
@@ -471,7 +471,7 @@ PageScroll {
             Column {
                 width: parent.width
 
-                // wildos-radios-idle, which the hook starts and stops.
+                // featheros-radios-idle, which the hook starts and stops.
                 OptionRow {
                     glyph: "wifi-off-round"
                     title: qsTr("Wi-Fi and Bluetooth switch themselves off")
@@ -480,7 +480,7 @@ PageScroll {
                     onSwitched: on => Advanced.set("radios_idle_off", on)
                 }
 
-                // wildos-network. On is encrypted wherever the network
+                // featheros-network. On is encrypted wherever the network
                 // allows it, and on every network or not at all under
                 // Maximum protection (dns_strict); off leaves each network
                 // on its own servers, unencrypted.
@@ -539,7 +539,7 @@ PageScroll {
                     note: qsTr("Always on")
                 }
 
-                // The clipboard panel (wildos-clipboard) wipes it.
+                // The clipboard panel (featheros-clipboard) wipes it.
                 OptionRow {
                     glyph: "clipboard-x"
                     title: qsTr("Clipboard forgets passwords")
@@ -551,7 +551,7 @@ PageScroll {
                 // The Notifications page's switch, which is the person's
                 // own: set here at once, and through the store for the
                 // protection levels and every other session
-                // (wildos-advanced-session).
+                // (featheros-advanced-session).
                 OptionRow {
                     glyph: "presentation"
                     title: qsTr("Presenting mode")
@@ -573,12 +573,12 @@ PageScroll {
                     on: page.values.scrub_files === "on"
                     onSwitched: on => Advanced.set("scrub_files", on)
 
-                    // Files keeps which details go (wildos-files).
+                    // Files keeps which details go (featheros-files).
                     extra: UI.LinkButton {
                         anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("Choose what is removed")
                         enabled: page.values.scrub_files === "on"
-                        onClicked: UI.System.run("wildos-files", ["--remove-details-choices"])
+                        onClicked: UI.System.run("featheros-files", ["--remove-details-choices"])
                     }
                 }
 
@@ -700,7 +700,7 @@ PageScroll {
     UI.Dialog {
         id: resetDialog
         title: qsTr("Reset advanced protection?")
-        text: qsTr("Everything on this page goes back to how Wild OS comes, and what you changed here is forgotten. Strict and Maximum protection switch their options on again.")
+        text: qsTr("Everything on this page goes back to how FeatherOS comes, and what you changed here is forgotten. Strict and Maximum protection switch their options on again.")
         buttons: [
             UI.Button {
                 text: qsTr("Reset")

@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Updates, StoreUpdates.dc.html: the apps with an update and what changed,
 // the ones updated lately, and at the side the overnight switch and the
-// way to Wild OS's own updates, which live in Settings.
+// way to FeatherOS's own updates, which live in Settings.
 PageFlick {
     id: page
 
@@ -306,7 +306,7 @@ PageFlick {
                         UI.Label {
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - 30
-                            text: qsTr("Wild OS updates")
+                            text: qsTr("FeatherOS updates")
                             size: 15
                             font.weight: UI.Style.weightBold
                         }

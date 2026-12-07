@@ -42,7 +42,7 @@
 #include <pwd.h>
 #include <unistd.h>
 
-Q_LOGGING_CATEGORY(mailLog, "wildos.mail", QtInfoMsg)
+Q_LOGGING_CATEGORY(mailLog, "featheros.mail", QtInfoMsg)
 
 namespace
 {
@@ -213,14 +213,14 @@ MessageRow rowFrom(const QString &accountId, const QString &folder, CamelMessage
     r.attachment = flags & CAMEL_MESSAGE_ATTACHMENTS;
     r.draft = flags & CAMEL_MESSAGE_DRAFT;
     r.list = camel_message_info_get_mlist(mi) && *camel_message_info_get_mlist(mi);
-    r.pinned = camel_message_info_get_user_flag(mi, "wildos-pinned");
+    r.pinned = camel_message_info_get_user_flag(mi, "featheros-pinned");
     r.size = camel_message_info_get_size(mi);
     if (const CamelNamedFlags *keywords = camel_message_info_get_user_flags(mi)) {
         for (guint i = 0; i < camel_named_flags_get_length(keywords); ++i) {
             r.keywords.append(str(camel_named_flags_get(keywords, i)));
         }
     }
-    if (const gchar *snooze = camel_message_info_get_user_tag(mi, "wildos-snooze")) {
+    if (const gchar *snooze = camel_message_info_get_user_tag(mi, "featheros-snooze")) {
         r.snoozedUntil = QDateTime::fromString(str(snooze), Qt::ISODate);
     }
     return r;
@@ -641,7 +641,7 @@ void MailEngine::startAccount(const Account &account)
     const QString id = account.id;
     m_store.readPassword(id, [this, id](const QString &password) {
         if (password.isEmpty()) {
-            setProblem(id, QStringLiteral("password"), tr("Wild OS Mail needs your password again."));
+            setProblem(id, QStringLiteral("password"), tr("FeatherOS Mail needs your password again."));
             return;
         }
         Session::instance().setPassword(id, password);
@@ -1535,7 +1535,7 @@ void MailEngine::togglePin(const QString &key)
     run([this, accountId, full, uid, pin]() {
         if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
             if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, uid.toUtf8().constData())) {
-                camel_message_info_set_user_flag(mi, "wildos-pinned", pin);
+                camel_message_info_set_user_flag(mi, "featheros-pinned", pin);
                 g_object_unref(mi);
             }
         }
@@ -1581,7 +1581,7 @@ void MailEngine::snooze(const QString &key, const QDateTime &until)
     run([this, accountId, full, uid, when]() {
         if (CamelFolder *folder = folderSync(accountId, full, nullptr)) {
             if (CamelMessageInfo *mi = camel_folder_get_message_info(folder, uid.toUtf8().constData())) {
-                camel_message_info_set_user_tag(mi, "wildos-snooze", when.constData());
+                camel_message_info_set_user_tag(mi, "featheros-snooze", when.constData());
                 // It comes back unread.
                 camel_message_info_set_flags(mi, CAMEL_MESSAGE_SEEN, 0);
                 g_object_unref(mi);
@@ -3471,7 +3471,7 @@ bool holdsMail(const QStringList &dirs)
 }
 
 // What a backup holds, and what it is called inside the archive.
-const QString backupFormat = QStringLiteral("wildos-mail-backup");
+const QString backupFormat = QStringLiteral("featheros-mail-backup");
 
 // Settings that name this PC's accounts, folders or windows, or only
 // count things here: not carried to another PC by a backup.

@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // System > Recovery (RecoveryPage.dc): restore points, taken before every
 // update and driver install and on demand, each with Go back; then what to
-// do if something goes wrong: Reset Wild OS, start-up options and Backup.
-// Everything here is the restore-points tool of wildos-recovery, through
+// do if something goes wrong: Reset FeatherOS, start-up options and Backup.
+// Everything here is the restore-points tool of featheros-recovery, through
 // Recovery and its one root helper.
 PageScroll {
     id: page
@@ -240,7 +240,7 @@ PageScroll {
                         strokeWidth: 1.8
                         color: UI.Style.ink
                     }
-                    title: qsTr("Reset Wild OS")
+                    title: qsTr("Reset FeatherOS")
                     description: qsTr("Back to how it was when installed. Keep your files, or remove everything.")
 
                     UI.Button {
@@ -264,7 +264,7 @@ PageScroll {
                     title: qsTr("Start-up options")
                     description: Recovery.startupRecovery
                         ? qsTr("Earlier versions, safe mode and repair tools. Or hold Shift while the PC starts.")
-                        : qsTr("Earlier versions, safe mode and repair tools. Available once the copy of Wild OS is on this PC.")
+                        : qsTr("Earlier versions, safe mode and repair tools. Available once the copy of FeatherOS is on this PC.")
 
                     UI.Button {
                         anchors.verticalCenter: parent.verticalCenter
@@ -323,7 +323,7 @@ PageScroll {
         UI.LinkButton {
             text: qsTr("Learn more")
             size: 13
-            onClicked: Qt.openUrlExternally("https://help.wildos.io/troubleshooting/restore-points/")
+            onClicked: Qt.openUrlExternally("https://help.featheros.io/troubleshooting/restore-points/")
         }
     }
 

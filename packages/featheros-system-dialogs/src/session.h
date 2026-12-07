@@ -15,27 +15,27 @@ QString id();
 QDBusObjectPath path();
 }
 
-// org.wildos.SystemDialogs on the session bus, served by the long-running
-// "wildos-dialogs --session". Ctrl+Alt+Del and Settings start a short-lived
-// "wildos-dialogs security" or "restart", which asks this to show the
+// org.featheros.SystemDialogs on the session bus, served by the long-running
+// "featheros-dialogs --session". Ctrl+Alt+Del and Settings start a short-lived
+// "featheros-dialogs security" or "restart", which asks this to show the
 // screen that is already loaded, so it appears at once.
 //
-// Windows mode (package wildos-winmode) asks two questions through it and
+// Windows mode (package featheros-winmode) asks two questions through it and
 // waits for the answer: whether to keep Windows apps' work when the
 // session ends (board 9.9), and whether a call app may have the camera and
 // microphone (board 9.10).
 //
-// KWin's sticky keys shortcut (wildos-shell) calls StickyKeysShortcut after
+// KWin's sticky keys shortcut (featheros-shell) calls StickyKeysShortcut after
 // Shift is pressed five times.
 class DialogsService : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.SystemDialogs")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.SystemDialogs")
 
 public:
     using QObject::QObject;
 
-    static constexpr const char *serviceName = "org.wildos.SystemDialogs";
+    static constexpr const char *serviceName = "org.featheros.SystemDialogs";
     static constexpr const char *objectPath = "/Dialogs";
 
     // Asks the running service; false when there is none or it did not

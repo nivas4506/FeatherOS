@@ -3,7 +3,7 @@ import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.private.weather as Weather
 
 // The weather for one place from Plasma's weather engine, the provider and
-// caching the top bar's Weather uses (org.wildos.topbar WeatherSource):
+// caching the top bar's Weather uses (org.featheros.topbar WeatherSource):
 // connected only while there is a place, refreshed every 30 minutes, as
 // Plasma's Weather widget does. A place found by coordinates (Vietnam's
 // districts and wards) comes from Open-Meteo instead, in the same shape.
@@ -14,7 +14,7 @@ Item {
     // "c" or "f" from the widget's own setting; empty follows the region.
     property string unit: ""
     readonly property bool fahrenheit: unit === "f" || (unit !== "c" && Qt.locale().measurementSystem === Locale.ImperialUSSystem)
-    readonly property bool byCoordinates: weatherSource.startsWith("wildos-openmeteo|")
+    readonly property bool byCoordinates: weatherSource.startsWith("featheros-openmeteo|")
     readonly property var report: weatherSource.length === 0 ? null
         : byCoordinates ? openMeteo.report : weatherEngine.data[weatherSource] || null
     // Some providers' stations report no reading for a while (BBC's for

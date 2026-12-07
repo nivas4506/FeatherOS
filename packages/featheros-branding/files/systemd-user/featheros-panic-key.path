@@ -1,0 +1,7 @@
+[Unit]
+Description=Follow the panic key switch in Advanced protection
+ConditionUser=!@system
+
+[Path]
+PathChanged=/etc/featheros/advanced-protection
+Unit=featheros-panic-key.service

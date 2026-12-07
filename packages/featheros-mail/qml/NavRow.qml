@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A row in the left column of People and Tasks (MailPeople.dc,
 // MailTasks.dc): 32px, an icon, the name and a count. The one open has the

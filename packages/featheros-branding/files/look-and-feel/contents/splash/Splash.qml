@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS
+    SPDX-FileCopyrightText: 2026 FeatherOS
     SPDX-License-Identifier: GPL-3.0-or-later
 */
 
@@ -31,14 +31,14 @@ Item {
     // By stage 6 Plasma has drawn the desktop, so the splash clears early and
     // the last step lands on the desktop instead of a hard cut.
     readonly property int readyStage: 6
-    readonly property string wallpaper: "/usr/share/wallpapers/WildOS/contents/images/3840x2160.jpg"
+    readonly property string wallpaper: "/usr/share/wallpapers/FeatherOS/contents/images/3840x2160.jpg"
     readonly property bool booting: handoff.status === Loader.Ready && handoff.item.active
     // Stays set once the animation has played, so the frame it ends on (the
     // wallpaper framed as the desktop frames it, no scrim) is the one that
     // fades.
     property bool played: false
     // Plasma has drawn the desktop under this window, taskbar and Start's
-    // unseen first draw included (Session.desktopReady in wildos-shell).
+    // unseen first draw included (Session.desktopReady in featheros-shell).
     // After a boot the W then opens onto it, so by the end of the flight
     // there is nothing left to fade in. Plasma's own "desktop" stage comes
     // before the taskbar has loaded, so it is not enough on its own.
@@ -47,11 +47,11 @@ Item {
     DBus.DBusServiceWatcher {
         id: desktopReady
         busType: DBus.BusType.Session
-        watchedService: "org.wildos.shell.DesktopReady"
+        watchedService: "org.featheros.shell.DesktopReady"
     }
     readonly property bool showingDesktop: live && (booting || played)
     // Plasma got to its desktop stage but never said the taskbar was drawn
-    // (wildos-shell missing or failing): the finish goes ahead anyway rather
+    // (featheros-shell missing or failing): the finish goes ahead anyway rather
     // than leave the wait running.
     property bool desktopLate: false
     Timer {
@@ -93,7 +93,7 @@ Item {
             path: "/org/freedesktop/systemd1",
             iface: "org.freedesktop.systemd1.Manager",
             member: "StartUnit",
-            arguments: [new DBus.string("wildos-splash-done.target"), new DBus.string("replace")],
+            arguments: [new DBus.string("featheros-splash-done.target"), new DBus.string("replace")],
             signature: "(ss)"
         });
         reveal();
@@ -128,7 +128,7 @@ Item {
         visible: false
         asynchronous: false
         cache: false
-        source: "file:///run/wildos/boot-handoff-session.png"
+        source: "file:///run/featheros/boot-handoff-session.png"
     }
 
     Item {
@@ -190,8 +190,8 @@ Item {
         Loader {
             id: handoff
             anchors.fill: parent
-            Component.onCompleted: setSource("file:///usr/share/sddm/themes/wildos/components/BootHandoff.qml", {
-                marker: "file:///run/wildos/boot-handoff-session.png",
+            Component.onCompleted: setSource("file:///usr/share/sddm/themes/featheros/components/BootHandoff.qml", {
+                marker: "file:///run/featheros/boot-handoff-session.png",
                 photoSource: photo.source,
                 photoItem: photo,
                 photoFocus: 0.5,

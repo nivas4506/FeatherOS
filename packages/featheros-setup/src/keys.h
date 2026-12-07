@@ -4,14 +4,14 @@
 #include <QObject>
 #include <QTimer>
 
-/* org.wildos.WalletKeys1: the root-held wallet key of the account that
+/* org.featheros.WalletKeys1: the root-held wallet key of the account that
  * signs in automatically and of accounts with a PIN (see walletkey.h), and
  * the root half of changing your own password, which changes what that key
  * is made from.
  *
  * Every call acts on the caller's own account, found from its uid on the
  * bus, never from an argument, so no account can reach another's key. The
- * key is handed out for wildos-setup-wallet to open the wallet with at the
+ * key is handed out for featheros-setup-wallet to open the wallet with at the
  * start of a session that typed no password: once per boot to the account
  * SDDM signs in automatically, and once after each sign-in with the right
  * PIN. Anything asking later in the session is refused.
@@ -19,7 +19,7 @@
 class WalletKeys : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.WalletKeys1")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.WalletKeys1")
 
 public:
     explicit WalletKeys(QObject *parent = nullptr);
@@ -68,5 +68,5 @@ private:
 };
 
 /* PAM's verdict on the password of the account called user, through the
- * wildos-wallet-keys PAM service (common-auth). */
+ * featheros-wallet-keys PAM service (common-auth). */
 bool checkPassword(const QByteArray &user, const QByteArray &password);

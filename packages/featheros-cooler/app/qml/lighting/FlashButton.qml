@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // "Flash" (10.15): a 30px button with the lightning mark. While its zone
 // is blinking it turns to the accent and reads "Flashing".

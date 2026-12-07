@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // SSH keys (RemoteKeychain.dc): the keys in ~/.ssh on the left, the chosen
 // one on the right with its public half to copy or send, where its private

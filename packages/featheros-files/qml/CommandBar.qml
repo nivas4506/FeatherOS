@@ -1,7 +1,7 @@
 import QtQuick
-import WildOS.Files
+import FeatherOS.Files
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 48px command bar: New, the clipboard and file commands, Sort, View,
 // More, the trust chip and the details pane switch.

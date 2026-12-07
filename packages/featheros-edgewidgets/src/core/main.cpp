@@ -18,10 +18,10 @@ int main(int argc, char *argv[])
     }
 
     QGuiApplication app(argc, argv);
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
     app.setApplicationName(QStringLiteral("edgewidgets"));
     app.setApplicationDisplayName(QStringLiteral("Widgets"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.edgewidgets"));
+    app.setDesktopFileName(QStringLiteral("org.featheros.edgewidgets"));
     app.setQuitOnLastWindowClosed(false);
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQuickWindow::setDefaultAlphaBuffer(true);
@@ -45,7 +45,7 @@ int main(int argc, char *argv[])
     });
 
     QQmlApplicationEngine engine;
-    engine.loadFromModule("org.wildos.edgewidgets", "Main");
+    engine.loadFromModule("org.featheros.edgewidgets", "Main");
     if (engine.rootObjects().isEmpty()) {
         return 1;
     }

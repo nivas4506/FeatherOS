@@ -9,11 +9,11 @@ override_dh_auto_install:
 
 # Windows checkouts lose the executable bit; these must run.
 execute_after_dh_fixperms:
-	chmod 0755 debian/featheros-proton/usr/bin/wildos-proton
-	chmod 0755 debian/featheros-proton/usr/libexec/wildos/settings-windows-drives
-	chmod 0755 debian/featheros-proton/usr/libexec/wildos/wildos-game-performance
-	chmod 0755 debian/featheros-proton/usr/share/wildos-proton/wildos-run
+	chmod 0755 debian/featheros-proton/usr/bin/featheros-proton
+	chmod 0755 debian/featheros-proton/usr/libexec/featheros/settings-windows-drives
+	chmod 0755 debian/featheros-proton/usr/libexec/featheros/featheros-game-performance
+	chmod 0755 debian/featheros-proton/usr/share/featheros-proton/featheros-run
 
 override_dh_installsystemduser:
 	dh_installsystemduser
-	dh_installsystemduser --name=wildos-game-performance
+	dh_installsystemduser --name=featheros-game-performance

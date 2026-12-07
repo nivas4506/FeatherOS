@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Restore files: pick a backup by date, browse its folders or search it,
 // tick files and folders, and put them back where they were or in a folder

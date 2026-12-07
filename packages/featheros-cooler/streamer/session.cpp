@@ -10,12 +10,12 @@
 
 namespace
 {
-// "After ten minutes" on board 10.9. WILDOS_COOLER_IDLE_SECONDS shortens it
+// "After ten minutes" on board 10.9. FEATHEROS_COOLER_IDLE_SECONDS shortens it
 // for tests.
 int idleAfterMs()
 {
     bool ok = false;
-    const int seconds = qEnvironmentVariableIntValue("WILDOS_COOLER_IDLE_SECONDS", &ok);
+    const int seconds = qEnvironmentVariableIntValue("FEATHEROS_COOLER_IDLE_SECONDS", &ok);
     return ok && seconds > 0 ? seconds * 1000 : 10 * 60 * 1000;
 }
 

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-portal VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-portal VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -14,7 +14,7 @@ find_package(KF6WindowSystem REQUIRED)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-portal src/main.cpp)
+qt_add_executable(featheros-portal src/main.cpp)
 
 file(GLOB QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 foreach(file ${QML_SOURCES})
@@ -22,8 +22,8 @@ foreach(file ${QML_SOURCES})
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
 
-qt_add_qml_module(wildos-portal
-    URI WildOS.Portal
+qt_add_qml_module(featheros-portal
+    URI FeatherOS.Portal
     QML_FILES ${QML_SOURCES}
     SOURCES
         src/dbustypes.cpp src/dbustypes.h
@@ -36,27 +36,27 @@ qt_add_qml_module(wildos-portal
         src/thumbnails.cpp src/thumbnails.h
 )
 
-target_include_directories(wildos-portal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(featheros-portal PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(wildos-portal PRIVATE
+target_link_libraries(featheros-portal PRIVATE
     Qt6::Gui Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::KIOCore KF6::KIOGui KF6::ConfigCore KF6::CoreAddons KF6::Service KF6::WindowSystem
 )
 
-install(TARGETS wildos-portal RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/wildos.portal DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal/portals)
+install(TARGETS featheros-portal RUNTIME DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/featheros.portal DESTINATION ${CMAKE_INSTALL_DATADIR}/xdg-desktop-portal/portals)
 install(FILES
-    data/org.freedesktop.impl.portal.desktop.wildos.service
-    data/org.wildos.Dialogs.service
+    data/org.freedesktop.impl.portal.desktop.featheros.service
+    data/org.featheros.Dialogs.service
     DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
-install(FILES data/wildos-portal.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
-install(FILES data/60-wildos-portal.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/environment.d)
+install(FILES data/featheros-portal.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(FILES data/60-featheros-portal.conf DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/environment.d)
 # The KDE desktop's portal preferences, read before the stock ones in
 # /usr/share/xdg-desktop-portal.
 install(FILES data/kde-portals.conf DESTINATION ${CMAKE_INSTALL_FULL_SYSCONFDIR}/xdg/xdg-desktop-portal)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -70,4 +70,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

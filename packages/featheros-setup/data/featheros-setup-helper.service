@@ -1,0 +1,14 @@
+[Unit]
+Description=FeatherOS first boot setup helper
+
+[Service]
+Type=dbus
+BusName=org.featheros.Setup1
+ExecStart=/usr/libexec/featheros/featheros-setup-helper
+Environment=LANG=C.UTF-8
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes

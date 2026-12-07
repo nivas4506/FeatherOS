@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // The pages down the left (AppPdf.dc): 170px wide, each page 104px across
 // with its number under it, the page in view outlined in the accent. A PDF

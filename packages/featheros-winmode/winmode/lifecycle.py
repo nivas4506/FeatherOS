@@ -30,7 +30,7 @@ MEMORY_FREE_SHARE = 0.25
 # How long Automatic keeps a paused guest in memory before saving it to
 # disk. Measured: a trimmed Windows saves in under 3 s and is back to Remote
 # Desktop answering in about 5 s, against under 1 s from paused, while
-# paused it holds about 2 GB of Wild OS's memory.
+# paused it holds about 2 GB of FeatherOS's memory.
 SAVE_AFTER_PAUSED = 15 * 60
 
 
@@ -116,7 +116,7 @@ class Lifecycle:
         """A paused guest under Automatic is saved to disk when the host goes
         on battery or runs short of memory, or once it has been paused for
         SAVE_AFTER_PAUSED: a short break comes back instantly from memory,
-        a long one gives all of Windows' memory back to Wild OS."""
+        a long one gives all of Windows' memory back to FeatherOS."""
         if self.vm_state != "paused" or policy != "automatic":
             return None
         if idle_action(policy, on_battery, mem_available, mem_total, mem_pressure) == SAVE:

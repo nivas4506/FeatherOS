@@ -36,9 +36,9 @@
 
 namespace
 {
-const QString killSwitchFile = QStringLiteral("/etc/wildos/vpn-kill-switch");
-const QString killSwitchStateFile = QStringLiteral("/run/wildos/kill-switch");
-const QString networkHelper = QStringLiteral("/usr/libexec/wildos/settings-network");
+const QString killSwitchFile = QStringLiteral("/etc/featheros/vpn-kill-switch");
+const QString killSwitchStateFile = QStringLiteral("/run/featheros/kill-switch");
+const QString networkHelper = QStringLiteral("/usr/libexec/featheros/settings-network");
 
 const QString wifiType = QStringLiteral("802-11-wireless");
 const QString wiredType = QStringLiteral("802-3-ethernet");
@@ -387,7 +387,7 @@ QVariantMap NetworkSettings::readCurrent()
 
     const QStringList dnsEntries = NetShared::profileDns(p, QStringLiteral("ipv4")) + NetShared::profileDns(p, QStringLiteral("ipv6"));
     const QString dns = NetShared::dnsChoice(NetShared::profileDnsAddresses(p), ipv4.value(QStringLiteral("ignore-auto-dns")).toBool());
-    // connection.dns-over-tls: 2 is "yes"; 1, opportunistic (Wild OS's
+    // connection.dns-over-tls: 2 is "yes"; 1, opportunistic (FeatherOS's
     // default), encrypts wherever the network allows it.
     const bool tls = c.value(QStringLiteral("dns-over-tls"), -1).toInt() >= 1;
     current.insert(QStringLiteral("dns"), dns);
@@ -577,7 +577,7 @@ void NetworkSettings::setAddress(bool automatic, const QString &address, const Q
         settings << QStringLiteral("ipv4.method") << QStringLiteral("manual") << QStringLiteral("ipv4.addresses")
                  << address.trimmed() + QLatin1Char('/') + QString::number(prefixFromMask(mask)) << QStringLiteral("ipv4.gateway") << gateway.trimmed();
         // A manual address gets no DNS servers from the network, so a
-        // network that was taking them uses Wild OS's default instead.
+        // network that was taking them uses FeatherOS's default instead.
         if (m_current.value(QStringLiteral("dns")).toString() == QLatin1String("automatic")) {
             settings << NetShared::dnsModifyArgs(QStringLiteral("quad9"), {}, true, false, true);
         }
@@ -641,8 +641,8 @@ void NetworkSettings::setVpnActive(const QString &uuid, bool on)
     }
     // Switched off on purpose, so the kill switch stops holding the
     // internet back for it, whether it was up or had dropped.
-    QDBusMessage release = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Network"), QStringLiteral("/org/wildos/Network"),
-                                                          QStringLiteral("org.wildos.Network"), QStringLiteral("Release"));
+    QDBusMessage release = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Network"), QStringLiteral("/org/featheros/Network"),
+                                                          QStringLiteral("org.featheros.Network"), QStringLiteral("Release"));
     release << uuid;
     QDBusConnection::systemBus().asyncCall(release);
     for (const auto &ac : NetworkManager::activeConnections()) {
@@ -667,7 +667,7 @@ void NetworkSettings::setKillSwitch(bool on)
         if (code == 126 || code == 127) {
             Q_EMIT failed(tr("The kill switch was not changed"), tr("The password was not given."));
         } else if (code != 0) {
-            Q_EMIT failed(tr("The kill switch was not changed"), tr("Wild OS could not change it. Try again."));
+            Q_EMIT failed(tr("The kill switch was not changed"), tr("FeatherOS could not change it. Try again."));
         }
         // Whatever happened, the switch shows the file again.
         Q_EMIT killSwitchChanged();
@@ -734,7 +734,7 @@ void NetworkSettings::addWireGuard(const QVariantMap &details)
     QTemporaryDir dir;
     QFile file(dir.filePath(QStringLiteral("typed.conf")));
     if (!dir.isValid() || !file.open(QIODevice::WriteOnly)) {
-        Q_EMIT failed(tr("The VPN was not added"), tr("Wild OS could not write its details down. Try again."));
+        Q_EMIT failed(tr("The VPN was not added"), tr("FeatherOS could not write its details down. Try again."));
         return;
     }
     file.setPermissions(QFileDevice::ReadOwner | QFileDevice::WriteOwner);

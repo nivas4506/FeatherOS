@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Cooler
+import FeatherOS.Cooler
 
 // A group of faces to choose from, as tiles that send a face to the cooler
 // when clicked. Smaller tiles fit more to a row.

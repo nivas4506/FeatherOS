@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A drop-down bound to a setting: `options` is [{ value, text }], `value`
 // the setting's current value. Choosing emits activated(value); the shown

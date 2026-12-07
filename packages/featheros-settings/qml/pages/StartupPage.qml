@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Startup, after Windows 11's Settings > Apps > Startup: apps that start
 // when you sign in, each with its switch. Parts of the desktop itself are
@@ -48,7 +48,7 @@ PageScroll {
                 visible: StartupApps.apps.length === 0
                 iconName: "startup"
                 title: qsTr("No apps start when you sign in")
-                description: qsTr("Apps that offer to start with Wild OS appear here, each with a switch.")
+                description: qsTr("Apps that offer to start with FeatherOS appear here, each with a switch.")
             }
         }
     }

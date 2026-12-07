@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     // Just enough JSON for the line protocol. Objects become
     // Dictionary<string, object>, arrays List<object>, numbers double. A

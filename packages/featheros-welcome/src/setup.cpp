@@ -18,8 +18,8 @@
 
 namespace
 {
-const QString defaultWallpaper = QStringLiteral("/usr/share/wallpapers/WildOS");
-const QString flagFile = QStringLiteral("wildos-welcomerc");
+const QString defaultWallpaper = QStringLiteral("/usr/share/wallpapers/FeatherOS");
+const QString flagFile = QStringLiteral("featheros-welcomerc");
 
 QString localPath(const QString &urlOrPath)
 {
@@ -76,7 +76,7 @@ bool processRunning(const QString &name)
 // panel too, and can come first.
 const QString findSpacer = QStringLiteral(
     "var bar = null;"
-    "panels().forEach(function (p) { if (!bar && p.widgets('org.wildos.start').length > 0) bar = p; });"
+    "panels().forEach(function (p) { if (!bar && p.widgets('org.featheros.start').length > 0) bar = p; });"
     "var spacer = null;"
     "var foundStart = false;"
     "if (bar) {"
@@ -90,7 +90,7 @@ const QString findSpacer = QStringLiteral(
     "  if (ordered.length !== ws.length) ordered = ws;"
     "  var candidate = null;"
     "  for (var k = 0; k < ordered.length; k++) {"
-    "    if (ordered[k].type === 'org.wildos.start') { spacer = candidate; foundStart = true; break; }"
+    "    if (ordered[k].type === 'org.featheros.start') { spacer = candidate; foundStart = true; break; }"
     "    if (ordered[k].type === 'org.kde.plasma.panelspacer') candidate = ordered[k];"
     "  }"
     "}");
@@ -170,7 +170,7 @@ void Setup::setAccent(const QColor &colour)
 {
     // The same two steps as Settings > Personalisation > Colours: the tool
     // recolours selections and title bars and tells running apps, then the
-    // key Wild OS widgets read is written after it so the tool's own write
+    // key FeatherOS widgets read is written after it so the tool's own write
     // of kdeglobals cannot undo it.
     const auto writeKey = [colour] {
         KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
@@ -200,28 +200,28 @@ void Setup::readColourScheme()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
     config->reparseConfiguration();
-    m_colourScheme = config->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("WildOS"));
+    m_colourScheme = config->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("FeatherOS"));
     if (!s_planning) {
-        KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-        wildos->reparseConfiguration();
-        m_automaticTheme = wildos->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
+        KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+        featheros->reparseConfiguration();
+        m_automaticTheme = featheros->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
     }
 }
 
-// The key Settings writes and wildos-auto-theme watches: while it says
+// The key Settings writes and featheros-auto-theme watches: while it says
 // "automatic", that helper switches the theme at sunrise and sunset.
 void Setup::writeThemeMode(const QString &mode)
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Theme")).writeEntry("Mode", mode, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Theme")).writeEntry("Mode", mode, KConfig::Notify);
+    featheros->sync();
 }
 
 // While planning, the choice only goes into the plan: the helper runs in the
 // new account's own session, where apply() writes the key.
 void Setup::setAutomaticTheme()
 {
-    if (!hasColourScheme(QStringLiteral("WildOSLight"))) {
+    if (!hasColourScheme(QStringLiteral("FeatherOSLight"))) {
         return;
     }
     m_automaticTheme = true;
@@ -238,7 +238,7 @@ bool Setup::hasColourScheme(const QString &name) const
 }
 
 // As Settings > Personalisation does it: the tool switches every app and
-// writes ColorScheme, which WildOS.UI watches; applying a scheme resets the
+// writes ColorScheme, which FeatherOS.UI watches; applying a scheme resets the
 // accent key, so the accent is put back once the tool is done.
 void Setup::setColourScheme(const QString &name)
 {
@@ -248,7 +248,7 @@ void Setup::setColourScheme(const QString &name)
     if (m_automaticTheme || !s_planning) {
         m_automaticTheme = false;
         if (!s_planning) {
-            writeThemeMode(name == QLatin1String("WildOSLight") ? QStringLiteral("light") : QStringLiteral("dark"));
+            writeThemeMode(name == QLatin1String("FeatherOSLight") ? QStringLiteral("light") : QStringLiteral("dark"));
         }
         Q_EMIT colourSchemeChanged();
     }
@@ -356,7 +356,7 @@ bool Setup::alreadyDone()
 
 QString Setup::reasonNotToRun()
 {
-    // wildos-live creates this account for the live ISO; nobody keeps
+    // featheros-live creates this account for the live ISO; nobody keeps
     // anything there, so there is nothing to set up.
     if (KUser().loginName() == QLatin1String("live")) {
         return QStringLiteral("live user");

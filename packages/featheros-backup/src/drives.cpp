@@ -130,7 +130,7 @@ QList<DriveInfo> Drives::scan()
     QList<DriveInfo> out;
     // Test rigs without UDisks2 (a container, a CI job) stand a folder in
     // for a plugged-in drive.
-    const QString testMount = qEnvironmentVariable("WILDOS_BACKUP_TEST_DRIVE");
+    const QString testMount = qEnvironmentVariable("FEATHEROS_BACKUP_TEST_DRIVE");
     if (!testMount.isEmpty()) {
         DriveInfo d;
         d.uuid = QStringLiteral("test-drive");
@@ -150,7 +150,7 @@ QList<DriveInfo> Drives::scan()
     // Everything UDisks2 knows, plugged in before Backup started or since,
     // mounted or not.
     DriveClass::Objects objects;
-    const QString fake = qEnvironmentVariable("WILDOS_BACKUP_TEST_UDISKS");
+    const QString fake = qEnvironmentVariable("FEATHEROS_BACKUP_TEST_UDISKS");
     if (!fake.isEmpty()) {
         objects = testObjects(fake);
     } else {
@@ -305,11 +305,11 @@ void Drives::formatDrive(const QString &device)
     static int hasFormat = -1;
     if (hasFormat < 0) {
         QProcess help;
-        help.start(QStringLiteral("wildos-files"), {QStringLiteral("--help")});
+        help.start(QStringLiteral("featheros-files"), {QStringLiteral("--help")});
         hasFormat = help.waitForFinished(5000) && help.readAllStandardOutput().contains("--format") ? 1 : 0;
     }
     if (hasFormat == 1) {
-        QProcess::startDetached(QStringLiteral("wildos-files"), {QStringLiteral("--format"), device});
+        QProcess::startDetached(QStringLiteral("featheros-files"), {QStringLiteral("--format"), device});
         return;
     }
     for (const DriveInfo &d : m_drives) {
@@ -319,7 +319,7 @@ void Drives::formatDrive(const QString &device)
         }
     }
     // Files lists plugged-in drives, mounted or not, beside Home.
-    QProcess::startDetached(QStringLiteral("wildos-files"), {});
+    QProcess::startDetached(QStringLiteral("featheros-files"), {});
 }
 
 QVariantMap Drives::mine() const

@@ -83,7 +83,7 @@ private:
 
     QPointer<QQuickWindow> m_window;
     QString m_role = QStringLiteral("prompt");
-    QString m_scope = QStringLiteral("wildos-dialog");
+    QString m_scope = QStringLiteral("featheros-dialog");
     bool m_blur = true;
     QRectF m_blurRect;
     qreal m_blurRadius = 0;

@@ -3,12 +3,12 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Personalisation > Top bar, as SettingsTopBar.dc.html (board 4.19). The
-// bar is a Plasma panel on each screen holding the org.wildos.topbar widget;
-// System makes, moves and removes those panels to match wildosrc [TopBar],
+// bar is a Plasma panel on each screen holding the org.featheros.topbar widget;
+// System makes, moves and removes those panels to match featherosrc [TopBar],
 // which the bar itself watches for its size, look and layout.
 PageScroll {
     id: page
@@ -21,7 +21,7 @@ PageScroll {
     // The main display's layout, made safe by the bar's own rules (its
     // Defaults.js), so a missing or unreadable one shows the default layout
     // exactly as the bar would.
-    readonly property string barFolder: "file:///usr/share/plasma/plasmoids/org.wildos.topbar/contents/ui/bar/"
+    readonly property string barFolder: "file:///usr/share/plasma/plasmoids/org.featheros.topbar/contents/ui/bar/"
     readonly property QtObject defaults: {
         try {
             return Qt.createQmlObject('import QtQml; import "' + barFolder + 'Defaults.js" as D; '

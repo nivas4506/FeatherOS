@@ -1,12 +1,12 @@
-// wildos-backup: Backup, the Wild OS backup app. Encrypted backups of the
+// featheros-backup: Backup, the FeatherOS backup app. Encrypted backups of the
 // home folder to the person's own external drive, with restic, on a
 // schedule. Nothing leaves the PC: no cloud, no network.
 //
-//   wildos-backup                  the window
-//   wildos-backup --run [--KIND]   one backup with no window (KIND is
+//   featheros-backup                  the window
+//   featheros-backup --run [--KIND]   one backup with no window (KIND is
 //                                  scheduled, manual or catch-up); the
 //                                  systemd user units start this
-//   wildos-backup --watch          catches up when a backup drive is
+//   featheros-backup --watch          catches up when a backup drive is
 //                                  plugged in after a missed backup
 //
 // One window: a second start brings the running one forward.
@@ -43,12 +43,12 @@ namespace
 {
 void identify(QCoreApplication &app)
 {
-    // KDBusService takes the D-Bus name org.wildos.backup from this domain
+    // KDBusService takes the D-Bus name org.featheros.backup from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("backup"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_BACKUP_VERSION));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_BACKUP_VERSION));
 }
 
 bool hasArgument(int argc, char *argv[], const char *name)
@@ -68,7 +68,7 @@ int runHeadless(int argc, char *argv[])
     qputenv("QT_QPA_PLATFORM", "offscreen");
     QGuiApplication app(argc, argv);
     identify(app);
-    app.setDesktopFileName(QStringLiteral("org.wildos.backup"));
+    app.setDesktopFileName(QStringLiteral("org.featheros.backup"));
     QString kind = QStringLiteral("scheduled");
     for (const char *k : {"manual", "catch-up", "scheduled"}) {
         if (hasArgument(argc, argv, (QByteArray("--") + k).constData())) {
@@ -110,10 +110,10 @@ private:
 // The launch splash (SplashDaily.dc), in the icon's slate.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Backup")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-backup.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-backup.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#8d9ab6"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#3b4459"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -152,15 +152,15 @@ int main(int argc, char *argv[])
     }
 
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand the folder dialog to the Wild OS one.
+    // platform theme hand the folder dialog to the FeatherOS one.
     QApplication app(argc, argv);
     identify(app);
     app.setApplicationDisplayName(QStringLiteral("Backup"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.backup"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-backup")));
+    app.setDesktopFileName(QStringLiteral("org.featheros.backup"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-backup")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Backup"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Backup"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("run"), QStringLiteral("Back up now, with no window.")});
@@ -251,7 +251,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Backup", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Backup", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

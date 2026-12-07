@@ -1,9 +1,9 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// The board's colours that WildOS.UI has no token for: the log's source
+// The board's colours that FeatherOS.UI has no token for: the log's source
 // names, and the plain fields and panes of this window. The green of
 // "nothing is sent" and of removed details is the system's success green,
 // with the board's lighter washes of it. Light values are the dark ones

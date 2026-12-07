@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // Brightness and speed for an effect (10.11, 10.16), and for the whole PC
 // whether the lights go off with the screen locked.

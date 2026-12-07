@@ -30,7 +30,7 @@ namespace
 {
 QString cacheDir()
 {
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-welcome");
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-welcome");
     QDir().mkpath(dir);
     return dir;
 }
@@ -91,7 +91,7 @@ void startCopy(QJsonObject job)
     }
     if (root.isEmpty()) {
         Background::notify(QCoreApplication::translate("FirstRun", "Your files weren't copied from Windows"),
-                           QCoreApplication::translate("FirstRun", "Wild OS couldn't open the Windows drive again. Copy them with Files instead; nothing was changed on Windows."));
+                           QCoreApplication::translate("FirstRun", "FeatherOS couldn't open the Windows drive again. Copy them with Files instead; nothing was changed on Windows."));
         return;
     }
 
@@ -161,7 +161,7 @@ void startPrograms(const QVariantList &programs)
     }
 }
 
-// What first run found is kept for Windows mode (package wildos-winmode),
+// What first run found is kept for Windows mode (package featheros-winmode),
 // and its setup opens to check this PC and carry on: the person chose
 // "Set up Windows mode" here, so it isn't asked twice.
 void saveWindowsMode(const QVariantMap &plan)
@@ -169,7 +169,7 @@ void saveWindowsMode(const QVariantMap &plan)
     if (plan.isEmpty()) {
         return;
     }
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos");
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros");
     QDir().mkpath(dir);
     QVariantMap saved = plan;
     saved.insert(QStringLiteral("planned"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
@@ -178,8 +178,8 @@ void saveWindowsMode(const QVariantMap &plan)
         file.write(QJsonDocument(QJsonObject::fromVariantMap(saved)).toJson());
         file.commit();
     }
-    if (!QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty()) {
-        QProcess::startDetached(QStringLiteral("wildos-winmode"), {});
+    if (!QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty()) {
+        QProcess::startDetached(QStringLiteral("featheros-winmode"), {});
     }
 }
 
@@ -191,9 +191,9 @@ void saveWindowsMode(const QVariantMap &plan)
 void startWindowsMode(const QString &request)
 {
     if (QJsonDocument::fromJson(request.toUtf8()).object().value(QStringLiteral("options")).toObject().value(QStringLiteral("hyperThreading")).toBool()) {
-        QProcess::startDetached(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/wildos/settings-cpu-threads"), QStringLiteral("on")});
+        QProcess::startDetached(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/featheros/settings-cpu-threads"), QStringLiteral("on")});
     }
-    QDBusInterface agent(QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("/org/wildos/WindowsMode1"), QStringLiteral("org.wildos.WindowsMode1"),
+    QDBusInterface agent(QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("/org/featheros/WindowsMode1"), QStringLiteral("org.featheros.WindowsMode1"),
                          QDBusConnection::sessionBus());
     agent.setTimeout(120000);
     const QDBusReply<QString> reply = agent.call(QStringLiteral("StartSetup"), request);
@@ -201,7 +201,7 @@ void startWindowsMode(const QString &request)
         const QString why = reply.isValid() ? reply.value() : QCoreApplication::translate("FirstRun", "Windows mode's background service didn't answer.");
         qWarning("Windows mode didn't start setting up: %s", qPrintable(reply.isValid() ? reply.value() : reply.error().message()));
         // Said where it shows, since nothing else on screen would.
-        QProcess::startDetached(QStringLiteral("notify-send"), {QStringLiteral("--app-name=Windows mode"), QStringLiteral("--icon=wildos-windows-app"),
+        QProcess::startDetached(QStringLiteral("notify-send"), {QStringLiteral("--app-name=Windows mode"), QStringLiteral("--icon=featheros-windows-app"),
                                                                QCoreApplication::translate("FirstRun", "Windows mode didn't start setting up"),
                                                                QCoreApplication::translate("FirstRun", "%1 Set it up any time in Settings, under Windows apps.").arg(why)});
     }
@@ -209,7 +209,7 @@ void startWindowsMode(const QString &request)
 
 QString planFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos-welcome/first-run.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros-welcome/first-run.json");
 }
 
 bool hasPlan()
@@ -286,7 +286,7 @@ int runPrograms(const QString &jobFile)
                 process->deleteLater();
                 (*runNext)();
             });
-            process->start(QStringLiteral("wildos-appbridge"), {queue->takeFirst()});
+            process->start(QStringLiteral("featheros-appbridge"), {queue->takeFirst()});
         };
         (*runNext)();
     });
@@ -340,7 +340,7 @@ void DownloadJob::next()
     const QString repo = program.value(QStringLiteral("github")).toString();
     static const QRegularExpression repoShape(QStringLiteral("^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$"));
     if (!repoShape.match(repo).hasMatch()) {
-        fail(name, QCoreApplication::translate("FirstRun", "Wild OS doesn't know where to get it."));
+        fail(name, QCoreApplication::translate("FirstRun", "FeatherOS doesn't know where to get it."));
         return;
     }
     QNetworkRequest request(QUrl(QStringLiteral("https://api.github.com/repos/%1/releases/latest").arg(repo)));

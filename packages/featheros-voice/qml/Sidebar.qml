@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Voice
-import WildOS.UI as UI
+import FeatherOS.Voice
+import FeatherOS.UI as UI
 
 // The list of recordings (AppVoice.dc): "Recordings" with search, and the
 // recordings grouped Today, This week and Earlier.

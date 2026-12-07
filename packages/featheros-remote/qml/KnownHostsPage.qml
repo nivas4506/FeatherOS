@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // ~/.ssh/known_hosts, the identities this PC has seen, shared with every
 // other SSH program. Names are stored hashed, so a name shows only when it

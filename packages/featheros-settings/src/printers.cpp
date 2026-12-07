@@ -460,8 +460,8 @@ int onDest(void *data, unsigned flags, cups_dest_t *dest)
     return 1;
 }
 
-const char *const printerDriver = "/usr/libexec/wildos/printer-driver";
-const char *const printerCatalogue = "/usr/share/wildos/printer-catalogue.tsv";
+const char *const printerDriver = "/usr/libexec/featheros/printer-driver";
+const char *const printerCatalogue = "/usr/share/featheros/printer-catalogue.tsv";
 
 // lpadmin asks for a password on the terminal when CUPS wants one. Settings
 // started from a terminal would hang there, so the helper gets none and
@@ -1122,7 +1122,7 @@ void Printers::loadDrivers()
             finish();
             ippDelete(response);
         }
-        // Wild OS installs no printer drivers, so the catalogue adds every
+        // FeatherOS installs no printer drivers, so the catalogue adds every
         // one it can download; one already installed is listed once.
         QSet<QString> installedPpds;
         QSet<QString> installedModels;
@@ -1238,7 +1238,7 @@ void Printers::getDriver(const QString &deviceId, const QString &name)
         } else if (code == 126 || code == 127) {
             Q_EMIT failed(tr("The driver was not installed"), tr("An administrator's password is needed for this."));
         } else {
-            Q_EMIT failed(tr("The driver was not installed"), tr("Wild OS couldn't download it. Check you're online, then try again."));
+            Q_EMIT failed(tr("The driver was not installed"), tr("FeatherOS couldn't download it. Check you're online, then try again."));
         }
     });
     process->start(QStringLiteral("pkexec"), {QString::fromLatin1(printerDriver), QStringLiteral("get"), deviceId});
@@ -1299,7 +1299,7 @@ void Printers::addWithDriver(const QString &uri, const QString &driver, const QS
             } else if (code == 126 || code == 127) {
                 Q_EMIT failed(tr("The printer was not added"), tr("An administrator's password is needed for this."));
             } else {
-                Q_EMIT failed(tr("The printer was not added"), tr("Wild OS couldn't download its driver. Check you're online, then try again."));
+                Q_EMIT failed(tr("The printer was not added"), tr("FeatherOS couldn't download its driver. Check you're online, then try again."));
             }
         });
         process->start(QStringLiteral("pkexec"), {QString::fromLatin1(printerDriver), QStringLiteral("install"), driver});
@@ -1400,7 +1400,7 @@ bool sameDevice(const QVariantMap &scanner, const QVariantMap &printer)
 
 KConfigGroup scannerConfig()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildos-settingsrc"), KConfig::NoGlobals)->group(QStringLiteral("Scanners"));
+    return KSharedConfig::openConfig(QStringLiteral("featheros-settingsrc"), KConfig::NoGlobals)->group(QStringLiteral("Scanners"));
 }
 }
 
@@ -1526,6 +1526,6 @@ bool Printers::openCapture() const
 {
     // Started by name, like Devices' openBackup: gtk-launch isn't in the
     // image.
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-capture"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-capture"));
     return !program.isEmpty() && QProcess::startDetached(program, {QStringLiteral("--scan")});
 }

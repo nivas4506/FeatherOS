@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A compact glass row under "Sign-in options" (user, session, keyboard
-// layout). With `choices` set it shows the current one and opens a Wild OS
+// layout). With `choices` set it shows the current one and opens a FeatherOS
 // menu of the others below it, where the arrow keys move and Enter picks,
 // as a drop-down does; without, it is a single action such as "Switch user".
 T.AbstractButton {

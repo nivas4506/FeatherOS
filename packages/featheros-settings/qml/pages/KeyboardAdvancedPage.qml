@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // More keyboard options: the keyboard model, and where the compose and Alt
 // Gr keys are, the XKB options people actually reach for. Caps Lock and

@@ -493,7 +493,7 @@ SessionWindow::SessionWindow()
     setAttribute(Qt::WA_DeleteOnClose);
     setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
     setWindowTitle(tr("Remote"));
-    setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.remote")));
+    setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.remote")));
     setMinimumSize(640, 360);
 
     m_stack = new QStackedWidget(this);
@@ -507,7 +507,7 @@ SessionWindow::SessionWindow()
     m_chrome->setResizeMode(QQuickWidget::SizeRootObjectToView);
     m_chrome->setFocusPolicy(Qt::ClickFocus);
     m_chrome->rootContext()->setContextProperty(QStringLiteral("host"), this);
-    m_chrome->setSource(QUrl(QStringLiteral("qrc:/qt/qml/WildOS/Remote/SessionChrome.qml")));
+    m_chrome->setSource(QUrl(QStringLiteral("qrc:/qt/qml/FeatherOS/Remote/SessionChrome.qml")));
     if (m_chrome->status() == QQuickWidget::Error) {
         for (const auto &e : m_chrome->errors()) {
             qWarning().noquote() << e.toString();

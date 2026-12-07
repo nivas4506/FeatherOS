@@ -44,11 +44,11 @@ Windows::Windows(QObject *parent)
 
 QQuickWindow *Windows::open(const QString &component, const QVariantMap &properties, const QString &parentWindow, bool modal)
 {
-    QQmlComponent factory(m_engine, QStringLiteral("WildOS.Portal"), component);
+    QQmlComponent factory(m_engine, QStringLiteral("FeatherOS.Portal"), component);
     QObject *object = factory.createWithInitialProperties(properties);
     auto window = qobject_cast<QQuickWindow *>(object);
     if (!window) {
-        qWarning("wildos-portal: %s did not load: %s", qPrintable(component), qPrintable(factory.errorString()));
+        qWarning("featheros-portal: %s did not load: %s", qPrintable(component), qPrintable(factory.errorString()));
         delete object;
         return nullptr;
     }
@@ -70,7 +70,7 @@ bool Windows::attach(QQuickWindow *window, const QString &parentWindow)
 {
     // The portal names the app's window "x11:<id>" or "wayland:<exported
     // handle>". An X11 id means nothing on Wayland (an app on XWayland, or
-    // a Qt app before Wild OS's plasma-integration patch, sends one), so
+    // a Qt app before FeatherOS's plasma-integration patch, sends one), so
     // only the matching kind is used.
     if (parentWindow.startsWith(QStringLiteral("x11:")) && KWindowSystem::isPlatformX11()) {
         bool ok = false;

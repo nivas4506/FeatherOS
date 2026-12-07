@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // An album, an artist, a playlist, Liked songs or every song: the top from
 // the board's album page, then the songs.

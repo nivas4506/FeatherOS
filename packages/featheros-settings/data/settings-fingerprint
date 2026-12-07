@@ -1,8 +1,8 @@
 #!/bin/sh
 # Turns fingerprint sign-in on or off for Settings > Accounts > Sign-in
-# options. Runs as root through pkexec (org.wildos.settings.fingerprint in
-# org.wildos.settings.policy). Writes only /etc/wildos/fingerprint.conf,
-# which wildos-desktop's fingerprint-turn reads for each PAM service; the
+# options. Runs as root through pkexec (org.featheros.settings.fingerprint in
+# org.featheros.settings.policy). Writes only /etc/featheros/fingerprint.conf,
+# which featheros-desktop's fingerprint-turn reads for each PAM service; the
 # PAM files themselves never change. The password keeps working whatever
 # this says. Every failure ends with one plain sentence on stderr, which
 # Settings shows as it is.
@@ -12,7 +12,7 @@
 
 set -eu
 
-CONF=/etc/wildos/fingerprint.conf
+CONF=/etc/featheros/fingerprint.conf
 
 fail() {
     echo "$1" >&2
@@ -41,15 +41,15 @@ case "$1" in
     admin) admin=$2 ;;
 esac
 
-mkdir -p /etc/wildos
-tmp=$(mktemp /etc/wildos/.fingerprint.conf.XXXXXX) || fail "Wild OS could not save the change."
+mkdir -p /etc/featheros
+tmp=$(mktemp /etc/featheros/.fingerprint.conf.XXXXXX) || fail "FeatherOS could not save the change."
 cat > "$tmp" <<CONF
 # Where a fingerprint can be used instead of the password, set in Settings >
 # Accounts > Sign-in options. The password always works as well, and the
-# encrypted disk always needs it. Read by /usr/libexec/wildos/fingerprint-turn
+# encrypted disk always needs it. Read by /usr/libexec/featheros/fingerprint-turn
 # and the permission prompt.
 signin=$signin
 admin=$admin
 CONF
 chmod 0644 "$tmp"
-mv -f "$tmp" "$CONF" || { rm -f "$tmp"; fail "Wild OS could not save the change."; }
+mv -f "$tmp" "$CONF" || { rm -f "$tmp"; fail "FeatherOS could not save the change."; }

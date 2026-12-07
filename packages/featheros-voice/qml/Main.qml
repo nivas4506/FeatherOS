@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Voice
-import WildOS.UI as UI
+import FeatherOS.Voice
+import FeatherOS.UI as UI
 
-// Wild OS Voice (AppVoice.dc): the title bar, the list of recordings on the
+// FeatherOS Voice (AppVoice.dc): the title bar, the list of recordings on the
 // left and the recording, player or Record button on the right.
 UI.AppWindow {
     id: window
@@ -253,7 +253,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Voice/data/wildos-voice.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Voice/data/featheros-voice.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

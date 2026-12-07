@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The low battery mark from SystemPrompts.dc: an outline with one short
 // bar of charge left, amber on a soft amber disc.

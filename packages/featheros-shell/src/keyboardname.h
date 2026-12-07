@@ -5,7 +5,7 @@
 
 // The name the switch pop-up shows for the keyboard Win+Space just chose.
 // KWin knows only the layout underneath, so a Vietnamese keyboard, which is
-// a US layout with Lotus on top (kxkbrc [Layout] WildOSInputMethods, which
+// a US layout with Lotus on top (kxkbrc [Layout] FeatherOSInputMethods, which
 // Settings writes beside LayoutList), would read "English (US)", or nothing
 // at all when two layouts are the same. It follows KWin's own switch
 // signal, because the words KWin sends can be the same for two layouts and

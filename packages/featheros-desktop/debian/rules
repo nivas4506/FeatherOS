@@ -11,8 +11,8 @@ execute_after_dh_install:
 	# Brave: what is switched off and the default search engine (policies;
 	# the search one is recommended, so people can change it), and the
 	# launcher.
-	install -Dm644 files/brave/managed.json debian/featheros-desktop/etc/brave/policies/managed/wildos.json
-	install -Dm644 files/brave/recommended.json debian/featheros-desktop/etc/brave/policies/recommended/wildos.json
+	install -Dm644 files/brave/managed.json debian/featheros-desktop/etc/brave/policies/managed/featheros.json
+	install -Dm644 files/brave/recommended.json debian/featheros-desktop/etc/brave/policies/recommended/featheros.json
 	install -Dm755 files/brave/brave-browser-stable debian/featheros-desktop/usr/bin/brave-browser-stable
 	# Sponsored new tab backgrounds have no policy, only a preference, so
 	# every new profile starts with them off. Brave reads this file from
@@ -20,13 +20,13 @@ execute_after_dh_install:
 	install -Dm644 files/brave/initial_preferences debian/featheros-desktop/opt/brave.com/brave/initial_preferences
 	# Started with every boot without needing systemctl enable.
 	mkdir -p debian/featheros-desktop/usr/lib/systemd/system/graphical.target.wants
-	ln -sf ../wildos-brave-gpu.service debian/featheros-desktop/usr/lib/systemd/system/graphical.target.wants/wildos-brave-gpu.service
+	ln -sf ../featheros-brave-gpu.service debian/featheros-desktop/usr/lib/systemd/system/graphical.target.wants/featheros-brave-gpu.service
 
 execute_after_dh_fixperms:
-	chmod 0755 debian/featheros-desktop/usr/libexec/wildos/wildos-app-names \
-		debian/featheros-desktop/usr/libexec/wildos/wildos-strings \
-		debian/featheros-desktop/usr/libexec/wildos/update-checks \
-		debian/featheros-desktop/usr/libexec/wildos/fingerprint-turn \
-		debian/featheros-desktop/usr/libexec/wildos/sddm-display \
-		debian/featheros-desktop/usr/bin/brave-browser-stable 		debian/featheros-desktop/usr/libexec/wildos/brave-gpu 		debian/featheros-desktop/usr/libexec/wildos/brave-gpu-policy \
-		debian/featheros-desktop/usr/lib/systemd/user-environment-generators/60-wildos-kpipewire-encoder
+	chmod 0755 debian/featheros-desktop/usr/libexec/featheros/featheros-app-names \
+		debian/featheros-desktop/usr/libexec/featheros/featheros-strings \
+		debian/featheros-desktop/usr/libexec/featheros/update-checks \
+		debian/featheros-desktop/usr/libexec/featheros/fingerprint-turn \
+		debian/featheros-desktop/usr/libexec/featheros/sddm-display \
+		debian/featheros-desktop/usr/bin/brave-browser-stable 		debian/featheros-desktop/usr/libexec/featheros/brave-gpu 		debian/featheros-desktop/usr/libexec/featheros/brave-gpu-policy \
+		debian/featheros-desktop/usr/lib/systemd/user-environment-generators/60-featheros-kpipewire-encoder

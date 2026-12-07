@@ -30,7 +30,7 @@ constexpr uint closedExpired = 1;
 // after the window has opened and the background has quit.
 QString keysFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-mail-notifications");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-mail-notifications");
 }
 }
 
@@ -110,7 +110,7 @@ void Notifier::onNewMail(const QString &key, const QString &from, const QString 
                                  QStringLiteral("read"), tr("Mark as read"),
                                  QStringLiteral("archive"), tr("Archive")};
     const QVariantMap hints = {
-        {QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.mail")},
+        {QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.mail")},
         {QStringLiteral("category"), QStringLiteral("email.arrived")},
         {QStringLiteral("x-kde-reply-placeholder-text"), tr("Type a reply")},
         {QStringLiteral("x-kde-reply-submit-button-text"), tr("Send")},
@@ -119,7 +119,7 @@ void Notifier::onNewMail(const QString &key, const QString &from, const QString 
     if (!preview.isEmpty()) {
         body += QStringLiteral("\n") + preview.left(160).toHtmlEscaped();
     }
-    call << QStringLiteral("Mail") << uint(0) << QStringLiteral("org.wildos.mail") << from << body << actions << hints << int(-1);
+    call << QStringLiteral("Mail") << uint(0) << QStringLiteral("org.featheros.mail") << from << body << actions << hints << int(-1);
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, key]() {
         QDBusPendingReply<uint> reply = *watcher;

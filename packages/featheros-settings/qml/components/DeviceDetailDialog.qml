@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One device of System > Devices: what is wrong in plain words when it
 // needs you, then what it really is, the driver running it and where it is

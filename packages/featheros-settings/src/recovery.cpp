@@ -15,13 +15,13 @@
 
 namespace
 {
-const QString tool = QStringLiteral("/usr/libexec/wildos/restore-points");
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-recovery");
+const QString tool = QStringLiteral("/usr/libexec/featheros/restore-points");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-recovery");
 const QString btrfsIndex = QStringLiteral("/.snapshots/index.json");
-const QString ext4Index = QStringLiteral("/var/lib/wildos/restore-points/index.json");
-const QString resetState = QStringLiteral("/var/lib/wildos/reset/state.json");
-const QString recoveryKernel = QStringLiteral("/boot/wildos-recovery/vmlinuz");
-const QString backupDesktop = QStringLiteral("org.wildos.backup.desktop");
+const QString ext4Index = QStringLiteral("/var/lib/featheros/restore-points/index.json");
+const QString resetState = QStringLiteral("/var/lib/featheros/reset/state.json");
+const QString recoveryKernel = QStringLiteral("/boot/featheros-recovery/vmlinuz");
+const QString backupDesktop = QStringLiteral("org.featheros.backup.desktop");
 }
 
 Recovery::Recovery(QObject *parent)
@@ -48,7 +48,7 @@ void Recovery::refresh()
     if (file.open(QIODevice::ReadOnly)) {
         index = QJsonDocument::fromJson(file.readAll()).object();
     }
-    m_available = QFileInfo::exists(tool) && (!index.isEmpty() || QFileInfo::exists(QStringLiteral("/usr/libexec/wildos/settings-recovery")));
+    m_available = QFileInfo::exists(tool) && (!index.isEmpty() || QFileInfo::exists(QStringLiteral("/usr/libexec/featheros/settings-recovery")));
     m_backend = index.value(QStringLiteral("backend")).toString();
     m_enabled = index.value(QStringLiteral("enabled")).toBool(true);
     m_keep = index.value(QStringLiteral("keep")).toInt(5);
@@ -118,9 +118,9 @@ bool Recovery::backupInstalled() const
 
 QDateTime Recovery::lastBackup() const
 {
-    // Backup (wildos-backup) notes each drive's last backup in its settings
+    // Backup (featheros-backup) notes each drive's last backup in its settings
     // file: drives/list, a JSON array of drives with "lastBackup".
-    QSettings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos/backup.conf"),
+    QSettings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featheros/backup.conf"),
                        QSettings::IniFormat);
     const QJsonArray drives = QJsonDocument::fromJson(settings.value(QStringLiteral("drives/list")).toString().toUtf8()).array();
     QDateTime newest;
@@ -208,7 +208,7 @@ void Recovery::reset(const QString &how)
 void Recovery::openBackup()
 {
     // By name, as Devices does: gtk-launch isn't in the image.
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-backup"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-backup"));
     if (!program.isEmpty()) {
         QProcess::startDetached(program, {});
     }

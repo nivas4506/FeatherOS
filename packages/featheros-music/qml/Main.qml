@@ -1,10 +1,10 @@
 import QtCore
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
-// Wild OS Music (AppMusic.dc): the title bar, the sidebar, the page it
+// FeatherOS Music (AppMusic.dc): the title bar, the sidebar, the page it
 // picks, the queue or lyrics when they are open, and the player bar along
 // the foot of the window.
 UI.AppWindow {
@@ -315,7 +315,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Music/data/wildos-music.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Music/data/featheros-music.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

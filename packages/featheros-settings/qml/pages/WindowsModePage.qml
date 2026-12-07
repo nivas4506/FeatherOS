@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Windows apps > Windows mode, laid out as WinModeSettings.dc. Every value
 // is the Windows mode service's own (WindowsMode, src/windowsmode.h); when
@@ -54,7 +54,7 @@ PageScroll {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !WindowsMode.installed && System.storeApp.length > 0
                     text: qsTr("Open the Store")
-                    onClicked: Qt.openUrlExternally("appstream://org.wildos.winmode")
+                    onClicked: Qt.openUrlExternally("appstream://org.featheros.winmode")
                 }
             }
         }
@@ -202,8 +202,8 @@ PageScroll {
                 // Windows only takes a new limit when it starts from off, so
                 // until then the row says plainly that the change is waiting.
                 description: page.status.memoryPending
-                    ? qsTr("Windows gets %1 GB when it next starts. Wild OS restarts it by itself once no Windows app is open.").arg(page.options.memoryGb || 4)
-                    : qsTr("Unused memory is handed back to Wild OS. A change applies once no Windows app is open, when Windows restarts.")
+                    ? qsTr("Windows gets %1 GB when it next starts. FeatherOS restarts it by itself once no Windows app is open.").arg(page.options.memoryGb || 4)
+                    : qsTr("Unused memory is handed back to FeatherOS. A change applies once no Windows app is open, when Windows restarts.")
 
                 UI.ComboBox {
                     anchors.verticalCenter: parent.verticalCenter
@@ -287,7 +287,7 @@ PageScroll {
     // Devices that only work with Windows. The service (winmode/usb.py)
     // remembers each choice and hands the device over whenever Windows
     // runs; this lists what is plugged in and says plainly why a device
-    // stays with Wild OS.
+    // stays with FeatherOS.
     ColumnLayout {
         id: usbSection
         Layout.fillWidth: true
@@ -331,16 +331,16 @@ PageScroll {
             case "blocked": return WindowsUsb.canAllow ? qsTr("Blocked by USB protection until you allow it")
                                                        : qsTr("Blocked by USB protection. Allow it from the shield on the taskbar.");
             case "refused":
-                if (device.problem === "keyboard") return qsTr("You type into Wild OS with it, so it stays here");
-                if (device.problem === "pointer") return qsTr("You move the pointer in Wild OS with it, so it stays here");
-                return qsTr("Wild OS runs from this drive, so it stays here");
+                if (device.problem === "keyboard") return qsTr("You type into FeatherOS with it, so it stays here");
+                if (device.problem === "pointer") return qsTr("You move the pointer in FeatherOS with it, so it stays here");
+                return qsTr("FeatherOS runs from this drive, so it stays here");
             case "waiting":
                 if (device.problem === "in-use") return qsTr("Goes to Windows once you eject it in Files");
                 if (device.problem === "full") return qsTr("Windows can't take any more devices. Switch one off first.");
                 if (device.problem === "failed") return qsTr("Windows couldn't take it. Unplug it and plug it back in.");
                 return WindowsUsb.running ? qsTr("Going to Windows") : qsTr("Goes to Windows when a Windows app opens");
             default:
-                return device.problem === "in-use" ? qsTr("In use by Wild OS. Eject it in Files before Windows can have it.") : qsTr("Used by Wild OS");
+                return device.problem === "in-use" ? qsTr("In use by FeatherOS. Eject it in Files before Windows can have it.") : qsTr("Used by FeatherOS");
             }
         }
 
@@ -357,7 +357,7 @@ PageScroll {
 
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("For a device that only works with Windows, such as a licence dongle, label printer or scanner. Wild OS gets it back when you switch it off or Windows stops.")
+            text: qsTr("For a device that only works with Windows, such as a licence dongle, label printer or scanner. FeatherOS gets it back when you switch it off or Windows stops.")
             size: 12
             color: UI.Style.inkMuted
             wrapMode: Text.Wrap
@@ -604,7 +604,7 @@ PageScroll {
         ]
     }
 
-    // Activating with a Microsoft account (wildos-winmode, activation.py):
+    // Activating with a Microsoft account (featheros-winmode, activation.py):
     // what happens before it starts, the steps while the Activate Windows
     // window is open, and how it went. The agent keeps the state, so closing
     // Settings part way and coming back shows the steps again.

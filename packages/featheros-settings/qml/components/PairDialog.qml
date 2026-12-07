@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Pairing a phone (Pair-Desktop.dc): first how to start it on the phone,
 // then the six digit code both screens show, compared by the person before

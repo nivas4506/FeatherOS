@@ -53,14 +53,14 @@ double degrees(const QString &file)
 
 Sensors::Sensors(QObject *parent)
     : QObject(parent)
-    , m_root(qEnvironmentVariable("WILDOS_COOLER_SYSROOT"))
+    , m_root(qEnvironmentVariable("FEATHEROS_COOLER_SYSROOT"))
 {
     m_timer.setInterval(1000);
     // Readings a moment late are fine; waking with other timers is cheaper.
     m_timer.setTimerType(Qt::VeryCoarseTimer);
     connect(&m_timer, &QTimer::timeout, this, &Sensors::read);
 
-    m_highestFile = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos-cooler/cpu-highest");
+    m_highestFile = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros-cooler/cpu-highest");
     const QList<QByteArray> kept = firstLine(m_highestFile).split(' ');
     m_highestDay = QDate::currentDate();
     if (kept.size() == 2 && QDate::fromString(QString::fromLatin1(kept.at(0)), Qt::ISODate) == m_highestDay) {

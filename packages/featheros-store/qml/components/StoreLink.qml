@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The boards' links ("See all", "Open Settings", the way back): words in
 // the accent at medium weight, with an optional chevron before them.

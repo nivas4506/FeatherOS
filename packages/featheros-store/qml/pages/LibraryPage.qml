@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Library: every app installed from either catalogue, to open, update or
 // uninstall from its menu. The box at the top narrows the list to a name,

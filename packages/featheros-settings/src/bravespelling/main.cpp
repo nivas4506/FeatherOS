@@ -1,4 +1,4 @@
-// wildos-brave-spelling: hands the languages chosen in Settings > Typing to
+// featheros-brave-spelling: hands the languages chosen in Settings > Typing to
 // Brave, through the root helper settings-brave-spelling. Settings runs it
 // when the spelling language changes, and every session starts it once, so
 // an update, a new account or a new display language (which Sonnet follows
@@ -35,7 +35,7 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    const QString stateDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-settings");
+    const QString stateDir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-settings");
     const QString stateFile = stateDir + QStringLiteral("/brave-spelling");
     const QByteArray wanted = languages.join(QLatin1Char(' ')).toUtf8();
     QFile state(stateFile);
@@ -45,7 +45,7 @@ int main(int argc, char *argv[])
     state.close();
 
     // Polkit lets the person at the computer do this without a password.
-    if (QProcess::execute(QStringLiteral("pkexec"), QStringList{QStringLiteral("/usr/libexec/wildos/settings-brave-spelling")} + languages) != 0) {
+    if (QProcess::execute(QStringLiteral("pkexec"), QStringList{QStringLiteral("/usr/libexec/featheros/settings-brave-spelling")} + languages) != 0) {
         return 1;
     }
     QDir().mkpath(stateDir);

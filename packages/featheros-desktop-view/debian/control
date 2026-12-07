@@ -49,5 +49,5 @@ Description: FeatherOS desktop icons and right-click menu
  settings, Personalise and Open in Terminal on the desktop, and Files'
  own item menu on the icons.
  .
- It is a Plasma desktop containment (org.wildos.desktop) and keeps
+ It is a Plasma desktop containment (org.featheros.desktop) and keeps
  Plasma's wallpaper underneath.

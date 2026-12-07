@@ -6,7 +6,7 @@
 #include <QQmlEngine>
 
 // Personalisation > Widgets: the widgets along the screen edges
-// (wildos-edgewidgets). The choices live in wildosedgewidgetsrc [General],
+// (featheros-edgewidgets). The choices live in featherosedgewidgetsrc [General],
 // which the widgets app watches; switching them on or off also starts or
 // stops its user service, which only runs while they are on.
 class EdgeWidgets : public QObject

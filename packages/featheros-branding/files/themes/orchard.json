@@ -16,7 +16,7 @@
         "alpha": 0.96
     },
     "taskbarGlass": {"colour": "#eeeeee", "alpha": 0.94},
-    "wallpaper": "/usr/share/wallpapers/WildOS-golden-haze",
+    "wallpaper": "/usr/share/wallpapers/FeatherOS-golden-haze",
     "underglow": false,
-    "desktopTheme": "wildos-light"
+    "desktopTheme": "featheros-light"
 }

@@ -29,8 +29,8 @@
 #   secureboot=on|off|unsupported
 #                            "unsupported" on BIOS machines and UEFI firmware
 #                            without Secure Boot, where it cannot be turned on.
-#   firewall=on|off          The firewall Wild OS loads at start-up
-#                            (wildos-protection.service, settings-protection)
+#   firewall=on|off          The firewall FeatherOS loads at start-up
+#                            (featheros-protection.service, settings-protection)
 #                            is in place: it turns away connections nothing
 #                            on this computer asked for. Printed only where
 #                            Settings, which ships it, is installed.
@@ -43,7 +43,7 @@
 #                            shown to people; for diagnostics and Settings.
 #   compat32=on|off          32-bit programs can run: "Steam and 32-bit apps"
 #                            is on in Settings and the computer has restarted
-#                            since. Off is how Wild OS ships.
+#                            since. Off is how FeatherOS ships.
 #   ignored=a,b              Warnings this person chose to ignore (see below).
 #
 # Some warnings describe a choice a person can reasonably make and live with:
@@ -54,11 +54,11 @@
 #   security-status unignore KEY    warn about it again
 #
 # Only encryption, apps, devices and secureboot can be ignored. Security
-# updates never can. The list lives in ~/.config/wildos/security-ignored.
+# updates never can. The list lives in ~/.config/featheros/security-ignored.
 
 export LC_ALL=C
 
-ignored_file="${XDG_CONFIG_HOME:-$HOME/.config}/wildos/security-ignored"
+ignored_file="${XDG_CONFIG_HOME:-$HOME/.config}/featheros/security-ignored"
 case "${1:-}" in
     ignore | unignore)
         case "${2:-}" in
@@ -108,7 +108,7 @@ else
     types=$(lsblk -nso TYPE "$root_dev" 2>/dev/null)
     if printf '%s\n' "$types" | grep -qx crypt; then
         echo "encryption=on"
-    elif [ -z "$types" ] && [ -e /etc/wildos/encrypted ]; then
+    elif [ -z "$types" ] && [ -e /etc/featheros/encrypted ]; then
         echo "encryption=on"
     else
         echo "encryption=off"
@@ -137,7 +137,7 @@ elif ! command -v apt-get >/dev/null 2>&1; then
     updates=unknown
 else
     cache_dir=${XDG_RUNTIME_DIR:-/tmp}
-    cache="$cache_dir/wildos-security-updates.$(id -u)"
+    cache="$cache_dir/featheros-security-updates.$(id -u)"
     key="$(mtime /var/lib/dpkg/status) $(mtime "$lists") $checked"
     if [ -r "$cache" ] && [ "$(sed -n 1p "$cache")" = "$key" ]; then
         counts=$(sed -n 2p "$cache")
@@ -165,7 +165,7 @@ fi
 
 # Remembered across logins so "waiting for more than a day" means a day of
 # the machine being used, not a day since this session started.
-state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
+state_dir=${XDG_STATE_HOME:-$HOME/.local/state}/featheros
 since_file=$state_dir/security-updates-since
 if [ "$sec" -gt 0 ]; then
     if [ ! -s "$since_file" ]; then
@@ -220,8 +220,8 @@ fi
 
 # Listing the firewall's rules needs root, so its loader leaves a mark in
 # /run once nft has accepted them; a failed load or a fresh start leaves none.
-if [ -x /usr/libexec/wildos/settings-protection ]; then
-    if [ -f /run/wildos/firewall ]; then
+if [ -x /usr/libexec/featheros/settings-protection ]; then
+    if [ -f /run/featheros/firewall ]; then
         echo "firewall=on"
     else
         echo "firewall=off"

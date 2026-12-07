@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One step of setup, in the setup window and in first run's step 7: 36 / 40
 // padding, a 28px title over a 14px line, the step's content 22 apart (16

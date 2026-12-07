@@ -1,4 +1,4 @@
--- Wild OS: the Microphone switch in Settings > Privacy and security.
+-- FeatherOS: the Microphone switch in Settings > Privacy and security.
 --
 -- Flatpak gives an app sound and the microphone through one socket, so
 -- taking the socket away to stop an app listening also silenced it. Settings
@@ -8,7 +8,7 @@
 -- "no" sees no microphones and nothing it records is linked to one. Its
 -- sound plays as before.
 
-log = Log.open_topic ("s-wildos-mic")
+log = Log.open_topic ("s-featheros-mic")
 
 pps = Plugin.find ("portal-permissionstore")
 
@@ -115,7 +115,7 @@ function unlinkDenied ()
 end
 
 SimpleEventHook {
-  name = "wildos/microphone-denied",
+  name = "featheros/microphone-denied",
   -- Every other target finder runs after this one.
   before = "linking/find-defined-target",
   interests = {

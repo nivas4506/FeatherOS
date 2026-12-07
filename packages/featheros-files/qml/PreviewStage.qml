@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Window
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
-// Development only (WILDOS_FILES_PREVIEW=1): Files drawn over the Wild OS
+// Development only (FEATHEROS_FILES_PREVIEW=1): Files drawn over the FeatherOS
 // wallpaper at the artboard's size and place, with the blur and shadow the
 // compositor adds on a real desktop, so screenshots compare one to one
 // with Main.dc.html and FilesDetails.dc.html.
@@ -22,7 +22,7 @@ Window {
     Image {
         id: wallpaper
         anchors.fill: parent
-        source: "file:///usr/share/wallpapers/WildOS/contents/images/misty-lake.jpg"
+        source: "file:///usr/share/wallpapers/FeatherOS/contents/images/misty-lake.jpg"
         fillMode: Image.PreserveAspectCrop
         verticalAlignment: Image.AlignVCenter
     }

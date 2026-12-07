@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Templates as T
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // The boards' feature card: a photograph, or the deep grey card it falls
 // back to, darkened towards the bottom, with app icons at the top and an

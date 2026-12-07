@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A picture of a firmware settings screen (AcSecureBoot.dc, AcIommu.dc,
 // AcTpm.dc), so the words in the steps have something to be found in: the

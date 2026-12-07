@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One row of 9.4's lists: an optional 20px control at the left (a tick box,
 // or room for one, so a row that belongs to the one above lines up under

@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One of the person's own pictures under Your own: a face tile with a
 // button at its corner that takes the picture off the list and out of the

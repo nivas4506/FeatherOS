@@ -5,7 +5,7 @@
 // it right, and it follows the main display from then on. A taskbar is a
 // bar with the clock; the top bar and any bar already on the main display
 // are left alone. taskbar-items runs this at every sign-in.
-var bars = panels().filter(function (p) { return p.widgets("org.wildos.clock").length > 0; });
+var bars = panels().filter(function (p) { return p.widgets("org.featheros.clock").length > 0; });
 var onMain = bars.some(function (p) { return p.screen === 0; });
 if (!onMain && bars.length > 0) {
     var bar = bars[0];

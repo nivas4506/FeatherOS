@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
 
-// The 42px title bar of a Wild OS app that draws its own (Files, Settings,
+// The 42px title bar of a FeatherOS app that draws its own (Files, Settings,
 // Store, Terminal), or the 44px one of the apps drawn with a taller bar
 // (`tall: true`, which sizes the window buttons to match): an optional
 // Back button (Settings.dc, 34 by 30, radius
@@ -10,8 +10,8 @@ import QtQuick.Window
 // bar moves the window once the pointer has travelled 4px, so the second
 // click of a double click (maximise) still lands here; a middle click is
 // passed on (Files opens a new tab), and a right click opens the window
-// menu, as a right click on any other title bar does (MenusShell.dc). From wildos-files TitleBar and
-// wildos-settings Main.qml.
+// menu, as a right click on any other title bar does (MenusShell.dc). From featheros-files TitleBar and
+// featheros-settings Main.qml.
 Item {
     id: bar
 

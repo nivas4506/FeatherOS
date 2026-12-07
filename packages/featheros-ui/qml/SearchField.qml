@@ -4,7 +4,7 @@ import QtQuick
 // end (Settings.dc 36px, Main.dc and FilesDetails.dc 34px, both radius 8)
 // and a clear button once something is typed. `pill: true` gives the Store
 // and Start shape (Store.dc radius 17, magnifier on the left). From
-// wildos-settings SearchField, with the Store SearchBox's clear button and
+// featheros-settings SearchField, with the Store SearchBox's clear button and
 // Escape behaviour: the first Escape clears, the second is passed on.
 // `iconLeading` puts the magnifier on the left of the square field too (the
 // emoji panel's search, ClipboardEmoji.dc: 34px, 12px in, text 8px after).

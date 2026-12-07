@@ -3,7 +3,7 @@
 #include <QObject>
 #include <QQmlEngine>
 
-// Task Manager's own settings (~/.config/wildos-taskmanagerrc) and the few
+// Task Manager's own settings (~/.config/featheros-taskmanagerrc) and the few
 // things it starts: "Run new task" and the Settings pages it links to.
 class Prefs : public QObject
 {

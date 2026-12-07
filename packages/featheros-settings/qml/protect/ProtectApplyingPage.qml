@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P12 Putting it all in place: one row per step of the plan that ran.
 // The steps that needed the person (Secure Boot, the YubiKey, the PIN,
@@ -131,7 +131,7 @@ ProtectPage {
         case "backup": return qsTr("Backup YubiKey linked");
         case "tpm-pin": return qsTr("TPM plus PIN sealed to Secure Boot");
         case "recovery": return wizard.newRecoveryKey ? qsTr("New recovery key made and checked") : qsTr("Recovery key checked");
-        case "lockdown": return wizard.hasToken("wildos-lockdown") ? qsTr("Lockdown and lockdown password") : qsTr("Lockdown");
+        case "lockdown": return wizard.hasToken("featheros-lockdown") ? qsTr("Lockdown and lockdown password") : qsTr("Lockdown");
         case "sleep-cold": return qsTr("Sleep turns cold after %1").arg(wizard.minutesText(wizard.coldMinutes));
         }
         return step;

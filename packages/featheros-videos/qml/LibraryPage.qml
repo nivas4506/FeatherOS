@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
 // What Videos shows when it is opened without a video: what you watched
 // last, the folders in Videos and the videos loose in it, as tiles in the

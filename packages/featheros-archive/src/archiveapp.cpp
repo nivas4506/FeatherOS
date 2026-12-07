@@ -172,7 +172,7 @@ QQuickWindow *ArchiveApp::makeWindow(const QString &type, const QVariantMap &pro
     if (!m_engine) {
         return nullptr;
     }
-    QQmlComponent component(m_engine, QStringLiteral("WildOS.Archive"), type);
+    QQmlComponent component(m_engine, QStringLiteral("FeatherOS.Archive"), type);
     QObject *object = component.createWithInitialProperties(properties);
     auto *window = qobject_cast<QQuickWindow *>(object);
     if (!window) {

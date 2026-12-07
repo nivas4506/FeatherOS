@@ -84,7 +84,7 @@ QList<Volume> volumes()
 {
     QList<Volume> list;
     const QStorageInfo root(QStringLiteral("/"));
-    list.append({QStringLiteral("Wild OS"), QStringLiteral("/"), QCoreApplication::translate("DirModel", "Local disk"), root.bytesTotal(), root.bytesAvailable()});
+    list.append({QStringLiteral("FeatherOS"), QStringLiteral("/"), QCoreApplication::translate("DirModel", "Local disk"), root.bytesTotal(), root.bytesAvailable()});
     static const QStringList mountRoots = {QStringLiteral("/media/"), QStringLiteral("/run/media/"), QStringLiteral("/mnt/")};
     const auto mounted = QStorageInfo::mountedVolumes();
     for (const QStorageInfo &info : mounted) {
@@ -115,7 +115,7 @@ QString friendlyRoot(const QString &path, QString *rootPath)
         return QCoreApplication::translate("DirModel", "Home");
     }
     QString best = QStringLiteral("/");
-    QString name = QStringLiteral("Wild OS");
+    QString name = QStringLiteral("FeatherOS");
     for (const Volume &v : volumes()) {
         if (v.path != QStringLiteral("/") && isUnder(path, v.path) && v.path.size() > best.size()) {
             best = v.path;
@@ -133,7 +133,7 @@ DirModel::DirModel(QObject *parent)
 {
     m_collator.setNumericMode(true);
     m_collator.setCaseSensitivity(Qt::CaseInsensitive);
-    const KConfigGroup view(KSharedConfig::openConfig(QStringLiteral("wildosfilesrc")), QStringLiteral("View"));
+    const KConfigGroup view(KSharedConfig::openConfig(QStringLiteral("featherosfilesrc")), QStringLiteral("View"));
     m_showHidden = view.readEntry("ShowHidden", false);
     m_lister->setAutoErrorHandlingEnabled(false);
     m_lister->setShowHiddenFiles(true);
@@ -198,12 +198,12 @@ DirModel::~DirModel() = default;
 
 QUrl DirModel::computerUrl()
 {
-    return QUrl(QStringLiteral("wildos-computer:/"));
+    return QUrl(QStringLiteral("featheros-computer:/"));
 }
 
 bool DirModel::showExtensions()
 {
-    const KConfigGroup view(KSharedConfig::openConfig(QStringLiteral("wildosfilesrc")), QStringLiteral("View"));
+    const KConfigGroup view(KSharedConfig::openConfig(QStringLiteral("featherosfilesrc")), QStringLiteral("View"));
     return view.readEntry("ShowExtensions", false);
 }
 
@@ -228,7 +228,7 @@ QVariantList DirModel::pinned() const
     // Read afresh: the folders may have been pinned since this ran last.
     // Only folders on this PC are offered: an app given a network address
     // instead of a file path often can't open it.
-    const KConfig files(QStringLiteral("wildosfilesrc"));
+    const KConfig files(QStringLiteral("featherosfilesrc"));
     const QStringList addresses = files.group(QStringLiteral("Sidebar")).readEntry("Pinned", QStringList());
     QVariantList list;
     for (const QString &address : addresses) {

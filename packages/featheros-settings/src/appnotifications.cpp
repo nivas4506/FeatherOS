@@ -97,10 +97,10 @@ KService::Ptr appService(const QString &desktopEntry)
     if (!service || service->name().isEmpty()) {
         return {};
     }
-    // Hidden entries are left out, except the ones Wild OS makes so that a
-    // Flathub browser's notifications can be told apart (wildos-branding's
+    // Hidden entries are left out, except the ones FeatherOS makes so that a
+    // Flathub browser's notifications can be told apart (featheros-branding's
     // browser-notifications).
-    if (service->noDisplay() && service->property<QString>(QStringLiteral("X-WildOS-NotificationAlias")).isEmpty()) {
+    if (service->noDisplay() && service->property<QString>(QStringLiteral("X-FeatherOS-NotificationAlias")).isEmpty()) {
         return {};
     }
     return service;
@@ -157,13 +157,13 @@ void AppNotifications::reload()
         }
     }
 
-    // Flathub browsers, through the hidden entries Wild OS gives them
-    // (wildos-branding's browser-notifications). Plasma never records a
+    // Flathub browsers, through the hidden entries FeatherOS gives them
+    // (featheros-branding's browser-notifications). Plasma never records a
     // hidden entry as an app it has heard from, so these are listed as
     // soon as the browser is installed.
     const KService::List all = KService::allServices();
     for (const KService::Ptr &service : all) {
-        if (!service->property<QString>(QStringLiteral("X-WildOS-NotificationAlias")).isEmpty()) {
+        if (!service->property<QString>(QStringLiteral("X-FeatherOS-NotificationAlias")).isEmpty()) {
             add(service, {});
         }
     }

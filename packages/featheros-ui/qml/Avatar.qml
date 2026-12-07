@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Effects
 
-// The account picture, or the Wild OS default (a square crop of the
-// wallpaper, /usr/share/wildos/avatar-default.png) when the account has
+// The account picture, or the FeatherOS default (a square crop of the
+// wallpaper, /usr/share/featheros/avatar-default.png) when the account has
 // none. Either is scaled to cover the square and cropped to the circle, as
 // Settings, Start, the lock screen and the sign-in screen draw it; this is
-// wildos-settings Avatar without its System binding, so pass the account's
+// featheros-settings Avatar without its System binding, so pass the account's
 // picture as `source`. If even the default is missing the design's
 // silhouette on the dusk disc shows instead. `ring` adds the lock screen's
 // 4px glass edge.
@@ -14,7 +14,7 @@ Item {
 
     property real size: 60
     property url source
-    property url defaultPicture: "file:///usr/share/wildos/avatar-default.png"
+    property url defaultPicture: "file:///usr/share/featheros/avatar-default.png"
     property bool ring: false
     // The soft drop shadow under the lock and sign-in screens' avatar
     // (Lock.dc: 0 16px 40px rgba(13,15,19,0.35)).

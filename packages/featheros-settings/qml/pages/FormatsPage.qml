@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // More format options, after Windows 11's "Customise format": numbers,
 // money, dates and times, measurements and paper each follow the regional

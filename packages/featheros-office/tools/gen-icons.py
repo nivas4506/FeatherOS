@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Builds the Wild OS icon themes for Write, Tables and Slides.
+"""Builds the FeatherOS icon themes for Write, Tables and Slides.
 
-    tools/gen-icons.py OUTDIR      write images_wildos_svg.zip and
-                                   images_wildos_dark_svg.zip into OUTDIR
+    tools/gen-icons.py OUTDIR      write images_featheros_svg.zip and
+                                   images_featheros_dark_svg.zip into OUTDIR
     tools/gen-icons.py --coverage CONFIG_TREE STOCK_ZIP [UI ...]
                                    list the commands on our screens that
                                    still fall back to LibreOffice's icons,
@@ -10,7 +10,7 @@
                                    theme such as images_colibre_svg.zip
 
 The sources are line icons on a 24 pixel grid in lo/icons: svg/ holds the
-ones drawn on the Wild OS design boards and our own, lucide/ the Lucide
+ones drawn on the FeatherOS design boards and our own, lucide/ the Lucide
 icons we adapted (see lo/icons/CREDITS). lo/icons/icons.txt says which
 icon each command or LibreOffice image uses, and in which tone.
 
@@ -34,7 +34,7 @@ ET.register_namespace("", SVG_NS)
 
 STROKE_WIDTH = 1.8
 
-# Colours from the WildOS and WildOSLight colour schemes. The boards draw
+# Colours from the FeatherOS and FeatherOSLight colour schemes. The boards draw
 # action buttons (Paste, Picture, Find) in the accent colour, formatting in
 # the text colour and the sidebar strip and status bar in a quieter tone.
 TONES = {
@@ -63,8 +63,8 @@ TONES = {
 }
 
 THEMES = {
-    "images_wildos_svg.zip": "light",
-    "images_wildos_dark_svg.zip": "dark",
+    "images_featheros_svg.zip": "light",
+    "images_featheros_dark_svg.zip": "dark",
 }
 
 COMMAND_SIZES = (("cmd/sc_%s.svg", (16, 16)), ("cmd/lc_%s.svg", (24, 24)), ("cmd/32/%s.svg", (32, 32)))
@@ -236,7 +236,7 @@ def render(root, size, tone, palette):
 
 def app_icon(app, size):
     """An app's tile icon, as drawn, at one size."""
-    path = os.path.join(HERE, "..", "data", "org.wildos.%s.svg" % app)
+    path = os.path.join(HERE, "..", "data", "org.featheros.%s.svg" % app)
     if not os.path.exists(path):
         sys.exit("icons.txt: no app icon %s (%s)" % (app, path))
     with open(path, encoding="utf-8") as f:
@@ -257,7 +257,7 @@ def build(outdir):
         for target, icon, tone in entries:
             if icon.startswith("app:"):
                 # A document's own app icon, in its colours (the Recent
-                # list and file type images): data/org.wildos.<app>.svg.
+                # list and file type images): data/org.featheros.<app>.svg.
                 for path, size in outputs(target):
                     files[path] = app_icon(icon[4:], size)
                 continue
@@ -314,7 +314,7 @@ def coverage(config_tree, stock_zip, ui_files):
             scan("sidebar", path)
     with_icon = {c for c in places if "cmd/sc_" + c.lower() in stock or "cmd/lc_" + c.lower() in stock}
     missing = sorted(c for c in with_icon if c.lower() not in mapped)
-    print("%d commands with a stock icon, %d drawn for Wild OS, %d left to LibreOffice"
+    print("%d commands with a stock icon, %d drawn for FeatherOS, %d left to LibreOffice"
           % (len(with_icon), len(with_icon) - len(missing), len(missing)))
     for command in missing:
         print("  %s (%s)" % (command, ", ".join(sorted(places[command]))))

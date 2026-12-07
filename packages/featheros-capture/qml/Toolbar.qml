@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Capture toolbar at the top of the main screen (AppCapture.dc): 6px
 // in, radius 12, on the panel glass with a 16px 40px shadow. Screenshot,
@@ -195,7 +195,7 @@ Item {
                     { separator: true },
                     // The overlay covers the whole screen and would hide Report a problem.
                     { text: qsTr("Report a problem"), run: () => {
-                        Qt.openUrlExternally("wildos-report:capture");
+                        Qt.openUrlExternally("featheros-report:capture");
                         CaptureApp.cancel();
                     } }
                 ]

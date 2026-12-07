@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // The graphics card as a round dial of moving liquid, Cooler's Liquid face
 // in small: the liquid rises with the card's temperature and the ring

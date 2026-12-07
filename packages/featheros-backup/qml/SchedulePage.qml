@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Schedule: whether backups run by themselves, at what time and on which
 // days, and how a missed one is caught up.

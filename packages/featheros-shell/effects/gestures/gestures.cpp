@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -38,7 +38,7 @@
 
 using namespace std::chrono_literals;
 
-namespace WildOS
+namespace FeatherOS
 {
 
 using KWin::EffectWindow;
@@ -46,7 +46,7 @@ using KWin::Window;
 
 namespace
 {
-const QString configFile = QStringLiteral("wildosrc");
+const QString configFile = QStringLiteral("featherosrc");
 const QString configGroup = QStringLiteral("Gestures");
 
 // How far the fingers travel for a swipe to go all the way, in libinput's
@@ -105,7 +105,7 @@ GesturesEffect::GesturesEffect()
 
     // The same name the Show desktop KWin script used, so a key someone set
     // for it in Settings keeps working.
-    m_showDesktopAction->setObjectName(QStringLiteral("Wild OS show desktop"));
+    m_showDesktopAction->setObjectName(QStringLiteral("FeatherOS show desktop"));
     m_showDesktopAction->setText(QStringLiteral("Show the desktop (minimise every window)"));
     KGlobalAccel::self()->setDefaultShortcut(m_showDesktopAction.get(), {Qt::META | Qt::Key_D});
     KGlobalAccel::self()->setShortcut(m_showDesktopAction.get(), {Qt::META | Qt::Key_D});
@@ -746,14 +746,14 @@ void GesturesEffect::endSlide(bool commit, qreal offset)
 }
 
 // Start and the clock's flyout live in plasmashell, which opens them on the
-// screen holding the point given (org.wildos.shell's Shell object, shared
+// screen holding the point given (org.featheros.shell's Shell object, shared
 // with the hot corners). Asynchronous, so a busy plasmashell never holds up
 // the compositor.
 void GesturesEffect::callShell(const QString &method)
 {
     const QPointF cursor = KWin::effects->cursorPos();
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/org/wildos/Shell"),
-                                                       QStringLiteral("org.wildos.Shell"), method);
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/org/featheros/Shell"),
+                                                       QStringLiteral("org.featheros.Shell"), method);
     call << int(cursor.x()) << int(cursor.y());
     QDBusConnection::sessionBus().asyncCall(call);
 }
@@ -852,6 +852,6 @@ int GesturesEffect::requestedEffectChainPosition() const
 
 }
 
-KWIN_EFFECT_FACTORY(WildOS::GesturesEffect, "metadata.json")
+KWIN_EFFECT_FACTORY(FeatherOS::GesturesEffect, "metadata.json")
 
 #include "gestures.moc"

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Keep (AppBackup.dc): how long each kind of backup stays on the drive.
 // Every backup for 2 days, a daily one for 2 weeks, a weekly one for 3

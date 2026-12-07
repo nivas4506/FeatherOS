@@ -8,15 +8,15 @@
 #include <QTimer>
 #include <QUrl>
 
-// Shows every WildOS.UI control in every state, for design review and for
+// Shows every FeatherOS.UI control in every state, for design review and for
 // checking a change in the VM. The scheme follows the system unless
-// WILDOS_UI_THEME=light or dark is set.
+// FEATHEROS_UI_THEME=light or dark is set.
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-ui-gallery"));
-    app.setApplicationDisplayName(QStringLiteral("Wild OS controls"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.uigallery"));
+    app.setApplicationName(QStringLiteral("featheros-ui-gallery"));
+    app.setApplicationDisplayName(QStringLiteral("FeatherOS controls"));
+    app.setDesktopFileName(QStringLiteral("org.featheros.uigallery"));
 
     QCommandLineParser parser;
     parser.addHelpOption();
@@ -45,9 +45,9 @@ int main(int argc, char *argv[])
     }
 
     QQmlApplicationEngine engine;
-#ifdef WILDOS_UI_BUILD_QML
-    if (QFileInfo::exists(QStringLiteral(WILDOS_UI_BUILD_QML "/WildOS/UI/qmldir"))) {
-        engine.addImportPath(QStringLiteral(WILDOS_UI_BUILD_QML));
+#ifdef FEATHEROS_UI_BUILD_QML
+    if (QFileInfo::exists(QStringLiteral(FEATHEROS_UI_BUILD_QML "/FeatherOS/UI/qmldir"))) {
+        engine.addImportPath(QStringLiteral(FEATHEROS_UI_BUILD_QML));
     }
 #endif
     engine.rootContext()->setContextProperty(QStringLiteral("galleryPage"), parser.value(pageOption));
@@ -57,15 +57,15 @@ int main(int argc, char *argv[])
         const QString path = qEnvironmentVariable(variable);
         return QFileInfo::exists(path) ? QUrl::fromLocalFile(path) : QUrl();
     };
-    engine.rootContext()->setContextProperty(QStringLiteral("galleryWallpaper"), fileUrl("WILDOS_GALLERY_WALLPAPER"));
-    engine.rootContext()->setContextProperty(QStringLiteral("galleryPhoto"), fileUrl("WILDOS_GALLERY_PHOTO"));
+    engine.rootContext()->setContextProperty(QStringLiteral("galleryWallpaper"), fileUrl("FEATHEROS_GALLERY_WALLPAPER"));
+    engine.rootContext()->setContextProperty(QStringLiteral("galleryPhoto"), fileUrl("FEATHEROS_GALLERY_PHOTO"));
 
     QString file = parser.positionalArguments().value(0);
     if (file.isEmpty()) {
-        file = QStringLiteral("/usr/share/wildos-ui/Gallery.qml");
-#ifdef WILDOS_UI_GALLERY_QML
+        file = QStringLiteral("/usr/share/featheros-ui/Gallery.qml");
+#ifdef FEATHEROS_UI_GALLERY_QML
         if (!QFileInfo::exists(file)) {
-            file = QStringLiteral(WILDOS_UI_GALLERY_QML);
+            file = QStringLiteral(FEATHEROS_UI_GALLERY_QML);
         }
 #endif
     }

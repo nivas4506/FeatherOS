@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-DISABLED=/usr/share/wildos/autostart-disabled
+DISABLED=/usr/share/featheros/autostart-disabled
 AUTOSTART="
 legacy-dist-deprecation-notice.desktop
 msgdispatcher.desktop
@@ -21,13 +21,13 @@ if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
     dpkg-divert --package featheros-desktop --remove --rename \
         --divert /usr/bin/brave-browser-stable.brave /usr/bin/brave-browser-stable >/dev/null || true
     dpkg-divert --package featheros-desktop --remove --rename \
-        --divert /usr/share/wildos/diverted/plasma-xdg-desktop-portal-kde.service \
+        --divert /usr/share/featheros/diverted/plasma-xdg-desktop-portal-kde.service \
         /usr/lib/systemd/user/plasma-xdg-desktop-portal-kde.service >/dev/null || true
-    rmdir /usr/share/wildos/diverted 2>/dev/null || true
-    # Written by wildos-strings, so dpkg does not know about them.
-    rm -rf /usr/share/wildos/locale
+    rmdir /usr/share/featheros/diverted 2>/dev/null || true
+    # Written by featheros-strings, so dpkg does not know about them.
+    rm -rf /usr/share/featheros/locale
     # Written by brave-gpu-policy.
-    rm -f /etc/brave/policies/managed/wildos-graphics.json /etc/opt/chrome/policies/managed/wildos-graphics.json /etc/chromium/policies/managed/wildos-graphics.json
+    rm -f /etc/brave/policies/managed/featheros-graphics.json /etc/opt/chrome/policies/managed/featheros-graphics.json /etc/chromium/policies/managed/featheros-graphics.json
 fi
 
 #DEBHELPER#

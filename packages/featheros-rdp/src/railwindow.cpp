@@ -186,7 +186,7 @@ void RailWindow::moveToMonitor(int to, const QSize &logical)
     m_follow.monitor = to;
     m_follow.logical = logical;
     m_follow.since.start();
-    qInfo("wildos-rdp: window %08x goes to Windows' monitor %s (scale %.2f) at %d,%d %dx%d", m_id, qPrintable(target.name), target.scale,
+    qInfo("featheros-rdp: window %08x goes to Windows' monitor %s (scale %.2f) at %d,%d %dx%d", m_id, qPrintable(target.name), target.scale,
           rect.x(), rect.y(), rect.width(), rect.height());
     m_client->moveWindow(m_id, rect);
     // Windows may be slow to move a busy app; the first frame from it
@@ -219,14 +219,14 @@ void RailWindow::followSettled()
         // its own keeps it.
         m_follow.corrected = true;
         const QSize wanted(int(std::lround(m_follow.logical.width() * scale())), int(std::lround(m_follow.logical.height() * scale())));
-        qInfo("wildos-rdp: window %08x arrived at %dx%d; asked for %dx%d", m_id, m_frame.width(), m_frame.height(), wanted.width(), wanted.height());
+        qInfo("featheros-rdp: window %08x arrived at %dx%d; asked for %dx%d", m_id, m_frame.width(), m_frame.height(), wanted.width(), wanted.height());
         m_client->moveWindow(m_id, QRect(m_frame.topLeft(), wanted));
         m_followSettle.start(600);
         return;
     }
     m_follow.monitor = -1;
     if (!there) {
-        qInfo("wildos-rdp: window %08x stayed on its monitor in Windows", m_id);
+        qInfo("featheros-rdp: window %08x stayed on its monitor in Windows", m_id);
     }
     if (off && !m_loading && !maximized) {
         resize(got);
@@ -442,7 +442,7 @@ void RailWindow::setRemoteState(quint32 id, quint32 style, quint32 exStyle, bool
     m_layered = (exStyle & WS_EX_LAYERED) && popup;
     // A see-through window Windows passes clicks through (an app's overlay,
     // a dimmed backdrop) does the same here. Taking the clicks, one that
-    // covered the screen left nothing under it usable, Wild OS's own apps
+    // covered the screen left nothing under it usable, FeatherOS's own apps
     // included (issue 92).
     const bool clickThrough = (exStyle & WS_EX_TRANSPARENT) && (exStyle & WS_EX_LAYERED);
     if (clickThrough != flags().testFlag(Qt::WindowTransparentForInput)) {
@@ -1106,7 +1106,7 @@ void RailWindow::maximiseTimeout()
         // Windows would not maximise the app (one with no maximise, or a
         // largest size of its own): this window goes back to the app's
         // size rather than show it in a corner of a bigger one.
-        qInfo("wildos-rdp: window %08x was not maximised by Windows; shown at its own size", m_id);
+        qInfo("featheros-rdp: window %08x was not maximised by Windows; shown at its own size", m_id);
         showNormal();
         resize(logicalSize(m_frame.size()));
     }

@@ -3,7 +3,7 @@ import QtQuick.Layouts
 
 // A short note near the bottom of a window that fades on its own ("Link
 // copied", "Firefox is installed"), with an optional icon and one action.
-// From wildos-store Toast (icon and action) and wildos-files Toast (plain
+// From featheros-store Toast (icon and action) and featheros-files Toast (plain
 // note): 52px with an icon or action, 40 without, radius 12, menu glass,
 // 4 s, or 8 s when there is an action to reach. Toasts are for the app's
 // own news; anything that matters after the window closes goes to a

@@ -1,9 +1,9 @@
 import QtQml
-import WildOS.UI as UI
-import WildOS.Cooler.Faces
+import FeatherOS.UI as UI
+import FeatherOS.Cooler.Faces
 
 // "Use my theme colours" for the cooler's own screen: the same accent the
-// Cooler window reads (WildOS.UI follows Settings) through the same rule
+// Cooler window reads (FeatherOS.UI follows Settings) through the same rule
 // (Faces.themeColours), kept on the face as either changes.
 QtObject {
     id: theme

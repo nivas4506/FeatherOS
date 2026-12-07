@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The on-screen keyboard's languages, reached from Accessibility and from
 // the keyboard itself (its language key's menu, Settings). They start as the

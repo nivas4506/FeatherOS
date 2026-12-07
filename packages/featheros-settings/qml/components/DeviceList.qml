@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One card of System > Devices (SettingsDevices.dc): a row per device with
 // its plain name and one line, the button that fixes it when it needs you,

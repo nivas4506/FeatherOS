@@ -11,7 +11,7 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-wifi-driver");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-wifi-driver");
 
 QByteArray readFile(const QString &path)
 {

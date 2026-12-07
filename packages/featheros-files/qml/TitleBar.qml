@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Shapes
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // The 42px title bar with the tabs in it, as in Windows 11 File Explorer:
 // a tab per folder, + for another, the window buttons on the right, and

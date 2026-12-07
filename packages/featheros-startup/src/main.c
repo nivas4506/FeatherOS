@@ -1,9 +1,9 @@
-/* The Wild OS start-up manager.
+/* The FeatherOS start-up manager.
  *
  *   startup-manager --boot     from the start-up files, before the boot
  *                              screen and the disk unlock prompt
  *   startup-manager --scan     what this PC can start, as JSON, for the
- *                              Settings page (wildos-startup-ctl)
+ *                              Settings page (featheros-startup-ctl)
  *   startup-manager --boot-next N
  *                              ask the firmware to start its entry N next
  *   startup-manager --render FILE [--size WxH] [--demo NAME]
@@ -11,9 +11,9 @@
  *                              against the artboards
  *
  * GRUB stays the first thing the PC runs, unseen. It starts the manager
- * (this same start of Wild OS, with wildos.manager= on the kernel line)
+ * (this same start of FeatherOS, with featheros.manager= on the kernel line)
  * when Space is held, or at every start if that is what Settings says.
- * Choosing Wild OS simply lets start-up carry on. Choosing anything else
+ * Choosing FeatherOS simply lets start-up carry on. Choosing anything else
  * leaves a note for the next start and restarts the PC: a running Linux
  * cannot hand the PC over to Windows any other way.
  */
@@ -34,7 +34,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define RUN "/run/wildos-startup"
+#define RUN "/run/featheros-startup"
 #define BOOT RUN "/boot"
 #define ROOT RUN "/root"
 
@@ -80,7 +80,7 @@ static void config_kv(const char *k, const char *v, void *u)
         have_recovery = atoi(v) != 0;
 }
 
-/* The value of wildos.manager= on the kernel line, or NULL without it. */
+/* The value of featheros.manager= on the kernel line, or NULL without it. */
 static const char *asked(void)
 {
     static char line[4096], value[32];
@@ -92,7 +92,7 @@ static const char *asked(void)
     if (!ok)
         return NULL;
     for (char *word = strtok(line, " \n"); word; word = strtok(NULL, " \n"))
-        if (!strncmp(word, "wildos.manager=", 15)) {
+        if (!strncmp(word, "featheros.manager=", 15)) {
             snprintf(value, sizeof value, "%s", word + 15);
             return value;
         }
@@ -142,11 +142,11 @@ static void message(const char *fmt, const char *name)
 
 /* This start did not fail, it was sent elsewhere: the counts GRUB keeps for
  * start-up recovery and for trying a new kernel go back to what they were
- * before it (16_wildos_startup notes them as wsm_t0 and wsm_k0). */
+ * before it (16_featheros_startup notes them as wsm_t0 and wsm_k0). */
 static void uncount_start(void)
 {
-    sm_env_set(env, "wildos_tries", sm_env_get(env, "wsm_t0"));
-    sm_env_set(env, "wildos_kernel_tried", sm_env_get(env, "wsm_k0"));
+    sm_env_set(env, "featheros_tries", sm_env_get(env, "wsm_t0"));
+    sm_env_set(env, "featheros_kernel_tried", sm_env_get(env, "wsm_k0"));
 }
 
 static void leave(int how)
@@ -156,17 +156,17 @@ static void leave(int how)
     umount(BOOT);
     sync();
     reboot(how);
-    /* Only reached if the kernel refused. Carry on into Wild OS. */
+    /* Only reached if the kernel refused. Carry on into FeatherOS. */
 }
 
 static void set_default(const struct sm_target *t)
 {
-    bool other = t->kind != K_WILDOS;
+    bool other = t->kind != K_FEATHEROS;
     sm_env_set(env, "wsm_def_uuid", other ? t->fs_uuid : "");
     sm_env_set(env, "wsm_def_path", other ? t->path : "");
     sm_env_set(env, "wsm_def_kind", other ? t->loader : "");
     /* A BitLocker Windows has to be started by the firmware itself, which
-     * only a running Wild OS can ask for. */
+     * only a running FeatherOS can ask for. */
     sm_env_set(env, "wsm_def_linux", other && t->bitlocker && t->boot_num >= 0 ? "1" : "");
 }
 
@@ -178,7 +178,7 @@ static void start_other(const struct sm_target *t, bool permanent)
         sm_env_set(env, "wsm_once_uuid", t->fs_uuid);
         sm_env_set(env, "wsm_once_path", t->path);
         sm_env_set(env, "wsm_once_kind", t->loader);
-        sm_env_set(env, "next_entry", "wildos-start-once");
+        sm_env_set(env, "next_entry", "featheros-start-once");
     }
     uncount_start();
     if (screen)
@@ -295,7 +295,7 @@ static bool allowed(const char *disk, const char *account, const char *name)
 static void load_points(void)
 {
     char path[500], row[200];
-    snprintf(path, sizeof path, "%s/wildos-startup/points", boot_dir);
+    snprintf(path, sizeof path, "%s/featheros-startup/points", boot_dir);
     FILE *f = fopen(path, "r");
     while (f && ui.point_count < SM_MAX_POINTS && fgets(row, sizeof row, f)) {
         row[strcspn(row, "\n")] = 0;
@@ -317,7 +317,7 @@ static void restore_points(void)
     if (ui.point_count == 0) {
         /* No points that can be started (an ext4 disk): start-up recovery
          * has the list, and goes back for good. */
-        sm_env_set(env, "wildos_why", "menu");
+        sm_env_set(env, "featheros_why", "menu");
         uncount_start();
         message("%s", tr("Opening restore points"));
         leave(RB_AUTOBOOT);
@@ -342,7 +342,7 @@ static void restore_points(void)
         case SK_ENTER:
         case SK_CTRL_ENTER: {
             char entry[100];
-            snprintf(entry, sizeof entry, "wildos-restore-points>wildos-point-%s",
+            snprintf(entry, sizeof entry, "featheros-restore-points>featheros-point-%s",
                      ui.points[ui.point_selected].id);
             sm_env_set(env, "next_entry", entry);
             uncount_start();
@@ -406,7 +406,7 @@ static double now(void)
     return (double)t.tv_sec + (double)t.tv_nsec / 1e9;
 }
 
-/* Returns when Wild OS is to start. Anything else restarts from inside. */
+/* Returns when FeatherOS is to start. Anything else restarts from inside. */
 static void run(bool counting)
 {
     char ch[8];
@@ -425,7 +425,7 @@ static void run(bool counting)
             ui.countdown = ends - now();
             if (ui.countdown <= 0) {
                 const struct sm_target *t = &ui.targets[ui.default_index];
-                if (t->kind == K_WILDOS)
+                if (t->kind == K_FEATHEROS)
                     return;
                 start_other(t, false);
                 return;
@@ -480,7 +480,7 @@ static void run(bool counting)
                 }
             } else if (t->kind == K_RESTORE) {
                 restore_points();
-            } else if (t->kind == K_WILDOS) {
+            } else if (t->kind == K_FEATHEROS) {
                 if (key == SK_CTRL_ENTER) {
                     set_default(t);
                     sm_env_save(env);
@@ -498,11 +498,11 @@ static void run(bool counting)
 }
 
 /* A graphics driver the start-up files carry but only load for the manager
- * (NVIDIA's own, see 90wildos-startup), one module name a line. Loaded only
+ * (NVIDIA's own, see 90featheros-startup), one module name a line. Loaded only
  * now that the manager is to be seen, so an ordinary start is unchanged. */
 static void load_gpu_driver(void)
 {
-    FILE *f = fopen("/etc/wildos-startup-gpu", "r");
+    FILE *f = fopen("/etc/featheros-startup-gpu", "r");
     if (!f)
         return;
     char mod[64];
@@ -527,12 +527,12 @@ static int boot(void)
     if (!how && !sm_space_held_at_start())
         return 0;
 
-    sm_read_kv("/etc/wildos-startup.conf", host_kv, NULL);
+    sm_read_kv("/etc/featheros-startup.conf", host_kv, NULL);
     if (!*host.boot_uuid || !mount_uuid(host.boot_uuid, BOOT, 0, NULL))
         return 0;
     snprintf(boot_dir, sizeof boot_dir, BOOT "%s", host.boot_rel);
     char path[500];
-    snprintf(path, sizeof path, "%s/wildos-startup/config", boot_dir);
+    snprintf(path, sizeof path, "%s/featheros-startup/config", boot_dir);
     sm_read_kv(path, config_kv, NULL);
     snprintf(path, sizeof path, "%s/grub/grubenv", boot_dir);
     env = sm_env_load(path);
@@ -541,7 +541,7 @@ static int boot(void)
         umount(BOOT);
         return 0;
     }
-    sm_tr_load("/usr/share/wildos-startup", *config.lang ? config.lang : host.lang);
+    sm_tr_load("/usr/share/featheros-startup", *config.lang ? config.lang : host.lang);
     load_points();
     find_targets();
 
@@ -569,7 +569,7 @@ static int boot(void)
 
     run(how && !strcmp(how, "always"));
 
-    /* Wild OS it is. The screen goes dark for the boot screen to draw on. */
+    /* FeatherOS it is. The screen goes dark for the boot screen to draw on. */
     cairo_t *cr = cairo_create(s);
     cairo_set_source_rgb(cr, 0, 0, 0);
     cairo_paint(cr);
@@ -603,9 +603,9 @@ static int render(int argc, char **argv)
     if (!file)
         return 2;
     static const struct { enum sm_kind kind; const char *name, *where; } demo_targets[] = {
-        { K_WILDOS, "Wild OS", "On the main disk" },
+        { K_FEATHEROS, "FeatherOS", "On the main disk" },
         { K_WINDOWS, "Windows 11", "On the second disk" },
-        { K_USB, "USB stick", "Wild OS installer" },
+        { K_USB, "USB stick", "FeatherOS installer" },
         { K_RESTORE, "Restore points", "Go back to an earlier day" },
     };
     bool countdown = !strcmp(demo, "countdown");

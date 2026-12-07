@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FeatherOS browser notifications
+Exec=/usr/libexec/featheros/browser-notifications
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

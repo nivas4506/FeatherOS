@@ -9,11 +9,11 @@
 class QDBusServiceWatcher;
 class QTimer;
 
-// The apps wildos-launchd is opening, for the taskbar's starting line.
+// The apps featheros-launchd is opening, for the taskbar's starting line.
 //
 // KWin's launch feedback ends as soon as any other window is activated,
 // while a slow app may still be on its way. The launch daemon keeps waiting
-// for the app's window and says so on D-Bus (org.wildos.Launch:
+// for the app's window and says so on D-Bus (org.featheros.Launch:
 // LaunchStarted, LaunchWaiting, LaunchEnded), so the taskbar follows these
 // as well.
 // QML in plasmashell has no way to listen to a D-Bus signal, hence this.

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-files VERSION 0.1.0 LANGUAGES CXX)
+project(featheros-files VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,14 +20,14 @@ pkg_check_modules(SECCOMP REQUIRED IMPORTED_TARGET libseccomp)
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-files src/main.cpp)
-target_compile_definitions(wildos-files PRIVATE WILDOS_FILES_VERSION="${PROJECT_VERSION}")
+qt_add_executable(featheros-files src/main.cpp)
+target_compile_definitions(featheros-files PRIVATE FEATHEROS_FILES_VERSION="${PROJECT_VERSION}")
 
 file(GLOB_RECURSE QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 set_source_files_properties(qml/Metrics.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(wildos-files
-    URI WildOS.Files
+qt_add_qml_module(featheros-files
+    URI FeatherOS.Files
     QML_FILES ${QML_SOURCES}
     SOURCES
         src/app.cpp src/app.h
@@ -53,9 +53,9 @@ qt_add_qml_module(wildos-files
         src/safeboxplan.cpp src/safeboxplan.h
 )
 
-target_include_directories(wildos-files PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_include_directories(featheros-files PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 
-target_link_libraries(wildos-files PRIVATE
+target_link_libraries(featheros-files PRIVATE
     Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Svg Qt6::Concurrent
     KF6::KIOCore KF6::KIOGui KF6::KIOWidgets KF6::Solid KF6::ConfigCore
     KF6::CoreAddons KF6::Service KF6::WindowSystem KF6::Purpose
@@ -64,11 +64,11 @@ target_link_libraries(wildos-files PRIVATE
 
 # The safe box: a small program of its own, so the box outlives the Files
 # window it was opened from.
-add_executable(wildos-safebox src/safebox/main.cpp src/safeboxplan.cpp src/programs.cpp)
-target_include_directories(wildos-safebox PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-target_link_libraries(wildos-safebox PRIVATE Qt6::Core Qt6::DBus KF6::KIOCore KF6::Service PkgConfig::SECCOMP)
+add_executable(featheros-safebox src/safebox/main.cpp src/safeboxplan.cpp src/programs.cpp)
+target_include_directories(featheros-safebox PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(featheros-safebox PRIVATE Qt6::Core Qt6::DBus KF6::KIOCore KF6::Service PkgConfig::SECCOMP)
 
-if(WILDOS_FILES_TESTS)
+if(FEATHEROS_FILES_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
     enable_testing()
     qt_add_executable(formatsafety-test tests/formatsafety_test.cpp src/formatsafety.cpp)
@@ -77,18 +77,18 @@ if(WILDOS_FILES_TESTS)
     add_test(NAME formatsafety COMMAND formatsafety-test)
 endif()
 
-install(TARGETS wildos-files wildos-safebox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(PROGRAMS data/remove-details data/files-drop-dev-tools DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/wildos)
-install(FILES data/wildos-files-dev-tools.service data/wildos-files-dev-tools.timer DESTINATION lib/systemd/system)
+install(TARGETS featheros-files featheros-safebox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(PROGRAMS data/remove-details data/files-drop-dev-tools DESTINATION ${CMAKE_INSTALL_PREFIX}/libexec/featheros)
+install(FILES data/featheros-files-dev-tools.service data/featheros-files-dev-tools.timer DESTINATION lib/systemd/system)
 # Advanced protection's rows for these two appear when their hooks exist;
 # Files itself reads the switches (src/protection.cpp).
-install(PROGRAMS data/advanced-protection/scrub_files data/advanced-protection/safebox DESTINATION lib/wildos/advanced-protection.d)
-install(FILES data/org.wildos.files.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/org.wildos.Files.service data/org.wildos.files.FileManager1.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
-install(FILES data/fm-shim-wildos-files.conf DESTINATION lib/systemd/user/fm-shim.service.d RENAME 50-wildos-files.conf)
+install(PROGRAMS data/advanced-protection/scrub_files data/advanced-protection/safebox DESTINATION lib/featheros/advanced-protection.d)
+install(FILES data/org.featheros.files.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.featheros.Files.service data/org.featheros.files.FileManager1.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+install(FILES data/fm-shim-featheros-files.conf DESTINATION lib/systemd/user/fm-shim.service.d RENAME 50-featheros-files.conf)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -102,4 +102,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

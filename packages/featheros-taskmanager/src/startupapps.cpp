@@ -36,7 +36,7 @@ bool isDesktopPart(const QString &file, const KConfigGroup &entry)
     static const QStringList prefixes = {
         QStringLiteral("org.kde."), QStringLiteral("at-spi"), QStringLiteral("xdg-user-dirs"), QStringLiteral("pulseaudio"),
         QStringLiteral("pipewire"), QStringLiteral("geoclue"), QStringLiteral("polkit"), QStringLiteral("gnome-keyring"),
-        QStringLiteral("wildos"), QStringLiteral("org.wildos."), QStringLiteral("kaccess"), QStringLiteral("baloo"),
+        QStringLiteral("featheros"), QStringLiteral("org.featheros."), QStringLiteral("kaccess"), QStringLiteral("baloo"),
         QStringLiteral("gmenudbusmenuproxy"), QStringLiteral("xembedsniproxy"), QStringLiteral("pam_kwallet"), QStringLiteral("powerdevil"),
         QStringLiteral("kde"), QStringLiteral("spice-vdagent"), QStringLiteral("snap-userd"), QStringLiteral("print-applet"),
     };

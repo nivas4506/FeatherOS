@@ -10,7 +10,7 @@
 //
 // Camera, files and internet are the app's sandbox permissions.
 // A switch writes the user override file (~/.local/share/flatpak/overrides/
-// <app>) exactly as the Store's permission switches do (wildos-store
+// <app>) exactly as the Store's permission switches do (featheros-store
 // StoreApp::setPermission): only differences from what the app asked for,
 // with the same tokens, so both always agree. Apps that ask through the
 // desktop's camera or location prompts are remembered by the portal's
@@ -19,8 +19,8 @@
 // The microphone is the exception. Flatpak gives sound and the microphone
 // through one socket, so taking it away silenced the app too. The switch
 // keeps the socket and stores the answer in the permission store ("devices",
-// "microphone"); WirePlumber carries it out (wildos-desktop's
-// scripts/wildos/microphone.lua): no microphones for the app, sound as
+// "microphone"); WirePlumber carries it out (featheros-desktop's
+// scripts/featheros/microphone.lua): no microphones for the app, sound as
 // before. Sockets the old switch took away are given back once, with the
 // microphone answer kept as "no".
 //

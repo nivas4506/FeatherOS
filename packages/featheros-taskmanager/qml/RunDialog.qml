@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // "Run new task", as Windows asks it: type the name of a program and Wild
 // OS starts it.
@@ -18,7 +18,7 @@ UI.Dialog {
     }
 
     title: qsTr("Create new task")
-    text: qsTr("Type the name of a program and Wild OS will open it for you.")
+    text: qsTr("Type the name of a program and FeatherOS will open it for you.")
     onOpened: {
         field.text = "";
         errorLabel.text = "";
@@ -28,7 +28,7 @@ UI.Dialog {
     UI.TextField {
         id: field
         Layout.fillWidth: true
-        placeholderText: qsTr("For example, wildos-files")
+        placeholderText: qsTr("For example, featheros-files")
         error: errorLabel.text.length > 0
         Accessible.name: qsTr("Open")
         onAccepted: dialog.run()

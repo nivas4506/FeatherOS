@@ -11,15 +11,15 @@ namespace Paths
 {
 QString configFile()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos/windows-mode.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featheros/windows-mode.json");
 }
 QString dataDir()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/windows-mode");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros/windows-mode");
 }
 QString runtimeDir()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-windows-mode");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-windows-mode");
 }
 QString mediaDir() { return dataDir() + QStringLiteral("/media"); }
 QString disk() { return dataDir() + QStringLiteral("/windows.qcow2"); }

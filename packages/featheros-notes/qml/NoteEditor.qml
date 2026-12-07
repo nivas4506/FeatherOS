@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Notes
-import WildOS.UI as UI
+import FeatherOS.Notes
+import FeatherOS.UI as UI
 
 // The text of a note, edited as Markdown with the marks styled as you type
 // (MarkdownEditor): what is saved is exactly what was typed. Checklist

@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Themes, laid out as SettingsThemes.dc: the six themes three to a row,
 // then the wallpaper and, for a theme that brings it (Overclock) or once the

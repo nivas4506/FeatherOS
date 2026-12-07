@@ -4,10 +4,10 @@
 #include <QObject>
 #include <QTimer>
 
-// wildos-report --crash-notify, started by wildos-report-crash.path when
+// featheros-report --crash-notify, started by featheros-report-crash.path when
 // report-crash-note leaves a note: "<App> closed unexpectedly", with Not
 // now and Report a problem, at most once per app per day. Which apps were
-// offered today is kept in ~/.cache/wildos-report. It stays while its
+// offered today is kept in ~/.cache/featheros-report. It stays while its
 // notifications can still be answered, then ends.
 class CrashNotify : public QObject
 {

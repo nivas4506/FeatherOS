@@ -1,11 +1,11 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // System > Start-up disk (SettingsStartupDisk.dc): every system this PC can
 // start, which one starts by default, restarting straight into another, and
-// when the start-up manager shows. All of it is wildos-startup's, through
+// when the start-up manager shows. All of it is featheros-startup's, through
 // StartupDisk and its two helpers. The page is read again each time it
 // opens, because a USB stick may have been plugged in since.
 PageScroll {
@@ -285,7 +285,7 @@ PageScroll {
                         opacity: restoreRow.enabled ? 1 : UI.Style.disabledOpacity
                     }
                     title: qsTr("Offer restore points there")
-                    description: qsTr("Go back to an earlier day without starting Wild OS first.")
+                    description: qsTr("Go back to an earlier day without starting FeatherOS first.")
                     enabled: page.managerOn && StartupDisk.restoreAvailable
 
                     UI.Toggle {

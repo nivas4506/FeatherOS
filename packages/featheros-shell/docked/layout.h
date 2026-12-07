@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -19,7 +19,7 @@
 #include <memory>
 #include <vector>
 
-namespace WildOS::Docked
+namespace FeatherOS::Docked
 {
 
 // The arrangement of docked windows, kept apart from KWin so it can be tested

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // Task Manager's own settings, as Windows has them: the page it opens on,
 // how often the numbers update (or paused), and whether the system's own
@@ -80,12 +80,12 @@ Item {
                 UI.SettingRow {
                     width: parent.width
                     iconName: "system"
-                    title: qsTr("Show Wild OS processes")
+                    title: qsTr("Show FeatherOS processes")
                     description: qsTr("List what the system runs for itself under Processes")
 
                     UI.Toggle {
                         checked: Prefs.showSystem
-                        Accessible.name: qsTr("Show Wild OS processes")
+                        Accessible.name: qsTr("Show FeatherOS processes")
                         onToggled: Prefs.showSystem = checked
                     }
                 }

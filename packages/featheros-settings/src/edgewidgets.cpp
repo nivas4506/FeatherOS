@@ -8,13 +8,13 @@
 
 namespace
 {
-const QString unit = QStringLiteral("wildos-edgewidgets.service");
+const QString unit = QStringLiteral("featheros-edgewidgets.service");
 const QString general = QStringLiteral("General");
 }
 
 EdgeWidgets::EdgeWidgets(QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("featherosedgewidgetsrc"), KConfig::SimpleConfig))
     , m_watcher(KConfigWatcher::create(m_config))
 {
     read();
@@ -28,7 +28,7 @@ EdgeWidgets::EdgeWidgets(QObject *parent)
 
 bool EdgeWidgets::installed() const
 {
-    return QFile::exists(QStringLiteral("/usr/bin/wildos-edgewidgets"));
+    return QFile::exists(QStringLiteral("/usr/bin/featheros-edgewidgets"));
 }
 
 void EdgeWidgets::read()
@@ -70,7 +70,7 @@ void EdgeWidgets::setEnabled(bool on)
     m_enabled = on;
     // Docked windows fill the screen, so widgets that windows cover would
     // stay under them; with docking on, windows stop at the widgets.
-    if (on && !m_reserve && KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("wildos_dockedEnabled", false)) {
+    if (on && !m_reserve && KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("featheros_dockedEnabled", false)) {
         m_config->reparseConfiguration();
         write("Reserve", true);
         m_config->group(general).writeEntry("ReserveForDocked", true);
@@ -114,7 +114,7 @@ void EdgeWidgets::edit()
     }
     // The app's D-Bus activation file starts its service if it is not
     // running yet.
-    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.wildos.EdgeWidgets"),
-                                                                           QStringLiteral("/org/wildos/EdgeWidgets"),
-                                                                           QStringLiteral("org.wildos.EdgeWidgets"), QStringLiteral("Edit")));
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.featheros.EdgeWidgets"),
+                                                                           QStringLiteral("/org/featheros/EdgeWidgets"),
+                                                                           QStringLiteral("org.featheros.EdgeWidgets"), QStringLiteral("Edit")));
 }

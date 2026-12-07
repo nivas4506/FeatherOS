@@ -7,7 +7,7 @@
 #include <QQmlEngine>
 #include <QVariantList>
 
-// Terminal's settings, kept in wildosterminalrc. Every window, in every
+// Terminal's settings, kept in featherosterminalrc. Every window, in every
 // Terminal process, follows a change at once: writes are announced and
 // each process reads them back.
 class Config : public QObject

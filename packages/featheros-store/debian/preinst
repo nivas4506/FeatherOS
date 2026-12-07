@@ -7,9 +7,9 @@ set -e
 # itself, so Kicksecure's definition is moved aside where flatpak never reads
 # it.
 if [ "$1" = "install" ] || [ "$1" = "upgrade" ]; then
-    mkdir -p /usr/share/wildos/flatpak-remotes-disabled
+    mkdir -p /usr/share/featheros/flatpak-remotes-disabled
     dpkg-divert --package featheros-store --add --rename \
-        --divert /usr/share/wildos/flatpak-remotes-disabled/flathub.flatpakrepo \
+        --divert /usr/share/featheros/flatpak-remotes-disabled/flathub.flatpakrepo \
         /etc/flatpak/remotes.d/flathub.flatpakrepo >/dev/null
 fi
 

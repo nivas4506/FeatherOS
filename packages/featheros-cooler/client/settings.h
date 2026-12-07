@@ -4,16 +4,16 @@
 #include <QStringList>
 #include <QtGlobal>
 
-// The names in ~/.config/wildoscoolerrc. The Cooler window writes them and
-// the program that draws the faces (wildos-cooler-faces) reads them, so they
+// The names in ~/.config/featheroscoolerrc. The Cooler window writes them and
+// the program that draws the faces (featheros-cooler-faces) reads them, so they
 // are spelled once, here.
 
 namespace Cooler::Settings
 {
-inline constexpr char file[] = "wildoscoolerrc";
+inline constexpr char file[] = "featheroscoolerrc";
 
 inline constexpr char screenGroup[] = "Screen";
-// A face id from WildOS.Cooler.Faces.
+// A face id from FeatherOS.Cooler.Faces.
 inline constexpr char face[] = "Face";
 inline constexpr char brightness[] = "Brightness";
 inline constexpr char rotation[] = "Rotation";
@@ -47,7 +47,7 @@ inline constexpr char pictureFit[] = "Fit";
 // "none", "one" or "both".
 inline constexpr char pictureReading[] = "Reading";
 inline constexpr char pictureDim[] = "Dim";
-inline constexpr char picturesFolder[] = "wildos-cooler/pictures";
+inline constexpr char picturesFolder[] = "featheros-cooler/pictures";
 inline constexpr char picturePrefix[] = "picture:";
 inline constexpr qint64 pictureLimit = 32 * 1024 * 1024;
 

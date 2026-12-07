@@ -12,7 +12,7 @@ class KConfigGroup;
 
 // Remembers how large an app window was and whether it was maximised, and
 // gives it that size back the next time the app starts. Kept in
-// ~/.config/wildoswindowsrc under the app's desktop file name and `key`,
+// ~/.config/featheroswindowsrc under the app's desktop file name and `key`,
 // so each kind of window an app has keeps its own size.
 //
 // Only the size: the compositor places windows on Wayland. A window whose

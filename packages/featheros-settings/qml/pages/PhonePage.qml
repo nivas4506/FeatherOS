@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import QtCore
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Settings > Phone (Main.dc on the phone link canvas): the paired phone
 // with Ring and Unpair, then a switch for each thing it does here. With no
@@ -55,14 +55,14 @@ PageScroll {
                     }
                     UI.Label {
                         Layout.fillWidth: true
-                        text: qsTr("See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with Wild OS Mobile, straight between the two, with no account.")
+                        text: qsTr("See your phone's notifications, texts and calls here, share the clipboard and files, and use it as a hotspot. It works with FeatherOS Mobile, straight between the two, with no account.")
                         color: UI.Style.inkMuted
                         wrapMode: Text.Wrap
                         elide: Text.ElideNone
                     }
                     UI.Label {
                         Layout.fillWidth: true
-                        text: qsTr("Phone link is experimental. For now it only works with phones running Wild OS Mobile.")
+                        text: qsTr("Phone link is experimental. For now it only works with phones running FeatherOS Mobile.")
                         color: UI.Style.inkMuted
                         size: 12
                         wrapMode: Text.Wrap
@@ -138,7 +138,7 @@ PageScroll {
                     }
 
                     UI.Label {
-                        text: qsTr("Wild OS Mobile")
+                        text: qsTr("FeatherOS Mobile")
                         color: UI.Style.inkMuted
                     }
                 }

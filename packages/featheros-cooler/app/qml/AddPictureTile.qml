@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The last tile under Your own: an empty screen with a plus that opens the
 // file chooser, and turns to a spinner while a picture is being copied.

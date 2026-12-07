@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Personalisation > Widgets: the stacks of widgets along the screen edges
-// (wildos-edgewidgets). Which widgets go where is chosen on the desktop
+// (featheros-edgewidgets). Which widgets go where is chosen on the desktop
 // itself, in edit mode; this page turns them on and sets their look.
 PageScroll {
     id: page
@@ -66,7 +66,7 @@ PageScroll {
 
                 UI.SettingRow {
                     title: qsTr("Style")
-                    description: qsTr("Cards sit on a backing plate like the rest of Wild OS; bare widgets sit straight on the wallpaper")
+                    description: qsTr("Cards sit on a backing plate like the rest of FeatherOS; bare widgets sit straight on the wallpaper")
 
                     UI.ComboBox {
                         anchors.verticalCenter: parent.verticalCenter
@@ -103,7 +103,7 @@ PageScroll {
 
     UI.Label {
         Layout.fillWidth: true
-        text: qsTr("Readings come from this PC and Wild OS's own apps. Only Weather goes online, to fetch the forecast for the place you type.")
+        text: qsTr("Readings come from this PC and FeatherOS's own apps. Only Weather goes online, to fetch the forecast for the place you type.")
         size: 12
         color: UI.Style.inkMuted
         wrapMode: Text.Wrap

@@ -1,10 +1,10 @@
-// wildos-cooler: Cooler, the Wild OS app for liquid coolers with a screen.
+// featheros-cooler: Cooler, the FeatherOS app for liquid coolers with a screen.
 // It chooses the face on the cooler's screen, sets the pump and fan speeds
 // and shows the readings. Nothing goes online.
 //
 // One instance: a second start brings the open window forward.
 //
-// WILDOS_COOLER_FAKE=kraken, krakenz or none stands in for the cooler, for
+// FEATHEROS_COOLER_FAKE=kraken, krakenz or none stands in for the cooler, for
 // rendering the pages and for tests (see fakebackend.h).
 
 #include "coolerapp.h"
@@ -53,10 +53,10 @@ private:
 // The launch splash, in the icon's blues.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QCoreApplication::translate("main", "Cooler")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-cooler.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-cooler.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#7fd4ff"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#2a7fd6"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -76,20 +76,20 @@ QObject *makeSplash(QQmlEngine *engine)
 int main(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand "Save a report" to the Wild OS file dialog.
+    // platform theme hand "Save a report" to the FeatherOS file dialog.
     QApplication app(argc, argv);
-    // KDBusService takes the D-Bus name org.wildos.cooler from this domain
+    // KDBusService takes the D-Bus name org.featheros.cooler from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("cooler"));
     app.setApplicationDisplayName(QStringLiteral("Cooler"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_COOLER_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.cooler"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-cooler")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_COOLER_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.cooler"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-cooler")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Cooler"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Cooler"));
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption pageOption(QStringLiteral("page"), QStringLiteral("Open on this page: screen, cooling, lighting or about."),
@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
     QQuickStyle::setStyle(QStringLiteral("Basic"));
     QQuickWindow::setDefaultAlphaBuffer(true);
 
-    const QString fake = qEnvironmentVariable("WILDOS_COOLER_FAKE");
+    const QString fake = qEnvironmentVariable("FEATHEROS_COOLER_FAKE");
     Cooler::Backend *backend = nullptr;
     if (fake.isEmpty()) {
         backend = new Cooler::ServiceBackend(&app);
@@ -170,7 +170,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Cooler", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Cooler", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

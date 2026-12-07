@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Choose options: 9.4 in the setup window and 3.10 in first run, the same
 // page with its own title and main button ("Set up", or "Finish"). The

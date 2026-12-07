@@ -1,13 +1,13 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // The Task Manager window as TaskManager.dc.html draws it: one glass sheet,
 // 1140 by 690, with a 46px title bar (icon, "Task Manager", the search box
 // in the middle, window buttons), the page list on the left and the page
 // on the right under its own 54px header. KWin's snap layouts find the
-// maximise button by the app id org.wildos.taskmanager (46px bar).
+// maximise button by the app id org.featheros.taskmanager (46px bar).
 UI.AppWindow {
     id: window
 
@@ -147,7 +147,7 @@ UI.AppWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 18
                 height: 18
-                name: "org.wildos.taskmanager"
+                name: "org.featheros.taskmanager"
             }
 
             UI.Label {

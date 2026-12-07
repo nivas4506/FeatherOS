@@ -6,7 +6,7 @@
 
 // Where Music keeps things. The songs and playlists stay in the Music
 // folder, readable by anything; the app's own index, covers and state are
-// its business and live under ~/.local/share/wildos-music.
+// its business and live under ~/.local/share/featheros-music.
 namespace MusicPaths
 {
 inline QString musicFolder()
@@ -22,7 +22,7 @@ inline QString playlistFolder()
 
 inline QString dataFolder()
 {
-    return QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath(QStringLiteral("wildos-music"));
+    return QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)).filePath(QStringLiteral("featheros-music"));
 }
 
 inline QString indexFile()

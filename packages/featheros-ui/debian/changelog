@@ -3,113 +3,113 @@ featheros-ui (0.1.42) trixie; urgency=medium
   * Icons for grouping windows, ungrouping them and stepping out of a
     group.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 14:15:35 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 01 Dec 2026 14:15:35 +0000
 
 featheros-ui (0.1.41) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without
     overshooting or springing back.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:18:44 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 01 Dec 2026 13:18:44 +0000
 
 featheros-ui (0.1.40) trixie; urgency=medium
 
   * Small labels read in sentence case with ordinary letter spacing,
     instead of spaced-out capitals.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 01 Dec 2026 13:13:44 +0000
 
 featheros-ui (0.1.39) trixie; urgency=medium
 
   * Groundwork for something new.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 17:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 30 Nov 2026 17:00:00 +0000
 
 featheros-ui (0.1.38) trixie; urgency=medium
 
   * Icons for the edge widgets: memory, graphics card, temperature, network speed, top apps, cloud, calendar and note.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 14:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 30 Nov 2026 14:00:00 +0000
 
 featheros-ui (0.1.37) trixie; urgency=medium
 
   * A wand icon for guided set-ups.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 30 Nov 2026 12:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 30 Nov 2026 12:00:00 +0000
 
 featheros-ui (0.1.36) trixie; urgency=medium
 
   * An accent of your own that is too dark for dark mode's text on it is
     lightened until that text reads.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 23:40:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 29 Nov 2026 23:40:00 +0000
 
 featheros-ui (0.1.35) trixie; urgency=medium
 
   * Label: no binding loop warning when a label's size changes while it
     is shown.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 22:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 29 Nov 2026 22:00:00 +0000
 
 featheros-ui (0.1.34) trixie; urgency=medium
 
   * UpdateOrbit: the Updates icon's "Orbit ring". Two arcs orbit a faint
     ring while checking, grow and slow as the download and install go, and
     close the ring into a tick when the update is done.
-  * Mouse-wheel scrolling in Wild OS's apps eases to its place, about
+  * Mouse-wheel scrolling in FeatherOS's apps eases to its place, about
     100 px a notch as on Windows, and notches in a row add up. Touchpads,
     Ctrl and Shift with the wheel, sliders, combo boxes and anything that
     takes the wheel itself are left as they were.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:53:44 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 29 Nov 2026 20:53:44 +0000
 
 featheros-ui (0.1.33) trixie; urgency=medium
 
   * Finds the program file an app starts and opens Files on it, for
     Start's "Open file location".
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 20:25:22 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 29 Nov 2026 20:25:22 +0000
 
 featheros-ui (0.1.31) trixie; urgency=medium
 
   * A search field can leave on the first Escape instead of clearing
     first.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 20:50:53 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 28 Nov 2026 20:50:53 +0000
 
 featheros-ui (0.1.30) trixie; urgency=medium
 
   * Tells the sign-in and lock screens how long an account's PIN is.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 27 Nov 2026 09:20:54 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 27 Nov 2026 09:20:54 +0000
 
 featheros-ui (0.1.29) trixie; urgency=medium
 
   * In light mode a hover highlight fades in cleanly, without a grey
     flicker as it starts.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:24:59 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 26 Nov 2026 10:24:59 +0000
 
 featheros-ui (0.1.28) trixie; urgency=medium
 
   * In light mode a hover highlight fades out cleanly instead of leaving a
     grey shadow behind as it goes.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:03:22 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 26 Nov 2026 10:03:22 +0000
 
 featheros-ui (0.1.27) trixie; urgency=medium
 
   * Windows have a visible thin grey border in light mode, as in Windows
     11.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:00:31 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 26 Nov 2026 10:00:31 +0000
 
 featheros-ui (0.1.26) trixie; urgency=medium
 
   * Moving the pointer along a list or menu lights one row at a time; the
     row it leaves clears at once instead of fading out beside the next.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 15:52:08 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 23 Nov 2026 15:52:08 +0000
 
 featheros-ui (0.1.25) trixie; urgency=medium
 
@@ -117,21 +117,21 @@ featheros-ui (0.1.25) trixie; urgency=medium
     Filipino, Finnish, Latvian, Lithuanian, Malay, Marathi, Norwegian,
     Serbian, Slovak, Slovenian, Tamil, Telugu and Thai.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 02:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 20 Nov 2026 02:00:00 +0000
 
 featheros-ui (0.1.24) trixie; urgency=medium
 
   * Add to desktop makes a shortcut that links to the app, so it keeps up
     with the app's updates instead of keeping the old name or icon.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 22:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 22:00:00 +0000
 
 featheros-ui (0.1.23) trixie; urgency=medium
 
   * Apps can be put on the desktop as shortcuts, for Start's Add to
     desktop.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 21:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 21:00:00 +0000
 
 featheros-ui (0.1.22) trixie; urgency=medium
 
@@ -139,7 +139,7 @@ featheros-ui (0.1.22) trixie; urgency=medium
     Hindi, Hungarian, Indonesian, Japanese, Korean, Brazilian Portuguese,
     Romanian, Russian, Swedish, Turkish, Ukrainian and Vietnamese.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 20:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 20:00:00 +0000
 
 featheros-ui (0.1.21) trixie; urgency=medium
 
@@ -147,33 +147,33 @@ featheros-ui (0.1.21) trixie; urgency=medium
     the display language chosen in Settings > Time and language applies
     to this app.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 14:00:00 +0000
 
 featheros-ui (0.1.20) trixie; urgency=medium
 
-  * Windows of Wild OS apps are easier to catch for resizing at the
+  * Windows of FeatherOS apps are easier to catch for resizing at the
     corners and the top edge.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 09:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 18 Nov 2026 09:30:00 +0000
 
 featheros-ui (0.1.19) trixie; urgency=medium
 
   * Right-click menus can offer the faster graphics card for an app or
     program on a PC with two.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 17 Nov 2026 12:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 17 Nov 2026 12:00:00 +0000
 
 featheros-ui (0.1.18) trixie; urgency=medium
 
   * The sign-in screen can tell whether an account signs in with a PIN.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 16 Nov 2026 15:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 16 Nov 2026 15:00:00 +0000
 
 featheros-ui (0.1.17) trixie; urgency=medium
 
   * The lock screen can tell whether the account has a PIN.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 16 Nov 2026 10:45:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 16 Nov 2026 10:45:00 +0000
 
 featheros-ui (0.1.16) trixie; urgency=medium
 
@@ -191,14 +191,14 @@ featheros-ui (0.1.16) trixie; urgency=medium
     controls and square toolbar buttons.
   * Menus follow the animation speed setting.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 00:32:01 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 15 Nov 2026 00:32:01 +0000
 
 featheros-ui (0.1.15) trixie; urgency=medium
 
-  * Loads the translations every Wild OS package ships for the display
+  * Loads the translations every FeatherOS package ships for the display
     language chosen in Settings, and its own controls are in French.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 00:15:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 15 Nov 2026 00:15:00 +0000
 
 featheros-ui (0.1.14) trixie; urgency=medium
 
@@ -206,25 +206,25 @@ featheros-ui (0.1.14) trixie; urgency=medium
     password after a restart or every so many hours is off unless you
     switch it on in Advanced protection (Strict and Maximum switch it on).
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 16:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 16:00:00 +0000
 
 featheros-ui (0.1.13) trixie; urgency=medium
 
   * A password shown as text and then copied goes on the clipboard
     marked as a password, so the clipboard history leaves it out.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 14:56:10 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 14:56:10 +0000
 
 featheros-ui (0.1.12) trixie; urgency=medium
 
   * NoPaste: a field with it takes only what is typed. Paste, Shift+Insert,
     middle click and dropped text do nothing, and its right-click menu has
     no Paste.
-  * Double-clicking the top or bottom edge of a Wild OS app's window
+  * Double-clicking the top or bottom edge of a FeatherOS app's window
     stretches it to the screen's full height, a side to its full width,
     as on Windows. Double-click again to put it back.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 09:45:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 09:45:00 +0000
 
 featheros-ui (0.1.11) trixie; urgency=medium
 
@@ -234,7 +234,7 @@ featheros-ui (0.1.11) trixie; urgency=medium
     nowhere, and clicking elsewhere finishes the box as before. An app
     with its own undo, like Notes, can send Undo through the menu.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 08:54:22 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 08:54:22 +0000
 
 featheros-ui (0.1.10) trixie; urgency=medium
 
@@ -242,7 +242,7 @@ featheros-ui (0.1.10) trixie; urgency=medium
     as single line ones: Undo, Cut, Copy, Paste, Select all and Emoji.
     The Menu key and Shift+F10 open it too.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 07:54:43 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 07:54:43 +0000
 
 featheros-ui (0.1.9) trixie; urgency=medium
 
@@ -250,64 +250,64 @@ featheros-ui (0.1.9) trixie; urgency=medium
     or minimised, so background prompts no longer keep the processor
     awake.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 14:40:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 13 Nov 2026 14:40:00 +0000
 
 featheros-ui (0.1.8) trixie; urgency=medium
 
   * Two fingers swiped left or right on a touchpad go back and forward in
-    every Wild OS app that follows the mouse's back and forward buttons.
+    every FeatherOS app that follows the mouse's back and forward buttons.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:33:25 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 00:33:25 +0000
 
 featheros-ui (0.1.7) trixie; urgency=medium
 
   * Drop-down lists can draw a divider between groups of choices.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 23:47:01 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 23:47:01 +0000
 
 featheros-ui (0.1.6) trixie; urgency=medium
 
   * No navy left: surfaces, glass, shadows and the logo tile use the
-    same neutral greys as the rest of Wild OS.
+    same neutral greys as the rest of FeatherOS.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 22:40:26 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 22:40:26 +0000
 
 featheros-ui (0.1.5) trixie; urgency=medium
 
   * The sign-in screen stops offering the fingerprint reader when "Sign in
     and unlock" is off in Settings > Accounts > Sign-in options.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 23:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 23:00:00 +0000
 
 featheros-ui (0.1.4) trixie; urgency=medium
 
   * System.fingerprintReader(), for the sign-in screen.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 18:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 18:30:00 +0000
 
 featheros-ui (0.1.3) trixie; urgency=medium
 
-  * TimeFormat, the time format every Wild OS clock uses: the regional
+  * TimeFormat, the time format every FeatherOS clock uses: the regional
     format with the 12-hour or 24-hour clock chosen in Settings > Date
     and time, following a change straight away.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 14:31:15 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 14:31:15 +0000
 
 featheros-ui (0.1.2) trixie; urgency=medium
 
   * LoadingSplash, the splash apps show while they open.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 10 Nov 2026 17:02:15 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 10 Nov 2026 17:02:15 +0000
 
 featheros-ui (0.1.1) trixie; urgency=medium
 
   * Stronger text on glass makes glass behind text nearly solid and muted text
     brighter.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 10 Nov 2026 08:10:42 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 10 Nov 2026 08:10:42 +0000
 
 featheros-ui (0.1.0) trixie; urgency=medium
 
   * Initial release.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 07 Nov 2026 12:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 07 Nov 2026 12:00:00 +0000

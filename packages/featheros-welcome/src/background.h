@@ -8,13 +8,13 @@
 
 // The work that carries on after the welcome window has closed: copying
 // files from Windows and installing the starter apps. Each runs as its own
-// "wildos-welcome --copy" or "--install" process and shows its progress
+// "featheros-welcome --copy" or "--install" process and shows its progress
 // as a desktop job, the way copies in Files do.
 namespace Background
 {
 int runCopy(const QString &jobFile);
 int runInstall(const QString &jobFile);
-void notify(const QString &summary, const QString &body, const QString &icon = QStringLiteral("wildos"));
+void notify(const QString &summary, const QString &body, const QString &icon = QStringLiteral("featheros"));
 }
 
 class CopyJob : public KJob

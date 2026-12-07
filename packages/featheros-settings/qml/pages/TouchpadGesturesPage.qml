@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Touchpad gestures, one tab for each number of fingers: two inside apps,
-// three and four for the system's own swipes. KWin's wildos_gestures
-// effect and the apps pick up each change at once from wildosrc
+// three and four for the system's own swipes. KWin's featheros_gestures
+// effect and the apps pick up each change at once from featherosrc
 // [Gestures] (the Gestures backend). Only gestures libinput reports on
 // real touchpads are listed; a thumb-and-fingers pinch is not, because
 // libinput takes a still thumb for a resting one and drops the gesture.
@@ -258,7 +258,7 @@ PageScroll {
             UI.LinkButton {
                 text: qsTr("Learn more")
                 Accessible.name: qsTr("Learn more about touchpad gestures")
-                onClicked: Qt.openUrlExternally("https://help.wildos.io/using/touchpad-gestures/")
+                onClicked: Qt.openUrlExternally("https://help.featheros.io/using/touchpad-gestures/")
             }
 
             Item {

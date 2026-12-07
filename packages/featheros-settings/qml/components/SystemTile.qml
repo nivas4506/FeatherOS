@@ -1,20 +1,20 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 40px tile beside each system on System > Start-up disk
-// (SettingsStartupDisk.dc): the Wild OS logo on its dark tile, the Windows
+// (SettingsStartupDisk.dc): the FeatherOS logo on its dark tile, the Windows
 // logo on blue, and a disk or a USB stick on a neutral tile for anything
 // else. Every tile has the board's gloss, pale inner edge and soft shadow.
 Item {
     id: tile
 
-    // "wildos", "windows", "linux" or "usb".
+    // "featheros", "windows", "linux" or "usb".
     property string kind
 
     readonly property var fills: ({
-        "wildos": { from: "#262b4a", to: "#10121f", end: 0.7 },
+        "featheros": { from: "#262b4a", to: "#10121f", end: 0.7 },
         "windows": { from: "#58b6ff", to: "#1565d8", end: 1 }
     })
     readonly property var fill: fills[kind] || { from: "#6d7484", to: "#3b404c", end: 1 }
@@ -49,10 +49,10 @@ Item {
             }
         }
 
-        // The Wild OS mark at 25px, in the logo's own blue to rose.
+        // The FeatherOS mark at 25px, in the logo's own blue to rose.
         Item {
             anchors.centerIn: parent
-            visible: tile.kind === "wildos"
+            visible: tile.kind === "featheros"
             width: 25
             height: 25
 
@@ -100,7 +100,7 @@ Item {
 
         PathIcon {
             anchors.centerIn: parent
-            visible: tile.kind !== "wildos" && tile.kind !== "windows"
+            visible: tile.kind !== "featheros" && tile.kind !== "windows"
             name: tile.kind === "usb" ? "usb" : "hard-drive"
             size: 20
             strokeWidth: 1.8

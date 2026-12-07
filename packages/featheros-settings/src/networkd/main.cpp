@@ -1,4 +1,4 @@
-// wildos-network: the part of Advanced network settings that runs as root.
+// featheros-network: the part of Advanced network settings that runs as root.
 //
 // Encrypted DNS by default. NetworkManager has no setting for a default DNS
 // server, and systemd-resolved's global servers would be asked alongside a
@@ -11,18 +11,18 @@
 // afterwards: each profile is only ever defaulted once.
 //
 // Settings > Privacy and security > Advanced protection's Encrypted DNS
-// (dns, dns_strict and dns_provider in /etc/wildos/advanced-protection).
+// (dns, dns_strict and dns_provider in /etc/featheros/advanced-protection).
 // On is the default above, with the chosen provider in Quad9's place.
-// Strict (Maximum protection) makes every network Wild OS looks after use
+// Strict (Maximum protection) makes every network FeatherOS looks after use
 // the provider over TLS only, with nothing sent in plain text: the
 // profiles defaulted above and those left on the network's own servers.
-// Off, the person's choice, puts the profiles on Wild OS's default back on
+// Off, the person's choice, puts the profiles on FeatherOS's default back on
 // the network's own servers, unencrypted, and new profiles stay there.
 // Servers someone typed in, or a provider picked for one network in
 // Advanced network settings, stay as they are. Each profile changed is
 // noted with what it had, so coming back to on puts that back.
 //
-// The VPN kill switch, when /etc/wildos/vpn-kill-switch exists. From the
+// The VPN kill switch, when /etc/featheros/vpn-kill-switch exists. From the
 // moment a VPN is connected, nothing leaves this computer except through a
 // VPN, to the VPN's own servers (so it can reconnect), on the local network
 // (printers, screens) or to keep the network itself up (DHCP, IPv6
@@ -82,17 +82,17 @@
 
 namespace
 {
-const QString configDir = QStringLiteral("/etc/wildos");
-const QString killSwitchFile = QStringLiteral("/etc/wildos/vpn-kill-switch");
-const QString runDir = QStringLiteral("/run/wildos");
-const QString stateFile = QStringLiteral("/run/wildos/kill-switch");
-const QString armedFile = QStringLiteral("/run/wildos/kill-switch.armed");
-const QString defaultedFile = QStringLiteral("/var/lib/wildos/network-dns-defaulted");
-const QString heldFile = QStringLiteral("/var/lib/wildos/network-dns-held");
-const QString advancedFile = QStringLiteral("/etc/wildos/advanced-protection");
-const QString table = QStringLiteral("wildos_kill_switch");
-const QString firewallHelper = QStringLiteral("/usr/libexec/wildos/settings-firewall");
-const QString firewallState = QStringLiteral("/run/wildos/firewall-state.json");
+const QString configDir = QStringLiteral("/etc/featheros");
+const QString killSwitchFile = QStringLiteral("/etc/featheros/vpn-kill-switch");
+const QString runDir = QStringLiteral("/run/featheros");
+const QString stateFile = QStringLiteral("/run/featheros/kill-switch");
+const QString armedFile = QStringLiteral("/run/featheros/kill-switch.armed");
+const QString defaultedFile = QStringLiteral("/var/lib/featheros/network-dns-defaulted");
+const QString heldFile = QStringLiteral("/var/lib/featheros/network-dns-held");
+const QString advancedFile = QStringLiteral("/etc/featheros/advanced-protection");
+const QString table = QStringLiteral("featheros_kill_switch");
+const QString firewallHelper = QStringLiteral("/usr/libexec/featheros/settings-firewall");
+const QString firewallState = QStringLiteral("/run/featheros/firewall-state.json");
 
 const QString wifiType = QStringLiteral("802-11-wireless");
 const QString wiredType = QStringLiteral("802-3-ethernet");
@@ -200,12 +200,12 @@ bool isVpn(const QString &type)
 }
 }
 
-const QString historyTool = QStringLiteral("/usr/libexec/wildos/settings-history");
+const QString historyTool = QStringLiteral("/usr/libexec/featheros/settings-history");
 
 class NetworkService : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Network")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Network")
 
 public:
     NetworkService()
@@ -252,8 +252,8 @@ public:
         connect(&m_poll, &QTimer::timeout, this, &NetworkService::schedule);
         m_poll.start();
 
-        bus.registerObject(QStringLiteral("/org/wildos/Network"), this, QDBusConnection::ExportScriptableSlots);
-        bus.registerService(QStringLiteral("org.wildos.Network"));
+        bus.registerObject(QStringLiteral("/org/featheros/Network"), this, QDBusConnection::ExportScriptableSlots);
+        bus.registerService(QStringLiteral("org.featheros.Network"));
 
         reconcile();
     }
@@ -532,7 +532,7 @@ private:
             const int tls = p.value(QStringLiteral("connection")).value(QStringLiteral("dns-over-tls"), -1).toInt();
             // NetShared::dnsModifyArgs' asDefault: a provider, opportunistic,
             // with the network's own servers behind it.
-            const bool wildosDefault = NetShared::provider(now) && tls == 1 && !ignoreAuto;
+            const bool featherosDefault = NetShared::provider(now) && tls == 1 && !ignoreAuto;
             // What strict and off leave a profile with. A noted profile that
             // looks like neither was changed by the person since, in
             // Advanced network settings, and is theirs again.
@@ -547,15 +547,15 @@ private:
             QString target;
             bool asDefault = false;
             if (mode == QLatin1String("strict")) {
-                if (held ? !(now == provider && tls == 2) : (wildosDefault || now == QLatin1String("automatic"))) {
+                if (held ? !(now == provider && tls == 2) : (featherosDefault || now == QLatin1String("automatic"))) {
                     if (!held) {
-                        m_held.insert(uuid, wildosDefault ? QStringLiteral("default") : QStringLiteral("automatic"));
+                        m_held.insert(uuid, featherosDefault ? QStringLiteral("default") : QStringLiteral("automatic"));
                         heldChanged = true;
                     }
                     target = provider;
                 }
             } else if (mode == QLatin1String("off")) {
-                if (held ? now != QLatin1String("automatic") : wildosDefault) {
+                if (held ? now != QLatin1String("automatic") : featherosDefault) {
                     if (!held) {
                         m_held.insert(uuid, QStringLiteral("default"));
                         heldChanged = true;
@@ -570,7 +570,7 @@ private:
                 if (target == now && (!asDefault || tls == 1)) {
                     target.clear();
                 }
-            } else if (wildosDefault && now != provider) {
+            } else if (featherosDefault && now != provider) {
                 target = provider;
                 asDefault = true;
             }
@@ -775,7 +775,7 @@ private:
 
     QString ruleset(const QHash<QString, Active> &up) const
     {
-        QStringList interfaces{QStringLiteral("wildos-win*")};
+        QStringList interfaces{QStringLiteral("featheros-win*")};
         QStringList v4;
         QStringList v6;
         for (auto it = m_armed.cbegin(); it != m_armed.cend(); ++it) {
@@ -818,13 +818,13 @@ private:
 
         // Windows mode's virtual PC reaches the internet through this one,
         // so it is held to the same rule.
-        QString forward = QStringLiteral("        iifname \"wildos-win*\" oifname \"wildos-win*\" accept\n");
+        QString forward = QStringLiteral("        iifname \"featheros-win*\" oifname \"featheros-win*\" accept\n");
         for (const QString &name : std::as_const(interfaces)) {
-            if (!name.startsWith(QLatin1String("wildos-win"))) {
-                forward += QStringLiteral("        iifname \"wildos-win*\" oifname \"%1\" accept\n").arg(name);
+            if (!name.startsWith(QLatin1String("featheros-win"))) {
+                forward += QStringLiteral("        iifname \"featheros-win*\" oifname \"%1\" accept\n").arg(name);
             }
         }
-        forward += QStringLiteral("        iifname \"wildos-win*\" ip daddr { %1 } accept\n        iifname \"wildos-win*\" reject\n")
+        forward += QStringLiteral("        iifname \"featheros-win*\" ip daddr { %1 } accept\n        iifname \"featheros-win*\" reject\n")
                        .arg(localV4.join(QStringLiteral(", ")));
 
         return QStringLiteral(
@@ -887,7 +887,7 @@ private:
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-network"));
+    app.setApplicationName(QStringLiteral("featheros-network"));
     NetworkService service;
     return app.exec();
 }

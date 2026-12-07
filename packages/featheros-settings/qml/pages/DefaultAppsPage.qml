@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Default apps, after Windows 11: one row per kind of thing, each with the
 // app that opens it. Only apps installed and able to open that kind of file

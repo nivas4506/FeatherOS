@@ -1,9 +1,9 @@
-// wildos-videos: Videos, the Wild OS video player. Plays the videos on
+// featheros-videos: Videos, the FeatherOS video player. Plays the videos on
 // this PC with libmpv; remembers where you stopped in each. Nothing goes
 // online.
 //
-//   wildos-videos              the library of the Videos folder
-//   wildos-videos FILE         plays a video, as Files opens it
+//   featheros-videos              the library of the Videos folder
+//   featheros-videos FILE         plays a video, as Files opens it
 //
 // One instance: a second start hands its arguments to the running one.
 
@@ -61,10 +61,10 @@ private:
 // The launch splash (SplashDaily.dc), in the icon's teal.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Videos")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-videos.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-videos.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#45dbe8"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#0a8193"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -90,22 +90,22 @@ int main(int argc, char *argv[])
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
 
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand dialogs to the Wild OS ones.
+    // platform theme hand dialogs to the FeatherOS ones.
     QApplication app(argc, argv);
     // libmpv reads numbers with the C locale; Qt has just set the user's.
     std::setlocale(LC_NUMERIC, "C");
-    // KDBusService takes the D-Bus name org.wildos.videos from this domain
+    // KDBusService takes the D-Bus name org.featheros.videos from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("videos"));
     app.setApplicationDisplayName(QStringLiteral("Videos"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_VIDEOS_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.videos"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-videos")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_VIDEOS_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.videos"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-videos")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Videos"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Videos"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("file"), QStringLiteral("The video to play."), QStringLiteral("[file]"));
@@ -199,7 +199,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Videos", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Videos", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One part on the overview (10.11): a dark card with the part's name and
 // how many zones it has, and under it every zone drawn in its shape with

@@ -3,8 +3,8 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 import org.kde.plasma.workspace.dbus as DBus
 
 // Taskbar behaviour and items. The panel is changed through Plasma's own
@@ -40,15 +40,15 @@ PageScroll {
         { mode: 2, title: qsTr("Hide it when a window covers it"), description: qsTr("It stays visible until a window needs the space") }
     ]
 
-    // Clock, battery and End task choices live in wildosrc [Taskbar]; the
+    // Clock, battery and End task choices live in featherosrc [Taskbar]; the
     // taskbar watches the file and follows straight away.
     property int revision: 0
     function taskbarOption(key) {
         revision;
-        return System.config("wildosrc", "Taskbar", key, false);
+        return System.config("featherosrc", "Taskbar", key, false);
     }
     function setTaskbarOption(key, on) {
-        System.setConfig("wildosrc", "Taskbar", key, on);
+        System.setConfig("featherosrc", "Taskbar", key, on);
         revision++;
     }
 
@@ -70,7 +70,7 @@ PageScroll {
     property var plasmaReplies: []
 
     readonly property string trayScript:
-        "var t = []; panels().forEach(function (p) { t = t.concat(p.widgets('org.wildos.tray')); });"
+        "var t = []; panels().forEach(function (p) { t = t.concat(p.widgets('org.featheros.tray')); });"
 
     function plasmaScript(script, done) {
         const reply = DBus.SessionBus.asyncCall({
@@ -168,16 +168,16 @@ PageScroll {
     // The Start button shows the app grid unless the W logo is chosen. Its
     // icon lives in the Start widget's own settings; the button picks the
     // light or dark drawing itself.
-    property string startIcon: "wildos-start"
+    property string startIcon: "featheros-start"
     readonly property var startIcons: [
-        { icon: "wildos-start", title: qsTr("App grid") },
-        { icon: "wildos-start-logo", title: qsTr("Wild OS logo") }
+        { icon: "featheros-start", title: qsTr("App grid") },
+        { icon: "featheros-start-logo", title: qsTr("FeatherOS logo") }
     ]
     readonly property string startScript:
-        "var s = []; panels().forEach(function (p) { s = s.concat(p.widgets('org.wildos.start')); });"
+        "var s = []; panels().forEach(function (p) { s = s.concat(p.widgets('org.featheros.start')); });"
 
     function readStartIcon() {
-        plasmaScript(startScript + "if (s.length) { s[0].currentConfigGroup = ['General']; print(String(s[0].readConfig('icon', 'wildos-start'))); }",
+        plasmaScript(startScript + "if (s.length) { s[0].currentConfigGroup = ['General']; print(String(s[0].readConfig('icon', 'featheros-start'))); }",
             answer => {
                 if (answer.length > 0) {
                     startIcon = answer;

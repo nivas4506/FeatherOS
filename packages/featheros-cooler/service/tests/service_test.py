@@ -1,4 +1,4 @@
-"""Drives wildos-coolerd with a pretend cooler on a private bus.
+"""Drives featheros-coolerd with a pretend cooler on a private bus.
 
   dbus-run-session -- python3 tests/service_test.py
 """
@@ -19,22 +19,22 @@ ROOT = os.path.dirname(HERE)
 def start(kind, state):
     env = dict(
         os.environ,
-        WILDOS_COOLER_FAKE=kind,
-        WILDOS_COOLER_FAKE_DIR=state + "/fake",
+        FEATHEROS_COOLER_FAKE=kind,
+        FEATHEROS_COOLER_FAKE_DIR=state + "/fake",
         STATE_DIRECTORY=state,
         RUNTIME_DIRECTORY=state + "/run",
         PYTHONPATH=ROOT,
     )
-    process = subprocess.Popen([sys.executable, "-m", "wildos_cooler.service"], env=env)
+    process = subprocess.Popen([sys.executable, "-m", "featheros_cooler.service"], env=env)
     bus = dbus.SessionBus()
     for _ in range(100):
-        if bus.name_has_owner("io.wildos.Cooler"):
+        if bus.name_has_owner("io.featheros.Cooler"):
             break
         time.sleep(0.05)
     else:
         process.kill()
         raise SystemExit("the service did not start")
-    cooler = dbus.Interface(bus.get_object("io.wildos.Cooler", "/io/wildos/Cooler"), "io.wildos.Cooler1")
+    cooler = dbus.Interface(bus.get_object("io.featheros.Cooler", "/io/featheros/Cooler"), "io.featheros.Cooler1")
     return process, cooler
 
 
@@ -42,7 +42,7 @@ def stop(process):
     process.terminate()
     process.wait(5)
     bus = dbus.SessionBus()
-    while bus.name_has_owner("io.wildos.Cooler"):
+    while bus.name_has_owner("io.featheros.Cooler"):
         time.sleep(0.05)
 
 
@@ -63,7 +63,7 @@ def seen(state):
 
 
 def main():
-    state = "/tmp/wildos-cooler-test"
+    state = "/tmp/featheros-cooler-test"
     subprocess.run(["rm", "-rf", state])
     os.makedirs(state + "/fake")
     marker = state + "/run/present"
@@ -74,7 +74,7 @@ def main():
         cooler.SetBrightness(40)
         check("a change with no cooler is refused", False)
     except dbus.DBusException as error:
-        check("a change with no cooler is refused", error.get_dbus_name() == "io.wildos.Cooler.NoCooler")
+        check("a change with no cooler is refused", error.get_dbus_name() == "io.featheros.Cooler.NoCooler")
     check("nothing marks a cooler as connected", not os.path.exists(marker))
     stop(process)
 
@@ -129,8 +129,8 @@ def main():
     curves = seen(state)["curves"]
     check("letting go puts the kept curves back", curves["pump"] == [[20, 50], [59, 100]] and curves["fan"] == [[20, 25], [59, 100]])
     asker = (
-        "import dbus; dbus.Interface(dbus.SessionBus().get_object('io.wildos.Cooler', '/io/wildos/Cooler'),"
-        " 'io.wildos.Cooler1').SetFullSpeed(True)"
+        "import dbus; dbus.Interface(dbus.SessionBus().get_object('io.featheros.Cooler', '/io/featheros/Cooler'),"
+        " 'io.featheros.Cooler1').SetFullSpeed(True)"
     )
     subprocess.run([sys.executable, "-c", asker], check=True)
     curves = seen(state)["curves"]

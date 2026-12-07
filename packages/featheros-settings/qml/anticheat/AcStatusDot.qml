@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The 22 px mark at the start of each check's row: amber "!" for something
 // to fix, green tick for a pass, an outlined ring with a turning arrow for

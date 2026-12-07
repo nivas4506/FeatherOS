@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A row in the sidebar (AppNotes.dc): 34px, 8px in from each side, an icon,
 // the name and a count. The open one has the neutral selected fill, a

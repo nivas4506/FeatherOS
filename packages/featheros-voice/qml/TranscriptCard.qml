@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Voice
-import WildOS.UI as UI
+import FeatherOS.Voice
+import FeatherOS.UI as UI
 
 // The Transcript card (AppVoice.dc): "Transcript", the "Made on this PC"
 // switch and the lines so far, each after the time it was said. While

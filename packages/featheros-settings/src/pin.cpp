@@ -11,16 +11,16 @@
 #include <sys/socket.h>
 namespace
 {
-const QString socketPath = QStringLiteral("/run/wildos/pin.socket");
+const QString socketPath = QStringLiteral("/run/featheros/pin.socket");
 
 // The system keeps the key to the saved passwords of an account with a
 // PIN, since a PIN sign-in types no password to make it from
-// (wildos-setup's wildos-wallet-keys). Not waited for: without the key the
+// (featheros-setup's featheros-wallet-keys). Not waited for: without the key the
 // PIN still signs in, and the session then asks for the password once.
 void walletKeys(const QString &method, const QString &password = QString())
 {
-    const QString name = QStringLiteral("org.wildos.WalletKeys1");
-    QDBusMessage call = QDBusMessage::createMethodCall(name, QStringLiteral("/org/wildos/WalletKeys1"), name, method);
+    const QString name = QStringLiteral("org.featheros.WalletKeys1");
+    QDBusMessage call = QDBusMessage::createMethodCall(name, QStringLiteral("/org/featheros/WalletKeys1"), name, method);
     if (!password.isNull()) {
         call << password;
     }
@@ -127,7 +127,7 @@ void Pin::save(const QString &password, const QString &pin)
         } else if (reply == QLatin1String("pin")) {
             Q_EMIT failed(tr("A PIN is 4 to 12 digits."));
         } else {
-            Q_EMIT failed(tr("Wild OS could not save the PIN. Try again in a moment."));
+            Q_EMIT failed(tr("FeatherOS could not save the PIN. Try again in a moment."));
         }
     });
 }
@@ -149,6 +149,6 @@ void Pin::remove()
             return;
         }
         Q_EMIT changed();
-        Q_EMIT failed(tr("Wild OS could not remove the PIN. Try again in a moment."));
+        Q_EMIT failed(tr("FeatherOS could not remove the PIN. Try again in a moment."));
     });
 }

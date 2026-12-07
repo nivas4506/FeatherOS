@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.UI as UI
-import WildOS.WinMode.Setup
+import FeatherOS.UI as UI
+import FeatherOS.WinMode.Setup
 import "ServiceText.js" as ServiceText
 
 // 9.5, Setting up (WinModeSetup.dc). Everything here is the daemon's own
@@ -122,7 +122,7 @@ Page {
     }
 
     // Windows itself comes from Microsoft's page in the browser: there is
-    // no documented way for Wild OS to fetch it.
+    // no documented way for FeatherOS to fetch it.
     Banner {
         visible: page.waitingForWindows
         tone: page.problem.kind === "iso-refused" ? "warning" : "accent"
@@ -166,7 +166,7 @@ Page {
         visible: !page.waitingForWindows && !page.status.notice && !page.offline
         iconName: "monitor"
         title: qsTr("Carry on while it works")
-        text: qsTr("Close this window and Wild OS tells you when it's ready. Setup only uses spare capacity.")
+        text: qsTr("Close this window and FeatherOS tells you when it's ready. Setup only uses spare capacity.")
     }
 
     FileDialog {

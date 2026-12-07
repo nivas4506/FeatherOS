@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI
+import FeatherOS.UI
 
 // The root of every widget's Widget.qml. The core sizes it and sets the
 // first group of properties; the widget sets the second and puts its

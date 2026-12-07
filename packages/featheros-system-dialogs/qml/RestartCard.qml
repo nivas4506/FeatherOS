@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// "Restart to finish updating" (SystemPrompts.dc, top right). Wild OS never
+// "Restart to finish updating" (SystemPrompts.dc, top right). FeatherOS never
 // restarts on its own: the person restarts now, or picks a time from the
 // list and confirms it with Schedule, or says not now and is asked again
 // later. At a time they picked, a minute's warning comes first and Not now
@@ -26,8 +26,8 @@ PromptCard {
     width: 400
     title: countdown ? qsTr("Restarting to finish updating") : qsTr("Restart to finish updating")
     text: countdown
-        ? (seconds === 1 ? qsTr("Wild OS will restart in 1 second, at the time you chose. Your apps and windows will reopen where you left them.")
-                         : qsTr("Wild OS will restart in %1 seconds, at the time you chose. Your apps and windows will reopen where you left them.").arg(seconds))
+        ? (seconds === 1 ? qsTr("FeatherOS will restart in 1 second, at the time you chose. Your apps and windows will reopen where you left them.")
+                         : qsTr("FeatherOS will restart in %1 seconds, at the time you chose. Your apps and windows will reopen where you left them.").arg(seconds))
         : (security ? (summary.length > 0 ? qsTr("A security update is ready, with %1.").arg(summary) : qsTr("A security update is ready."))
                     : (summary.length > 0 ? qsTr("An update is ready, with %1.").arg(summary) : qsTr("An update is ready.")))
             + " " + qsTr("Your apps and windows will reopen where you left them.")

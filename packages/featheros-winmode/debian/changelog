@@ -3,17 +3,17 @@ featheros-winmode (0.3.31) trixie; urgency=medium
   * Until Windows is set up, Windows mode's two services close two minutes
     after their last use instead of staying in memory all session.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 28 Nov 2026 10:17:01 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 28 Nov 2026 10:17:01 +0000
 
 featheros-winmode (0.3.30) trixie; urgency=medium
 
   * Windows programs started from Downloads or Documents wait for drive Z:
     instead of failing with "path doesn't exist" on a slow PC. Opening an
     installer no longer says Windows mode isn't set up when it is just
-    busy. Setup warns when Wild OS itself is running in a virtual machine,
+    busy. Setup warns when FeatherOS itself is running in a virtual machine,
     and says it takes under an hour on most PCs rather than 25 minutes.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 12:59:16 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 26 Nov 2026 12:59:16 +0000
 
 featheros-winmode (0.3.29) trixie; urgency=medium
 
@@ -24,14 +24,14 @@ featheros-winmode (0.3.29) trixie; urgency=medium
     a USB device was given to it. The saved Windows wouldn't load, so it
     started afresh and open work was lost.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 24 Nov 2026 15:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 24 Nov 2026 15:00:00 +0000
 
 featheros-winmode (0.3.28) trixie; urgency=medium
 
   * Problem reports show Windows apps that stopped responding or crashed,
     from Windows' own records, read as the connection to Windows closes.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 19:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 23 Nov 2026 19:30:00 +0000
 
 featheros-winmode (0.3.27) trixie; urgency=medium
 
@@ -39,21 +39,21 @@ featheros-winmode (0.3.27) trixie; urgency=medium
     see. The choice was refused, so the list came back empty and nothing
     changed. A change now reaches Windows straight away.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 18:50:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 23 Nov 2026 18:50:00 +0000
 
 featheros-winmode (0.3.26) trixie; urgency=medium
 
   * "Install in Windows mode instead" can be chosen for apps that have a
-    Wild OS version, such as WhatsApp, when Windows mode is set up.
+    FeatherOS version, such as WhatsApp, when Windows mode is set up.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 22 Nov 2026 16:50:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 22 Nov 2026 16:50:00 +0000
 
 featheros-winmode (0.3.25) trixie; urgency=medium
 
   * Windows mode can be set up on a processor with 2 or 3 cores after a
     warning that it will be slow, instead of refusing.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 22 Nov 2026 12:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 22 Nov 2026 12:00:00 +0000
 
 featheros-winmode (0.3.24) trixie; urgency=medium
 
@@ -61,7 +61,7 @@ featheros-winmode (0.3.24) trixie; urgency=medium
     Filipino, Finnish, Latvian, Lithuanian, Malay, Marathi, Norwegian,
     Serbian, Slovak, Slovenian, Tamil, Telugu and Thai.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 02:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 20 Nov 2026 02:00:00 +0000
 
 featheros-winmode (0.3.23) trixie; urgency=medium
 
@@ -69,7 +69,7 @@ featheros-winmode (0.3.23) trixie; urgency=medium
     Hindi, Hungarian, Indonesian, Japanese, Korean, Brazilian Portuguese,
     Romanian, Russian, Swedish, Turkish, Ukrainian and Vietnamese.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 20:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 20:00:00 +0000
 
 featheros-winmode (0.3.22) trixie; urgency=medium
 
@@ -77,38 +77,38 @@ featheros-winmode (0.3.22) trixie; urgency=medium
     the display language chosen in Settings > Time and language applies
     to this app.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 14:00:00 +0000
 
 featheros-winmode (0.3.21) trixie; urgency=medium
 
   * The Windows mode setup window follows the display language chosen in
     Settings, and is in French.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 04:36:28 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 15 Nov 2026 04:36:28 +0000
 
 featheros-winmode (0.3.20) trixie; urgency=medium
 
   * Windows can be activated with a licence on your Microsoft account,
     through a second Windows account that is removed again afterwards.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 08:39:52 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 08:39:52 +0000
 
 featheros-winmode (0.3.19) trixie; urgency=medium
 
   * Setup only offers every processor thread when the threads are
     really off.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 16:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 13 Nov 2026 16:30:00 +0000
 
 featheros-winmode (0.3.18) trixie; urgency=medium
 
   * Windows apps can be uninstalled from Settings.
-  * The Windows desktop opens in Wild OS's own window; FreeRDP is no
+  * The Windows desktop opens in FeatherOS's own window; FreeRDP is no
     longer installed.
   * Setup shows real progress while it gets the parts Windows mode
     runs on, instead of sitting at 1%.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 13:36:51 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 13 Nov 2026 13:36:51 +0000
 
 featheros-winmode (0.3.17) trixie; urgency=medium
 
@@ -123,7 +123,7 @@ featheros-winmode (0.3.17) trixie; urgency=medium
     installs (Settings' updates too) refusing to run. An install left
     half done that way is finished first.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 11:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 13 Nov 2026 11:00:00 +0000
 
 featheros-winmode (0.3.16) trixie; urgency=medium
 
@@ -131,7 +131,7 @@ featheros-winmode (0.3.16) trixie; urgency=medium
     stops at the start with "connection dropped": it waits for the update
     check, and a setup problem says what actually happened.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 21:59:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 21:59:00 +0000
 
 featheros-winmode (0.3.15) trixie; urgency=medium
 
@@ -153,7 +153,7 @@ featheros-winmode (0.3.15) trixie; urgency=medium
     and puts the new one in before pausing. Before, a wild-guest fix only
     reached new setups. Tested on the WSL test Windows.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 11:15:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 11:15:00 +0000
 
 featheros-winmode (0.3.14) trixie; urgency=medium
 
@@ -175,7 +175,7 @@ featheros-winmode (0.3.14) trixie; urgency=medium
     (90 s until this PC has timed it), and that it only happens now and
     then.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 11:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 11:00:00 +0000
 
 featheros-winmode (0.3.13) trixie; urgency=medium
 
@@ -190,7 +190,7 @@ featheros-winmode (0.3.13) trixie; urgency=medium
     install again cleanly, instead of waiting two hours on a disk that
     can't start.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 10:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 10:00:00 +0000
 
 featheros-winmode (0.3.12) trixie; urgency=medium
 
@@ -211,7 +211,7 @@ featheros-winmode (0.3.12) trixie; urgency=medium
     password ("The username or password is incorrect"). Office and the
     Store still sign in to Microsoft accounts for themselves.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 09:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 09:00:00 +0000
 
 featheros-winmode (0.3.11) trixie; urgency=medium
 
@@ -220,14 +220,14 @@ featheros-winmode (0.3.11) trixie; urgency=medium
     Windows apps > Windows mode, and given back with the same switch.
     The choice is remembered for that device, so it goes to Windows
     whenever Windows is running and it is plugged in, and comes back to
-    Wild OS when Windows stops. Keyboards, mice, touchpads and the drive
-    Wild OS runs from are never offered, and a device USB protection has
+    FeatherOS when Windows stops. Keyboards, mice, touchpads and the drive
+    FeatherOS runs from are never offered, and a device USB protection has
     blocked stays blocked until it is allowed. Giving a device to Windows
     asks for an administrator's password.
   * Windows set up from now on has room for seven USB devices at once
     instead of three.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:44:11 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 00:44:11 +0000
 
 featheros-winmode (0.3.10) trixie; urgency=medium
 
@@ -242,7 +242,7 @@ featheros-winmode (0.3.10) trixie; urgency=medium
     known as that app once its window is open, so it shows as open and
     groups with its own icon, instead of as a window of Windows itself:
     wild-guest names the app inside the frame by its app id.
-  * wild-guest is stricter about what Wild OS's requests may name. Icons
+  * wild-guest is stricter about what FeatherOS's requests may name. Icons
     are read only from local disks outside other accounts' profiles,
     launches and warm apps only name programs on a drive letter or by
     name, never \\server\share paths, URLs or protocol handlers, and a
@@ -251,7 +251,7 @@ featheros-winmode (0.3.10) trixie; urgency=medium
     longer drops the channel, and only wild-guest itself, in the Windows
     mode account's session, is taken as a session helper.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:13:39 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 00:13:39 +0000
 
 featheros-winmode (0.3.9) trixie; urgency=medium
 
@@ -270,7 +270,7 @@ featheros-winmode (0.3.9) trixie; urgency=medium
     priority for its downloads and for Windows while it installs.
   * Memory offered to Windows is at most two fifths of the PC's.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 00:30:00 +0000
 
 featheros-winmode (0.3.8) trixie; urgency=medium
 
@@ -302,7 +302,7 @@ featheros-winmode (0.3.8) trixie; urgency=medium
   * An idle Windows is trimmed to what it uses plus 512 MB, no lower than
     1.5 GB (was plus 1.5 GB, no lower than 3 GB), and once more just
     before it pauses or saves. Measured on Debian 13's libvirt, Windows
-    barely pages there and every MB comes back to Wild OS: about 1 GB
+    barely pages there and every MB comes back to FeatherOS: about 1 GB
     more for the desktop while Windows waits, and a smaller save.
   * Automatic saves a paused Windows to disk once it has been paused for 15
     minutes, plugged in too. Measured with the trim: a save takes under
@@ -313,14 +313,14 @@ featheros-winmode (0.3.8) trixie; urgency=medium
     PowerShell warnings are no longer taken for it, and gives tune.ps1 up
     to 30 minutes.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 23:45:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 23:45:00 +0000
 
 featheros-winmode (0.3.6) trixie; urgency=medium
 
   * No navy left: surfaces, glass, shadows and the logo tile use the
-    same neutral greys as the rest of Wild OS.
+    same neutral greys as the rest of FeatherOS.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 23:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 23:30:00 +0000
 
 featheros-winmode (0.3.5) trixie; urgency=medium
 
@@ -333,7 +333,7 @@ featheros-winmode (0.3.5) trixie; urgency=medium
     checked against Microsoft's signature, so the wizard says your file
     was checked to be Windows 11 Pro, never that it is genuine.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 10 Nov 2026 16:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 10 Nov 2026 16:00:00 +0000
 
 featheros-winmode (0.3.2) trixie; urgency=medium
 
@@ -346,7 +346,7 @@ featheros-winmode (0.3.2) trixie; urgency=medium
     so Remote Desktop can't reopen the first app a second time when
     Windows comes back; a new connection brings its windows back.
   * Resume, Start, Restart and Shut down for the taskbar's Windows mode
-    panel (Power on the service and the agent, "wildos-winmode power").
+    panel (Power on the service and the agent, "featheros-winmode power").
     Shut down goes through Windows' guest agent, else the power button,
     and Windows is switched off after 90 seconds if it hasn't finished,
     which is said. Restart is a shut down and a start from off.
@@ -354,7 +354,7 @@ featheros-winmode (0.3.2) trixie; urgency=medium
     state over COM ("documents"), and window titles mark it for apps
     such as Notepad. Restart and Shut down ask first when anything is,
     or might be, unsaved.
-  * Shutting down, restarting or signing out of Wild OS with Windows apps
+  * Shutting down, restarting or signing out of FeatherOS with Windows apps
     open asks (board 9.9) through ksmserver's session management, as an
     app with unsaved work does: Keep my work saves Windows to disk and
     the next sign-in brings its apps back; after 60 seconds that is the
@@ -363,12 +363,12 @@ featheros-winmode (0.3.2) trixie; urgency=medium
   * The panel says how long Windows has been paused, saved or off, and
     how long it last took to start and to come back from disk.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 10 Nov 2026 13:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 10 Nov 2026 13:30:00 +0000
 
 featheros-winmode (0.3.1) trixie; urgency=medium
 
   * Windows has all the memory it is set to while any Windows app is open.
-    Unused memory went back to Wild OS every 30 seconds whatever Windows
+    Unused memory went back to FeatherOS every 30 seconds whatever Windows
     was doing, and Windows only grew back into it a step at a time, so
     with 8 GB set it worked like a 4 GB PC: a program asking for 5 GB
     took 94 seconds to get it. Memory now goes back only while no Windows
@@ -380,7 +380,7 @@ featheros-winmode (0.3.1) trixie; urgency=medium
     refused the lot. It now gives back everything Windows started with,
     and the new amount comes with the restart as before.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 10 Nov 2026 09:30:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 10 Nov 2026 09:30:00 +0000
 
 featheros-winmode (0.3.0) trixie; urgency=medium
 
@@ -390,7 +390,7 @@ featheros-winmode (0.3.0) trixie; urgency=medium
     isolated network, the virtual PC, the install, activation, tuning and
     Microsoft 365. Resumable, including after a restart.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 08 Nov 2026 10:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 08 Nov 2026 10:00:00 +0000
 
 featheros-winmode (0.2.0) trixie; urgency=medium
 
@@ -399,10 +399,10 @@ featheros-winmode (0.2.0) trixie; urgency=medium
     inside it by wild-guest, Start entries and file types, theme sync, and
     wild-run with the first compatibility list.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 07 Nov 2026 22:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 07 Nov 2026 22:00:00 +0000
 
 featheros-winmode (0.1.0) trixie; urgency=medium
 
   * Initial release.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 07 Nov 2026 12:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 07 Nov 2026 12:00:00 +0000

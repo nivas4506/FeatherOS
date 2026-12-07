@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One zone of a part (10.15): its name to change, the name the part
 // reports it under, its lights as they are now, and at the right the

@@ -4,7 +4,7 @@
 #include <QQmlEngine>
 #include <QVariantList>
 
-// Settings > System > Devices, Wild OS's Device Manager. Every device a
+// Settings > System > Devices, FeatherOS's Device Manager. Every device a
 // person would recognise (graphics, Wi-Fi, sound, camera, drives, keyboard
 // and so on), each with a plain name, what it is really called, the driver
 // running it and where it is connected, read from sysfs, udev's hardware
@@ -14,7 +14,7 @@
 // driver where a proper one exists, can't start for lack of firmware, or
 // its drive health check fails. The kernel's log and the drives' health
 // logs are root's, so settings-devices reads those through
-// wildos-devices.socket. Printers and fingerprints come from the Printers
+// featheros-devices.socket. Printers and fingerprints come from the Printers
 // and Fingerprint objects in QML, which already watch them.
 class Devices : public QObject
 {

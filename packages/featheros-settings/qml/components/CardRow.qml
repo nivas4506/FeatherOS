@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One status row inside a Home or Security card: a small icon, the name,
 // its state on the right and a chevron, under a hairline. The whole row

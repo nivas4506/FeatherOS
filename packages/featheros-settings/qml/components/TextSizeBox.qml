@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The text size choice, shown in Personalisation and in Accessibility; both
 // change the one setting through System.setTextScale. A size set elsewhere

@@ -1,10 +1,10 @@
 // Puts the Updates icon on a taskbar made before it existed, just after the
-// security chip. New accounts get it from the Wild OS layout, and a taskbar
+// security chip. New accounts get it from the FeatherOS layout, and a taskbar
 // that has it already, or has no security chip to sit beside, is left alone.
 // taskbar-items runs this once per account, on a running shell.
 panels().forEach(function (p) {
-    var chips = p.widgets("org.wildos.protected");
-    if (chips.length === 0 || p.widgets("org.wildos.updates").length > 0) {
+    var chips = p.widgets("org.featheros.protected");
+    if (chips.length === 0 || p.widgets("org.featheros.updates").length > 0) {
         return;
     }
     // The layout locks the bar, and Plasma adds nothing to a locked one.
@@ -18,7 +18,7 @@ panels().forEach(function (p) {
     var g = chips[0].geometry;
     // The size has to be given too: without one the position is ignored
     // and the widget lands at the start of the bar.
-    var item = p.addWidget("org.wildos.updates", g.x + g.width * 0.75, g.y + g.height / 2, 44, g.height);
+    var item = p.addWidget("org.featheros.updates", g.x + g.width * 0.75, g.y + g.height / 2, 44, g.height);
     if (item) {
         // Locked like the rest of the bar (see the layout), so it can't be
         // removed or moved by accident.

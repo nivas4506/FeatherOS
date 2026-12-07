@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -25,7 +25,7 @@ public:
         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
             return nullptr;
         }
-        return std::make_unique<WildOS::HotCorners>();
+        return std::make_unique<FeatherOS::HotCorners>();
     }
 };
 

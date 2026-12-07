@@ -15,11 +15,11 @@
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-link"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-link"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS phone link"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS phone link"));
     parser.addHelpOption();
     const QCommandLineOption type(QStringLiteral("type"), QStringLiteral("desktop (a user service) or phone (a system service)."),
                                   QStringLiteral("type"), QStringLiteral("desktop"));
@@ -28,14 +28,14 @@ int main(int argc, char *argv[])
 
     const QString deviceType = parser.value(type);
     if (deviceType != QLatin1String("desktop") && deviceType != QLatin1String("phone")) {
-        qCritical("wildos-link: --type is desktop or phone");
+        qCritical("featheros-link: --type is desktop or phone");
         return 2;
     }
     // The desktop keeps its state per account; the phone's system service
     // keeps it in /var/lib.
     const QString directory = deviceType == QLatin1String("phone")
-        ? QStringLiteral("/var/lib/wildos-link")
-        : QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link");
+        ? QStringLiteral("/var/lib/featheros-link")
+        : QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link");
 
     Store store(directory);
     if (!store.load()) {

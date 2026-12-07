@@ -1,6 +1,6 @@
 // The camera and microphone lights on the taskbar.
 //
-// Runs in each person's session (wildos-camera-mic.service) and watches the
+// Runs in each person's session (featheros-camera-mic.service) and watches the
 // devices themselves, not the permission prompts, so every app is caught,
 // sandboxed or not:
 //
@@ -16,7 +16,7 @@
 //     one is opened or closed, and the open files under /proc say by whom.
 //     Only this account's own processes can be seen.
 //
-// The tray reads $XDG_RUNTIME_DIR/wildos-camera-mic.json, which says for each
+// The tray reads $XDG_RUNTIME_DIR/featheros-camera-mic.json, which says for each
 // device which apps are using it and since when, whether it is switched off
 // for every app, and which app used it last. Each use goes to the journal as
 // "USE {json}" when it starts and again when it ends, for Settings > System >
@@ -24,7 +24,7 @@
 // version wrote them, which is what pyjson is for.
 //
 // Switching a device off for every app is camera-mic-block's job (root,
-// through pkexec); this only follows the switches it leaves in /etc/wildos.
+// through pkexec); this only follows the switches it leaves in /etc/featheros.
 
 #include "pyjson.h"
 
@@ -68,7 +68,7 @@ namespace {
 
 const char USAGE[] = R"(The camera and microphone lights on the taskbar.
 
-Runs in each person's session (wildos-camera-mic.service) and watches the
+Runs in each person's session (featheros-camera-mic.service) and watches the
 devices themselves, not the permission prompts, so every app is caught,
 sandboxed or not:
 
@@ -81,7 +81,7 @@ sandboxed or not:
     one is opened or closed, and the open files under /proc say by whom.
     Only this account's own processes can be seen.
 
-The tray reads $XDG_RUNTIME_DIR/wildos-camera-mic.json, which says for each
+The tray reads $XDG_RUNTIME_DIR/featheros-camera-mic.json, which says for each
 device which apps are using it and since when, whether it is switched off
 for every app, and which app used it last. Each use goes to the journal as
 "USE {json}" when it starts and again when it ends, for Settings > System >
@@ -93,12 +93,12 @@ History (settings-history).
     camera-mic stop KEY       cuts the access of the use with this key
 
 Switching a device off for every app is camera-mic-block's job (root,
-through pkexec); this only follows the switches it leaves in /etc/wildos.)";
+through pkexec); this only follows the switches it leaves in /etc/featheros.)";
 
-const std::string FLAGS_DIR = "/etc/wildos";
+const std::string FLAGS_DIR = "/etc/featheros";
 // Maximum protection (settings-protection) keeps the camera's driver out.
-const std::string MAXIMUM_CAMERA = "/etc/modprobe.d/60-wildos-protection-camera.conf";
-const QString BLOCK_HELPER = QStringLiteral("/usr/libexec/wildos/camera-mic-block");
+const std::string MAXIMUM_CAMERA = "/etc/modprobe.d/60-featheros-protection-camera.conf";
+const QString BLOCK_HELPER = QStringLiteral("/usr/libexec/featheros/camera-mic-block");
 
 // PipeWire's own processes open the devices for the streams counted above;
 // they are never the app.
@@ -611,8 +611,8 @@ App who(std::int64_t pid, Apps &apps, const Object &props = {})
 {
     const std::string exe = baseName(readLink("/proc/" + std::to_string(pid) + "/exe").value_or(""));
     const std::string name = comm(pid);
-    if (exe == "wildos-rdp" || exe.starts_with("qemu-system"))
-        return {"Windows apps", "wildos-windows-app", "windows"};
+    if (exe == "featheros-rdp" || exe.starts_with("qemu-system"))
+        return {"Windows apps", "featheros-windows-app", "windows"};
     auto [flatpak, desktop] = pid > 0 ? cgroupApp(pid) : std::pair<std::string, std::string>();
     const std::string portal = propStr(props, "pipewire.access.portal.app_id");
     if (!portal.empty())
@@ -1573,11 +1573,11 @@ int main(int argc, char **argv)
     RUNTIME = env("XDG_RUNTIME_DIR");
     if (RUNTIME.empty())
         RUNTIME = "/tmp";
-    STATE = pathJoin(RUNTIME, "wildos-camera-mic.json");
+    STATE = pathJoin(RUNTIME, "featheros-camera-mic.json");
     std::string stateHome = env("XDG_STATE_HOME");
     if (stateHome.empty())
         stateHome = expandHome("/.local/state");
-    MEMORY = pathJoin(pathJoin(stateHome, "wildos"), "camera-mic.json");
+    MEMORY = pathJoin(pathJoin(stateHome, "featheros"), "camera-mic.json");
 
     const std::string what = argc > 1 ? argv[1] : "";
     if (what == "watch") {

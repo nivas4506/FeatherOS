@@ -5,11 +5,11 @@
 # the kernel was started with ia32_emulation off. After "Steam and 32-bit
 # apps" is turned on and the computer restarted, nothing is written, so the
 # entry can never stand in for a program that would have run. Run by
-# wildos-32bit-prompt.service.
+# featheros-32bit-prompt.service.
 
 set -eu
 
-ENTRY=/run/binfmt.d/wildos-32bit.conf
+ENTRY=/run/binfmt.d/featheros-32bit.conf
 
 # The kernel takes the last ia32_emulation= it is given.
 setting=
@@ -25,7 +25,7 @@ case "$setting" in
     # A 32-bit x86 ELF program or position-independent program (type 2 or 3,
     # machine 3), whatever its OS/ABI byte says. F: the kernel opens the
     # helper now, so it also runs inside sandboxes that have no /usr of ours.
-    printf '%s\n' ':wildos-32bit:M::\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00:\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff:/usr/libexec/wildos/32bit-blocked:F' > "$ENTRY"
+    printf '%s\n' ':featheros-32bit:M::\x7fELF\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x03\x00:\xff\xff\xff\xff\xff\xfe\xfe\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff:/usr/libexec/featheros/32bit-blocked:F' > "$ENTRY"
     ;;
 *)
     rm -f "$ENTRY"

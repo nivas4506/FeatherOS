@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -23,12 +23,12 @@
 #include <QQuickWindow>
 #include <QTimer>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 namespace
 {
-const QString service = QStringLiteral("org.wildos.WindowMenu");
+const QString service = QStringLiteral("org.featheros.WindowMenu");
 const QString shortcutName = QStringLiteral("Window Operations Menu");
 }
 
@@ -230,11 +230,11 @@ bool WindowMenu::ensureView()
         return true;
     }
     m_engine = std::make_unique<QQmlEngine>();
-    QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/wildos/windowmenu/WindowMenu.qml")));
+    QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/featheros/windowmenu/WindowMenu.qml")));
     std::unique_ptr<QObject> object(component.create());
     auto view = qobject_cast<QQuickWindow *>(object.get());
     if (!view) {
-        qWarning() << "Wild OS window menu:" << component.errors();
+        qWarning() << "FeatherOS window menu:" << component.errors();
         m_engine.reset();
         return false;
     }

@@ -22,7 +22,7 @@ if [ ! -d "$pool_dir" ]; then
     exit 1
 fi
 
-staging="$root/var/cache/wildos-installer"
+staging="$root/var/cache/featheros-installer"
 mkdir -p "$staging"
 cp "$pool_dir"/*.deb "$staging/"
 
@@ -30,7 +30,7 @@ cp "$pool_dir"/*.deb "$staging/"
 # staging directory here rather than left as a glob for the live system.
 debs=()
 for deb in "$staging"/*.deb; do
-    debs+=("/var/cache/wildos-installer/$(basename "$deb")")
+    debs+=("/var/cache/featheros-installer/$(basename "$deb")")
 done
 
 # dpkg rather than apt: the pool is built to be self-contained (everything its
@@ -48,12 +48,12 @@ rm -rf "$staging"
 # Calamares' boot loader step runs this instead of grub-install (bootloader.conf).
 # Some firmware, HP laptops especially, refuses new boot entries or has no room
 # left for them, and grub-install then fails the whole install. Without the
-# entry the computer still starts Wild OS from the fallback path that
+# entry the computer still starts FeatherOS from the fallback path that
 # finalize-target installs. It lives here, not in this package, because the
-# packages step has already removed wildos-installer from the target; the
+# packages step has already removed featheros-installer from the target; the
 # finalize step deletes it again.
-install -d "$root/usr/libexec/wildos-installer"
-cat > "$root/usr/libexec/wildos-installer/grub-install" <<'WRAPPER'
+install -d "$root/usr/libexec/featheros-installer"
+cat > "$root/usr/libexec/featheros-installer/grub-install" <<'WRAPPER'
 #!/bin/sh
 grub-install "$@" && exit 0
 case " $* " in
@@ -66,4 +66,4 @@ esac
 echo "grub-install could not finish; trying again without a firmware boot entry" >&2
 grub-install --no-nvram "$@"
 WRAPPER
-chmod 0755 "$root/usr/libexec/wildos-installer/grub-install"
+chmod 0755 "$root/usr/libexec/featheros-installer/grub-install"

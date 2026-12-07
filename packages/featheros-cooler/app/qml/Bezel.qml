@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.Cooler
+import FeatherOS.Cooler
 
 // The cooler's round body with its screen in the middle, as the boards
 // picture it at three sizes (10.9: 308 and 92, 10.12: 124): a dark disc lit

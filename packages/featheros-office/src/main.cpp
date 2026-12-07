@@ -23,7 +23,7 @@
 class Remote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Office.Start")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Office.Start")
 
 public:
     explicit Remote(QQmlApplicationEngine *engine)
@@ -73,7 +73,7 @@ public Q_SLOTS:
             return;
         }
         m_shown = true;
-        m_engine->loadFromModule("WildOS.Office", "Main");
+        m_engine->loadFromModule("FeatherOS.Office", "Main");
         QDBusConnection bus = QDBusConnection::sessionBus();
         if (bus.isConnected()) {
             bus.registerObject(m_path, new Remote(m_engine), QDBusConnection::ExportScriptableSlots);
@@ -90,11 +90,11 @@ private:
 
 int main(int argc, char *argv[])
 {
-    // One program under four names: wildos-write, wildos-tables and
-    // wildos-slides are links to it, and --write, --tables or --slides pick
+    // One program under four names: featheros-write, featheros-tables and
+    // featheros-slides are links to it, and --write, --tables or --slides pick
     // the same from any name.
     const std::string self = QFileInfo(QString::fromLocal8Bit(argv[0])).fileName().toStdString();
-    Office::App which = self == "wildos-tables" ? Office::Tables : self == "wildos-slides" ? Office::Slides : Office::Write;
+    Office::App which = self == "featheros-tables" ? Office::Tables : self == "featheros-slides" ? Office::Slides : Office::Write;
     bool blank = false;
     std::vector<std::string> files;
     for (int i = 1; i < argc; ++i) {
@@ -114,12 +114,12 @@ int main(int argc, char *argv[])
     const bool tables = which == Office::Tables;
     const bool slides = which == Office::Slides;
 
-    // Wild OS draws LibreOffice with its KDE look; a session can still
+    // FeatherOS draws LibreOffice with its KDE look; a session can still
     // choose another.
     setenv("SAL_USE_VCLPLUGIN", "kf6", 0);
 
     // A file from Files or "Open with", or the launcher's New document.
-    // LibreOffice starts without its own splash; on a cold start Wild OS
+    // LibreOffice starts without its own splash; on a cold start FeatherOS
     // shows its splash while it loads, and with LibreOffice already running
     // the window opens at once, so nothing else needs to start.
     const bool opening = !files.empty() || blank;
@@ -144,16 +144,16 @@ int main(int argc, char *argv[])
     }
 
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand open and save dialogs to the Wild OS file dialog.
+    // platform theme hand open and save dialogs to the FeatherOS file dialog.
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-office"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_OFFICE_VERSION));
+    app.setApplicationName(QStringLiteral("featheros-office"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_OFFICE_VERSION));
     // LibreOffice's own ids, which the Write, Tables and Slides launchers are
     // installed under, so the start screen and the documents it opens share
     // one taskbar button.
     app.setDesktopFileName(tables ? QStringLiteral("libreoffice-calc") : slides ? QStringLiteral("libreoffice-impress") : QStringLiteral("libreoffice-writer"));
-    app.setWindowIcon(QIcon::fromTheme(tables ? QStringLiteral("org.wildos.tables") : slides ? QStringLiteral("org.wildos.slides") : QStringLiteral("org.wildos.write")));
+    app.setWindowIcon(QIcon::fromTheme(tables ? QStringLiteral("org.featheros.tables") : slides ? QStringLiteral("org.featheros.slides") : QStringLiteral("org.featheros.write")));
     Office::followSpellingLanguage();
 
     if (opening) {
@@ -171,15 +171,15 @@ int main(int argc, char *argv[])
         QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, []() {
             QCoreApplication::exit(0);
         }, Qt::QueuedConnection);
-        engine.loadFromModule("WildOS.Office", "Splash");
+        engine.loadFromModule("FeatherOS.Office", "Splash");
         return app.exec();
     }
 
-    const QString service = tables ? QStringLiteral("org.wildos.Tables") : slides ? QStringLiteral("org.wildos.Slides") : QStringLiteral("org.wildos.Write");
+    const QString service = tables ? QStringLiteral("org.featheros.Tables") : slides ? QStringLiteral("org.featheros.Slides") : QStringLiteral("org.featheros.Write");
     const QString path = QStringLiteral("/Start");
     QDBusConnection bus = QDBusConnection::sessionBus();
     if (bus.isConnected() && bus.interface()->isServiceRegistered(service)) {
-        bus.call(QDBusMessage::createMethodCall(service, path, QStringLiteral("org.wildos.Office.Start"), QStringLiteral("raise")));
+        bus.call(QDBusMessage::createMethodCall(service, path, QStringLiteral("org.featheros.Office.Start"), QStringLiteral("raise")));
         return 0;
     }
 
@@ -198,7 +198,7 @@ int main(int argc, char *argv[])
         // the start screen that follows opens quickly. A LibreOffice kept
         // running hidden instead would keep the documents it opens hidden.
         engine.setInitialProperties({{QStringLiteral("launching"), true}});
-        engine.loadFromModule("WildOS.Office", "Splash");
+        engine.loadFromModule("FeatherOS.Office", "Splash");
         engine.setInitialProperties({});
         QObject *splash = engine.rootObjects().value(0);
         if (!splash) {

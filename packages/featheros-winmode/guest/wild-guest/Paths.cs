@@ -1,9 +1,9 @@
 using System;
 using System.IO;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
-    // Which paths a request from Wild OS may name. Anything that would make
+    // Which paths a request from FeatherOS may name. Anything that would make
     // Windows reach over the network (\\server\share, which also sends the
     // account's or the computer's credentials to that server), a device
     // (\\.\, \\?\), a URL or another protocol handler is refused before it
@@ -11,7 +11,7 @@ namespace WildOS.Guest
     static class Paths
     {
         // An absolute path on a drive letter, normalised, or null. The
-        // drive may be Z:, the folders Wild OS itself shares into the
+        // drive may be Z:, the folders FeatherOS itself shares into the
         // session; drive letters are per session, so the service, which has
         // none mapped, only ever sees the local disks.
         public static string Local(string path)
@@ -52,7 +52,7 @@ namespace WildOS.Guest
             return path.StartsWith(f, StringComparison.OrdinalIgnoreCase);
         }
 
-        // A file the service may read on Wild OS's behalf: local, and not in
+        // A file the service may read on FeatherOS's behalf: local, and not in
         // the profile of any account other than Windows mode's own. The
         // service runs as LocalSystem and can read everything.
         public static string ForService(string path, string account)

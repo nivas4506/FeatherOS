@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The colours a note can be marked with, the small dot in the list. Amber,
 // blue and green are the board's (AppNotes.dc, AppNotesLight.dc); the file

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One of the three small cards under the status (AppBackup.dc): an 18px
 // icon, a 13.5px title, a line under it, and for the drive a 200px bar of

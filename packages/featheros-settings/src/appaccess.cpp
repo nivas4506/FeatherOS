@@ -31,7 +31,7 @@ QStringList installs()
     return {QStringLiteral("/var/lib/flatpak"), userData() + QStringLiteral("/flatpak")};
 }
 
-// The next three are the Store's own (wildos-store storeapp.cpp), so a
+// The next three are the Store's own (featheros-store storeapp.cpp), so a
 // switch here and a switch there read and write an override the same way.
 QStringList keyList(GKeyFile *file, const char *key)
 {
@@ -315,7 +315,7 @@ AppAccess::AppAccess(QObject *parent)
 // turned off under "Everything an app can reach" stays off.
 void AppAccess::moveMicrophoneOffSocket()
 {
-    const QString marker = userData() + QStringLiteral("/wildos/microphone-moved");
+    const QString marker = userData() + QStringLiteral("/featheros/microphone-moved");
     if (QFileInfo::exists(marker)) {
         return;
     }

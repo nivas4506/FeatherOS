@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // A one-line notice inside an Anti-cheat step (AcSecureBoot.dc): amber for
 // "do this first", accent for something worth knowing, green when a step

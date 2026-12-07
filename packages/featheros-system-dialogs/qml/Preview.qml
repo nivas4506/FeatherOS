@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Window
-import WildOS.UI as UI
-import WildOS.SystemDialogs
-import WildOS.SystemDialogs.Backend
+import FeatherOS.UI as UI
+import FeatherOS.SystemDialogs
+import FeatherOS.SystemDialogs.Backend
 
 // A board drawn the way the artboards are, 1440 by 900 over a picture, for
 // design reviews. The compositor's blur is stood in for by blurring the
@@ -24,7 +24,7 @@ Window {
     height: 900
     visible: true
     color: UI.Style.lakeNavy
-    title: "Wild OS preview"
+    title: "FeatherOS preview"
 
     Image {
         id: picture
@@ -144,7 +144,7 @@ Window {
         Caption {
             x: 60; y: 330
             heading: "Where files are saved"
-            body: "Saving in Word or Excel writes straight into your Wild OS Documents folder, so files are never trapped inside Windows."
+            body: "Saving in Word or Excel writes straight into your FeatherOS Documents folder, so files are never trapped inside Windows."
         }
         Caption {
             x: 1080; y: 160

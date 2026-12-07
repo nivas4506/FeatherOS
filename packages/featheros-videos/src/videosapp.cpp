@@ -15,7 +15,7 @@ namespace
 {
 VideosApp *s_instance = nullptr;
 
-const QString pipPath = QStringLiteral("/org/wildos/videos/PictureInPicture");
+const QString pipPath = QStringLiteral("/org/featheros/videos/PictureInPicture");
 
 QDBusMessage kwinCall(const QString &path, const QString &interface, const QString &method, const QVariantList &arguments)
 {
@@ -41,7 +41,7 @@ constexpr const char findWindow[] = R"(
 // can put it back.
 constexpr const char shrink[] = R"(
 const g = w.frameGeometry;
-callDBus("org.wildos.videos", "/org/wildos/videos/PictureInPicture", "org.wildos.videos.PictureInPicture", "remember",
+callDBus("org.featheros.videos", "/org/featheros/videos/PictureInPicture", "org.featheros.videos.PictureInPicture", "remember",
          [Math.round(g.x), Math.round(g.y), Math.round(g.width), Math.round(g.height)].join(","));
 const area = workspace.clientArea(KWin.MaximizeArea, w);
 w.keepAbove = true;
@@ -179,7 +179,7 @@ void VideosApp::runKWinScript(const QString &source)
     // A short wait: the window's new smallest size has to reach KWin first,
     // or it keeps the window at the old one.
     QTimer::singleShot(120, this, [source] {
-        auto *file = new QTemporaryFile(QDir::temp().filePath(QStringLiteral("wildos-videos-XXXXXX.js")));
+        auto *file = new QTemporaryFile(QDir::temp().filePath(QStringLiteral("featheros-videos-XXXXXX.js")));
         if (!file->open()) {
             delete file;
             return;
@@ -187,7 +187,7 @@ void VideosApp::runKWinScript(const QString &source)
         file->write(source.toUtf8());
         file->flush();
 
-        const QString plugin = QStringLiteral("wildos-videos-picture-in-picture");
+        const QString plugin = QStringLiteral("featheros-videos-picture-in-picture");
         QDBusConnection bus = QDBusConnection::sessionBus();
         bus.call(kwinCall(QStringLiteral("/Scripting"), QStringLiteral("org.kde.kwin.Scripting"), QStringLiteral("unloadScript"), {plugin}), QDBus::Block, 500);
         const QDBusMessage loaded = bus.call(kwinCall(QStringLiteral("/Scripting"), QStringLiteral("org.kde.kwin.Scripting"), QStringLiteral("loadScript"),

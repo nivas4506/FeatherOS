@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P14 Just a home PC: what turning disk encryption off keeps and what it
 // gives up, side by side, and a box to tick before the button works. On a
@@ -92,7 +92,7 @@ ProtectPage {
                 }
 
                 Repeater {
-                    model: [qsTr("Lock screen, password and fingerprint sign-in"), qsTr("Panic key, firewall and everything else in Wild OS")]
+                    model: [qsTr("Lock screen, password and fingerprint sign-in"), qsTr("Panic key, firewall and everything else in FeatherOS")]
                         .concat(page.canDecrypt ? [qsTr("Starts straight to the desktop, no disk password")] : [])
 
                     RowLayout {

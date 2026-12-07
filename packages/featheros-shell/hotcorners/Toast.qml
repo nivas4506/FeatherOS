@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The short note a hot corner shows when it switches something on or off
 // ("Keep awake on"), in that corner of the screen, for about a second and a

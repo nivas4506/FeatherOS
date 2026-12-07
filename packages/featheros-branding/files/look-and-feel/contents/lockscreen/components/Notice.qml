@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One calm line under the password pill: a failed attempt, a message from
 // PAM, or the Caps Lock hint. Plain text with a soft shadow, never red.

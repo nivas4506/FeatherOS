@@ -4,8 +4,8 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // One app, as StoreAppPage.dc.html and StoreDownloading.dc.html: the icon,
 // name and button, with the download's progress beside the button while it
@@ -435,7 +435,7 @@ PageFlick {
             title: qsTr("Runs without a sandbox")
             iconName: "info"
             tint: UI.Style.accent
-            text: page.app ? qsTr("%1 runs like any program on your computer, so it can open any of your files. It is updated along with the rest of Wild OS.").arg(page.app.name) : ""
+            text: page.app ? qsTr("%1 runs like any program on your computer, so it can open any of your files. It is updated along with the rest of FeatherOS.").arg(page.app.name) : ""
         }
     }
 
@@ -592,7 +592,7 @@ PageFlick {
         }
     }
 
-    // Some apps come both from Flathub and from Wild OS's own (Debian)
+    // Some apps come both from Flathub and from FeatherOS's own (Debian)
     // packages. Which one is about to install, and what that means for the
     // person, in plain words, with the switch to the other.
     Column {
@@ -602,7 +602,7 @@ PageFlick {
 
         UI.Label {
             width: parent.width
-            text: page.sandboxed ? qsTr("Installing the sandboxed version, from Flathub") : qsTr("Installing the Wild OS version, from Debian")
+            text: page.sandboxed ? qsTr("Installing the sandboxed version, from Flathub") : qsTr("Installing the FeatherOS version, from Debian")
             size: 13.5
             font.weight: UI.Style.weightSemiBold
         }
@@ -610,8 +610,8 @@ PageFlick {
         UI.Label {
             width: parent.width
             text: page.sandboxed
-                ? qsTr("Usually the newest release. It runs in a sandbox, so it only reaches what you allow. It updates on its own, separately from Wild OS.")
-                : qsTr("Tested with Wild OS and updated with the rest of your system. It isn't sandboxed, so it can reach everything your account can. Often an older release.")
+                ? qsTr("Usually the newest release. It runs in a sandbox, so it only reaches what you allow. It updates on its own, separately from FeatherOS.")
+                : qsTr("Tested with FeatherOS and updated with the rest of your system. It isn't sandboxed, so it can reach everything your account can. Often an older release.")
             size: 13
             lineHeight: 1.45
             color: Metrics.inkSecondary
@@ -620,7 +620,7 @@ PageFlick {
         }
 
         StoreLink {
-            text: page.sandboxed ? qsTr("Install the Wild OS version instead") : qsTr("Install the sandboxed version instead")
+            text: page.sandboxed ? qsTr("Install the FeatherOS version instead") : qsTr("Install the sandboxed version instead")
             onClicked: page.app.useSource(page.sandboxed ? "apt" : "flatpak")
         }
     }

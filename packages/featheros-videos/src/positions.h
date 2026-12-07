@@ -7,7 +7,7 @@
 #include <QVariantList>
 
 // Where you stopped in each video, kept on this PC only, in
-// ~/.local/share/wildos-videos/positions.json. A video is "watched" once
+// ~/.local/share/featheros-videos/positions.json. A video is "watched" once
 // it has played past 95%, and then starts from the beginning next time.
 // The same file gives the library its recent videos.
 class Positions : public QObject

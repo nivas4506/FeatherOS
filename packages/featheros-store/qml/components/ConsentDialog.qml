@@ -3,8 +3,8 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // "Before OBS Studio installs", StoreConsent.dc.html: what a Flathub app
 // asks to reach, each with a switch, before anything downloads. Install

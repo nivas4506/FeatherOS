@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // Setup step 2, from FirstWifi.dc.html (3.4), through NetworkManager.
 // Networks joined here belong to the computer, so the new account is online
@@ -24,7 +24,7 @@ StepPage {
 
     gap: 18
     title: qsTr("Connect to Wi-Fi")
-    subtitle: qsTr("Wild OS needs the internet to fetch security updates and set up Windows programs.")
+    subtitle: qsTr("FeatherOS needs the internet to fetch security updates and set up Windows programs.")
     note: qsTr("You can skip this and connect later.")
     Component.onCompleted: {
         wifi.active = true;
@@ -56,7 +56,7 @@ StepPage {
         if (failReason === "range") {
             return qsTr("This network is out of range now.");
         }
-        return qsTr("Wild OS couldn't connect to this network.");
+        return qsTr("FeatherOS couldn't connect to this network.");
     }
 
     // Where the list would be, when there is nothing to list.

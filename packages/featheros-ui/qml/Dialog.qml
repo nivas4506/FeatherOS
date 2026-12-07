@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
 
-// A Wild OS dialog over a window: a title, a sentence or two, optional body
+// A FeatherOS dialog over a window: a title, a sentence or two, optional body
 // content and buttons that say what they do. The glass is the design's one
 // drawn dialog (WinApp.dc: radius 18, rgba(25,27,31,0.90), a 0.13 edge,
 // 0 40px 110px shadow, dimmed backdrop rgba(12,14,18,0.35)). Buttons sit at

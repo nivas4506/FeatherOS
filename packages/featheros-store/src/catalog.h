@@ -43,7 +43,7 @@ struct Curated {
     QStringList aliases;
     QString cardNote;
     QString chip;
-    // One of ours that does not come with Wild OS: offered, never put on
+    // One of ours that does not come with FeatherOS: offered, never put on
     // a PC by Reinstall all.
     bool optional = false;
     QString swapTitle;
@@ -54,7 +54,7 @@ struct Curated {
     QString category;
 };
 
-// One app as the Store shows it, joined from the Wild OS (apt) catalogue,
+// One app as the Store shows it, joined from the FeatherOS (apt) catalogue,
 // Flathub and the curated file. The name, summary and icon are worked out
 // when the catalogue is built, off the window's thread, and saved with it,
 // so lists never touch AppStream and the next start can draw them from disk
@@ -214,12 +214,12 @@ public:
     // device pixels without being much larger.
     Q_INVOKABLE QString pickImage(const QVariantList &images, int width, int height) const;
     Q_INVOKABLE void installEssentials();
-    // The Wild OS section: the apps we make, in the curated file's order,
+    // The FeatherOS section: the apps we make, in the curated file's order,
     // and putting back every one that was removed.
-    Q_INVOKABLE QStringList wildosApps() const;
+    Q_INVOKABLE QStringList featherosApps() const;
     Q_INVOKABLE bool isOptional(const QString &key) const;
-    Q_INVOKABLE void reinstallWildOS();
-    // What a Wild OS package's app takes up, installed, or would take up
+    Q_INVOKABLE void reinstallFeatherOS();
+    // What a FeatherOS package's app takes up, installed, or would take up
     // once put back; -1 until dpkg and apt have said.
     Q_INVOKABLE qint64 appSize(const QString &key) const;
     Q_INVOKABLE void updateAll();
@@ -301,7 +301,7 @@ private:
     void checkPartDone(bool ok);
     QString keyFor(const QString &id) const;
     Job *job(int id);
-    QStringList wildosPackages() const;
+    QStringList featherosPackages() const;
     void checkWaitingApps();
 
     static Catalog *s_instance;
@@ -333,7 +333,7 @@ private:
     QStringList m_essentials;
     QHash<QString, QStringList> m_featured;
     QSet<QString> m_hidden;
-    QStringList m_wildos;
+    QStringList m_featheros;
 
     QHash<QString, Record> m_records;
     QHash<QString, QString> m_aliases;

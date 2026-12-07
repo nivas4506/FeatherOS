@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "Turn on sticky keys?", when Shift is pressed five times while they are
 // off. Windows asks the same question with Yes and No and a link to its

@@ -8,7 +8,7 @@
 
 namespace
 {
-// Settings' own words for the offset (wildos-settings src/clock.cpp).
+// Settings' own words for the offset (featheros-settings src/clock.cpp).
 QString offsetText(int seconds)
 {
     const int minutes = std::abs(seconds) / 60;

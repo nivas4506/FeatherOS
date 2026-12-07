@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "Your Windows apps are still open" (WinModeShutdown.dc, board 9.9),
 // asked by Windows mode's shutdown guard as the session ends: 640 wide,
@@ -45,8 +45,8 @@ Item {
         : action === "windows-shutdown"
         ? qsTr("Shutting down Windows closes them, and changes that aren't saved are lost. Save your work in them first, or save Windows mode to disk instead, which keeps everything as it is.")
         : action === "signout"
-        ? qsTr("Nothing will be lost. Wild OS can keep them exactly as they are, unsaved changes included, and reopen them next time you sign in.")
-        : qsTr("Nothing will be lost. Wild OS can keep them exactly as they are, unsaved changes included, and reopen them next time you switch on.")
+        ? qsTr("Nothing will be lost. FeatherOS can keep them exactly as they are, unsaved changes included, and reopen them next time you sign in.")
+        : qsTr("Nothing will be lost. FeatherOS can keep them exactly as they are, unsaved changes included, and reopen them next time you switch on.")
     readonly property string title: qsTr("Your Windows apps are still open")
 
     width: 640
@@ -122,7 +122,7 @@ Item {
                                 width: 30
                                 height: 30
                                 name: modelData.icon
-                                fallback: "wildos-windows-app"
+                                fallback: "featheros-windows-app"
                             }
 
                             UI.Label {
@@ -198,7 +198,7 @@ Item {
             UI.Label {
                 Layout.fillWidth: true
                 visible: card.seconds > 0
-                text: card.seconds === 1 ? qsTr("If you don't choose, Wild OS keeps your work in 1 second.") : qsTr("If you don't choose, Wild OS keeps your work in %1 seconds.").arg(card.seconds)
+                text: card.seconds === 1 ? qsTr("If you don't choose, FeatherOS keeps your work in 1 second.") : qsTr("If you don't choose, FeatherOS keeps your work in %1 seconds.").arg(card.seconds)
                 size: 12
                 color: UI.Style.inkMuted
             }

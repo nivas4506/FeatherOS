@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 44px round glass button in the bottom right corner (Lock.dc). Its
 // name shows as a tooltip above it, since the screen's foot leaves no room

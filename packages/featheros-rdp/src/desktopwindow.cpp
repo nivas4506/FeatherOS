@@ -61,7 +61,7 @@ DesktopWindow::DesktopWindow(const QString &title)
         if (authFailed) {
             // Windows mode's agent reads its log for this word, and sets a
             // new password next time.
-            qWarning("wildos-rdp: LOGON_FAILURE, Windows refused the password");
+            qWarning("featheros-rdp: LOGON_FAILURE, Windows refused the password");
         }
         Q_EMIT ended(code);
     });

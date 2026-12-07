@@ -34,7 +34,7 @@
 
 namespace
 {
-const QString catalogueFile = QStringLiteral("/usr/share/wildos-appbridge/alternatives.json");
+const QString catalogueFile = QStringLiteral("/usr/share/featheros-appbridge/alternatives.json");
 
 // "InvoiceMaker-Setup-2.4.1-x64.exe" to "Invoice Maker".
 QString nameFromFile(const QString &fileName)
@@ -93,7 +93,7 @@ Bridge::Bridge(QObject *parent)
 
     if (!m_info.icon.isNull()) {
         const QString dir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
-        const QString icon = dir + QStringLiteral("/wildos-appbridge-%1.png").arg(QCoreApplication::applicationPid());
+        const QString icon = dir + QStringLiteral("/featheros-appbridge-%1.png").arg(QCoreApplication::applicationPid());
         if (m_info.icon.save(icon, "PNG")) {
             m_iconUrl = QUrl::fromLocalFile(icon).toString();
             connect(qApp, &QCoreApplication::aboutToQuit, this, [icon] {
@@ -118,13 +118,13 @@ QString Bridge::windowsModeReason() const
         return {};
     }
     if (m_windowsAction == QLatin1String("home")) {
-        return tr("This PC has Windows 11 Home, which can't run Windows apps on Wild OS yet. "
-                  "Microsoft's upgrade to Windows 11 Pro uses this PC's licence, or use the Wild OS version or Office on the web.");
+        return tr("This PC has Windows 11 Home, which can't run Windows apps on FeatherOS yet. "
+                  "Microsoft's upgrade to Windows 11 Pro uses this PC's licence, or use the FeatherOS version or Office on the web.");
     }
     if (m_windowsAction == QLatin1String("cannot") && !m_windowsReason.isEmpty()) {
         return m_windowsReason;
     }
-    if (QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty()) {
+    if (QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty()) {
         return tr("Windows mode isn't installed on this PC.");
     }
     return tr("Set up Windows mode first, in Settings under Windows apps.");
@@ -146,7 +146,7 @@ void Bridge::readDecision()
         // A slow PC can keep wild-run past the limit. With Windows mode
         // installed that says nothing about whether it is set up, and
         // Windows mode answers for itself when the program is handed over.
-        const bool installed = !QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty();
+        const bool installed = !QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty();
         m_action = m_windowsAction = installed ? QStringLiteral("windows-mode") : QStringLiteral("setup");
         return;
     }
@@ -188,26 +188,26 @@ void Bridge::installNative()
         openStore();
         return;
     }
-    // A window of its own in the browser Wild OS ships, with a Start entry
+    // A window of its own in the browser FeatherOS ships, with a Start entry
     // that groups on the taskbar like any app.
     const QString id = WinApps::makeId(m_appName);
     const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/applications");
     QDir().mkpath(dir);
-    QFile entry(dir + QStringLiteral("/wildos-webapp-%1.desktop").arg(id));
+    QFile entry(dir + QStringLiteral("/featheros-webapp-%1.desktop").arg(id));
     if (entry.open(QIODevice::WriteOnly)) {
         const QStringList lines{
             QStringLiteral("[Desktop Entry]"),
             QStringLiteral("Type=Application"),
             QStringLiteral("Name=") + m_appName,
-            QStringLiteral("Exec=brave-browser --app=%1 --class=wildos-webapp-%2").arg(m_webApp, id),
+            QStringLiteral("Exec=brave-browser --app=%1 --class=featheros-webapp-%2").arg(m_webApp, id),
             QStringLiteral("Icon=web-browser"),
-            QStringLiteral("StartupWMClass=wildos-webapp-") + id,
+            QStringLiteral("StartupWMClass=featheros-webapp-") + id,
             QStringLiteral("Categories=Network;VideoConference;"),
         };
         entry.write(lines.join(QLatin1Char('\n')).toUtf8() + '\n');
         entry.close();
     }
-    QProcess::startDetached(QStringLiteral("brave-browser"), {QStringLiteral("--app=") + m_webApp, QStringLiteral("--class=wildos-webapp-") + id});
+    QProcess::startDetached(QStringLiteral("brave-browser"), {QStringLiteral("--app=") + m_webApp, QStringLiteral("--class=featheros-webapp-") + id});
     close();
 }
 
@@ -225,8 +225,8 @@ QString Bridge::installInWindowsMode()
     // Windows can't already see it, and runs it there. It answers once the
     // installer is starting, which from a saved or stopped Windows takes a
     // while, so the call has no time limit of its own.
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("/org/wildos/WindowsMode1"),
-                                                      QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("RunInstaller"));
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("/org/featheros/WindowsMode1"),
+                                                      QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("RunInstaller"));
     call.setArguments({m_path});
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, std::numeric_limits<int>::max()), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
@@ -270,7 +270,7 @@ void Bridge::readCatalogue()
 {
     QFile file(catalogueFile);
     if (!file.open(QIODevice::ReadOnly)) {
-        file.setFileName(QStringLiteral(":/qt/qml/WildOS/AppBridge/data/alternatives.json"));
+        file.setFileName(QStringLiteral(":/qt/qml/FeatherOS/AppBridge/data/alternatives.json"));
         if (!file.open(QIODevice::ReadOnly)) {
             return;
         }
@@ -391,7 +391,7 @@ void Bridge::stop()
 
 bool Bridge::canOpenStore() const
 {
-    return !m_storeId.isEmpty() && !QStandardPaths::findExecutable(QStringLiteral("wildos-store")).isEmpty();
+    return !m_storeId.isEmpty() && !QStandardPaths::findExecutable(QStringLiteral("featheros-store")).isEmpty();
 }
 
 void Bridge::openStore()
@@ -399,13 +399,13 @@ void Bridge::openStore()
     if (!canOpenStore()) {
         return;
     }
-    QProcess::startDetached(QStringLiteral("wildos-store"), {QStringLiteral("--app"), m_storeId});
+    QProcess::startDetached(QStringLiteral("featheros-store"), {QStringLiteral("--app"), m_storeId});
     close();
 }
 
 void Bridge::openSettings()
 {
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("windowsapps")});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("windowsapps")});
 }
 
 void Bridge::openApp(int)

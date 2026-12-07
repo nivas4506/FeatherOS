@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Screen lock: when the screen locks by itself and when the password is
 // asked for. These are the screen locker's own settings (kscreenlockerrc),

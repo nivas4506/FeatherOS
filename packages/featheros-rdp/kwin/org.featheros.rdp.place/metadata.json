@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
+            }
+        ],
+        "Description": "Opens each Windows app where it was last time",
+        "EnabledByDefault": true,
+        "Id": "org.featheros.rdp.place",
+        "License": "GPL-3.0-or-later",
+        "Name": "Windows app places",
+        "Version": "0.1.0",
+        "Website": "https://featheros.io"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

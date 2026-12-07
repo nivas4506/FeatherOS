@@ -4,7 +4,7 @@ import QtQuick
 
 // Capture's own line icons, on the system set's 24px grid, taken from the
 // boards (AppCapture.dc, AppCaptureEdit.dc, CaptureScan.dc). Anything not here comes from
-// WildOS.UI Icons.
+// FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "area": "M5 3a2 2 0 0 0 -2 2M19 3a2 2 0 0 1 2 2M21 19a2 2 0 0 1 -2 2M5 21a2 2 0 0 1 -2 -2M9 3h1M9 21h1M14 3h1M14 21h1M3 9v1M21 9v1M3 14v1M21 14v1",

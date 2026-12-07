@@ -4,7 +4,7 @@
     python3 tools/wallpapers.py <branding dir> <wallpapers dir>
 
 Each photo in branding/wallpaper/photos.json becomes
-<wallpapers dir>/WildOS-<id>, laid out like the WildOS package:
+<wallpapers dir>/FeatherOS-<id>, laid out like the FeatherOS package:
 contents/images/<width>x<height>.webp, named for the master's own size, a
 screenshot for the pickers and a metadata.json naming the photographer and
 the licence. A generated wallpaper such as Warp has no photographer, so its
@@ -27,7 +27,7 @@ def main():
     photos = json.loads((branding / "wallpaper" / "photos.json").read_text())
 
     for photo in photos:
-        package = dest / f"WildOS-{photo['id']}"
+        package = dest / f"FeatherOS-{photo['id']}"
         images = package / "contents" / "images"
         images.mkdir(parents=True, exist_ok=True)
 
@@ -43,7 +43,7 @@ def main():
                        check=True)
 
         plugin = {
-            "Id": f"WildOS-{photo['id']}",
+            "Id": f"FeatherOS-{photo['id']}",
             "License": LICENCES[photo["licence"]],
             "Name": photo["title"],
         }

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One thing the report can hold (ReportReview.dc): an 18px tick box, its
 // 17px icon, the name and what it holds, and View, which shows it in the

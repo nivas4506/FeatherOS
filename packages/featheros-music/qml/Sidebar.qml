@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The left column (AppMusic.dc): Search and Home, the library by songs,
 // albums, artists and folders with the song count, then Liked songs, the

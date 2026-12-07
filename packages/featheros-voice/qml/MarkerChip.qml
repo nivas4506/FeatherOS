@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A marker of a finished recording, under the buttons: its flag and the
 // time, which a click jumps to.

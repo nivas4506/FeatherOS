@@ -11,12 +11,12 @@
 
 class QDBusPendingCall;
 
-// wildos-coolerd from the other side of the bus, for the Cooler window and
+// featheros-coolerd from the other side of the bus, for the Cooler window and
 // for the program that draws the faces. It keeps the service's last answers
 // and asks again whenever the service says something changed. Every call is
 // asynchronous: nothing here waits on the bus or on the cooler.
 //
-// The service is on the system bus. WILDOS_COOLER_BUS=session looks on the
+// The service is on the system bus. FEATHEROS_COOLER_BUS=session looks on the
 // session bus instead, where tests run it with a pretend cooler.
 namespace Cooler
 {

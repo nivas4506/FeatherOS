@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
+import FeatherOS.Store
 
 // A short list of apps in the boards' columns (three across, 34px apart,
 // filled a row at a time), for the handful on Discover, a category's top

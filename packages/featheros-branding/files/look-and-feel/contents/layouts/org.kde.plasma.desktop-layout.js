@@ -1,4 +1,4 @@
-// The Wild OS desktop: the taskbar docked along the bottom, Windows mode's
+// The FeatherOS desktop: the taskbar docked along the bottom, Windows mode's
 // status at the left end (it takes no room until Windows mode is set up),
 // Start and the apps centred on the screen, and the camera and microphone
 // lights, the security chip, the Updates icon, a divider, quick settings and
@@ -9,14 +9,14 @@
 // Both pills come from one full-width panel. On Wayland, Plasma 6 panels are
 // layer-shell surfaces, and two panels on the same edge stack on top of each
 // other in whichever order they map at login, so the pills cannot be two
-// panels. Instead wildos-shell replaces Plasma's panel view with one that
+// panels. Instead featheros-shell replaces Plasma's panel view with one that
 // draws no bar of its own and puts a glass pill (with blur behind it) around
 // each run of widgets between expanding spacers.
 //
 // The panel must stay "Always visible": it is what keeps maximised windows
 // clear of the taskbar.
 
-// Each desktop is already the Wild OS desktop (org.wildos.desktop, its icons
+// Each desktop is already the FeatherOS desktop (org.featheros.desktop, its icons
 // and right-click menu): Plasma made it from the look-and-feel defaults
 // before this script ran, and a script cannot change a desktop's kind. Only
 // the wallpaper underneath is set here.
@@ -25,7 +25,7 @@ for (var i = 0; i < desktops.length; i++) {
     var desk = desktops[i];
     desk.wallpaperPlugin = "org.kde.image";
     desk.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
-    desk.writeConfig("Image", "file:///usr/share/wallpapers/WildOS/");
+    desk.writeConfig("Image", "file:///usr/share/wallpapers/FeatherOS/");
 }
 
 var bar = new Panel;
@@ -40,7 +40,7 @@ bar.height = 52;
 // Where Windows 11 puts its weather. It keeps 8 px from the screen edge
 // itself, so no spacer goes before it: Settings takes the leftmost spacer to
 // be the one that centres the apps.
-bar.addWidget("org.wildos.winmode");
+bar.addWidget("org.featheros.winmode");
 
 // Two expanding spacers either side of the centre group let Plasma centre it
 // on the screen rather than in the space left of the tray.
@@ -48,25 +48,25 @@ var leftSpacer = bar.addWidget("org.kde.plasma.panelspacer");
 leftSpacer.currentConfigGroup = ["General"];
 leftSpacer.writeConfig("expanding", "true");
 
-var start = bar.addWidget("org.wildos.start");
+var start = bar.addWidget("org.featheros.start");
 
 // Task view straight after Start, as on Windows: Overview with the virtual
 // desktops. Win+Tab opens the same view.
-bar.addWidget("org.wildos.taskview");
+bar.addWidget("org.featheros.taskview");
 
-var appsDivider = bar.addWidget("org.wildos.divider");
+var appsDivider = bar.addWidget("org.featheros.divider");
 appsDivider.currentConfigGroup = ["General"];
 appsDivider.writeConfig("lineHeight", "28");
 appsDivider.writeConfig("sideMargin", "6");
 
-var tasks = bar.addWidget("org.wildos.tasks");
+var tasks = bar.addWidget("org.featheros.tasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
-    "applications:org.wildos.files.desktop",
+    "applications:org.featheros.files.desktop",
     "applications:brave-browser.desktop",
-    "applications:org.wildos.mail.desktop",
-    "applications:org.wildos.store.desktop",
-    "applications:org.wildos.settings.desktop"
+    "applications:org.featheros.mail.desktop",
+    "applications:org.featheros.store.desktop",
+    "applications:org.featheros.settings.desktop"
 ]);
 // A small speaker on apps playing sound, which mutes them when clicked.
 tasks.writeConfig("indicateAudioStreams", "true");
@@ -77,14 +77,14 @@ rightSpacer.writeConfig("expanding", "true");
 
 // The camera and microphone lights, left of the shield. They take no room
 // until an app uses one or one is switched off.
-bar.addWidget("org.wildos.lights");
-bar.addWidget("org.wildos.protected");
+bar.addWidget("org.featheros.lights");
+bar.addWidget("org.featheros.protected");
 // Only there while an update downloads or installs.
-bar.addWidget("org.wildos.updates");
+bar.addWidget("org.featheros.updates");
 
 // The design leaves 2 px between items in the status pill against the
 // panel's 4, so this divider takes the difference out of its own margins.
-var statusDivider = bar.addWidget("org.wildos.divider");
+var statusDivider = bar.addWidget("org.featheros.divider");
 statusDivider.currentConfigGroup = ["General"];
 statusDivider.writeConfig("lineHeight", "24");
 statusDivider.writeConfig("sideMargin", "2");
@@ -92,13 +92,13 @@ statusDivider.writeConfig("sideMargin", "2");
 // App status icons, with a Windows-style overflow; Plasma's own tray is not
 // loaded at all, so its network, volume and notification widgets can never
 // appear twice.
-bar.addWidget("org.wildos.tray");
+bar.addWidget("org.featheros.tray");
 
 // The linked phone, next to Wi-Fi, sound and battery, and only there once a
 // phone is paired (Settings > Phone).
-bar.addWidget("org.wildos.phone");
-bar.addWidget("org.wildos.quicksettings");
-bar.addWidget("org.wildos.clock");
+bar.addWidget("org.featheros.phone");
+bar.addWidget("org.featheros.quicksettings");
+bar.addWidget("org.featheros.clock");
 
 // Holds the status pill 16 px in from the right edge of the screen.
 var endSpacer = bar.addWidget("org.kde.plasma.panelspacer");

@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtCore
 import QtQuick
 import QtQuick.Controls
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The places column of DialogSave.dc: 190 wide, 32px rows with a 16px line
 // icon and the name in 13px, the folder you are in lit with weight 600.
@@ -35,7 +35,7 @@ Item {
                 list.push(pin);
             }
         }
-        list.push({ name: qsTr("This computer"), icon: "computer", url: "wildos-computer:/" });
+        list.push({ name: qsTr("This computer"), icon: "computer", url: "featheros-computer:/" });
         for (const drive of places.folder.drives) {
             list.push({ name: drive.name, icon: drive.icon, url: drive.url });
         }

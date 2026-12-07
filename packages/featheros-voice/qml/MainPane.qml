@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Voice
-import WildOS.UI as UI
+import FeatherOS.Voice
+import FeatherOS.UI as UI
 
 // The right of the window (AppVoice.dc). Three states share one layout: the
 // title row, the big time, the waveform with its marker flags, the round

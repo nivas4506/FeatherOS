@@ -4,7 +4,7 @@
 
 namespace
 {
-const QString service = QStringLiteral("Wild OS Remote");
+const QString service = QStringLiteral("FeatherOS Remote");
 }
 
 Secrets *Secrets::instance()
@@ -43,7 +43,7 @@ void Secrets::write(const QString &key, const QString &secret, const std::functi
     job->setTextData(secret);
     connect(job, &QKeychain::Job::finished, this, [job, done]() {
         if (job->error() != QKeychain::NoError) {
-            qWarning("wildos-remote: the keyring did not take a secret: %s", qPrintable(job->errorString()));
+            qWarning("featheros-remote: the keyring did not take a secret: %s", qPrintable(job->errorString()));
         }
         if (done) {
             done(job->error() == QKeychain::NoError);

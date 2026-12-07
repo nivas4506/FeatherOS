@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The date over a large time, as on the lock screen, both in the regional
 // format and the clock chosen in Settings (the sign-in screen, which cannot

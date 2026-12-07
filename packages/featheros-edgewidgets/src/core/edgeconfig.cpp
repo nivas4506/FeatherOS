@@ -4,7 +4,7 @@
 
 namespace
 {
-const QString fileName = QStringLiteral("wildosedgewidgetsrc");
+const QString fileName = QStringLiteral("featherosedgewidgetsrc");
 const QString general = QStringLiteral("General");
 const QString displays = QStringLiteral("Display");
 const QString widgets = QStringLiteral("Widget");

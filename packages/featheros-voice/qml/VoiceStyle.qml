@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The few values the board gives Voice that the system tokens do not have.
 // Red means recording and nothing else: the dot, the bars, Stop and the row

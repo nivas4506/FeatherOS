@@ -42,7 +42,7 @@ QString Telephony::deviceName(const QString &deviceId) const
 uint Telephony::notify(uint replaces, const QString &title, const QString &body, const QStringList &actions, const QVariantMap &hints)
 {
     QVariantMap all = hints;
-    all.insert(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.Settings"));
+    all.insert(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.Settings"));
     QDBusInterface server(Server, ServerPath, Server);
     const QDBusReply<uint> reply = server.call(QStringLiteral("Notify"), tr("Phone"), replaces, QStringLiteral("phone"), title, body, actions, all, -1);
     return reply.isValid() ? reply.value() : 0;
@@ -149,7 +149,7 @@ void Telephony::onActionInvoked(uint id, const QString &key)
     }
     if (shown.kind == QLatin1String("oncall")) {
         if (key == QLatin1String("hangup")) {
-            m_service->sendPacket(shown.deviceId, Packet::make(QStringLiteral("wildos.call.control"),
+            m_service->sendPacket(shown.deviceId, Packet::make(QStringLiteral("featheros.call.control"),
                                                                 {{QStringLiteral("callId"), shown.callId}, {QStringLiteral("action"), key}}));
             stopAudio(shown.callId);
         }
@@ -158,7 +158,7 @@ void Telephony::onActionInvoked(uint id, const QString &key)
     if (shown.kind == QLatin1String("call")) {
         m_shown.erase(it);
         if (key == QLatin1String("decline") || key == QLatin1String("answer")) {
-            m_service->sendPacket(shown.deviceId, Packet::make(QStringLiteral("wildos.call.control"), {
+            m_service->sendPacket(shown.deviceId, Packet::make(QStringLiteral("featheros.call.control"), {
                 {QStringLiteral("callId"), shown.callId},
                 {QStringLiteral("action"), key},
                 {QStringLiteral("audio"), QStringLiteral("desktop")},
@@ -179,7 +179,7 @@ void Telephony::startAudio(const QString &deviceId, const QString &callId, const
         m_shown.insert(id, {deviceId, QStringLiteral("oncall"), {}, {}, callId, caller});
     }
     m_calls.insert(callId, {nullptr, id, deviceId});
-    m_service->openStream(deviceId, Packet::make(QStringLiteral("wildos.call.audio"), {{QStringLiteral("callId"), callId}}),
+    m_service->openStream(deviceId, Packet::make(QStringLiteral("featheros.call.audio"), {{QStringLiteral("callId"), callId}}),
                           [this, callId](QSslSocket *socket) {
                               auto it = m_calls.find(callId);
                               if (!socket || it == m_calls.end()) {

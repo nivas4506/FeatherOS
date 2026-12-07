@@ -44,7 +44,7 @@ Description: FeatherOS Write, Tables and Slides, the parts all three share
  Slides are LibreOffice Writer, Calc and Impress with FeatherOS start screens,
  ribbons and defaults: Word, Excel and PowerPoint files open with them and
  save back as .docx, .xlsx and .pptx unless asked otherwise. This package
- holds what they share; wildos-write, wildos-tables and wildos-slides are
+ holds what they share; featheros-write, featheros-tables and featheros-slides are
  the apps, so each can be removed on its own.
 
 Package: featheros-write

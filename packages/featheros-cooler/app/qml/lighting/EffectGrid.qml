@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The six effects, three to a row (10.11). The chosen one takes the
 // accent. One a part cannot show is faded and says why (10.16 "Needs

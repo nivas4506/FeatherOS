@@ -2,7 +2,7 @@
 # Reads what Report a problem needs from the system journal, which only
 # administrators can read: the log for a time window, the crash records and
 # this boot's whole log, plus the PC's serial numbers so the app can remove
-# them. Runs through pkexec (org.wildos.report.read-logs), or as root from
+# them. Runs through pkexec (org.featheros.report.read-logs), or as root from
 # start-up recovery.
 #
 #   report-logs collect SINCE UNTIL [BOOT]

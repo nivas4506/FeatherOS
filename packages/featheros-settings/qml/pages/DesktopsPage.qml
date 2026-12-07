@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Desktops, after Windows 11's virtual desktops: the list of desktops with
 // adding, renaming and removing. The desktops are KWin's, changed over its

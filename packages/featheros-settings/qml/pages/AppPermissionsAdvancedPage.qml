@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Everything an app from the Store can reach, app by app: every folder,
 // device, socket, service and variable in its sandbox with a switch, ways

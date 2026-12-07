@@ -2,8 +2,8 @@ import QtQuick
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Background: every installed wallpaper, or a photo of your own. Changes
 // apply straight away through plasma-apply-wallpaperimage.

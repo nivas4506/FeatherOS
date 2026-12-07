@@ -132,8 +132,8 @@ Comment[lt]=Kurkite biudžetus, sąrašus ir skaičiavimus, atidarykite ir įra�
 Comment[lv]=Veidojiet budžetus, sarakstus un aprēķinus, atveriet un saglabājiet Excel failus
 Comment[et]=Koosta eelarveid, loendeid ja arvutusi ning ava ja salvesta Exceli faile
 Comment[ca]=Crea pressupostos, llistes i càlculs, i obre i desa fitxers d'Excel
-Exec=wildos-tables %U
-Icon=org.wildos.tables
+Exec=featheros-tables %U
+Icon=org.featheros.tables
 Terminal=false
 StartupNotify=true
 StartupWMClass=libreoffice-calc
@@ -146,4 +146,4 @@ Actions=NewDocument;
 
 [Desktop Action NewDocument]
 Name=New spreadsheet
-Exec=wildos-tables --new
+Exec=featheros-tables --new

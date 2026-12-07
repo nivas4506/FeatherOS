@@ -2,18 +2,18 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Gaming > Anti-cheat (the Ac*.dc boards): whether this PC passes what Easy
 // Anti-Cheat for Linux, version 2, checks before a game may start, and help
-// with each thing that does not. Wild OS signs the drivers built here
+// with each thing that does not. FeatherOS signs the drivers built here
 // itself; Secure Boot, IOMMU and the TPM are switches in the firmware, so
 // for those the page shows what to look for and restarts straight into it.
 //
 // Every step opens inside this page and stacks in the breadcrumb, as
 // Printers does: "guided" (Turn on for anti-cheat), "sign" (three steps),
-// "secureboot", "iommu", "tpm" and "other" (drivers Wild OS can't sign).
+// "secureboot", "iommu", "tpm" and "other" (drivers FeatherOS can't sign).
 PageScroll {
     id: page
 
@@ -156,7 +156,7 @@ PageScroll {
                 id: id,
                 title: qsTr("Secure Boot"),
                 description: secureBoot === "legacy"
-                    ? qsTr("Wild OS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.")
+                    ? qsTr("FeatherOS was installed in legacy BIOS mode, which has no Secure Boot. The PC itself supports it.")
                     : qsTr("Only lets trusted software start the PC."),
                 kind: checking ? "checking" : secureBoot === "on" ? "ok" : secureBoot === "legacy" ? "missing" : "fix",
                 status: checking ? qsTr("Checking") : secureBoot === "on" ? qsTr("On") : secureBoot === "legacy" ? qsTr("Not with this install") : qsTr("Off"),
@@ -182,7 +182,7 @@ PageScroll {
                 id: id,
                 title: qsTr("IOMMU"),
                 description: iommu === "missing" ? qsTr("This processor was made before IOMMU existed. Only a newer processor has it.")
-                    : iommu === "kept_off" ? qsTr("Wild OS keeps it off on this PC, because this model does not wake from sleep with it on.")
+                    : iommu === "kept_off" ? qsTr("FeatherOS keeps it off on this PC, because this model does not wake from sleep with it on.")
                     : qsTr("Stops devices reading memory they should not. Called VT-d on Intel and AMD-Vi on AMD."),
                 kind: checking ? "checking" : iommu === "on" ? "ok" : iommu === "missing" ? "missing" : "fix",
                 status: checking ? qsTr("Checking") : iommu === "on" ? qsTr("On") : iommu === "missing" ? qsTr("Not in this PC") : qsTr("Off"),
@@ -353,13 +353,13 @@ PageScroll {
                 : page.acState === "ready" ? qsTr("Your PC can run games with Easy Anti-Cheat")
                 : page.acState === "waiting" ? (page.nvidia ? qsTr("Restart to finish signing the graphics driver") : qsTr("Restart to finish signing the drivers built on this PC"))
                 : page.acState === "cant" ? qsTr("This PC can't run games with Easy Anti-Cheat")
-                : page.acState === "legacy" ? qsTr("Wild OS would need installing again to run these games")
+                : page.acState === "legacy" ? qsTr("FeatherOS would need installing again to run these games")
                 : page.bannerTitle()
             description: page.acState === "checking" ? qsTr("Looking at how this PC starts up. This takes a few seconds.")
                 : page.acState === "ready" ? qsTr("All five checks pass. There is nothing else to do.")
-                : page.acState === "waiting" ? qsTr("A blue screen appears at start-up. Choose Enroll MOK and type your code. Then Wild OS starts as usual.")
+                : page.acState === "waiting" ? qsTr("A blue screen appears at start-up. Choose Enroll MOK and type your code. Then FeatherOS starts as usual.")
                 : page.acState === "cant" ? qsTr("It is missing hardware these games need. Nothing in settings can change that.")
-                : page.acState === "legacy" ? qsTr("Your PC is up to it. Wild OS was installed the older way, called legacy BIOS, and that way has no Secure Boot.")
+                : page.acState === "legacy" ? qsTr("Your PC is up to it. FeatherOS was installed the older way, called legacy BIOS, and that way has no Secure Boot.")
                 : page.bannerDescription()
 
             UI.Button {
@@ -495,7 +495,7 @@ PageScroll {
                     lines: [
                         qsTr("Back up your files. Backup can do this to another drive."),
                         qsTr("In your PC's firmware settings, set the boot mode to %1 and turn %2 or %3 off.").arg(page.bold("UEFI")).arg(page.bold("CSM")).arg(page.bold("Legacy boot")),
-                        qsTr("Install Wild OS again from the USB stick, then come back to this page.")
+                        qsTr("Install FeatherOS again from the USB stick, then come back to this page.")
                     ]
                 }
 
@@ -504,7 +504,7 @@ PageScroll {
                     spacing: 10
 
                     AcInfoLine {
-                        text: qsTr("Nothing else about Wild OS needs this. It is only for these games.")
+                        text: qsTr("Nothing else about FeatherOS needs this. It is only for these games.")
                     }
 
                     UI.Button {
@@ -519,7 +519,7 @@ PageScroll {
         AcInfoLine {
             visible: page.acState !== "legacy"
             text: page.acState === "cant"
-                ? qsTr("This is a rule of the anti-cheat, not of Wild OS. Everything else works as normal, and so do games that use other anti-cheat or none.")
+                ? qsTr("This is a rule of the anti-cheat, not of FeatherOS. Everything else works as normal, and so do games that use other anti-cheat or none.")
                 : page.acState === "waiting" && page.secureBootOff && page.iommu === "off" ? qsTr("Secure Boot and IOMMU are next, once the driver is signed.")
                 : page.acState === "waiting" && page.secureBootOff ? qsTr("Secure Boot is next, once the driver is signed.")
                 : page.acState === "waiting" && page.iommu === "off" ? qsTr("IOMMU is next, once the driver is signed.")
@@ -552,7 +552,7 @@ PageScroll {
             for (let i = 0; i < out.length; ++i) {
                 out[i].restart = i === 0 ? qsTr("First restart") : qsTr("Second restart");
             }
-            out.push({ id: "check", title: qsTr("Check"), description: qsTr("Wild OS looks again and tells you the games will start."), restart: "" });
+            out.push({ id: "check", title: qsTr("Check"), description: qsTr("FeatherOS looks again and tells you the games will start."), restart: "" });
             return out;
         }
         readonly property int firmwareStep: steps.findIndex(s => s.id === "firmware") + 1
@@ -566,8 +566,8 @@ PageScroll {
             Layout.fillWidth: true
             Layout.maximumWidth: 640
             text: guided.steps.length > 2
-                ? qsTr("Wild OS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.")
-                : qsTr("Wild OS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.")
+                ? qsTr("FeatherOS does these in the order that keeps your screen working. There are two restarts, and it brings you back here after each.")
+                : qsTr("FeatherOS does this in the order that keeps your screen working. There is one restart, and it brings you back here after it.")
             size: 13.5
             lineHeight: 1.2
             color: UI.Style.inkMuted
@@ -690,8 +690,8 @@ PageScroll {
                 UI.Label {
                     Layout.fillWidth: true
                     Layout.maximumWidth: 640
-                    text: page.nvidia ? qsTr("Secure Boot only loads drivers it trusts. Wild OS can sign the NVIDIA driver with a key made for this PC.")
-                        : qsTr("Secure Boot only loads drivers it trusts. Wild OS can sign the drivers built on this PC with a key made for it.")
+                    text: page.nvidia ? qsTr("Secure Boot only loads drivers it trusts. FeatherOS can sign the NVIDIA driver with a key made for this PC.")
+                        : qsTr("Secure Boot only loads drivers it trusts. FeatherOS can sign the drivers built on this PC with a key made for it.")
                     size: 14
                     lineHeight: 1.2
                     wrapMode: Text.Wrap
@@ -842,7 +842,7 @@ PageScroll {
                 UI.Label {
                     Layout.fillWidth: true
                     Layout.maximumWidth: 640
-                    text: qsTr("It works once. After the restart Wild OS forgets it.")
+                    text: qsTr("It works once. After the restart FeatherOS forgets it.")
                     size: 13
                     lineHeight: 1.2
                     color: UI.Style.inkMuted
@@ -931,7 +931,7 @@ PageScroll {
                         qsTr("When the blue screen appears, %1. It waits 10 seconds, then carries on without you.").arg(page.bold(qsTr("press any key"))),
                         qsTr("Choose %1, then %2, then %3.").arg(page.bold("Enroll MOK")).arg(page.bold("Continue")).arg(page.bold("Yes")),
                         qsTr("Type your code, %1, and press Enter. Nothing shows as you type.").arg(page.bold(page.pageCodeText)),
-                        qsTr("Choose %1. Wild OS then starts as usual.").arg(page.bold("Reboot"))
+                        qsTr("Choose %1. FeatherOS then starts as usual.").arg(page.bold("Reboot"))
                     ]
                     note: qsTr("Use the arrow keys and Enter. The mouse does not work there. Take a photo of this page first.")
                 }
@@ -943,7 +943,7 @@ PageScroll {
         AcNotice {
             visible: page.signStep === 3
             tone: "info"
-            text: qsTr("If you miss it, nothing breaks. Wild OS starts as normal and you can try again from here.")
+            text: qsTr("If you miss it, nothing breaks. FeatherOS starts as normal and you can try again from here.")
         }
 
         RowLayout {
@@ -994,9 +994,9 @@ PageScroll {
         UI.Label {
             Layout.fillWidth: true
             Layout.maximumWidth: 640
-            text: page.view === "tpm" ? qsTr("This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.")
-                : page.view === "iommu" ? qsTr("IOMMU is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.")
-                : qsTr("Secure Boot is a switch in your PC's firmware, the settings screen that comes before Wild OS. Wild OS can restart straight into it.")
+            text: page.view === "tpm" ? qsTr("This PC has a TPM 2.0 chip, but it is turned off in the firmware, the settings screen that comes before FeatherOS. FeatherOS can restart straight into it.")
+                : page.view === "iommu" ? qsTr("IOMMU is a switch in your PC's firmware, the settings screen that comes before FeatherOS. FeatherOS can restart straight into it.")
+                : qsTr("Secure Boot is a switch in your PC's firmware, the settings screen that comes before FeatherOS. FeatherOS can restart straight into it.")
             size: 13.5
             lineHeight: 1.2
             color: UI.Style.inkMuted
@@ -1033,7 +1033,7 @@ PageScroll {
                         qsTr("Open the %1 or %2 tab.").arg(page.bold("Boot")).arg(page.bold("Security")),
                         qsTr("Find %1 and set it to %2.").arg(page.bold("Secure Boot")).arg(page.bold("Enabled")),
                         qsTr("If it asks, choose %1.").arg(page.bold("Restore factory keys")),
-                        qsTr("If you see %1 or %2, set it to %3 too. Wild OS needs it to start.").arg(page.bold("Microsoft UEFI CA")).arg(page.bold("Third Party CA")).arg(page.bold("Enabled")),
+                        qsTr("If you see %1 or %2, set it to %3 too. FeatherOS needs it to start.").arg(page.bold("Microsoft UEFI CA")).arg(page.bold("Third Party CA")).arg(page.bold("Enabled")),
                         qsTr("%1. On most PCs that is F10.").arg(page.bold("Save and exit"))
                     ]
                     note: qsTr("Every make of PC words this a little differently. Take a photo of these steps before you restart.")
@@ -1207,7 +1207,7 @@ PageScroll {
         UI.Label {
             Layout.fillWidth: true
             Layout.maximumWidth: 640
-            text: qsTr("These drivers are not signed, and they did not come with Wild OS. Games with Easy Anti-Cheat will not start while any of them is loaded.")
+            text: qsTr("These drivers are not signed, and they did not come with FeatherOS. Games with Easy Anti-Cheat will not start while any of them is loaded.")
             size: 13.5
             lineHeight: 1.2
             color: UI.Style.inkMuted
@@ -1268,7 +1268,7 @@ PageScroll {
         AcNotice {
             tone: "info"
             text: page.others.length > 0
-                ? qsTr("Wild OS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.")
+                ? qsTr("FeatherOS can't sign these for you. Remove the ones you do not need, or ask whoever makes them for a signed version.")
                 : qsTr("Every driver loaded now is signed.")
         }
 

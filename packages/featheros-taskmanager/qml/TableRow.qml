@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A row of the Startup apps, Windows apps and Services tables: the
 // Processes rows' hover (0.05), selection (0.08) and 0.04 hairline, 44px so

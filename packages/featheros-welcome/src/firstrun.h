@@ -13,8 +13,8 @@ class QNetworkReply;
 
 /* The account's side of first boot setup. Steps 4 to 7 are chosen in the
  * setup session, before this account has ever signed in, and saved as a
- * plan in its home (wildos-setup's Finish). At the first sign-in the
- * autostart entry runs "wildos-welcome --autostart", which finds the plan
+ * plan in its home (featheros-setup's Finish). At the first sign-in the
+ * autostart entry runs "featheros-welcome --autostart", which finds the plan
  * and applies it here, as this account, with no window: the accent, colour
  * scheme and taskbar, the privacy choices, the copy from Windows, the
  * programs from step 7, and Windows mode's plan.
@@ -24,7 +24,7 @@ namespace FirstRun
 QString planFile();
 bool hasPlan();
 int apply();
-// "wildos-welcome --programs <job>": fetches fresh Windows installers, then
+// "featheros-welcome --programs <job>": fetches fresh Windows installers, then
 // hands each to the App Bridge.
 int runPrograms(const QString &jobFile);
 // Step 7's choices: Store apps through "--install", installers through

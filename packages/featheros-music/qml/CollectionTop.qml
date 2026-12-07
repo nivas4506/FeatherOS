@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The top of an album, artist or playlist page (AppMusic.dc): the 200px
 // cover, a small label, the 42px title, a line of facts, then

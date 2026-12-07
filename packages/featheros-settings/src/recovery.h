@@ -9,8 +9,8 @@
 class QProcess;
 
 // Settings > System > Recovery: restore points, going back, start-up
-// options and Reset Wild OS. Reads the index the restore-points tool keeps
-// (wildos-recovery) and asks for changes through one root helper,
+// options and Reset FeatherOS. Reads the index the restore-points tool keeps
+// (featheros-recovery) and asks for changes through one root helper,
 // settings-recovery, behind the admin password.
 class Recovery : public QObject
 {
@@ -18,7 +18,7 @@ class Recovery : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // wildos-recovery is installed and the disk can have restore points.
+    // featheros-recovery is installed and the disk can have restore points.
     Q_PROPERTY(bool available READ available NOTIFY changed)
     // "btrfs" (snapshots) or "ext4" (file copies).
     Q_PROPERTY(QString backend READ backend NOTIFY changed)
@@ -39,10 +39,10 @@ class Recovery : public QObject
     // The reset copy: ready, or why not ("missing", "unsigned", "damaged").
     Q_PROPERTY(bool resetReady READ resetReady NOTIFY changed)
     Q_PROPERTY(QString resetWhy READ resetWhy NOTIFY changed)
-    // Remove everything runs the copy of Wild OS from memory while the disk
+    // Remove everything runs the copy of FeatherOS from memory while the disk
     // is wiped, which needs about 4 GB.
     Q_PROPERTY(bool wipeFits READ wipeFits CONSTANT)
-    // The Backup app, when installed (wildos-backup).
+    // The Backup app, when installed (featheros-backup).
     Q_PROPERTY(bool backupInstalled READ backupInstalled NOTIFY changed)
     // When Backup last finished on any drive (invalid: never, or no Backup).
     Q_PROPERTY(QDateTime lastBackup READ lastBackup NOTIFY changed)
@@ -79,7 +79,7 @@ public:
     Q_INVOKABLE void reset(const QString &how);
     Q_INVOKABLE void openBackup();
     Q_INVOKABLE void restart();
-    // The restore point taken just before Wild OS build `build` installed,
+    // The restore point taken just before FeatherOS build `build` installed,
     // or -1: the newest point named after that build.
     Q_INVOKABLE int pointForBuild(int build) const;
     Q_INVOKABLE QVariantMap point(int id) const;

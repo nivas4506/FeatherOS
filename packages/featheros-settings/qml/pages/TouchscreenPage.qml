@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Touchscreen, after Windows 11's Touch settings and the old Tablet PC
 // settings' "which screen is this": turn touch on or off, and tie each

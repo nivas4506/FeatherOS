@@ -148,7 +148,7 @@ void removeTree(const QString &path)
 
 QString makeStaging(const QString &parent)
 {
-    QByteArray name = QFile::encodeName(parent + QStringLiteral("/.wildos-archive-XXXXXX"));
+    QByteArray name = QFile::encodeName(parent + QStringLiteral("/.featheros-archive-XXXXXX"));
     if (!::mkdtemp(name.data())) {
         return QString();
     }

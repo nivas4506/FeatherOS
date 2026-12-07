@@ -14,19 +14,19 @@
 
 #include <unistd.h>
 
-Q_LOGGING_CATEGORY(coolerClient, "wildos.cooler.client", QtInfoMsg)
+Q_LOGGING_CATEGORY(coolerClient, "featheros.cooler.client", QtInfoMsg)
 
 namespace Cooler
 {
 namespace
 {
-const QString service = QStringLiteral("io.wildos.Cooler");
-const QString path = QStringLiteral("/io/wildos/Cooler");
-const QString interface = QStringLiteral("io.wildos.Cooler1");
+const QString service = QStringLiteral("io.featheros.Cooler");
+const QString path = QStringLiteral("/io/featheros/Cooler");
+const QString interface = QStringLiteral("io.featheros.Cooler1");
 
 QDBusConnection chosenBus()
 {
-    return qEnvironmentVariable("WILDOS_COOLER_BUS") == QLatin1String("session") ? QDBusConnection::sessionBus()
+    return qEnvironmentVariable("FEATHEROS_COOLER_BUS") == QLatin1String("session") ? QDBusConnection::sessionBus()
                                                                                     : QDBusConnection::systemBus();
 }
 

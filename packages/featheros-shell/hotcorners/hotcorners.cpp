@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -32,12 +32,12 @@
 #include <QQuickWindow>
 #include <QStandardPaths>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 namespace
 {
-// The names Settings and wildosrc use, in Corner order, with KWin's own
+// The names Settings and featherosrc use, in Corner order, with KWin's own
 // number for each corner.
 struct CornerName {
     const char *name;
@@ -136,7 +136,7 @@ const QString screenSaverPath = QStringLiteral("/ScreenSaver");
 }
 
 HotCorners::HotCorners()
-    : m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+    : m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc"))))
 {
     migrate();
     keepKWinCornersOff();
@@ -144,17 +144,17 @@ HotCorners::HotCorners()
 
     // Keep awake lasts until it is turned off or the session ends, so one
     // left on when the last session ended is not on now.
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    if (wildos->group(QStringLiteral("KeepAwake")).readEntry("Active", false)) {
-        wildos->group(QStringLiteral("KeepAwake")).writeEntry("Active", false, KConfig::Notify);
-        wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    if (featheros->group(QStringLiteral("KeepAwake")).readEntry("Active", false)) {
+        featheros->group(QStringLiteral("KeepAwake")).writeEntry("Active", false, KConfig::Notify);
+        featheros->sync();
     }
 
     connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("HotCorners")) {
             readConfig();
         } else if (group.name() == QLatin1String("KeepAwake")) {
-            KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+            KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
             config->reparseConfiguration();
             applyKeepAwake(config->group(QStringLiteral("KeepAwake")).readEntry("Active", false));
         }
@@ -183,7 +183,7 @@ HotCorners::~HotCorners()
 
 void HotCorners::readConfig()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const KConfigGroup group = config->group(QStringLiteral("HotCorners"));
     for (int i = 0; i < CornerCount; ++i) {
@@ -197,14 +197,14 @@ void HotCorners::readConfig()
     evaluate();
 }
 
-// Corners chosen before Wild OS had its own were KWin's, kept in kwinrc:
+// Corners chosen before FeatherOS had its own were KWin's, kept in kwinrc:
 // Overview's list of corners for Task view, [ElectricBorders] for showing
 // the desktop and locking. They come across once, so nobody's corners
 // change. New accounts get theirs from /etc/skel instead.
 void HotCorners::migrate()
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    KConfigGroup group = wildos->group(QStringLiteral("HotCorners"));
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    KConfigGroup group = featheros->group(QStringLiteral("HotCorners"));
     if (group.hasKey("TopLeft")) {
         return;
     }
@@ -229,7 +229,7 @@ void HotCorners::migrate()
         }
         group.writeEntry(corner.name, value);
     }
-    wildos->sync();
+    featheros->sync();
 }
 
 void HotCorners::keepKWinCornersOff()
@@ -441,13 +441,13 @@ void HotCorners::run(const QString &action, const Spot &spot)
     } else if (action == QLatin1String("appwindows")) {
         invokeShortcut(QStringLiteral("kwin"), QStringLiteral("ExposeClassCurrentDesktop"));
     } else if (action == QLatin1String("desktop")) {
-        invokeShortcut(QStringLiteral("kwin"), QStringLiteral("Wild OS show desktop"));
+        invokeShortcut(QStringLiteral("kwin"), QStringLiteral("FeatherOS show desktop"));
     } else if (action == QLatin1String("appgrid")) {
         askShell(QStringLiteral("ToggleAllApps"), spot.point);
     } else if (action == QLatin1String("notifications")) {
         askShell(QStringLiteral("ToggleNotifications"), spot.point);
     } else if (action == QLatin1String("quicknote")) {
-        invokeShortcut(QStringLiteral("org_wildos_notes_desktop"), QStringLiteral("QuickNote"));
+        invokeShortcut(QStringLiteral("org_featheros_notes_desktop"), QStringLiteral("QuickNote"));
     } else if (action == QLatin1String("lock")) {
         lock();
     } else if (action == QLatin1String("screenoff")) {
@@ -470,10 +470,10 @@ void HotCorners::invokeShortcut(const QString &component, const QString &name)
 }
 
 // Start and the clock live in plasmashell, which takes these through the
-// org.wildos.shell plugin (ShellRequests).
+// org.featheros.shell plugin (ShellRequests).
 void HotCorners::askShell(const QString &method, const QPointF &point)
 {
-    QDBusMessage message = call(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/org/wildos/Shell"), QStringLiteral("org.wildos.Shell"), method);
+    QDBusMessage message = call(QStringLiteral("org.kde.plasmashell"), QStringLiteral("/org/featheros/Shell"), QStringLiteral("org.featheros.Shell"), method);
     message << int(point.x()) << int(point.y());
     QDBusConnection::sessionBus().asyncCall(message);
 }
@@ -498,7 +498,7 @@ void HotCorners::toggleKeepAwake(const Spot &spot)
 {
     const bool on = !m_keepAwake;
     applyKeepAwake(on);
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->group(QStringLiteral("KeepAwake")).writeEntry("Active", on, KConfig::Notify);
     config->sync();
     showToast(on ? QT_TRANSLATE_NOOP("HotCorners", "Keep awake on") : QT_TRANSLATE_NOOP("HotCorners", "Keep awake off"), spot);
@@ -519,7 +519,7 @@ void HotCorners::applyKeepAwake(bool on)
     if (on) {
         // Types 1 and 4: sleep, and dimming or turning off the screen.
         QDBusMessage policy = call(policyService, policyPath, policyService, QStringLiteral("AddInhibition"));
-        policy << uint(1 | 4) << QStringLiteral("Wild OS") << reason;
+        policy << uint(1 | 4) << QStringLiteral("FeatherOS") << reason;
         m_policyPending = true;
         auto policyWatcher = new QDBusPendingCallWatcher(bus.asyncCall(policy), this);
         connect(policyWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
@@ -540,7 +540,7 @@ void HotCorners::applyKeepAwake(bool on)
         });
 
         QDBusMessage screenSaver = call(screenSaverService, screenSaverPath, screenSaverService, QStringLiteral("Inhibit"));
-        screenSaver << QStringLiteral("Wild OS") << reason;
+        screenSaver << QStringLiteral("FeatherOS") << reason;
         m_screenSaverPending = true;
         auto screenSaverWatcher = new QDBusPendingCallWatcher(bus.asyncCall(screenSaver), this);
         connect(screenSaverWatcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
@@ -602,11 +602,11 @@ void HotCorners::showToast(const char *text, const Spot &spot)
     }
     if (!m_toast) {
         m_engine = std::make_unique<QQmlEngine>();
-        QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/wildos/hotcorners/Toast.qml")));
+        QQmlComponent component(m_engine.get(), QUrl(QStringLiteral("qrc:/featheros/hotcorners/Toast.qml")));
         std::unique_ptr<QObject> object(component.create());
         auto view = qobject_cast<QQuickWindow *>(object.get());
         if (!view) {
-            qWarning() << "Wild OS hot corners:" << component.errors();
+            qWarning() << "FeatherOS hot corners:" << component.errors();
             m_engine.reset();
             return;
         }

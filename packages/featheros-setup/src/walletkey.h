@@ -15,7 +15,7 @@ struct passwd;
  * salt in ~/.local/share/kwalletd/kdewallet.salt, then has kwalletd open
  * the wallet with it. An automatic sign-in types no password, a PIN
  * sign-in types only the PIN and a fingerprint types nothing, so for those
- * accounts Wild OS keeps the same key in /var/lib/wildos/wallet/<uid>.key,
+ * accounts FeatherOS keeps the same key in /var/lib/featheros/wallet/<uid>.key,
  * readable by root only. On an encrypted disk that is as safe as the disk;
  * on a disk that is not encrypted, whoever can read the disk from outside
  * can read the key.
@@ -43,10 +43,10 @@ QByteArray accountSalt(const struct passwd *pw);
 QString autoLoginUser();
 
 /* Whether the account has a PIN (Settings > Accounts > Sign-in options),
- * which wildos-pin keeps in /var/lib/wildos/pin/NAME. */
+ * which featheros-pin keeps in /var/lib/featheros/pin/NAME. */
 bool hasPin(const QByteArray &name);
 
-/* Takes the note wildos-pin leaves when the account signs in with its PIN
+/* Takes the note featheros-pin leaves when the account signs in with its PIN
  * on the sign-in screen. True once per such sign-in. */
 bool takePinSignIn(uid_t uid);
 

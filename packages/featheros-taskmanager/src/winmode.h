@@ -4,13 +4,13 @@
 #include <QString>
 #include <QStringList>
 
-// Windows mode (package wildos-winmode): one copy of Windows in the
+// Windows mode (package featheros-winmode): one copy of Windows in the
 // background, with every Windows app inside it. What it is doing comes
-// from its system service, org.wildos.WindowsMode1 on the system bus, which
+// from its system service, org.featheros.WindowsMode1 on the system bus, which
 // also reports the CPU time and memory of the process Windows runs in: that
 // process belongs to the system, and this PC's hardening hides other
 // accounts' processes from /proc. The installed apps are the Start entries
-// its agent made, listed in ~/.local/share/wildos/winmode/apps.json.
+// its agent made, listed in ~/.local/share/featheros/winmode/apps.json.
 namespace WinMode
 {
 struct App {

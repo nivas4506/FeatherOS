@@ -33,7 +33,7 @@ Item {
     property var cache: ({})
 
     // Nominatim refuses clients that don't say who they are.
-    readonly property string agent: "Wild OS weather (https://wildos.io)"
+    readonly property string agent: "FeatherOS weather (https://featheros.io)"
 
     function plain(text: string): string {
         return String(text).normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -203,7 +203,7 @@ Item {
         return hits.slice(0, 5).map(h => h.place);
     }
 
-    // The picked place's weather source, "wildos-openmeteo|lat|lon|name",
+    // The picked place's weather source, "featheros-openmeteo|lat|lon|name",
     // or "" when the map has none of its names. Nominatim allows a request a
     // second, so the fallbacks are tried a second apart.
     function resolve(chosen: var, done: var): void {
@@ -227,7 +227,7 @@ Item {
                     hit = null;
                 }
                 if (hit && hit.lat && hit.lon) {
-                    done("wildos-openmeteo|" + Number(hit.lat).toFixed(4) + "|" + Number(hit.lon).toFixed(4) + "|" + label);
+                    done("featheros-openmeteo|" + Number(hit.lat).toFixed(4) + "|" + Number(hit.lon).toFixed(4) + "|" + label);
                 } else {
                     pause.callback = next;
                     pause.restart();

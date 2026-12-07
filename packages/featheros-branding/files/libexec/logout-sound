@@ -1,12 +1,12 @@
 #!/bin/sh
 # Plays desktop-logout from the chosen sound scheme when the session ends
-# (wildos-logout-sound.service). It follows Settings > Sound: it plays only
-# when the shutdown sound is turned on there (wildosrc [Sound]
+# (featheros-logout-sound.service). It follows Settings > Sound: it plays only
+# when the shutdown sound is turned on there (featherosrc [Sound]
 # ShutdownSound, off by default, since shut down waits for it to finish)
 # and the scheme isn't No sounds.
 read_kde() { kreadconfig6 --file "$1" --group "$2" --key "$3" 2>/dev/null; }
 
-[ "$(read_kde wildosrc Sound ShutdownSound)" = true ] || exit 0
+[ "$(read_kde featherosrc Sound ShutdownSound)" = true ] || exit 0
 [ "$(read_kde kdeglobals Sounds Enable)" = false ] && exit 0
 theme=$(read_kde kdeglobals Sounds Theme)
 file=

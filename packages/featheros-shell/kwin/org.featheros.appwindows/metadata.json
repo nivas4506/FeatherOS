@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
+            }
+        ],
+        "Description": "Windows key + backtick steps through the open windows of the app you are using",
+        "EnabledByDefault": true,
+        "Id": "org.featheros.appwindows",
+        "License": "GPL-3.0-or-later",
+        "Name": "Same app windows",
+        "Version": "0.1.0",
+        "Website": "https://featheros.io"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A sender's initials in a coloured circle. The colour comes from the
 // address, so the same person always looks the same. With an image (a

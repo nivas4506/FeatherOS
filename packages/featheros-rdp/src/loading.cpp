@@ -26,7 +26,7 @@ constexpr double boardLength = 441;
 constexpr double slowAfter = 20;
 constexpr double titleBar = 40;
 
-// branding/logo/wild-os-mark.svg, as the board has it.
+// branding/logo/featheros-mark.svg, as the board has it.
 const QPointF wPoints[] = {{37, 17},        {50.34, 40},      {64.75, 64.84}, {79.16, 40},     {92.5, 17},  {105.84, 40},
                            {134.26, 89},   {120.76, 112.28}, {92.5, 63.55},  {64.91, 111.12}, {23.66, 40}};
 const QPointF sparkPoints[] = {{148.5, 17}, {162, 40}, {148.5, 63}, {135, 40}};

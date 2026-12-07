@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One of the cards under "What it can reach": a tinted badge and a title,
 // then a line per thing with its icon, or a sentence instead.

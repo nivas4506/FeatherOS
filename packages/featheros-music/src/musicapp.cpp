@@ -95,7 +95,7 @@ void MusicApp::handle(const QStringList &arguments, const QString &workingDirect
 void MusicApp::showMini()
 {
     if (!m_mini && m_engine) {
-        QQmlComponent component(m_engine, QStringLiteral("WildOS.Music"), QStringLiteral("MiniPlayer"));
+        QQmlComponent component(m_engine, QStringLiteral("FeatherOS.Music"), QStringLiteral("MiniPlayer"));
         QObject *object = component.create();
         auto *window = qobject_cast<QQuickWindow *>(object);
         if (!window) {
@@ -149,7 +149,7 @@ void MusicApp::keepAbove(QQuickWindow *window)
     const QString title = window->title();
     // The window has to be mapped before KWin can find it.
     QTimer::singleShot(250, this, [title] {
-        auto *file = new QTemporaryFile(QDir::temp().filePath(QStringLiteral("wildos-music-XXXXXX.js")));
+        auto *file = new QTemporaryFile(QDir::temp().filePath(QStringLiteral("featheros-music-XXXXXX.js")));
         if (!file->open()) {
             delete file;
             return;
@@ -159,7 +159,7 @@ void MusicApp::keepAbove(QQuickWindow *window)
         file->write(QString::fromLatin1(keepAboveScript).arg(QCoreApplication::applicationPid()).arg(QLatin1Char('"') + quoted + QLatin1Char('"')).toUtf8());
         file->flush();
 
-        const QString plugin = QStringLiteral("wildos-music-keep-above");
+        const QString plugin = QStringLiteral("featheros-music-keep-above");
         QDBusConnection bus = QDBusConnection::sessionBus();
         bus.call(kwinCall(QStringLiteral("/Scripting"), QStringLiteral("org.kde.kwin.Scripting"), QStringLiteral("unloadScript"), {plugin}), QDBus::Block, 500);
         const QDBusMessage loaded = bus.call(kwinCall(QStringLiteral("/Scripting"), QStringLiteral("org.kde.kwin.Scripting"), QStringLiteral("loadScript"),

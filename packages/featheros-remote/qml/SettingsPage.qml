@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // Remote's settings. Its terminal follows the settings saved in Terminal,
 // so this page says so and opens them; the rest are Remote's own: what a

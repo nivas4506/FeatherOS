@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One note in the list (AppNotes.dc): an optional colour dot, the title,
 // a pin when pinned and the date, then a line of the text. 8px in from the

@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -28,10 +28,10 @@ class InputDevice;
 class Window;
 }
 
-namespace WildOS
+namespace FeatherOS
 {
 
-// Touchpad gestures as on a Mac, read from wildosrc [Gestures], which
+// Touchpad gestures as on a Mac, read from featherosrc [Gestures], which
 // Settings > Bluetooth and devices > Touchpad > Gestures writes.
 //
 // The effect sits in KWin's input chain just ahead of its global shortcuts,

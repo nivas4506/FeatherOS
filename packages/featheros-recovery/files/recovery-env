@@ -2,7 +2,7 @@
 """Start-up recovery's root side, in the recovery system.
 
 The recovery system is the reset copy, started from the installed PC's
-own encrypted disk (wildos.mode=recovery). The disk is already unlocked and
+own encrypted disk (featheros.mode=recovery). The disk is already unlocked and
 mounted read-only at /run/initramfs/live: the Btrfs top level, or the ext4
 root. The recovery app runs as the live user and calls this through sudo.
 Every answer is one line of JSON.
@@ -29,18 +29,18 @@ import time
 
 LIVE = "/run/initramfs/live"
 SQUASHED = "/run/initramfs/squashed.img"
-WORK = "/run/wildos-recovery"
+WORK = "/run/featheros-recovery"
 BOOT = WORK + "/boot"
 IMAGE = WORK + "/image"
-RP = "/usr/libexec/wildos/restore-points"
-RESET_COPY = "/usr/libexec/wildos/reset-copy"
-# What the installer removes (wildos-installer's packages.conf), and what
+RP = "/usr/libexec/featheros/restore-points"
+RESET_COPY = "/usr/libexec/featheros/reset-copy"
+# What the installer removes (featheros-installer's packages.conf), and what
 # must survive that, as its finalize-target checks.
-LIVE_ONLY = ["wildos-live", "wildos-installer", "calamares", "dracut-live"]
-ESSENTIAL = ["wildos-base", "wildos-desktop", "wildos-setup", "kicksecure-baremetal-cli", "plasma-workspace", "sddm"]
+LIVE_ONLY = ["featheros-live", "featheros-installer", "calamares", "dracut-live"]
+ESSENTIAL = ["featheros-base", "featheros-desktop", "featheros-setup", "kicksecure-baremetal-cli", "plasma-workspace", "sddm"]
 LOG = WORK + "/log"
 
-sys.path.insert(0, "/usr/libexec/wildos")
+sys.path.insert(0, "/usr/libexec/featheros")
 
 
 def log(msg):
@@ -144,7 +144,7 @@ def grubenv(*args):
 
 def index():
     t = top()
-    path = os.path.join(t, "@snapshots/index.json") if t else os.path.join(LIVE, "var/lib/wildos/restore-points/index.json")
+    path = os.path.join(t, "@snapshots/index.json") if t else os.path.join(LIVE, "var/lib/featheros/restore-points/index.json")
     try:
         with open(path) as f:
             return json.load(f)
@@ -154,7 +154,7 @@ def index():
 
 def reset_dir():
     t = top()
-    return os.path.join(t, "@reset") if t else os.path.join(LIVE, "var/lib/wildos/reset")
+    return os.path.join(t, "@reset") if t else os.path.join(LIVE, "var/lib/featheros/reset")
 
 
 def keyboard():
@@ -195,7 +195,7 @@ class Chroot:
             # reset-copy boot-files deletes start-up recovery from /boot and
             # update-grub drops it and the restore points from the menu.
             for sub, where in (("@log", "var/log"), ("@cache", "var/cache"), ("@tmp", "var/tmp"),
-                               ("@reset", "var/lib/wildos/reset"), ("@snapshots", ".snapshots")):
+                               ("@reset", "var/lib/featheros/reset"), ("@snapshots", ".snapshots")):
                 if os.path.isdir(os.path.join(t, sub)):
                     self.bind(os.path.join(t, sub), os.path.join(r, where))
         mount_boot()
@@ -269,10 +269,10 @@ class Chroot:
 def info():
     idx = index()
     layout, variant = keyboard()
-    reason = cmdline().get("wildos.recovery", "")
+    reason = cmdline().get("featheros.recovery", "")
     ok_reset = subprocess.run([RESET_COPY, "verify", reset_dir()], capture_output=True).returncode == 0 if "--verify" in sys.argv else None
     answer(backend=fstype(), reason=reason, points=idx.get("points", []), layout=layout, variant=variant,
-           report=target_has("/usr/bin/wildos-report"), reset=os.path.exists(os.path.join(reset_dir(), "LiveOS/squashfs.img")),
+           report=target_has("/usr/bin/featheros-report"), reset=os.path.exists(os.path.join(reset_dir(), "LiveOS/squashfs.img")),
            reset_verified=ok_reset, in_ram=in_ram(), wipe_fits=wipe_fits())
 
 
@@ -301,15 +301,15 @@ def go_back(pid, hold):
     r = run(cmd, check=False, capture_output=True, text=True)
     log(r.stdout + r.stderr)
     if r.returncode == 0:
-        grubenv("unset", "wildos_tries")
+        grubenv("unset", "featheros_tries")
     answer(ok=r.returncode == 0, why=(r.stderr.strip().split("\n") or [""])[-1])
 
 
 def finish(action, reason=None):
     if reason:
-        grubenv("set", "wildos_why=" + reason)
+        grubenv("set", "featheros_why=" + reason)
     else:
-        grubenv("unset", "wildos_tries")
+        grubenv("unset", "featheros_tries")
     subprocess.run(["sync"])
     for m in (BOOT,):
         subprocess.run(["umount", m], capture_output=True)
@@ -372,7 +372,7 @@ def write_app_lists(r, home_root):
         flatpaks = sorted(os.listdir(fp))
     if not apt_apps and not flatpaks:
         return
-    text = ["Apps on this PC before Wild OS was reset on " + time.strftime("%-d %B %Y") + ".",
+    text = ["Apps on this PC before FeatherOS was reset on " + time.strftime("%-d %B %Y") + ".",
             "Install them again from the Store.", ""]
     if flatpaks:
         text += ["From the Store:"] + ["  " + a for a in flatpaks] + [""]
@@ -397,13 +397,13 @@ def reset_keep():
     rd = reset_dir()
     r = subprocess.run([RESET_COPY, "verify", rd], capture_output=True, text=True)
     if r.returncode != 0:
-        answer(ok=False, why="The copy of Wild OS on this PC didn't pass its check (" + r.stdout.strip() + ").")
+        answer(ok=False, why="The copy of FeatherOS on this PC didn't pass its check (" + r.stdout.strip() + ").")
         return
     t = top()
     target = root()
 
     # A restore point first, so even a reset can be undone.
-    cmd = [RP, "create", "--label", "Before resetting Wild OS", "--kind", "manual", "--boot", BOOT]
+    cmd = [RP, "create", "--label", "Before resetting FeatherOS", "--kind", "manual", "--boot", BOOT]
     cmd += ["--top", t] if t else ["--target", target]
     run(cmd, check=False)
 
@@ -446,28 +446,28 @@ def reset_keep():
             return
         pool = os.path.join(rd, "pool", "efi" if os.path.isdir("/sys/firmware/efi") else "bios")
         if os.path.isdir(pool):
-            staging = os.path.join(target, "var/cache/wildos-reset")
+            staging = os.path.join(target, "var/cache/featheros-reset")
             os.makedirs(staging, exist_ok=True)
             debs = []
             for n in sorted(os.listdir(pool)):
                 if n.endswith(".deb"):
                     shutil.copy2(os.path.join(pool, n), staging)
-                    debs.append("/var/cache/wildos-reset/" + n)
+                    debs.append("/var/cache/featheros-reset/" + n)
             if debs:
                 c.run(["dpkg", "--install"] + debs, check=False)
             shutil.rmtree(staging, ignore_errors=True)
         if os.path.isdir("/sys/firmware/efi"):
-            c.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=wildos",
+            c.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=featheros",
                    "--force-extra-removable", "--no-nvram"], check=False)
         started = c.start_files()
-        c.run(["/usr/libexec/wildos/reset-copy", "boot-files"], check=False)
+        c.run(["/usr/libexec/featheros/reset-copy", "boot-files"], check=False)
         menu = c.run(["update-grub"], check=False)
-    grubenv("unset", "wildos_tries")
+    grubenv("unset", "featheros_tries")
     if not started:
-        answer(ok=False, why="Wild OS was reset, but its start-up files could not be made. Choose Start the earlier version to go back to before the reset.")
+        answer(ok=False, why="FeatherOS was reset, but its start-up files could not be made. Choose Start the earlier version to go back to before the reset.")
         return
     if menu.returncode != 0:
-        answer(ok=False, why="Wild OS was reset, but the start-up menu could not be written. Use Repair tools > Repair start-up.")
+        answer(ok=False, why="FeatherOS was reset, but the start-up menu could not be written. Use Repair tools > Repair start-up.")
         return
     answer(ok=True)
 
@@ -512,7 +512,7 @@ def unmount_everywhere(name):
 def prepare_wipe():
     """The image runs from memory: close the disk and hand it to the installer."""
     if not in_ram():
-        answer(ok=False, why="The copy of Wild OS is not in memory.")
+        answer(ok=False, why="The copy of FeatherOS is not in memory.")
         return
     _, name = luks_device()
     # The installer takes the new system's reset copy from where it started
@@ -569,11 +569,11 @@ def check_disk():
 def repair_startup():
     with Chroot(efi=True) as c:
         if os.path.isdir("/sys/firmware/efi"):
-            c.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=wildos",
+            c.run(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi", "--bootloader-id=featheros",
                    "--force-extra-removable", "--no-nvram"], check=False)
         started = c.start_files()
         menu = c.run(["update-grub"], check=False)
-    grubenv("unset", "wildos_tries")
+    grubenv("unset", "featheros_tries")
     fixed = started and menu.returncode == 0
     answer(ok=fixed, why="" if fixed else "Start-up could not be repaired. Choose an earlier version instead.")
 
@@ -598,13 +598,13 @@ def report(device):
     os.makedirs(usb, exist_ok=True)
     run(["mount", device, usb])
     try:
-        if not target_has("/usr/bin/wildos-report"):
+        if not target_has("/usr/bin/featheros-report"):
             answer(ok=False, why="Report a problem isn't installed on this PC.")
             return
         with Chroot() as c:
-            inside = os.path.join(root(), "run/wildos-report-usb")
+            inside = os.path.join(root(), "run/featheros-report-usb")
             c.bind(usb, inside)
-            r = c.run(["/usr/bin/wildos-report", "--save", "/run/wildos-report-usb", "--part", "other", "--boot", "-1",
+            r = c.run(["/usr/bin/featheros-report", "--save", "/run/featheros-report-usb", "--part", "other", "--boot", "-1",
                        "--description", "Saved from start-up recovery"], check=False)
         answer(ok=r.returncode == 0)
     finally:

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // A message in a window of its own, from a double-click in the list: the
 // reading pane with Reply, Reply all, Forward, Delete and the rest above it.

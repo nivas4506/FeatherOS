@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P09 Recovery. The installer made the recovery key and showed it once;
 // it is kept nowhere on this PC, so this step checks the person's copy
@@ -28,7 +28,7 @@ ProtectPage {
     readonly property bool hasKey: page.wizard.has("yubikey")
 
     heading: qsTr("Check you still have your recovery key")
-    intro: qsTr("The way back in if everything else is lost. Wild OS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.")
+    intro: qsTr("The way back in if everything else is lost. FeatherOS made it when it was installed and showed it once. It isn't kept anywhere on this PC, so only your copy counts.")
     skipStep: checkedOk || newKey.length > 0 ? "" : "recovery"
     primaryText: newKey.length > 0 ? qsTr("I've saved it") : qsTr("Continue")
     primaryEnabled: newKey.length > 0 ? groupsMatch : checkedOk
@@ -315,7 +315,7 @@ ProtectPage {
                             size: "small"
                             iconName: "printer"
                             text: qsTr("Print")
-                            onClicked: ProtectPrint.print(qsTr("Wild OS recovery key"), page.printLines(), page.newKey, qrCode.rows)
+                            onClicked: ProtectPrint.print(qsTr("FeatherOS recovery key"), page.printLines(), page.newKey, qrCode.rows)
                         }
 
                         UI.Button {

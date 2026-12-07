@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A new SSH key: Ed25519, made on this PC by ssh-keygen and kept in
 // ~/.ssh. The passphrase is what protects it if the file is ever copied;
@@ -34,7 +34,7 @@ UI.Dialog {
     UI.TextField {
         id: label
         Layout.fillWidth: true
-        placeholderText: qsTr("Wild OS laptop")
+        placeholderText: qsTr("FeatherOS laptop")
     }
     UI.Label {
         Layout.topMargin: 6

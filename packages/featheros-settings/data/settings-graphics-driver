@@ -1,8 +1,8 @@
 #!/bin/sh
-# Switches an NVIDIA graphics card between the open driver Wild OS ships
+# Switches an NVIDIA graphics card between the open driver FeatherOS ships
 # (nouveau) and NVIDIA's own driver, for Settings > System > Display >
 # Graphics driver. Runs as root through pkexec
-# (org.wildos.settings.graphics-driver).
+# (org.featheros.settings.graphics-driver).
 #
 #   nvidia          NVIDIA's driver as Debian builds it (550, for every card
 #                   from the GTX 900 series). Exit 4 when Debian's driver
@@ -24,8 +24,8 @@
 #
 # Settings reads the lines this prints: "step <what is happening>" while it
 # works, and "code <digits>" when the key needs enrolling. Everything apt,
-# dkms and dracut say goes to /var/log/wildos/graphics-driver.log. Which
-# build is installed is kept in /var/lib/wildos/graphics-driver/build
+# dkms and dracut say goes to /var/log/featheros/graphics-driver.log. Which
+# build is installed is kept in /var/lib/featheros/graphics-driver/build
 # ("debian", or "nvidia <series>").
 #
 # The next start-up after an install is a trial (graphics-driver-trial): if
@@ -37,19 +37,19 @@ export DEBIAN_FRONTEND=noninteractive
 # The key dkms signs with: this PC's own once Anti-cheat has set it up
 # (settings-anticheat), else the one dkms makes for itself.
 MOK_PUB=/var/lib/dkms/mok.pub
-if [ -s /etc/dkms/framework.conf.d/50-wildos-driver-signing.conf ] && [ -s /var/lib/wildos/driver-signing/cert.der ]; then
-    MOK_PUB=/var/lib/wildos/driver-signing/cert.der
+if [ -s /etc/dkms/framework.conf.d/50-featheros-driver-signing.conf ] && [ -s /var/lib/featheros/driver-signing/cert.der ]; then
+    MOK_PUB=/var/lib/featheros/driver-signing/cert.der
 fi
 APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
-LOG=/var/log/wildos/graphics-driver.log
-STATE=/var/lib/wildos/graphics-driver
-MODPROBE=/etc/modprobe.d/60-wildos-nvidia.conf
-TMPFILES=/etc/tmpfiles.d/wildos-nvidia.conf
-UDEV=/etc/udev/rules.d/60-wildos-nvidia.rules
-UNIT=/etc/systemd/system/wildos-nvidia-drm.service
-UNIT_WANTS=/etc/systemd/system/sysinit.target.wants/wildos-nvidia-drm.service
+LOG=/var/log/featheros/graphics-driver.log
+STATE=/var/lib/featheros/graphics-driver
+MODPROBE=/etc/modprobe.d/60-featheros-nvidia.conf
+TMPFILES=/etc/tmpfiles.d/featheros-nvidia.conf
+UDEV=/etc/udev/rules.d/60-featheros-nvidia.rules
+UNIT=/etc/systemd/system/featheros-nvidia-drm.service
+UNIT_WANTS=/etc/systemd/system/sysinit.target.wants/featheros-nvidia-drm.service
 NVMODPROBE=/usr/bin/nvidia-modprobe
-HARDEN=/etc/permission-hardener.d/40_wildos-nvidia.conf
+HARDEN=/etc/permission-hardener.d/40_featheros-nvidia.conf
 # The same name as security-misc's file in /usr/lib/sysctl.d, which this
 # stands in for while a trial is pending.
 SYSCTL=/etc/sysctl.d/30_security-misc_ptrace-disable.conf
@@ -57,14 +57,14 @@ LIBS=/usr/lib/x86_64-linux-gnu
 # NVIDIA's own repository, its key (shipped with Settings) and the pin that
 # lets only the driver come from there, at the chosen series.
 OWN_URL=https://developer.download.nvidia.com/compute/cuda/repos/debian13/x86_64/
-OWN_KEY=/usr/share/wildos/nvidia/nvidia-debian13.gpg
-OWN_SOURCES=/etc/apt/sources.list.d/wildos-nvidia-own.sources
-OWN_PREF=/etc/apt/preferences.d/wildos-nvidia-own.pref
-# The series offered: each one's newest release was built for Wild OS's
+OWN_KEY=/usr/share/featheros/nvidia/nvidia-debian13.gpg
+OWN_SOURCES=/etc/apt/sources.list.d/featheros-nvidia-own.sources
+OWN_PREF=/etc/apt/preferences.d/featheros-nvidia-own.pref
+# The series offered: each one's newest release was built for FeatherOS's
 # kernel before it was listed here. Settings lists the same, newest first.
 BRANCHES="620 615 610 595"
 
-# Wild OS installs without Recommends, and the parts a Wayland desktop draws
+# FeatherOS installs without Recommends, and the parts a Wayland desktop draws
 # with are only Recommends of nvidia-driver: without the two GBM packages
 # the desktop is a pointer on a black screen. So every package is named.
 PACKAGES="nvidia-driver nvidia-kernel-dkms
@@ -195,12 +195,12 @@ store_apps_driver() {
 # Debian's. 1001 lets a change of series go down as well as up.
 own_repo() {
     branch=$1
-    printf '%s\n' '# Written by Wild OS Settings: NVIDIA'"'"'s own build of its driver.' \
+    printf '%s\n' '# Written by FeatherOS Settings: NVIDIA'"'"'s own build of its driver.' \
         'Types: deb' \
         "URIs: $OWN_URL" \
         'Suites: /' \
         "Signed-By: $OWN_KEY" > "$OWN_SOURCES"
-    printf '%s\n' "# Written by Wild OS Settings: NVIDIA's driver from NVIDIA, the $branch series." \
+    printf '%s\n' "# Written by FeatherOS Settings: NVIDIA's driver from NVIDIA, the $branch series." \
         'Package: src:nvidia-graphics-drivers src:nvidia-graphics-drivers:i386 src:nvidia-kmod-open src:nvidia-open src:nvidia-settings src:nvidia-xconfig src:nvidia-persistenced src:nvidia-modprobe' \
         "Pin: version $branch.*" \
         'Pin-Priority: 1001' \
@@ -238,12 +238,12 @@ own_supported() {
 
 mkdir -p "$(dirname "$LOG")" "$STATE"
 
-# The restore point apt's hook takes first (wildos-recovery) is named for
+# The restore point apt's hook takes first (featheros-recovery) is named for
 # what this does, so Settings > System > Recovery can say what going back
 # undoes.
 case "${1:-}" in
-nvidia | nvidia-own) export WILDOS_RESTORE_LABEL="Before installing the graphics driver" ;;
-open) export WILDOS_RESTORE_LABEL="Before changing the graphics driver" ;;
+nvidia | nvidia-own) export FEATHEROS_RESTORE_LABEL="Before installing the graphics driver" ;;
+open) export FEATHEROS_RESTORE_LABEL="Before changing the graphics driver" ;;
 esac
 
 case "${1:-}" in
@@ -350,13 +350,13 @@ nvidia | nvidia-own)
     # on the firmware's screen, which the console would take away. Newer
     # drivers switch it on unless told not to, so it is said outright.
     mkdir -p /etc/modprobe.d
-    printf '%s\n' '# Written by Wild OS Settings: NVIDIA driver for the desktop (Wayland).' \
+    printf '%s\n' '# Written by FeatherOS Settings: NVIDIA driver for the desktop (Wayland).' \
         'options nvidia-drm modeset=1 fbdev=0' > "$MODPROBE"
 
     # The driver's device files. NVIDIA's libraries make them by running
-    # nvidia-modprobe as root, and Wild OS takes that program's setuid away,
+    # nvidia-modprobe as root, and FeatherOS takes that program's setuid away,
     # so the desktop would find none. Four cards' worth, made at start-up.
-    printf '%s\n' '# Written by Wild OS Settings: NVIDIA device files (nvidia-modprobe has no setuid here).' \
+    printf '%s\n' '# Written by FeatherOS Settings: NVIDIA device files (nvidia-modprobe has no setuid here).' \
         'c /dev/nvidiactl      0666 root root - 195:255' \
         'c /dev/nvidia0        0666 root root - 195:0' \
         'c /dev/nvidia1        0666 root root - 195:1' \
@@ -365,7 +365,7 @@ nvidia | nvidia-own)
         'c /dev/nvidia-modeset 0666 root root - 195:254' > "$TMPFILES"
     # The compute device (video encoding, CUDA) gets its number when its
     # module loads, so root makes that one then.
-    printf '%s\n' '# Written by Wild OS Settings: NVIDIA compute device file.' \
+    printf '%s\n' '# Written by FeatherOS Settings: NVIDIA compute device file.' \
         'ACTION=="add", SUBSYSTEM=="module", KERNEL=="nvidia_uvm", RUN+="/usr/bin/nvidia-modprobe -c 0 -u"' > "$UDEV"
 
     # NVIDIA's libraries also run nvidia-modprobe from inside every program
@@ -381,7 +381,7 @@ nvidia | nvidia-own)
     # package change and would put 744 back, so it is told in its own
     # words: not one of the setuid programs to lock, and mode 755.
     mkdir -p "$(dirname "$HARDEN")"
-    printf '%s\n' '## Written by Wild OS Settings: NVIDIA libraries hang the desktop if this cannot be run.' \
+    printf '%s\n' '## Written by FeatherOS Settings: NVIDIA libraries hang the desktop if this cannot be run.' \
         "$NVMODPROBE exactwhitelist" \
         "$NVMODPROBE 0755 root root" > "$HARDEN"
     if command -v permission-hardener >/dev/null 2>&1; then
@@ -400,7 +400,7 @@ nvidia | nvidia-own)
     # by name, before the sign-in screen. Without it the card has no screen
     # and the desktop starts on nothing.
     mkdir -p "$(dirname "$UNIT_WANTS")"
-    printf '%s\n' "# Written by Wild OS Settings: loads the display part of NVIDIA's driver." \
+    printf '%s\n' "# Written by FeatherOS Settings: loads the display part of NVIDIA's driver." \
         '[Unit]' \
         "Description=Load NVIDIA's display driver" \
         'DefaultDependencies=no' \
@@ -427,14 +427,14 @@ nvidia | nvidia-own)
         exit 5
     fi
 
-    # Wild OS lets nothing look inside another program, root included, and
+    # FeatherOS lets nothing look inside another program, root included, and
     # the kernel will not relax that once a start-up has set it, which the
     # start-up image does first. For the trial start-up alone root may, so
     # that a desktop that hangs can be recorded; graphics-driver-trial puts
     # the rule back the moment the desktop appears. Written before the
     # start-up image is rebuilt, so the image carries it.
     if [ "$(sysctl -n kernel.yama.ptrace_scope 2>/dev/null)" = 3 ] && [ ! -e "$SYSCTL" ]; then
-        printf '%s\n' '# Written by Wild OS Settings for the graphics driver trial; removed when it ends.' \
+        printf '%s\n' '# Written by FeatherOS Settings for the graphics driver trial; removed when it ends.' \
             'kernel.yama.ptrace_scope=2' > "$SYSCTL"
     fi
 

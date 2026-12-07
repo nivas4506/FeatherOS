@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // A page of covers (Albums, Artists): as many columns as fit, each tile
 // stretched to share the row, under the page's heading.

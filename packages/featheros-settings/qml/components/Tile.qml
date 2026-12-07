@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A small status tile on a raised card: icon, what it is, and its state in
 // accent text (sand when it needs a look). A tile that opens something gets

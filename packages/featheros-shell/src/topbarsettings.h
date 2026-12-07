@@ -7,7 +7,7 @@
 #include <QVariant>
 
 // The optional top bar's settings (Settings > Personalisation > Top bar)
-// and its layout, from wildosrc:
+// and its layout, from featherosrc:
 //
 //   [TopBar]
 //   Enabled=false|true

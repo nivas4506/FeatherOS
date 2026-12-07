@@ -77,8 +77,8 @@ CrashNotify::CrashNotify(QObject *parent)
     : QObject(parent)
 {
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
-    m_dir = runtime + QStringLiteral("/wildos-report/crashes");
-    m_seen = runtime + QStringLiteral("/wildos-report/seen");
+    m_dir = runtime + QStringLiteral("/featheros-report/crashes");
+    m_seen = runtime + QStringLiteral("/featheros-report/seen");
     m_quit.setSingleShot(true);
     m_quit.setInterval(3000);
     connect(&m_quit, &QTimer::timeout, this, &CrashNotify::idle);
@@ -99,7 +99,7 @@ void CrashNotify::start()
 void CrashNotify::read()
 {
     const QDir dir(m_dir);
-    const QString cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-report");
+    const QString cache = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-report");
     QDir().mkpath(cache);
     QSettings offered(cache + QStringLiteral("/offered"), QSettings::IniFormat);
     const QString today = QDate::currentDate().toString(Qt::ISODate);
@@ -141,11 +141,11 @@ void CrashNotify::read()
 void CrashNotify::notify(const QString &app, const QString &part, const QString &time)
 {
     auto *notification = new KNotification(QStringLiteral("crashed"));
-    notification->setComponentName(QStringLiteral("wildos-report"));
+    notification->setComponentName(QStringLiteral("featheros-report"));
     notification->setTitle(tr("%1 closed unexpectedly").arg(app));
     notification->setText(tr("Want to tell us what happened? You'll see everything before it's shared."));
-    notification->setIconName(QStringLiteral("wildos-report"));
-    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.report"));
+    notification->setIconName(QStringLiteral("featheros-report"));
+    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.report"));
     // Kept in the notification list after the popup goes, with its buttons
     // still working while this waits for them.
     notification->setHint(QStringLiteral("resident"), true);
@@ -158,7 +158,7 @@ void CrashNotify::notify(const QString &app, const QString &part, const QString 
         // session's environment rather than this one's offscreen platform.
         QProcess::startDetached(QStringLiteral("systemd-run"),
                                 {QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("--collect"), QStringLiteral("--"),
-                                 QStringLiteral("wildos-report"), QStringLiteral("--part"), part, QStringLiteral("--crash"), time,
+                                 QStringLiteral("featheros-report"), QStringLiteral("--part"), part, QStringLiteral("--crash"), time,
                                  QStringLiteral("--app"), app});
         notification->close();
     });

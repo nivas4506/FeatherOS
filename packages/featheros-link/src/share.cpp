@@ -133,7 +133,7 @@ void Share::receiveFile(const QString &deviceId, const QString &name, qint64 pac
 
 void Share::remember(const QString &path)
 {
-    const QString list = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link/received.json");
+    const QString list = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link/received.json");
     QJsonArray items;
     QFile in(list);
     if (in.open(QIODevice::ReadOnly)) {
@@ -157,7 +157,7 @@ void Share::notify(const QString &title, const QString &text, const QStringList 
 {
     QDBusInterface server(Server, ServerPath, Server);
     const QDBusReply<uint> reply = server.call(QStringLiteral("Notify"), tr("Phone"), 0u, QStringLiteral("phone"), title, text, actions,
-                                               QVariantMap{{QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.Settings")}}, -1);
+                                               QVariantMap{{QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.Settings")}}, -1);
     if (reply.isValid() && !target.isEmpty()) {
         m_targets.insert(reply.value(), target);
     }

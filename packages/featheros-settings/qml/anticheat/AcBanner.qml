@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The card at the top of Anti-cheat (AcNeeds.dc, AcReady.dc, AcCant.dc,
 // AcChecking.dc, AcWaiting.dc): a neutral card with a solid 56 px circle

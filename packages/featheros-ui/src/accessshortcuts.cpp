@@ -17,7 +17,7 @@ AccessShortcuts::AccessShortcuts(QObject *parent)
 
 bool AccessShortcuts::keyboardOn() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Accessibility")).readEntry("OnScreenKeyboard", false);
+    return KSharedConfig::openConfig(QStringLiteral("featherosrc"))->group(QStringLiteral("Accessibility")).readEntry("OnScreenKeyboard", false);
 }
 
 void AccessShortcuts::restore() const
@@ -27,7 +27,7 @@ void AccessShortcuts::restore() const
 
 void AccessShortcuts::run(const QStringList &arguments) const
 {
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-access"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-access"));
     if (!program.isEmpty()) {
         QProcess::startDetached(program, arguments);
     }

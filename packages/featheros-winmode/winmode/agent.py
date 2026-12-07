@@ -6,8 +6,8 @@ the windows it brings, the Start entries and file types for Windows apps,
 and pushing their light or dark look to Windows. Everything that touches
 the guest itself goes through the system service (system.py).
 
-Served on the session bus as org.wildos.WindowsMode1, the interface
-Settings already reads (wildos-settings, windowsmode.h): Status is one JSON
+Served on the session bus as org.featheros.WindowsMode1, the interface
+Settings already reads (featheros-settings, windowsmode.h): Status is one JSON
 object, Changed says to read it again, and calls that can fail answer with
 a sentence to show, or nothing.
 """
@@ -26,7 +26,7 @@ from . import config, dbusutil, documents, launchers, msdl, paths, rdp, theme, x
 
 XML = """
 <node>
-  <interface name="org.wildos.WindowsMode1">
+  <interface name="org.featheros.WindowsMode1">
     <method name="Status"><arg type="s" direction="out"/></method>
     <method name="Launch">
       <arg name="app" type="s" direction="in"/>
@@ -106,10 +106,10 @@ ACTIVATION_CHECK_SECONDS = 10
 SESSION_WAIT = 90
 # Seconds after sign-in before Windows is started ahead of time.
 PRESTART_DELAY = 45
-# Seconds after the agent starts before Windows apps kept as Wild OS shut
+# Seconds after the agent starts before Windows apps kept as FeatherOS shut
 # down are brought back.
 KEPT_DELAY = 5
-# The question before Windows (or Wild OS) shuts down waits for the person;
+# The question before Windows (or FeatherOS) shuts down waits for the person;
 # the system dialog takes the safe choice itself after 60 seconds.
 ASK_TIMEOUT = 600
 # Windows' own restart and shutdown can take minutes with updates.
@@ -123,7 +123,7 @@ LEAVE_SAVE_TIMEOUT = 75
 LAUNCH_WATCH_MS = 1500
 LAUNCH_WATCH_POLLS = 80
 LAUNCH_GONE_POLLS = 3
-SECRET_ATTRS = ["service", "org.wildos.WindowsMode1", "account"]
+SECRET_ATTRS = ["service", "org.featheros.WindowsMode1", "account"]
 # The Office apps a setup with Office brings, as boards 9.13 and 9.14 name
 # them, by their Start entries' ids.
 OFFICE_APPS = [("word", "Word"), ("excel", "Excel"), ("powerpoint", "PowerPoint"), ("outlook", "Outlook")]
@@ -184,7 +184,7 @@ DEFAULT_WAKE = {
 def slow_reason(lifecycle, name):
     """Why opening an app is taking longer (board 9.13), from what the agent
     knows: how Windows was when the app was opened. Empty when nothing is
-    known, and wildos-rdp says it plainly in its own words."""
+    known, and featheros-rdp says it plainly in its own words."""
     if lifecycle in ("Stopped", "NotInstalled", None):
         return (f"Windows is starting up from off, which takes a minute or two and only happens now and then. "
                 f"{name} will open as soon as it's ready.")
@@ -204,7 +204,7 @@ def launch_state(rec):
 
 class Keyring:
     """The Windows account's password in the person's keyring (KWallet
-    serves the Secret Service on Wild OS), through libsecret's secret-tool.
+    serves the Secret Service on FeatherOS), through libsecret's secret-tool.
     Without a keyring it is only kept in memory, and a new one is set the
     next time the agent starts."""
 
@@ -310,7 +310,7 @@ class Agent:
         self.activation_result = None
         self.activation_timer = None
         self.activation_tidied = False
-        # wildos-rdp's windows for apps being opened, by token, and its
+        # featheros-rdp's windows for apps being opened, by token, and its
         # interface on the session bus.
         self.loading = {}
         self.remote = rdp.RemoteApp(session, on_window=self.remote_window, on_loading=self.remote_loading,
@@ -371,7 +371,7 @@ class Agent:
         # memory into a session that is ready. The service declines on battery,
         # without enough free memory, or when Windows is already up.
         GLib.timeout_add_seconds(PRESTART_DELAY, lambda: (self.prestart(), False)[1])
-        # Work kept as Wild OS last shut down (board 9.9) comes back a moment
+        # Work kept as FeatherOS last shut down (board 9.9) comes back a moment
         # after sign-in, once the desktop is up.
         GLib.timeout_add_seconds(KEPT_DELAY, lambda: (self.reopen_kept(), False)[1])
         # Asked as the session ends, like an app with unsaved work.
@@ -549,7 +549,7 @@ class Agent:
     # take it), process_started (wild-guest started or showed the app) and
     # first_window (its first new window on screen), with the state Windows
     # was in and whether the app was warm. One JSON object per line in
-    # launches.jsonl; "wildos-winmode launch-stats" reads the percentiles.
+    # launches.jsonl; "featheros-winmode launch-stats" reads the percentiles.
     def start_timing(self, app_id, started, info):
         known = {w.get("hwnd") for w in self.windows if self.app_for(w) == app_id}
         self.launches[app_id] = {"t0": started, "known": known, "info": dict(info)}
@@ -675,7 +675,7 @@ class Agent:
         connection open the program starts inside the session through
         wild-guest; otherwise the connection opens with it.
 
-        With wildos-rdp the app's window is on screen at once, with the
+        With featheros-rdp the app's window is on screen at once, with the
         loading W, and becomes the app when Windows shows it (boards 9.11 to
         9.13); the "Starting Windows" card is then not needed."""
         if self.removing:
@@ -788,7 +788,7 @@ class Agent:
         self.call_json("Wake", done=woke)
 
     def open_app_window(self, app_id, name, program=""):
-        """wildos-rdp's window for an app being opened: through the running
+        """featheros-rdp's window for an app being opened: through the running
         client when the connection is open, or by starting the client now
         when it is not, so the window is there while Windows wakes. Returns
         what close_app_window() needs."""
@@ -828,7 +828,7 @@ class Agent:
                 self.remote.update(token, stage)
 
     def remote_window(self, window_id, title):
-        """A window from wildos-rdp: which app it is decides its taskbar
+        """A window from featheros-rdp: which app it is decides its taskbar
         group, and its arrival is the launch's time to window."""
         now = time.monotonic()
         self.connection_seen(now)
@@ -849,20 +849,20 @@ class Agent:
 
     def remote_close_stalled(self, window_id, pid, program):
         """A window closed on the desktop that Windows did not close, with
-        nothing unsaved in it (wildos-rdp only asks then): its program is
+        nothing unsaved in it (featheros-rdp only asks then): its program is
         ended in the background, so nothing frozen is left behind."""
         log("window", hex(window_id), "did not close; ending", program, pid)
         self.call("EndProgram", (pid, program), "(us)", lambda r: log("end program:", r), timeout=60)
 
     def remote_details(self, token):
         try:
-            subprocess.Popen(["wildos-settings", "--page", "windowsmode"], start_new_session=True,
+            subprocess.Popen(["featheros-settings", "--page", "windowsmode"], start_new_session=True,
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError as e:
             log("Settings couldn't open:", e)
 
     def show_starting(self, name, app_id):
-        """The card that says Windows is starting (wildos-system-dialogs),
+        """The card that says Windows is starting (featheros-system-dialogs),
         whenever the app will wait more than a moment for Windows. The
         estimate is the last time the same path took on this PC."""
         lifecycle = self.host.get("state")
@@ -889,7 +889,7 @@ class Agent:
         self.dialogs("HideWindowsStarting", None)
 
     def dialogs(self, method, args):
-        self.session.call("org.wildos.SystemDialogs", "/Dialogs", "org.wildos.SystemDialogs", method, args, None,
+        self.session.call("org.featheros.SystemDialogs", "/Dialogs", "org.featheros.SystemDialogs", method, args, None,
                           Gio.DBusCallFlags.NO_AUTO_START, 2000, None, None, None)
 
     def launch_in_session(self, path, args, name, app_id, started, done, wake):
@@ -1463,7 +1463,7 @@ class Agent:
         return defer
 
     # Pause, Save to disk, Resume, Start, Restart and Shut down (the taskbar's
-    # Windows mode panel), and the question before Windows or Wild OS shuts
+    # Windows mode panel), and the question before Windows or FeatherOS shuts
     # down with work open (board 9.9).
     def m_power(self, sender, action, defer):
         """"" when done, or a sentence to show. Restart and Shut down ask
@@ -1551,11 +1551,11 @@ class Agent:
         self.credentials(go)
 
     def reopen_kept(self):
-        """Windows apps kept as Wild OS last shut down, signed out or
+        """Windows apps kept as FeatherOS last shut down, signed out or
         restarted: Windows is restored and its windows come back."""
         if not self.host.get("kept") or self.waking:
             return
-        log("bringing back the Windows apps kept when Wild OS last shut down")
+        log("bringing back the Windows apps kept when FeatherOS last shut down")
         self.power(lambda message: message and log("reopening kept work:", message), "resume")
 
     def windows_open(self):
@@ -1584,7 +1584,7 @@ class Agent:
         return defer
 
     def ask(self, action, docs, answered):
-        """Board 9.9 through wildos-dialogs; answered(keep, discard, back,
+        """Board 9.9 through featheros-dialogs; answered(keep, discard, back,
         or error when it couldn't be asked)."""
         payload = json.dumps([{"app": d["app"], "document": d["document"], "unsaved": d["unsaved"]} for d in docs])
 
@@ -1596,12 +1596,12 @@ class Agent:
                 choice = "error"
             answered(choice)
 
-        self.session.call("org.wildos.SystemDialogs", "/Dialogs", "org.wildos.SystemDialogs", "AskWindowsShutdown",
+        self.session.call("org.featheros.SystemDialogs", "/Dialogs", "org.featheros.SystemDialogs", "AskWindowsShutdown",
                           GLib.Variant("(ss)", (action, payload)), GLib.VariantType("(s)"), Gio.DBusCallFlags.NONE,
                           ASK_TIMEOUT * 1000, None, finished)
 
     def ask_before_leaving(self, finish):
-        """Wild OS is shutting down, restarting or signing out with Windows
+        """FeatherOS is shutting down, restarting or signing out with Windows
         apps open: board 9.9. Keep my work saves Windows to disk as it is
         (the next sign-in brings it back), Close without saving shuts it
         down, Go back calls the session's end off. finish(cancel)."""
@@ -1620,7 +1620,7 @@ class Agent:
                 finish(False)
                 return
             log("keeping Windows apps' work failed:", reply.get("error"))
-            self.notify(f"Windows mode couldn't keep your Windows apps, so Wild OS didn't {words}. "
+            self.notify(f"Windows mode couldn't keep your Windows apps, so FeatherOS didn't {words}. "
                         "Save your work in them, then try again.")
             finish(True)
             self.power(lambda message: None, "resume")
@@ -1654,7 +1654,7 @@ class Agent:
         self.progress_requests += 1
         self.changed()
 
-    def notify_actions(self, title, body, actions, icon="wildos-windows-app"):
+    def notify_actions(self, title, body, actions, icon="featheros-windows-app"):
         """A notification with buttons: actions is [(key, words, then)], the
         first button left of the second, as Plasma lays them out."""
         flat = [part for key, words, _ in actions for part in (key, words)]
@@ -1670,7 +1670,7 @@ class Agent:
 
         self.session.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
                           GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, icon, title, body, flat,
-                                                          {"desktop-entry": GLib.Variant("s", "org.wildos.winmode")}, -1)),
+                                                          {"desktop-entry": GLib.Variant("s", "org.featheros.winmode")}, -1)),
                           GLib.VariantType("(u)"), Gio.DBusCallFlags.NONE, 5000, None, sent)
 
     def notification_signal(self, conn, sender, path, iface, signal, params):
@@ -1689,7 +1689,7 @@ class Agent:
         when = ("in " + left[0].lower() + left[1:].removesuffix(" left")) if left.startswith("About ") else "soon"
         what = "Word, Excel, PowerPoint and Outlook" if office else "Windows apps"
         self.notify_actions("Setting up Windows mode",
-                            f"Carry on using Wild OS. {what} will be ready {when}. Follow along from Windows mode on the taskbar.",
+                            f"Carry on using FeatherOS. {what} will be ready {when}. Follow along from Windows mode on the taskbar.",
                             [("show-progress", "Show progress", lambda: self.m_show_setup_progress(None)),
                              ("ok", "OK", lambda: None)])
 
@@ -1719,7 +1719,7 @@ class Agent:
 
     def notify(self, text):
         self.session.call("org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify",
-                          GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, "wildos-windows-app", "Windows mode", text, [], {}, -1)),
+                          GLib.Variant("(susssasa{sv}i)", ("Windows mode", 0, "featheros-windows-app", "Windows mode", text, [], {}, -1)),
                           None, Gio.DBusCallFlags.NONE, 5000, None, None)
 
     def setup_finished(self):
@@ -1801,7 +1801,7 @@ def main():
     # started the agent as soon as the name is taken, and it must find it.
     agent = Agent(session, system)
     Gio.bus_own_name_on_connection(session, config.BUS_NAME, Gio.BusNameOwnerFlags.NONE,
-                                   lambda conn, name: log(f"wildos-winmode agent: serving {name}"),
+                                   lambda conn, name: log(f"featheros-winmode agent: serving {name}"),
                                    lambda conn, name: loop.quit())
     GLib.unix_signal_add(GLib.PRIORITY_HIGH, 15, loop.quit)
     dbusutil.exit_when_unused(loop)

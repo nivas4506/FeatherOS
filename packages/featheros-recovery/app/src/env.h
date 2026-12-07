@@ -4,7 +4,7 @@
 #include <QQmlEngine>
 #include <QVariantMap>
 
-// The recovery system's root side (/usr/libexec/wildos/recovery-env),
+// The recovery system's root side (/usr/libexec/featheros/recovery-env),
 // through sudo: the live user may run it without a password, and anything
 // that changes the disk asks for the disk password in the app first.
 class Env : public QObject

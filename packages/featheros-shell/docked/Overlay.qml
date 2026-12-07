@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Over the whole screen while a window is carried or a gap is under the
 // pointer: an outline where the window would land, a group's name following
@@ -18,7 +18,7 @@ Window {
 
     flags: Qt.ToolTip | Qt.FramelessWindowHint | Qt.BypassWindowManagerHint | Qt.WindowDoesNotAcceptFocus | Qt.WindowTransparentForInput
     color: "transparent"
-    title: "Wild OS docked overlay"
+    title: "FeatherOS docked overlay"
 
     Rectangle {
         id: preview

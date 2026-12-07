@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// The few line icons Settings draws that WildOS.UI's set lacks (the status
+// The few line icons Settings draws that FeatherOS.UI's set lacks (the status
 // tick, Battery saver's leaf, the app window beside Last used, Sign-in
 // options' row icons and fingerprint setup's), on the same 24px grid and
 // round strokes as UI.Icon. Any other name falls through to UI.Icon, so a

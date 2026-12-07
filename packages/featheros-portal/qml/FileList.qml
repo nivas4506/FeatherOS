@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The details list of DialogSave.dc: a 30px header (Name, Date modified
 // 150, Type 130, Size 70, the last two wider when what they hold is

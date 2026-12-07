@@ -56,7 +56,7 @@ FaceRenderer::FaceRenderer(int size, QObject *parent)
 
     m_engine = std::make_unique<QQmlEngine>();
     QQmlComponent component(m_engine.get());
-    component.loadFromModule("WildOS.Cooler.Faces", "FaceView");
+    component.loadFromModule("FeatherOS.Cooler.Faces", "FaceView");
     QObject *object = component.createWithInitialProperties({
         { QStringLiteral("width"), size },
         { QStringLiteral("height"), size },

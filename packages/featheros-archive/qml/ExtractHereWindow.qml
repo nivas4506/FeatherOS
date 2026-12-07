@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Archive
-import WildOS.UI as UI
+import FeatherOS.Archive
+import FeatherOS.UI as UI
 
 // Files' Extract here: no window at all for a quick one; a small window
 // with the progress and Cancel once it takes longer than a moment, or to

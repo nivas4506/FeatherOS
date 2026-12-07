@@ -38,7 +38,7 @@ QString utf8(const litehtml::tchar_t *s)
 const QByteArray &masterCss()
 {
     static const QByteArray css = []() {
-        QFile file(QStringLiteral(":/qt/qml/WildOS/Mail/data/litehtml-master.css"));
+        QFile file(QStringLiteral(":/qt/qml/FeatherOS/Mail/data/litehtml-master.css"));
         return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
     }();
     return css;

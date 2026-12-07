@@ -8,8 +8,8 @@
 
 // The PIN for the sign-in screen and the lock screen, for Settings >
 // Accounts > Sign-in options. The PIN
-// is kept and checked by wildos-pin, a root service behind
-// /run/wildos/pin.socket that only ever answers for the account asking;
+// is kept and checked by featheros-pin, a root service behind
+// /run/featheros/pin.socket that only ever answers for the account asking;
 // nothing here keeps or logs the PIN or the password.
 class Pin : public QObject
 {
@@ -17,7 +17,7 @@ class Pin : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // The service is there to ask (wildos-system-dialogs 0.1.20).
+    // The service is there to ask (featheros-system-dialogs 0.1.20).
     Q_PROPERTY(bool available READ available NOTIFY changed)
     // This account has a PIN.
     Q_PROPERTY(bool isSet READ isSet NOTIFY changed)

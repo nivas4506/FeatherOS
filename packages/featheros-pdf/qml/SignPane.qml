@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // The Sign pane (AppPdf.dc): 300px down the right, your signatures, Draw,
 // Type and Image to make one, today's date and initials, and Save a signed

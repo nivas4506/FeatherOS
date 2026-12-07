@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The big round play and pause button (AppMusic.dc): a 40px white disc
 // with a near black glyph in either scheme.

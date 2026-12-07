@@ -132,8 +132,8 @@ Comment[lt]=Rašykite laiškus, ataskaitas ir gyvenimo aprašymus, atidarykite i
 Comment[lv]=Rakstiet vēstules, atskaites un CV, atveriet un saglabājiet Word failus
 Comment[et]=Kirjuta kirju, aruandeid ja CV-sid ning ava ja salvesta Wordi faile
 Comment[ca]=Escriu cartes, informes i currículums, i obre i desa fitxers de Word
-Exec=wildos-write %U
-Icon=org.wildos.write
+Exec=featheros-write %U
+Icon=org.featheros.write
 Terminal=false
 StartupNotify=true
 StartupWMClass=libreoffice-writer
@@ -146,4 +146,4 @@ Actions=NewDocument;
 
 [Desktop Action NewDocument]
 Name=New document
-Exec=wildos-write --new
+Exec=featheros-write --new

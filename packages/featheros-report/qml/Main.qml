@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Report
-import WildOS.UI as UI
+import FeatherOS.Report
+import FeatherOS.UI as UI
 
 // Report a problem (ReportDescribe.dc, ReportReview.dc, ReportSend.dc): the
 // title bar, the steps on the left, the step itself and a footer with the
@@ -12,7 +12,7 @@ UI.AppWindow {
 
     property int step: 0
     property int reached: 0
-    readonly property string helpUrl: "https://help.wildos.io/troubleshooting/report-a-problem/"
+    readonly property string helpUrl: "https://help.featheros.io/troubleshooting/report-a-problem/"
 
     width: 1204
     height: 760
@@ -78,7 +78,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Report/data/wildos-report.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Report/data/featheros-report.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

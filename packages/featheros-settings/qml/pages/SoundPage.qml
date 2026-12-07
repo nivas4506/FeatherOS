@@ -3,8 +3,8 @@ import QtQuick.Layouts
 import QtQuick.Templates as T
 import org.kde.bluezqt as BluezQt
 import org.kde.plasma.private.volume
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Sound, after Windows 11 (SettingsSound.dc): where sound plays and how
 // loud, the microphone with a live level, then every app playing sound with
@@ -273,7 +273,7 @@ PageScroll {
 
     // Windows mode's apps all play through its one FreeRDP connection,
     // whose PulseAudio backend names itself "freerdp" (rdpsnd_pulse.c) and
-    // runs as wildos-rdp (wildos-winmode rdp.py), so they are one stream and
+    // runs as featheros-rdp (featheros-winmode rdp.py), so they are one stream and
     // one row.
     function isWindows(stream) {
         const p = props(stream);
@@ -537,7 +537,7 @@ PageScroll {
                         anchors.verticalCenter: parent.verticalCenter
                         Accessible.name: qsTr("Sound scheme")
                         model: [
-                            { value: "wildos", text: "Wild OS" },
+                            { value: "featheros", text: "FeatherOS" },
                             { value: "ocean", text: "Ocean (KDE)" },
                             { value: "none", text: qsTr("No sounds") }
                         ]
@@ -548,7 +548,7 @@ PageScroll {
 
                 UI.SettingRow {
                     iconName: "power"
-                    title: qsTr("Play a sound when Wild OS starts")
+                    title: qsTr("Play a sound when FeatherOS starts")
                     description: qsTr("When the desktop appears after you sign in")
                     status: SoundTheme.startupSound ? qsTr("On") : qsTr("Off")
                     enabled: SoundTheme.scheme !== "none"
@@ -556,7 +556,7 @@ PageScroll {
                     UI.Toggle {
                         anchors.verticalCenter: parent.verticalCenter
                         checked: SoundTheme.startupSound
-                        Accessible.name: qsTr("Play a sound when Wild OS starts")
+                        Accessible.name: qsTr("Play a sound when FeatherOS starts")
                         onToggled: {
                             SoundTheme.setStartupSound(checked);
                             if (checked) {
@@ -568,15 +568,15 @@ PageScroll {
 
                 UI.SettingRow {
                     iconName: "power"
-                    title: qsTr("Play a sound when Wild OS shuts down")
-                    description: qsTr("When you sign out, restart or shut down. Wild OS waits for it to finish, which adds about 3 seconds.")
+                    title: qsTr("Play a sound when FeatherOS shuts down")
+                    description: qsTr("When you sign out, restart or shut down. FeatherOS waits for it to finish, which adds about 3 seconds.")
                     status: SoundTheme.shutdownSound ? qsTr("On") : qsTr("Off")
                     enabled: SoundTheme.scheme !== "none"
 
                     UI.Toggle {
                         anchors.verticalCenter: parent.verticalCenter
                         checked: SoundTheme.shutdownSound
-                        Accessible.name: qsTr("Play a sound when Wild OS shuts down")
+                        Accessible.name: qsTr("Play a sound when FeatherOS shuts down")
                         onToggled: {
                             SoundTheme.setShutdownSound(checked);
                             if (checked) {

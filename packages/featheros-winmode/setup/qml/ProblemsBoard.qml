@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Board 9.7 as drawn, for design reviews only (--preview problems): the
 // three problem cards side by side over the wallpaper.

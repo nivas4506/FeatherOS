@@ -1,11 +1,11 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Files layout from Main.dc.html and FilesDetails.dc.html: the heights
 // of its rows and bars, and the few fills only File Explorer's layout has.
-// Every colour is built from WildOS.UI tokens, so the accent, the text size
+// Every colour is built from FeatherOS.UI tokens, so the accent, the text size
 // and light mode reach Files with the rest of the system.
 QtObject {
     // A box sized around a line of text keeps the design's height and

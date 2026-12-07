@@ -4,7 +4,7 @@ import QtQuick.Templates as T
 // The design's switch (Personalisation.dc, Settings.dc): 42 by 24, an
 // outlined pill with an ink knob when off, accent filled with an on-accent
 // knob when on; the 13px knob stretches a little while held, as on
-// Windows. From wildos-settings Toggle and wildos-welcome Toggle, whose
+// Windows. From featheros-settings Toggle and featheros-welcome Toggle, whose
 // `locked` state is kept: a locked switch stays hoverable so
 // `lockedReason` can say why it cannot change, which a disabled control
 // could not. Text, if set, sits to the left like the "On" / "Off" label in

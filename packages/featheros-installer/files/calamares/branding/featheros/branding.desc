@@ -1,0 +1,50 @@
+---
+# FeatherOS installer branding. The look follows the FeatherOS Design System:
+# a dark glass window, Albert Sans, one accent (Glacier). Colours live in the QML
+# files and stylesheet.qss, because the QML sidebar and navigation draw
+# everything themselves.
+componentName: featheros
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: false
+# The installer is a 1040 by 720 glass sheet over the dimmed wallpaper,
+# covering the whole screen. Fullscreen plus a productWallpaper turns on
+# that sheet mode in FeatherOS's Calamares (featheros-installer-sheet.patch);
+# windowSize is then the size of the sheet.
+windowExpanding: fullscreen
+windowSize: 1040px,720px
+windowPlacement: center
+
+sidebar: qml
+navigation: qml
+
+strings:
+  productName: FeatherOS
+  shortProductName: FeatherOS
+  version: 0.1
+  shortVersion: 0.1
+  versionedName: FeatherOS 0.1
+  shortVersionedName: FeatherOS 0.1
+  bootloaderEntryName: featheros
+  productUrl: https://featheros.io
+  supportUrl: https://github.com/featheros-io/featheros/discussions
+  knownIssuesUrl: https://github.com/featheros-io/featheros/issues
+  releaseNotesUrl: https://github.com/featheros-io/featheros/releases
+  donateUrl: https://featheros.io
+
+images:
+  productLogo: "mark-large.png"
+  productIcon: "logo.png"
+  productWelcome: "welcome.png"
+  productWallpaper: "/usr/share/wallpapers/FeatherOS/contents/images/2560x1600.jpg"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+# Calamares refuses to start without this block. The QML panels do not read
+# it; the values match them so any fallback widget stays on palette.
+style:
+  SidebarBackground: "#14161a"
+  SidebarText: "#eef1f8"
+  SidebarTextCurrent: "#eef1f8"
+  SidebarBackgroundCurrent: "#2d2f33"

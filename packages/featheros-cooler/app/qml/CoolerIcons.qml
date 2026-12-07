@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // The line icons boards 10.9 to 10.14 draw, on the same 24px grid as
-// WildOS.UI's Icons, for the ones that set does not have (or draws
+// FeatherOS.UI's Icons, for the ones that set does not have (or draws
 // differently from these boards).
 QtObject {
     function r(x, y, w, h, rad) {

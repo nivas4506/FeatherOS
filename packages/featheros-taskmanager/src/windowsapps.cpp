@@ -49,16 +49,16 @@ void WindowsApps::open(const QString &id)
     }
     // Its Start entry, so it starts the way Start starts it, with the
     // taskbar's launch feedback.
-    const QString entry = QStringLiteral("wildos-winmode-%1").arg(id);
+    const QString entry = QStringLiteral("featheros-winmode-%1").arg(id);
     if (!QStandardPaths::locate(QStandardPaths::ApplicationsLocation, entry + QStringLiteral(".desktop")).isEmpty()
         && !QStandardPaths::findExecutable(QStringLiteral("kstart")).isEmpty()) {
         QProcess::startDetached(QStringLiteral("kstart"), {QStringLiteral("--application"), entry});
         return;
     }
-    QProcess::startDetached(QStringLiteral("wildos-winmode"), {QStringLiteral("launch"), id});
+    QProcess::startDetached(QStringLiteral("featheros-winmode"), {QStringLiteral("launch"), id});
 }
 
 void WindowsApps::openSettings()
 {
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("windowsapps")});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("windowsapps")});
 }

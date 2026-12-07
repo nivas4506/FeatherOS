@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // Making a signature: drawn with the mouse, a pen or a finger in a box
 // three times wider than tall, or typed and set in a handwriting font.

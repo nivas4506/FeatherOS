@@ -1,5 +1,5 @@
 import QtQuick
-import org.wildos.edgewidgets
+import org.featheros.edgewidgets
 
 // Everything on one display: its saved layout, a surface for each edge and,
 // in edit mode, the overlay. Layouts are saved by the output's name; a

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Game controllers, after the Windows game controller test: each
 // controller with its battery, and its buttons and sticks moving live, so

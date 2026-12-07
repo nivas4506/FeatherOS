@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A PDF opened lately, on the empty window: its name over its folder, and
 // a cross to take it off the list.
@@ -59,7 +59,7 @@ Item {
         Image {
             Layout.preferredWidth: 22
             Layout.preferredHeight: 22
-            source: "qrc:/qt/qml/WildOS/PDF/data/wildos-pdf.svg"
+            source: "qrc:/qt/qml/FeatherOS/PDF/data/featheros-pdf.svg"
             sourceSize.width: 44
             sourceSize.height: 44
         }

@@ -3,19 +3,19 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "dev@wildos.io",
-                "Name": "Wild OS Developers"
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS Developers"
             }
         ],
         "Category": "Containments",
-        "Description": "The Wild OS desktop: icons, the right-click menu and the wallpaper",
+        "Description": "The FeatherOS desktop: icons, the right-click menu and the wallpaper",
         "EnabledByDefault": true,
         "Icon": "user-desktop",
-        "Id": "org.wildos.desktop",
+        "Id": "org.featheros.desktop",
         "License": "GPL-2.0+",
-        "Name": "Wild OS desktop",
+        "Name": "FeatherOS desktop",
         "Version": "0.1.0",
-        "Website": "https://wildos.io"
+        "Website": "https://featheros.io"
     },
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-ContainmentType": "Desktop"

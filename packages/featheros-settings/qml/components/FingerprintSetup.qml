@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Set up fingerprint (FingerprintSetup.dc and FingerprintSteps.dc): one
 // 460px dialog over the dimmed window that moves through four steps, with

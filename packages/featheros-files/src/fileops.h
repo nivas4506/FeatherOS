@@ -37,7 +37,7 @@ public:
 
 private:
     // Files' own in-window question, for when the system clash dialog
-    // (wildos-portal) is not there.
+    // (featheros-portal) is not there.
     void askInWindow(KJob *job, const QString &title, const QUrl &src, const QUrl &dest, KIO::RenameDialog_Options options,
                      KIO::filesize_t sizeSrc, KIO::filesize_t sizeDest, const QDateTime &ctimeSrc, const QDateTime &ctimeDest,
                      const QDateTime &mtimeSrc, const QDateTime &mtimeDest);
@@ -56,7 +56,7 @@ public:
 };
 
 // A shortcut (.desktop file) that is not marked as trusted: asked in a
-// Wild OS dialog rather than KIO's widget one.
+// FeatherOS dialog rather than KIO's widget one.
 class UntrustedAsker : public KIO::UntrustedProgramHandlerInterface
 {
     Q_OBJECT
@@ -135,7 +135,7 @@ public:
 
     // The file menu (DialogFileMenu.dc.html), see fileextras.cpp.
     Q_INVOKABLE void compress(const QList<QUrl> &urls);
-    // Archive (wildos-archive): Compress... opens its New archive with the
+    // Archive (featheros-archive): Compress... opens its New archive with the
     // selection, Extract here unpacks archives beside themselves.
     Q_INVOKABLE bool canUseArchive() const;
     Q_INVOKABLE bool areArchives(const QList<QUrl> &urls) const;

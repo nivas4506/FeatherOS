@@ -13,7 +13,7 @@ struct Drive {
     QString lineIcon;
     QString mountPath;
     // What kind of drive it is, as a chip on its card: "Encrypted" for a
-    // Wild OS disk or a USB stick behind LUKS, "Windows" for NTFS,
+    // FeatherOS disk or a USB stick behind LUKS, "Windows" for NTFS,
     // "Removable".
     QString chip;
     bool mounted = false;
@@ -29,7 +29,7 @@ struct Drive {
 };
 
 // The drives a person would recognise, labelled as ThisComputer.dc.html
-// does: the system disk is "Wild OS", the Windows system partition is
+// does: the system disk is "FeatherOS", the Windows system partition is
 // "Windows (C:)", others go by their label or size.
 // Boot, swap, loop and other plumbing mounts never appear.
 class Drives : public QObject
@@ -49,7 +49,7 @@ public:
 
     // Network drives, as Windows maps them: shares on another computer or a
     // NAS, listed with the drives until they are disconnected. Kept in
-    // wildosfilesrc.
+    // featherosfilesrc.
     QList<QUrl> networkDrives() const;
     // What an address the person typed means: { ok, url, name, message }.
     // Takes \\nas\Media, //nas/Media, nas/Media or smb://nas/Media.

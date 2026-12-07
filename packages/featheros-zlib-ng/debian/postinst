@@ -3,7 +3,7 @@ set -e
 
 case "$1" in
     configure|triggered)
-        /usr/libexec/wildos/zlib-ng-check || true
+        /usr/libexec/featheros/zlib-ng-check || true
         ;;
 esac
 

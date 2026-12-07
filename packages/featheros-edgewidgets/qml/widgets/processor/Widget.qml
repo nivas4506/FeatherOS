@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // How busy the processor is now, the last minute as a scrolling graph and,
 // in a card, a bar for each core. The heading carries its temperature.

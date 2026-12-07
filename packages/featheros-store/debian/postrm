@@ -3,9 +3,9 @@ set -e
 
 if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
     dpkg-divert --package featheros-store --remove --rename \
-        --divert /usr/share/wildos/flatpak-remotes-disabled/flathub.flatpakrepo \
+        --divert /usr/share/featheros/flatpak-remotes-disabled/flathub.flatpakrepo \
         /etc/flatpak/remotes.d/flathub.flatpakrepo >/dev/null || true
-    rmdir /usr/share/wildos/flatpak-remotes-disabled 2>/dev/null || true
+    rmdir /usr/share/featheros/flatpak-remotes-disabled 2>/dev/null || true
 fi
 
 #DEBHELPER#

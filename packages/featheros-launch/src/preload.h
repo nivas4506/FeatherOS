@@ -12,7 +12,7 @@ namespace Preload
 // a start really touches.
 QJsonArray sample(const QList<int> &pids);
 
-// "wildos-launchd --preload": a while after login, reads the most used
+// "featheros-launchd --preload": a while after login, reads the most used
 // apps' files into the page cache at idle priority, within a memory budget,
 // so their first start of the session is as quick as a second one.
 int run();

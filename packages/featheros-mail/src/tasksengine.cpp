@@ -16,13 +16,13 @@
 #include <algorithm>
 #include <memory>
 
-Q_LOGGING_CATEGORY(tasksLog, "wildos.tasks", QtInfoMsg)
+Q_LOGGING_CATEGORY(tasksLog, "featheros.tasks", QtInfoMsg)
 
 namespace
 {
 const QChar sep(0x1f);
-const char *const myDayName = "X-WILDOS-MYDAY";
-const char *const stepName = "X-WILDOS-STEP";
+const char *const myDayName = "X-FEATHEROS-MYDAY";
+const char *const stepName = "X-FEATHEROS-STEP";
 // Big enough for a receipt or a photo; the whole task travels with it to
 // every device, so not a film.
 const qint64 largestFile = 5 * 1024 * 1024;

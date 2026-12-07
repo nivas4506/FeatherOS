@@ -1,25 +1,25 @@
 #!/bin/sh
 # Writes the automatic update choices from Settings > Updates into apt's
 # configuration for unattended-upgrades. Runs as root through pkexec (see
-# org.wildos.settings.policy), so it takes exactly one of six requests and
+# org.featheros.settings.policy), so it takes exactly one of six requests and
 # only ever writes the three files below.
 #
 #   auto on|off            Install security updates automatically.
 #   restart ask|idle       "ask" leaves restarting to the person; "idle" lets
 #                          a night-time restart happen, but only when nobody
 #                          is signed in, so work in progress is never lost.
-#   channel stable|beta    Which Wild OS update channel this computer follows.
+#   channel stable|beta    Which FeatherOS update channel this computer follows.
 
 set -eu
 
 AUTO=/etc/apt/apt.conf.d/20auto-upgrades
-RESTART=/etc/apt/apt.conf.d/52wildos-restart
-CHANNEL=/etc/apt/sources.list.d/wildos.sources
+RESTART=/etc/apt/apt.conf.d/52featheros-restart
+CHANNEL=/etc/apt/sources.list.d/featheros.sources
 
 write() {
-    printf '%s' "$2" > "$1.wildos-new"
-    chmod 644 "$1.wildos-new"
-    mv -f "$1.wildos-new" "$1"
+    printf '%s' "$2" > "$1.featheros-new"
+    chmod 644 "$1.featheros-new"
+    mv -f "$1.featheros-new" "$1"
 }
 
 case "${1:-} ${2:-}" in
@@ -37,15 +37,15 @@ APT::Periodic::Unattended-Upgrade "0";
         rm -f "$RESTART"
         ;;
     "restart idle")
-        write "$RESTART" '// Written by Wild OS Settings: restart after updates that need it, at
+        write "$RESTART" '// Written by FeatherOS Settings: restart after updates that need it, at
 // night and only while nobody is signed in.
 Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
 Unattended-Upgrade::Automatic-Reboot-Time "03:00";
 '
         ;;
-    # Only the Suites line of the Wild OS source changes, so the choice
-    # survives updates of wildos-base, which ships the file.
+    # Only the Suites line of the FeatherOS source changes, so the choice
+    # survives updates of featheros-base, which ships the file.
     "channel stable" | "channel beta")
         sed -i "s/^Suites: .*/Suites: $2/" "$CHANNEL"
         apt-get update -q >/dev/null 2>&1 || true

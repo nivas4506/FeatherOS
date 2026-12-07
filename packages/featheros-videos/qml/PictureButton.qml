@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A button over the picture (AppVideos.dc): 34 by 34, radius 8, a white
 // line icon (20px for play and pause, 18 for the rest) on a faint white

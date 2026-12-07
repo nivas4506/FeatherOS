@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // A hover label for icon-only buttons and anything else that needs a name:
 // one line of 12px text in the menu glass, 600ms after the pointer stops,
-// below the control. From wildos-files Tip. Plasmoids use it in place of
+// below the control. From featheros-files Tip. Plasmoids use it in place of
 // PlasmaCore.ToolTipArea, whose bold two-line Plasma tooltip is not the
 // Windows look.
 //

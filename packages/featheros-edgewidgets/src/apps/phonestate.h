@@ -8,15 +8,15 @@
 
 // The linked phone for the Phone widget: its name, whether it is in reach,
 // its battery, the newest text that came in and the last missed call. The
-// paired list is read from wildos-link's own file, and the service is only
+// paired list is read from featheros-link's own file, and the service is only
 // talked to once a phone is there, as the taskbar's phone icon does. The
 // newest text and missed call are kept in a small file so they survive a
 // restart; a one-time code is kept as "Verification code", never the code.
 //
-// The phone sends a small picture of its home screen (wildos.screen with a
+// The phone sends a small picture of its home screen (featheros.screen with a
 // JPEG) by itself each time it connects; it is never a picture of an app or
 // the lock screen. The PC also asks once on reconnecting while a Phone
-// widget is on screen (wildos.screen.request), which the phone answers with
+// widget is on screen (featheros.screen.request), which the phone answers with
 // the same picture, or "unavailable" until it has made one. The newest
 // picture is kept in the user's cache, so it is there after a restart and
 // while the phone is out of reach, until the phone is unpaired.

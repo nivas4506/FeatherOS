@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import WildOS.Report
-import WildOS.UI as UI
+import FeatherOS.Report
+import FeatherOS.UI as UI
 
 // Step 2, What's included (ReportReview.dc): what the report holds, each
 // with a tick and View, the count of personal details removed with their

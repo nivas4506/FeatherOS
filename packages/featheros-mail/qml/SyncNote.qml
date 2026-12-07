@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The card at the bottom of People's and Tasks' left column: where the
 // contacts or tasks are kept, as Mail's says what it kept out.

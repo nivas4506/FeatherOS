@@ -1,9 +1,9 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI
+import FeatherOS.UI
 
-// Every Wild OS design token, for both colour schemes. Dark values come from
+// Every FeatherOS design token, for both colour schemes. Dark values come from
 // tokens.json and the dark artboards; light values from the light artboards
 // (MainLight, SettingsLight, FlyoutsLight, StartLight, TaskbarLight) and the
 // "Light mode" rules in the design system README: glass becomes
@@ -15,7 +15,7 @@ import WildOS.UI
 // say so where they are.
 //
 // The accent, the scheme and the theme's glass come from the system (Theme
-// reads kdeglobals and wildosrc), so nothing here needs an app's own
+// reads kdeglobals and featherosrc), so nothing here needs an app's own
 // backend.
 QtObject {
     id: style
@@ -33,7 +33,7 @@ QtObject {
     // and windows behind no longer show through the letters, and muted text
     // moves halfway to full strength. High contrast is solid already.
     readonly property bool stronger: Theme.strongerText && !contrast
-    // wildos-branding's theme-variants.py makes the "-solid" Plasma styles
+    // featheros-branding's theme-variants.py makes the "-solid" Plasma styles
     // behind Start and the flyouts with the same rule; keep the two in step.
     function solid(alpha) {
         return stronger ? alpha + (1 - alpha) * 0.8 : alpha;
@@ -54,7 +54,7 @@ QtObject {
     readonly property string fontFamily: "Albert Sans"
     // Albert Sans at a given weight looks heavier than the General Sans the
     // design is drawn in, so every weight above Regular sits one notch
-    // lighter. The in-between values need the variable font, which Wild OS
+    // lighter. The in-between values need the variable font, which FeatherOS
     // ships; use these rather than Qt's Font enums.
     readonly property int weightLight: 300
     readonly property int weightRegular: 400
@@ -131,7 +131,7 @@ QtObject {
     // reference, which keeps the hue of the theme in the darkest shades,
     // and the alpha moves by the theme's difference. With the stock theme
     // the tint is the reference and every value comes out as designed.
-    // wildos-branding's theme-variants.py does the same for the Plasma
+    // featheros-branding's theme-variants.py does the same for the Plasma
     // frames behind Start and the flyouts; keep the two in step.
     readonly property color glassTint: Theme.glassTint
     readonly property color glassReference: Theme.glassReference
@@ -199,7 +199,7 @@ QtObject {
     }
     // On dark Mica text on the accent is a deep navy, so an accent of your
     // own that is too dark for it is lightened until that text reads (the
-    // six Wild OS accents are all well clear of it).
+    // six FeatherOS accents are all well clear of it).
     function lift(c, contrast) {
         const ink = luminance(Qt.color("#0f1530")) + 0.05;
         let l = c.hslLightness;
@@ -252,7 +252,7 @@ QtObject {
     // displays) are Mica too, with the same blur as windows.
     readonly property color glassFloat: contrast ? "#000000" : mica(24, 26, 34, 0.92, 243, 243, 243, 0.94)
     readonly property color glassBar: glassFloat
-    // The taskbar (wildos-shell): docked along the bottom, or the floating
+    // The taskbar (featheros-shell): docked along the bottom, or the floating
     // pills. A theme can give the docked bar a glass of its own; the pills
     // then take the same colour, as much lighter as the stock pills are.
     readonly property color taskbarDocked: contrast ? "#000000" : solidified(Theme.hasTaskbarTint ? Theme.taskbarTint
@@ -380,7 +380,7 @@ QtObject {
     readonly property int windowButtonWidth: 46
     readonly property int windowRadius: 14
 
-    // Every duration follows KDE's animation speed, so Wild OS apps keep pace
+    // Every duration follows KDE's animation speed, so FeatherOS apps keep pace
     // with window and menu animations.
     readonly property real animationFactor: Theme.animationFactor
     // Colour fades stay at full length with reduced motion, as before.

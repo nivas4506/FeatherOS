@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The current wallpaper with a window and the taskbar sketched on it, as at
 // the top of Personalisation.dc.html. The sketch uses the real window and

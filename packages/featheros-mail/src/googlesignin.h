@@ -13,8 +13,8 @@ class QNetworkAccessManager;
 // evolution-data-server is registered as (Mail is built on its engine, so
 // Google's page names Evolution). Google's own sign-in page opens in the
 // browser; when the person has signed in, Google sends the browser to a
-// com.googleusercontent.apps address that Wild OS hands to Mail
-// (org.wildos.mail.desktop), and Mail trades the code in it for a token
+// com.googleusercontent.apps address that FeatherOS hands to Mail
+// (org.featheros.mail.desktop), and Mail trades the code in it for a token
 // that signs in to IMAP and SMTP. Mail asks for mail and calendars.
 class GoogleSignIn : public QObject
 {

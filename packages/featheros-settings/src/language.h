@@ -11,7 +11,7 @@
 // keeps them: plasma-localerc, which startplasma turns into LANGUAGE, LANG
 // and the LC_ variables at the next sign-in. A locale the system has not
 // generated yet is generated first through
-// /usr/libexec/wildos/settings-locale under pkexec, as glibc cannot use it
+// /usr/libexec/featheros/settings-locale under pkexec, as glibc cannot use it
 // otherwise. How file sizes are counted lives beside them in kdeglobals,
 // where KDE's region module keeps it too.
 class Language : public QObject

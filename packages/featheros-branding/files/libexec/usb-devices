@@ -16,7 +16,7 @@
 # administrator's password through polkit.
 
 export LC_ALL=C
-helper=/usr/libexec/wildos/usb-allow
+helper=/usr/libexec/featheros/usb-allow
 
 valid_port() {
     printf '%s' "$1" | grep -qE '^[0-9]+-[0-9]+(\.[0-9]+)*$'
@@ -81,7 +81,7 @@ case $1 in
         list
         ;;
     watch)
-        fifo=$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/wildos-usb.XXXXXX")
+        fifo=$(mktemp -u "${XDG_RUNTIME_DIR:-/tmp}/featheros-usb.XXXXXX")
         mkfifo -m 600 "$fifo" || exit 1
         udevadm monitor --udev --subsystem-match=usb/usb_device > "$fifo" 2>/dev/null &
         monitor=$!

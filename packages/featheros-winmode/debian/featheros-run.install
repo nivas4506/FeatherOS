@@ -1,6 +1,6 @@
-winmode/__init__.py usr/lib/wildos/winmode/winmode
-winmode/compat.py usr/lib/wildos/winmode/winmode
-winmode/run.py usr/lib/wildos/winmode/winmode
+winmode/__init__.py usr/lib/featheros/winmode/winmode
+winmode/compat.py usr/lib/featheros/winmode/winmode
+winmode/run.py usr/lib/featheros/winmode/winmode
 bin/wild-run usr/bin
-data/compat/00-wildos.json usr/share/wildos/compat
-data/org.wildos.run.desktop usr/share/applications
+data/compat/00-featheros.json usr/share/featheros/compat
+data/org.featheros.run.desktop usr/share/applications

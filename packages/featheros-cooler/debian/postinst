@@ -7,7 +7,7 @@ set -e
 # ask, which is fine: both read the new files at start-up.
 if [ "$1" = "configure" ] && [ -d /run/systemd/system ]; then
     # A service from the version before is replaced by this one.
-    systemctl try-restart wildos-coolerd.service >/dev/null 2>&1 || true
+    systemctl try-restart featheros-coolerd.service >/dev/null 2>&1 || true
     # A cooler that is already plugged in is named and its service started,
     # as if it had just been plugged in.
     udevadm control --reload >/dev/null 2>&1 || true

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Wild OS Kvantum themes from the design tokens.
+"""Builds the FeatherOS Kvantum themes from the design tokens.
 
 Kvantum slices every control into nine pieces looked up by id. Drawing them by
 hand in Inkscape drifts from the tokens, so the pieces are computed here and
@@ -7,15 +7,15 @@ the files are regenerated whenever a token changes:
 
     python3 generate.py
 
-It writes WildOS/WildOS.svg (dark) and the light variant WildOSLight/ (its
-SVG, and its kvconfig derived from WildOS/WildOS.kvconfig with the light
+It writes FeatherOS/FeatherOS.svg (dark) and the light variant FeatherOSLight/ (its
+SVG, and its kvconfig derived from FeatherOS/FeatherOS.kvconfig with the light
 colours swapped in). The patched Kvantum picks between the two by the colour
 scheme applied, and switches open apps when it changes.
 
 Only plain paths, rects and gradients are used. Qt 5's SVG renderer ignores
 clip paths, masks and filters, and Qt 5 apps load this same file.
 
-The patched Kvantum Wild OS ships (build/patches/kvantum) reads three extra
+The patched Kvantum FeatherOS ships (build/patches/kvantum) reads three extra
 things from these files: the per-state default button pieces, [General]
 menu_padding, and [General] accent_colors, the exact accent colours drawn
 here, which it swaps for the accent picked in Settings.
@@ -54,12 +54,12 @@ def qt_darker(h, factor):
     return rgb_hex(c * 255 for c in colorsys.hsv_to_rgb(hh, s, v * 100 / factor))
 
 
-# The two schemes, from the Wild OS Design System (dark) and the README's
+# The two schemes, from the FeatherOS Design System (dark) and the README's
 # light mode rules. "tone" is the colour translucent surfaces and edges are
 # drawn in: white in dark mode, rgba(46,48,52) at three quarters of the
 # alpha in light mode.
 DARK = {
-    "name": "WildOS",
+    "name": "FeatherOS",
     "tone": "#ffffff",
     "tone_scale": 1.0,
     "ink": "#ffffff",
@@ -80,7 +80,7 @@ DARK = {
     "shadow_alpha": 0.60,
 }
 LIGHT = {
-    "name": "WildOSLight",
+    "name": "FeatherOSLight",
     "tone": "#202020",
     "tone_scale": 0.75,
     "ink": "#1a1a1a",
@@ -732,7 +732,7 @@ def light_kvconfig(text):
         return LIGHT_KVCONFIG.get(m.group(0).lower(), m.group(0))
 
     text = re.sub(r"#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b", swap, text)
-    text = text.replace("comment=Wild OS controls: dark glass", "comment=Wild OS controls: light glass")
+    text = text.replace("comment=FeatherOS controls: dark glass", "comment=FeatherOS controls: light glass")
     text = text.replace("dark_titlebar=true", "dark_titlebar=false")
     return text
 
@@ -742,7 +742,7 @@ def accent_line(P):
 
 
 # The office variant: the Write and Tables ribbon on the boards uses 28 px
-# tool buttons and drop-downs, denser than the rest of Wild OS. LibreOffice
+# tool buttons and drop-downs, denser than the rest of FeatherOS. LibreOffice
 # sizes every toolbar row to the taller of the two, so both shrink, and only
 # for LibreOffice ([Applications] in kvantum.kvconfig).
 OFFICE = {
@@ -780,7 +780,7 @@ def office_kvconfig(text):
             else:
                 body = body.rstrip("\n") + "\n" + key + "=" + value + "\n\n"
         text = text[:m.start(1)] + body + text[m.end(1):]
-    return text.replace("comment=Wild OS controls:", "comment=Wild OS office controls:")
+    return text.replace("comment=FeatherOS controls:", "comment=FeatherOS office controls:")
 
 
 def write(path, text):
@@ -791,21 +791,21 @@ def write(path, text):
 
 
 def main():
-    dark_cfg = os.path.join(HERE, "WildOS", "WildOS.kvconfig")
+    dark_cfg = os.path.join(HERE, "FeatherOS", "FeatherOS.kvconfig")
     with open(dark_cfg, encoding="utf-8") as fh:
         cfg = fh.read()
     # Keep the accent the patched Kvantum swaps in step with the drawing.
     cfg = re.sub(r"(?m)^accent_colors=.*$", accent_line(DARK), cfg)
     write(dark_cfg, cfg)
-    write(os.path.join(HERE, "WildOS", "WildOS.svg"), build(DARK))
+    write(os.path.join(HERE, "FeatherOS", "FeatherOS.svg"), build(DARK))
     light = light_kvconfig(cfg)
     light = re.sub(r"(?m)^accent_colors=.*$", accent_line(LIGHT), light)
-    write(os.path.join(HERE, "WildOSLight", "WildOSLight.kvconfig"), light)
-    write(os.path.join(HERE, "WildOSLight", "WildOSLight.svg"), build(LIGHT))
-    write(os.path.join(HERE, "WildOSOffice", "WildOSOffice.kvconfig"), office_kvconfig(cfg))
-    write(os.path.join(HERE, "WildOSOffice", "WildOSOffice.svg"), build(DARK, office=True))
-    write(os.path.join(HERE, "WildOSOfficeLight", "WildOSOfficeLight.kvconfig"), office_kvconfig(light))
-    write(os.path.join(HERE, "WildOSOfficeLight", "WildOSOfficeLight.svg"), build(LIGHT, office=True))
+    write(os.path.join(HERE, "FeatherOSLight", "FeatherOSLight.kvconfig"), light)
+    write(os.path.join(HERE, "FeatherOSLight", "FeatherOSLight.svg"), build(LIGHT))
+    write(os.path.join(HERE, "FeatherOSOffice", "FeatherOSOffice.kvconfig"), office_kvconfig(cfg))
+    write(os.path.join(HERE, "FeatherOSOffice", "FeatherOSOffice.svg"), build(DARK, office=True))
+    write(os.path.join(HERE, "FeatherOSOfficeLight", "FeatherOSOfficeLight.kvconfig"), office_kvconfig(light))
+    write(os.path.join(HERE, "FeatherOSOfficeLight", "FeatherOSOfficeLight.svg"), build(LIGHT, office=True))
 
 
 if __name__ == "__main__":

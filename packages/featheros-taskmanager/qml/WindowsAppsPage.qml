@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // Windows apps: every app the App Bridge installed, whether its Windows
 // mode session is running, suspended (idle, frozen so it costs nothing) or

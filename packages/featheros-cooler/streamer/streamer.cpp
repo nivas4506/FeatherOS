@@ -30,10 +30,10 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-Q_LOGGING_CATEGORY(faces, "wildos.cooler.faces", QtInfoMsg)
+Q_LOGGING_CATEGORY(faces, "featheros.cooler.faces", QtInfoMsg)
 // What drawing costs, every half minute. Off unless asked for:
-// QT_LOGGING_RULES=wildos.cooler.faces.stats.info=true
-Q_LOGGING_CATEGORY(stats, "wildos.cooler.faces.stats", QtWarningMsg)
+// QT_LOGGING_RULES=featheros.cooler.faces.stats.info=true
+Q_LOGGING_CATEGORY(stats, "featheros.cooler.faces.stats", QtWarningMsg)
 
 namespace Settings = Cooler::Settings;
 
@@ -73,12 +73,12 @@ constexpr double limitWithin = 3;
 constexpr double cooledBelow = 8;
 constexpr int cooledForSeconds = 10;
 
-const QString marker = QStringLiteral("/run/wildos-cooler/present");
+const QString marker = QStringLiteral("/run/featheros-cooler/present");
 
 int shiftEveryMs()
 {
     bool ok = false;
-    const int seconds = qEnvironmentVariableIntValue("WILDOS_COOLER_SHIFT_SECONDS", &ok);
+    const int seconds = qEnvironmentVariableIntValue("FEATHEROS_COOLER_SHIFT_SECONDS", &ok);
     return ok && seconds > 0 ? seconds * 1000 : 60 * 1000;
 }
 
@@ -103,7 +103,7 @@ QVariantList asList(const QList<double> &values)
 bool checkLauncher()
 {
     const bool there = QFileInfo::exists(marker);
-    const QString flag = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-cooler/offered");
+    const QString flag = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-cooler/offered");
     if (there == QFileInfo::exists(flag)) {
         return there;
     }
@@ -244,7 +244,7 @@ void Streamer::begin()
     // The screen is round itself, so the corners need no cutting.
     m_renderer->setCircular(false);
 
-    QQmlComponent theme(m_renderer->engine(), QUrl(QStringLiteral("qrc:/wildos-cooler-faces/Theme.qml")));
+    QQmlComponent theme(m_renderer->engine(), QUrl(QStringLiteral("qrc:/featheros-cooler-faces/Theme.qml")));
     m_theme = theme.createWithInitialProperties({{QStringLiteral("view"), QVariant::fromValue<QObject *>(m_renderer->view())}});
     if (!m_theme) {
         qCWarning(faces, "the theme's colours cannot be read, so the faces keep their own: %s", qPrintable(theme.errorString()));

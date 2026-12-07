@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The name clash of DialogCopy.dc (8.2): "Budget 2026" is already in
 // Documents, then three plain choices with the dates and sizes that tell

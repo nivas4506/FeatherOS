@@ -2,7 +2,7 @@
 set -e
 
 if [ "$1" = "configure" ]; then
-    chmod 0440 /etc/sudoers.d/90-wildos-live
+    chmod 0440 /etc/sudoers.d/90-featheros-live
 
     # Kicksecure's console lockdown only lets members of group console log in
     # locally, so the live user must be in it or SDDM autologin fails.
@@ -30,7 +30,7 @@ if [ "$1" = "configure" ]; then
     # .desktop files from the desktop once they are marked executable.
     install -d -o live -g live /home/live/Desktop
     install -m 0755 -o live -g live \
-        /usr/share/applications/install-wildos.desktop /home/live/Desktop/
+        /usr/share/applications/install-featheros.desktop /home/live/Desktop/
 fi
 
 #DEBHELPER#

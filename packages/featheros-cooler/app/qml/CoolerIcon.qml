@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// One of the icons in CoolerIcons.qml, drawn as WildOS.UI's Icon draws its
+// One of the icons in CoolerIcons.qml, drawn as FeatherOS.UI's Icon draws its
 // own: any size, stroke and colour.
 Item {
     id: icon

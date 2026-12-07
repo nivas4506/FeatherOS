@@ -6,9 +6,9 @@
 
 // Where Windows mode keeps things, and the choices from 9.4 and 9.8.
 //
-//   ~/.config/wildos/windows-mode.json          the Options below
-//   ~/.local/share/wildos/windows-mode/         the VM
-//   $XDG_RUNTIME_DIR/wildos-windows-mode/       sockets, and status.json for
+//   ~/.config/featheros/windows-mode.json          the Options below
+//   ~/.local/share/featheros/windows-mode/         the VM
+//   $XDG_RUNTIME_DIR/featheros-windows-mode/       sockets, and status.json for
 //                                                Task Manager
 namespace Paths
 {

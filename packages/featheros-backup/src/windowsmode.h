@@ -2,10 +2,10 @@
 
 #include <QString>
 
-// What Backup needs from Windows mode (wildos-winmode): is it set up, is
+// What Backup needs from Windows mode (featheros-winmode): is it set up, is
 // Windows shut down, and how big its disk is. The disk itself is root's
-// (/var/lib/wildos/winmode/windows.qcow2), so the backup reads it through
-// /usr/libexec/wildos-backup/windows-disk, which checks again as root that
+// (/var/lib/featheros/winmode/windows.qcow2), so the backup reads it through
+// /usr/libexec/featheros-backup/windows-disk, which checks again as root that
 // Windows is shut down before and after.
 struct WindowsMode {
     // The package is there at all.

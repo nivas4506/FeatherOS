@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Something the user asked for did not happen: the reason, in Files' words.
 DeskDialog {

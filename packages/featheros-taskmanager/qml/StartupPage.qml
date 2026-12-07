@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // Startup apps: what starts when you sign in, each with its switch, as
 // Windows lists them. The list and the switches are the same as Settings >
@@ -165,7 +165,7 @@ Item {
         width: Math.min(420, list.width - 48)
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        text: page.search.length > 0 ? qsTr("No startup app matches “%1”.").arg(page.search) : qsTr("No apps start when you sign in. Apps you set to start with Wild OS show here.")
+        text: page.search.length > 0 ? qsTr("No startup app matches “%1”.").arg(page.search) : qsTr("No apps start when you sign in. Apps you set to start with FeatherOS show here.")
         color: UI.Style.inkMuted
     }
 

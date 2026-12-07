@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Anti-cheat boards' own status colours (AcNeeds.dc and the rest): a
 // warm amber and a green that fill the 22 and 56 px circles in both

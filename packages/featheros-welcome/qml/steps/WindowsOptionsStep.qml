@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Welcome
-import WildOS.WinMode.Setup as WinMode
+import FeatherOS.Welcome
+import FeatherOS.WinMode.Setup as WinMode
 
 // Step 7, page 2, from FirstWinOptions.dc.html (3.10): the setup window's
 // Choose options page (9.4), the same component, with Finish for Set up.

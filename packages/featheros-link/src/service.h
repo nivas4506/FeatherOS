@@ -27,8 +27,8 @@ class QTimer;
 
 using DeviceList = QList<QVariantMap>;
 
-// wildos-link's daemon and its D-Bus API, org.wildos.Link at
-// /org/wildos/Link (data/org.wildos.Link.xml). Sessions listen on TCP 1716
+// featheros-link's daemon and its D-Bus API, org.featheros.Link at
+// /org/featheros/Link (data/org.featheros.Link.xml). Sessions listen on TCP 1716
 // and are also dialled to each paired device's last known address every
 // 30 seconds while it is not connected; there is no broadcast discovery on
 // the network. While pairing mode is open the computer listens on TCP 1717
@@ -37,7 +37,7 @@ using DeviceList = QList<QVariantMap>;
 class Service : public QObject, protected QDBusContext
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Link")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Link")
     Q_PROPERTY(uint ProtocolVersion READ protocolVersion)
     Q_PROPERTY(QString DeviceId READ deviceIdProperty)
     Q_PROPERTY(QString DeviceName READ deviceName)
@@ -48,10 +48,10 @@ class Service : public QObject, protected QDBusContext
 public:
     Service(Store *store, const QString &deviceType, quint16 port, QObject *parent = nullptr);
 
-    // onBus false runs without D-Bus, for wildos-link-peer.
+    // onBus false runs without D-Bus, for featheros-link-peer.
     bool start(bool onBus = true);
     // The port paired devices are dialled on (the same 1716 on both OSes;
-    // wildos-link-peer listens elsewhere when it shares a machine).
+    // featheros-link-peer listens elsewhere when it shares a machine).
     void setPeerPort(quint16 port) { m_peerPort = port; }
     Store *store() const { return m_store; }
     // For the daemon's own feature modules: sends when the device is

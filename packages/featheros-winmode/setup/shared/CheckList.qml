@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The licence card and the requirements of 9.1, which first run shows on
 // 3.9 as well. Every row is a real check: the cores the processor has,
@@ -75,7 +75,7 @@ ColumnLayout {
                 state: Setup.checking && Setup.technology.length === 0 ? "checking" : Setup.virtualisation === "ok" && !nested ? "ok" : "warning"
                 detail: {
                     if (nested) {
-                        return qsTr("Wild OS is in a virtual machine, so Windows would run inside a second one and be very slow");
+                        return qsTr("FeatherOS is in a virtual machine, so Windows would run inside a second one and be very slow");
                     }
                     switch (Setup.virtualisation) {
                     case "ok": return qsTr("Switched on in this PC's firmware");

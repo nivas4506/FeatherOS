@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Album art cut to rounded corners, or a circle for an artist. With no art
 // the tile is the neutral surface with a music note, never an invented

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to FeatherOS
+Exec=featheros-welcome --autostart
+Icon=featheros
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2
+X-KDE-autostart-condition=featheros-welcomerc:General:ShowWelcome:true

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A choice of a few short values in a row (10.9 "Rotate", 10.10 "Fans /
 // Pump"): a radius 7 track at 0.05 with a 0.10 edge holding 26px segments;

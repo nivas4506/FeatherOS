@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Keyboard scrolling for a page: Page Up, Page Down, Home and End move the
 // view, and a control the keyboard moves to beyond the edge is brought into

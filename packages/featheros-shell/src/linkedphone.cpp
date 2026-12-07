@@ -15,8 +15,8 @@
 
 namespace
 {
-const QString Service = QStringLiteral("org.wildos.Link");
-const QString Path = QStringLiteral("/org/wildos/Link");
+const QString Service = QStringLiteral("org.featheros.Link");
+const QString Path = QStringLiteral("/org/featheros/Link");
 
 QVariantMap unwrap(const QVariant &value)
 {
@@ -31,7 +31,7 @@ QVariantMap unwrap(const QVariant &value)
 
 LinkedPhone::LinkedPhone(QObject *parent)
     : QObject(parent)
-    , m_directory(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-link"))
+    , m_directory(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-link"))
     , m_watcher(new QFileSystemWatcher(this))
 {
     // The folder is watched while there is no file yet, the files once
@@ -146,7 +146,7 @@ void LinkedPhone::hotspot()
         return;
     }
     QDBusMessage call = QDBusMessage::createMethodCall(Service, Path, Service, QStringLiteral("Send"));
-    call << m_id << QStringLiteral("wildos.hotspot.request") << QStringLiteral("{\"enable\": true}");
+    call << m_id << QStringLiteral("featheros.hotspot.request") << QStringLiteral("{\"enable\": true}");
     QDBusConnection::sessionBus().asyncCall(call);
 }
 

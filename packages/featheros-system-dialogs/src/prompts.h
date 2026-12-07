@@ -36,7 +36,7 @@
 //   windowsdevices   a call app in Windows mode wants the camera and
 //                    microphone (9.10)
 //
-// Asked by KWin (wildos-shell's sticky keys shortcut) over D-Bus:
+// Asked by KWin (featheros-shell's sticky keys shortcut) over D-Bus:
 //   stickykeys     Shift was pressed five times while sticky keys are off:
 //                  turn them on or not, as Windows asks. While they are on
 //                  the shortcut turns them off with no question.
@@ -90,8 +90,8 @@ public:
     void windowsStarting(const QString &appName, const QString &iconName, int seconds, bool cold);
     void windowsStartingDone();
 
-    // Where Settings reads the restart Wild OS will make, if one is set.
-    static QString configFile() { return QStringLiteral("wildos-restartrc"); }
+    // Where Settings reads the restart FeatherOS will make, if one is set.
+    static QString configFile() { return QStringLiteral("featheros-restartrc"); }
 
 private Q_SLOTS:
     void upowerChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalidated);
@@ -138,7 +138,7 @@ private:
     QString m_windowsId;
     QString m_windowsTarget;
     QDBusMessage m_shutdownReply;
-    // shutdown, restart or signout (Wild OS ending the session), or
+    // shutdown, restart or signout (FeatherOS ending the session), or
     // windows-shutdown or windows-restart (Windows alone, from the panel).
     QString m_shutdownAction;
     QString safeShutdownAnswer() const;

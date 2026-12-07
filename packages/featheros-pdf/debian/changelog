@@ -3,7 +3,7 @@ featheros-pdf (0.1.15) trixie; urgency=medium
   * Small labels read in sentence case with ordinary letter spacing,
     instead of spaced-out capitals.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:13:44 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 01 Dec 2026 13:13:44 +0000
 
 featheros-pdf (0.1.14) trixie; urgency=medium
 
@@ -12,27 +12,27 @@ featheros-pdf (0.1.14) trixie; urgency=medium
   * Its description in the Store no longer ends with a privacy promise; the
     Store's Tracking list covers that.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 01 Dec 2026 13:28:07 +0000
 
 featheros-pdf (0.1.13) trixie; urgency=medium
 
   * In light mode a hover highlight fades in cleanly, without a grey
     flicker as it starts.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 26 Nov 2026 10:24:59 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 26 Nov 2026 10:24:59 +0000
 
 featheros-pdf (0.1.12) trixie; urgency=medium
 
   * No longer crashes when closed while a dialog is still open.
 
- -- Wild OS Developers <dev@wildos.io>  Tue, 24 Nov 2026 20:52:49 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Tue, 24 Nov 2026 20:52:49 +0000
 
 featheros-pdf (0.1.11) trixie; urgency=medium
 
   * Moving the pointer along a list or menu lights one row at a time; the
     row it leaves clears at once instead of fading out beside the next.
 
- -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 15:52:08 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Mon, 23 Nov 2026 15:52:08 +0000
 
 featheros-pdf (0.1.10) trixie; urgency=medium
 
@@ -40,7 +40,7 @@ featheros-pdf (0.1.10) trixie; urgency=medium
     Filipino, Finnish, Latvian, Lithuanian, Malay, Marathi, Norwegian,
     Serbian, Slovak, Slovenian, Tamil, Telugu and Thai.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 20 Nov 2026 02:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 20 Nov 2026 02:00:00 +0000
 
 featheros-pdf (0.1.9) trixie; urgency=medium
 
@@ -48,7 +48,7 @@ featheros-pdf (0.1.9) trixie; urgency=medium
     Hindi, Hungarian, Indonesian, Japanese, Korean, Brazilian Portuguese,
     Romanian, Russian, Swedish, Turkish, Ukrainian and Vietnamese.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 20:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 20:00:00 +0000
 
 featheros-pdf (0.1.8) trixie; urgency=medium
 
@@ -56,56 +56,56 @@ featheros-pdf (0.1.8) trixie; urgency=medium
     the display language chosen in Settings > Time and language applies
     to this app.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 19 Nov 2026 14:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 19 Nov 2026 14:00:00 +0000
 
 featheros-pdf (0.1.7) trixie; urgency=medium
 
   * The eye button on password boxes shows the password again.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 21:15:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 15 Nov 2026 21:15:00 +0000
 
 featheros-pdf (0.1.6) trixie; urgency=medium
 
   * Translatable, and in French: the display language chosen in
     Settings > Time and language now applies to this app.
 
- -- Wild OS Developers <dev@wildos.io>  Sun, 15 Nov 2026 00:15:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sun, 15 Nov 2026 00:15:00 +0000
 
 featheros-pdf (0.1.5) trixie; urgency=medium
 
   * The page number box, text you type onto a page and form fields
     have the right-click menu with Cut, Copy, Paste and Select all.
 
- -- Wild OS Developers <dev@wildos.io>  Sat, 14 Nov 2026 08:54:22 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Sat, 14 Nov 2026 08:54:22 +0000
 
 featheros-pdf (0.1.4) trixie; urgency=medium
 
-  * wildos-pdf --sign FILE opens the file with Sign chosen, for Capture's
+  * featheros-pdf --sign FILE opens the file with Sign chosen, for Capture's
     Open in PDF to sign.
 
- -- Wild OS Developers <dev@wildos.io>  Fri, 13 Nov 2026 17:20:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Fri, 13 Nov 2026 17:20:00 +0000
 
 featheros-pdf (0.1.3) trixie; urgency=medium
 
   * A two-finger pinch on the touchpad zooms, and a two-finger twist turns
     the page a quarter at a time.
 
- -- Wild OS Developers <dev@wildos.io>  Thu, 12 Nov 2026 00:33:25 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Thu, 12 Nov 2026 00:33:25 +0000
 
 featheros-pdf (0.1.2) trixie; urgency=medium
 
   * Report a problem in the More menu opens Report a problem with PDF chosen.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 22:52:01 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 22:52:01 +0000
 
 featheros-pdf (0.1.1) trixie; urgency=medium
 
   * PDF's own icon has its soft shadow.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 20:43:52 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 20:43:52 +0000
 
 featheros-pdf (0.1.0) trixie; urgency=medium
 
   * Initial release.
 
- -- Wild OS Developers <dev@wildos.io>  Wed, 11 Nov 2026 18:00:00 +0000
+ -- FeatherOS Developers <dev@featheros.io>  Wed, 11 Nov 2026 18:00:00 +0000

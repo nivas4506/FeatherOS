@@ -14,7 +14,7 @@ in_target() {
 
 # Removing live-only packages runs apt autoremove, which can cascade. A system
 # without these boots to a login screen nobody can use, so stop here instead.
-for pkg in wildos-base wildos-desktop wildos-setup kicksecure-baremetal-cli plasma-workspace sddm; do
+for pkg in featheros-base featheros-desktop featheros-setup kicksecure-baremetal-cli plasma-workspace sddm; do
     if ! in_target dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q "ok installed"; then
         echo "$pkg is missing from the installed system; refusing to finish a broken install" >&2
         exit 1
@@ -29,7 +29,7 @@ if [ -d /sys/firmware/efi ]; then
     echo "grub-efi-amd64 grub2/force_efi_extra_removable boolean true" \
         | in_target debconf-set-selections
     in_target grub-install --target=x86_64-efi --efi-directory=/boot/efi \
-        --bootloader-id=wildos --force-extra-removable --no-nvram
+        --bootloader-id=featheros --force-extra-removable --no-nvram
 
     # grub-install copies only the binaries to the fallback folder. Shim
     # started from there looks beside itself for fbx64.efi, which recreates
@@ -38,8 +38,8 @@ if [ -d /sys/firmware/efi ]; then
     # at a GRUB prompt (seen with Secure Boot on and fresh firmware settings).
     esp="$root/boot/efi/EFI"
     fallback=$(find "$esp" -maxdepth 1 -iname boot -type d | head -1)
-    cp "$esp/wildos/fbx64.efi" "$fallback/"
-    cp "$esp/wildos/grub.cfg" "$fallback/"
+    cp "$esp/featheros/fbx64.efi" "$fallback/"
+    cp "$esp/featheros/grub.cfg" "$fallback/"
 fi
 
 # The sign-in and lock screens show "Encrypted and locked" only when this
@@ -48,8 +48,8 @@ fi
 # which lsblk cannot read, and the marker was never written.
 root_dev=$(findmnt -nvo SOURCE "$root")
 if lsblk -nso TYPE "$root_dev" 2>/dev/null | grep -qx crypt; then
-    install -d "$root/etc/wildos"
-    : > "$root/etc/wildos/encrypted"
+    install -d "$root/etc/featheros"
+    : > "$root/etc/featheros/encrypted"
 fi
 
 # Windows on the same computer gets its own entry in the start-up menu. The
@@ -89,7 +89,7 @@ entry=$(windows_entry)
 if [ -n "$entry" ]; then
     {
         echo '#!/bin/sh'
-        echo '# Written by the Wild OS installer: Windows on this computer.'
+        echo '# Written by the FeatherOS installer: Windows on this computer.'
         echo "cat <<'END'"
         echo "$entry"
         echo 'END'
@@ -99,13 +99,13 @@ fi
 
 # Another system on this PC (Windows, or another Linux with its own boot
 # loader) means the start-up manager shows at every start, with its
-# countdown to Wild OS, rather than only while Space is held: otherwise the
+# countdown to FeatherOS, rather than only while Space is held: otherwise the
 # other system seems to have gone. Settings > System > Start-up disk can put
 # it back to Space only.
-if [ -x "$root/usr/lib/wildos/startup-manager" ] && [ -d /sys/firmware/efi ]; then
+if [ -x "$root/usr/lib/featheros/startup-manager" ] && [ -d /sys/firmware/efi ]; then
     boot_uuid=$(findmnt -no UUID -T "$root/boot" || true)
     esp_uuid=$(findmnt -no UUID "$root/boot/efi" || true)
-    if in_target /usr/lib/wildos/startup-manager --scan --boot-uuid "$boot_uuid" --esp-uuid "$esp_uuid" 2>/dev/null \
+    if in_target /usr/lib/featheros/startup-manager --scan --boot-uuid "$boot_uuid" --esp-uuid "$esp_uuid" 2>/dev/null \
             | grep -Eq '"kind":"(windows|linux)"'; then
         in_target grub-editenv /boot/grub/grubenv set wsm_mode=always || true
         echo "another system found: the start-up manager shows at every start"
@@ -113,25 +113,25 @@ if [ -x "$root/usr/lib/wildos/startup-manager" ] && [ -d /sys/firmware/efi ]; th
 fi
 
 # SDDM reads /etc/sddm.conf after sddm.conf.d, so anything there would
-# override first-boot setup's session (99-wildos-setup.conf). Wild OS sets
+# override first-boot setup's session (99-featheros-setup.conf). FeatherOS sets
 # SDDM up through sddm.conf.d only.
 rm -f "$root/etc/sddm.conf"
 
-# No account exists yet: the first start opens the Wild OS setup session,
+# No account exists yet: the first start opens the FeatherOS setup session,
 # which makes one. This marker turns it on.
-install -d "$root/var/lib/wildos"
-: > "$root/var/lib/wildos/first-boot-setup"
+install -d "$root/var/lib/featheros"
+: > "$root/var/lib/featheros/first-boot-setup"
 
 # Calamares clears the system partition's crypttab options when /boot is not
-# encrypted, which is Wild OS's layout; put back TRIM and the faster
-# encryption settings (wildos-base's crypttab-speed) before the start-up image
+# encrypted, which is FeatherOS's layout; put back TRIM and the faster
+# encryption settings (featheros-base's crypttab-speed) before the start-up image
 # copies crypttab.
-if [ -x "$root/usr/libexec/wildos/crypttab-speed" ]; then
-    in_target /usr/libexec/wildos/crypttab-speed >/dev/null || true
+if [ -x "$root/usr/libexec/featheros/crypttab-speed" ]; then
+    in_target /usr/libexec/featheros/crypttab-speed >/dev/null || true
 fi
 
 # The boot loader step's grub-install wrapper (install-bootloader-packages).
-rm -rf "$root/usr/libexec/wildos-installer"
+rm -rf "$root/usr/libexec/featheros-installer"
 
 # The initramfs copied from the image was generated in the build container and
 # knows nothing about this machine's disks or encryption. Regenerate it now

@@ -1,0 +1,14 @@
+[Unit]
+Description=FeatherOS phone link
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.featheros.Link
+ExecStart=/usr/libexec/featheros/featheros-link --type desktop
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

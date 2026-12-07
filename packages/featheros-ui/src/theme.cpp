@@ -70,9 +70,9 @@ Theme::Theme(QObject *parent)
     connect(this, &Theme::accentChanged, this, &Theme::themeChanged);
     readTheme();
     readAccessibility();
-    m_wildosWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
-    if (m_wildosWatcher) {
-        connect(m_wildosWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+    m_featherosWatcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc")));
+    if (m_featherosWatcher) {
+        connect(m_featherosWatcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
             if (group.name() == QLatin1String("Theme")) {
                 readTheme();
             } else if (group.name() == QLatin1String("Accessibility")) {
@@ -107,15 +107,15 @@ void Theme::read()
     }
 
     // Judged by the window colour of the scheme applied, the same rule the
-    // Wild OS Kvantum theme and title bars follow, so every part of the
+    // FeatherOS Kvantum theme and title bars follow, so every part of the
     // desktop agrees. The scheme's name is only a label and can be missing
     // while its colours are there; it is the fallback when they are not.
     // The variable is for previews and the gallery.
-    const QString scheme = general.readEntry("ColorScheme", QStringLiteral("WildOS"));
+    const QString scheme = general.readEntry("ColorScheme", QStringLiteral("FeatherOS"));
     bool dark = true;
-    const QByteArray forced = qgetenv("WILDOS_UI_THEME");
+    const QByteArray forced = qgetenv("FEATHEROS_UI_THEME");
     const QColor window = parseColour(config->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal"));
-    if (scheme == QLatin1String("WildOSHighContrast")) {
+    if (scheme == QLatin1String("FeatherOSHighContrast")) {
         dark = true;
     } else if (forced == "light" || forced == "dark") {
         dark = forced == "dark";
@@ -141,12 +141,12 @@ void Theme::read()
 
 void Theme::readTheme()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const QString id = config->group(QStringLiteral("Theme")).readEntry("Id", QStringLiteral("dawn"));
 
     QJsonObject theme;
-    const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wildos/themes/%1.json").arg(id));
+    const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("featheros/themes/%1.json").arg(id));
     QFile file(path);
     if (!path.isEmpty() && file.open(QIODevice::ReadOnly)) {
         theme = QJsonDocument::fromJson(file.readAll()).object();
@@ -165,7 +165,7 @@ void Theme::readTheme()
 
 void Theme::readAccessibility()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const bool stronger = config->group(QStringLiteral("Accessibility")).readEntry("StrongerText", false);
     if (stronger != m_strongerText) {

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A column heading of the table, 12px and faint, with an arrow when the
 // rows are sorted by it.

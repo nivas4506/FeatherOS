@@ -66,7 +66,7 @@ QString unreadableText()
 QString elsewhereText()
 {
     return QCoreApplication::translate("LocalPackage",
-                                       "It was probably made for Ubuntu or another system rather than Debian, which Wild OS is built on. "
+                                       "It was probably made for Ubuntu or another system rather than Debian, which FeatherOS is built on. "
                                        "Look for the app in the Store, or for a Flatpak or Debian version where you got this file.");
 }
 
@@ -163,14 +163,14 @@ QString dependsProblem(const QString &details)
         }
     }
     if (missing.isEmpty()) {
-        return QCoreApplication::translate("LocalPackage", "It needs parts Wild OS doesn't have. %1").arg(elsewhereText());
+        return QCoreApplication::translate("LocalPackage", "It needs parts FeatherOS doesn't have. %1").arg(elsewhereText());
     }
-    return QCoreApplication::translate("LocalPackage", "It needs %1, which Wild OS doesn't have. %2").arg(listText(missing), elsewhereText());
+    return QCoreApplication::translate("LocalPackage", "It needs %1, which FeatherOS doesn't have. %2").arg(listText(missing), elsewhereText());
 }
 
 // PackageKit passes apt's refusal on: "You are trying to remove the
 // following essential packages: foo (due to bar) baz". The package would
-// take the place of a part of Wild OS that other parts need, and no update
+// take the place of a part of FeatherOS that other parts need, and no update
 // of the system changes that, so the page says so rather than "try again".
 QString replacesProblem(const QString &details)
 {
@@ -188,11 +188,11 @@ QString replacesProblem(const QString &details)
     }
     if (parts.isEmpty()) {
         return QCoreApplication::translate("LocalPackage",
-                                           "It would replace a part of Wild OS that other parts need, so it can't be installed. "
+                                           "It would replace a part of FeatherOS that other parts need, so it can't be installed. "
                                            "Look for the app in the Store instead.");
     }
     return QCoreApplication::translate("LocalPackage",
-                                       "It would replace %1, a part of Wild OS that other parts need, so it can't be installed. "
+                                       "It would replace %1, a part of FeatherOS that other parts need, so it can't be installed. "
                                        "Look for the app in the Store instead.")
         .arg(listText(parts));
 }
@@ -210,7 +210,7 @@ QString debError(Transaction::Error error, const QString &details)
     case Transaction::ErrorPackageCorrupt:
         return unreadableText();
     case Transaction::ErrorFileConflicts:
-        return QCoreApplication::translate("LocalPackage", "It would overwrite files that belong to another part of Wild OS, so it wasn't installed.");
+        return QCoreApplication::translate("LocalPackage", "It would overwrite files that belong to another part of FeatherOS, so it wasn't installed.");
     case Transaction::ErrorPackageFailedToConfigure:
     case Transaction::ErrorPackageFailedToInstall:
         return QCoreApplication::translate("LocalPackage", "The package's own setup failed, so it may be only partly installed. Its maker may have a newer version.");
@@ -294,13 +294,13 @@ void readDebLauncher(const QString &path, const QString &scratch, LocalInfo &inf
     QProcess tar;
     unpack.setStandardOutputProcess(&tar);
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-    env.insert(QStringLiteral("WILDOS_OUT"), out);
+    env.insert(QStringLiteral("FEATHEROS_OUT"), out);
     tar.setProcessEnvironment(env);
     unpack.start(QStringLiteral("dpkg-deb"), {QStringLiteral("--fsys-tarfile"), path});
     tar.start(QStringLiteral("tar"), {
         QStringLiteral("-x"),
         QStringLiteral("--wildcards"),
-        QStringLiteral("--to-command=n=$(printf %s \"$TAR_FILENAME\" | md5sum | cut -c1-32); printf %s \"$TAR_FILENAME\" > \"$WILDOS_OUT/$n.name\"; cat > \"$WILDOS_OUT/$n\""),
+        QStringLiteral("--to-command=n=$(printf %s \"$TAR_FILENAME\" | md5sum | cut -c1-32); printf %s \"$TAR_FILENAME\" > \"$FEATHEROS_OUT/$n.name\"; cat > \"$FEATHEROS_OUT/$n\""),
         QStringLiteral("*usr/share/applications/*.desktop"),
         QStringLiteral("*usr/share/icons/hicolor/*/apps/*"),
         QStringLiteral("*usr/share/pixmaps/*"),
@@ -494,7 +494,7 @@ LocalInfo readFlatpakRef(const QString &path)
     }
     if (g_key_file_get_boolean(file, "Flatpak Ref", "IsRuntime", nullptr)) {
         info.blocked = true;
-        info.problem = QCoreApplication::translate("LocalPackage", "This file is for a part apps run on, not an app. Wild OS fetches those by itself when an app needs one.");
+        info.problem = QCoreApplication::translate("LocalPackage", "This file is for a part apps run on, not an app. FeatherOS fetches those by itself when an app needs one.");
     }
     g_key_file_free(file);
     flatpakInstalled(info, branch);
@@ -630,7 +630,7 @@ LocalInfo readBundle(const QString &path, const QString &scratch)
 
     if (flatpak_ref_get_kind(ref) != FLATPAK_REF_KIND_APP) {
         info.blocked = true;
-        info.problem = QCoreApplication::translate("LocalPackage", "This file is for a part apps run on, not an app. Wild OS fetches those by itself when an app needs one.");
+        info.problem = QCoreApplication::translate("LocalPackage", "This file is for a part apps run on, not an app. FeatherOS fetches those by itself when an app needs one.");
     } else {
         bool supported = false;
         const char *const *arches = flatpak_get_supported_arches();
@@ -873,11 +873,11 @@ void LocalPackage::installDeb()
 {
     Catalog *catalog = Catalog::instance();
     if (!catalog || !catalog->packageKitBackend()->isAvailable()) {
-        finish(false, tr("The part of Wild OS that installs packages isn't running. Restart the computer and try again."));
+        finish(false, tr("The part of FeatherOS that installs packages isn't running. Restart the computer and try again."));
         return;
     }
     auto error = std::make_shared<QString>();
-    // Not "only trusted": a file is never signed by a repository Wild OS
+    // Not "only trusted": a file is never signed by a repository FeatherOS
     // knows, so PackageKit asks under its own action for unsigned packages,
     // which the permission prompt shows as not verified.
     Transaction *t = Daemon::installFiles({m_path}, Transaction::TransactionFlagNone);

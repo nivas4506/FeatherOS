@@ -16,9 +16,9 @@ class QProcess;
 // A layout can also carry a typing method, as Windows' Vietnamese Telex
 // keyboard does: the keys are an ordinary layout's (US English for Telex),
 // and Fcitx 5 turns letters into Vietnamese while that entry is the one in
-// use. The method is kept beside the layout in kxkbrc (WildOSInputMethods,
+// use. The method is kept beside the layout in kxkbrc (FeatherOSInputMethods,
 // one per layout) so moving and switching treat it as a layout like any
-// other; wildos-access starts Fcitx and follows the switches. Fcitx is
+// other; featheros-access starts Fcitx and follows the switches. Fcitx is
 // downloaded the first time a method is added.
 class Keyboard : public QObject
 {

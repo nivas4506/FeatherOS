@@ -14,7 +14,7 @@
 namespace
 {
 const QString BlueZ = QStringLiteral("org.bluez");
-const QString AdvertPath = QStringLiteral("/org/wildos/Link/beacon");
+const QString AdvertPath = QStringLiteral("/org/featheros/Link/beacon");
 
 QDBusConnection systemBus()
 {
@@ -119,17 +119,17 @@ BeaconAdvert::BeaconAdvert(quint16 port, QObject *parent)
 {
     const QHostAddress address = Beacon::localAddress();
     if (address.isNull()) {
-        qWarning("wildos-link: no network address to advertise for pairing");
+        qWarning("featheros-link: no network address to advertise for pairing");
         return;
     }
     m_serviceData.insert(Beacon::ServiceUuid, Beacon::encode(address, port));
     m_adapter = adapterWith(QStringLiteral("org.bluez.LEAdvertisingManager1"));
     if (m_adapter.isEmpty()) {
-        qWarning("wildos-link: no Bluetooth adapter to advertise pairing on");
+        qWarning("featheros-link: no Bluetooth adapter to advertise pairing on");
         return;
     }
     if (!systemBus().registerObject(AdvertPath, this, QDBusConnection::ExportAllProperties | QDBusConnection::ExportAllSlots)) {
-        qWarning("wildos-link: could not export the pairing advertisement");
+        qWarning("featheros-link: could not export the pairing advertisement");
         return;
     }
     QDBusMessage call = QDBusMessage::createMethodCall(BlueZ, m_adapter, QStringLiteral("org.bluez.LEAdvertisingManager1"),
@@ -139,11 +139,11 @@ BeaconAdvert::BeaconAdvert(quint16 port, QObject *parent)
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, address](QDBusPendingCallWatcher *w) {
         w->deleteLater();
         if (w->isError()) {
-            qWarning("wildos-link: Bluetooth refused the pairing advertisement: %s", qPrintable(w->error().message()));
+            qWarning("featheros-link: Bluetooth refused the pairing advertisement: %s", qPrintable(w->error().message()));
             return;
         }
         m_registered = true;
-        qInfo("wildos-link: advertising pairing at %s", qPrintable(address.toString()));
+        qInfo("featheros-link: advertising pairing at %s", qPrintable(address.toString()));
     });
 }
 
@@ -169,7 +169,7 @@ BeaconScan::BeaconScan(QObject *parent)
     registerTypes();
     m_adapter = adapterWith(QStringLiteral("org.bluez.Adapter1"));
     if (m_adapter.isEmpty()) {
-        qWarning("wildos-link: no Bluetooth adapter to look for a computer with");
+        qWarning("featheros-link: no Bluetooth adapter to look for a computer with");
         return;
     }
     QDBusConnection bus = systemBus();
@@ -190,11 +190,11 @@ BeaconScan::BeaconScan(QObject *parent)
     QDBusMessage start = QDBusMessage::createMethodCall(BlueZ, m_adapter, QStringLiteral("org.bluez.Adapter1"), QStringLiteral("StartDiscovery"));
     const QDBusMessage reply = bus.call(start, QDBus::Block, 3000);
     if (reply.type() == QDBusMessage::ErrorMessage) {
-        qWarning("wildos-link: could not scan for a computer: %s", qPrintable(reply.errorMessage()));
+        qWarning("featheros-link: could not scan for a computer: %s", qPrintable(reply.errorMessage()));
         return;
     }
     m_discovering = true;
-    qInfo("wildos-link: looking for a computer in pairing mode over Bluetooth");
+    qInfo("featheros-link: looking for a computer in pairing mode over Bluetooth");
 
     // A computer BlueZ already knows raises no signal until its data
     // changes. An address left from an older scan may be stale; that only

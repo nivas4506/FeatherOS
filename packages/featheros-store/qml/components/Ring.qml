@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Store's progress ring from StoreStates.dc.html, drawn on the board's
 // 28px grid (radius 11.5, 2.4 stroke) at any size. "dashed" is waiting in

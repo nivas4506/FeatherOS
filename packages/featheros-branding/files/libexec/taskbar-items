@@ -7,7 +7,7 @@
 
 set -u
 
-state=${XDG_STATE_HOME:-$HOME/.local/state}/wildos
+state=${XDG_STATE_HOME:-$HOME/.local/state}/featheros
 # Each change: its marker and its script.
 pending=""
 for change in winmode-added:taskbar-winmode.js winmode-left:taskbar-winmode-left.js updates-added:taskbar-updates.js lights-added:taskbar-lights.js phone-added:taskbar-phone.js phone-moved:taskbar-phone-moved.js; do
@@ -22,15 +22,15 @@ until busctl --user status org.kde.plasmashell >/dev/null 2>&1; do
 done
 sleep 5
 
-busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$(cat /usr/libexec/wildos/taskbar-main.js)" >/dev/null 2>&1
+busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$(cat /usr/libexec/featheros/taskbar-main.js)" >/dev/null 2>&1
 
 [ -n "$pending" ] || exit 0
 mkdir -p "$state" || exit 0
 for change in $pending; do
     # The phone scripts share the code that places the icon.
     case $change in
-        phone-*) script=$(cat /usr/libexec/wildos/taskbar-phone-place.js "/usr/libexec/wildos/${change#*:}") || continue ;;
-        *) script=$(cat "/usr/libexec/wildos/${change#*:}") || continue ;;
+        phone-*) script=$(cat /usr/libexec/featheros/taskbar-phone-place.js "/usr/libexec/featheros/${change#*:}") || continue ;;
+        *) script=$(cat "/usr/libexec/featheros/${change#*:}") || continue ;;
     esac
     busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$script" >/dev/null 2>&1 || continue
     : > "$state/taskbar-${change%%:*}"

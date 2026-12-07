@@ -6,7 +6,7 @@ class (phase 1, risk 10.4). Without it, FreeRDP names each window's class
 "RAIL:<window handle in hex>", the handle Windows gave the window.
 wild-guest reports which program owns each handle; from that this module
 gives each X11 window its app's class and desktop file name,
-wildos-winmode-<id>, matching the StartupWMClass of the app's Start entry.
+featheros-winmode-<id>, matching the StartupWMClass of the app's Start entry.
 KWin follows _KDE_NET_WM_DESKTOP_FILE when it changes, which is what
 Plasma's taskbar groups by.
 
@@ -119,7 +119,7 @@ class Tagger:
         self.lookup(handle, found)
 
     def tag(self, win, handle, app_id):
-        name = "wildos-winmode-" + app_id
+        name = "featheros-winmode-" + app_id
         try:
             win.set_wm_class(name, name)
             for prop in ("_KDE_NET_WM_DESKTOP_FILE", "_GTK_APPLICATION_ID"):

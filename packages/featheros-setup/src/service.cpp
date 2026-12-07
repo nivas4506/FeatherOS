@@ -27,18 +27,18 @@
 
 namespace
 {
-const QString marker = QStringLiteral("/var/lib/wildos/first-boot-setup");
+const QString marker = QStringLiteral("/var/lib/featheros/first-boot-setup");
 // The account this setup made, so a second try (or a power cut halfway)
 // can take it away again before making the real one.
-const QString stateFile = QStringLiteral("/var/lib/wildos/first-boot-account");
-const QString setupConf = QStringLiteral("/etc/sddm.conf.d/99-wildos-setup.conf");
-const QString firstSignIn = QStringLiteral("/etc/sddm.conf.d/98-wildos-first-sign-in.conf");
+const QString stateFile = QStringLiteral("/var/lib/featheros/first-boot-account");
+const QString setupConf = QStringLiteral("/etc/sddm.conf.d/99-featheros-setup.conf");
+const QString firstSignIn = QStringLiteral("/etc/sddm.conf.d/98-featheros-first-sign-in.conf");
 // The file Settings > Accounts > Sign-in options writes (settings-users).
-const QString autoLoginConf = QStringLiteral("/etc/sddm.conf.d/95-wildos-autologin.conf");
-const QString setupUser = QStringLiteral("wildos-setup");
+const QString autoLoginConf = QStringLiteral("/etc/sddm.conf.d/95-featheros-autologin.conf");
+const QString setupUser = QStringLiteral("featheros-setup");
 
 // The groups Settings gives every account and an administrator
-// (wildos-settings data/settings-users). console above all: Kicksecure's
+// (featheros-settings data/settings-users). console above all: Kicksecure's
 // console lockdown lets nobody outside it sign in, SDDM included.
 const QStringList baseGroups = {QStringLiteral("console"), QStringLiteral("audio"), QStringLiteral("video"), QStringLiteral("plugdev"),
                                 QStringLiteral("netdev"), QStringLiteral("bluetooth"), QStringLiteral("scanner"), QStringLiteral("privleap")};
@@ -76,7 +76,7 @@ Result run(const QString &program, const QStringList &arguments, const QByteArra
 bool writeAtomically(const QString &path, const QByteArray &data, mode_t mode, uid_t uid = 0, gid_t gid = 0)
 {
     const QByteArray target = QFile::encodeName(path);
-    const QByteArray temp = target + ".wildos-new";
+    const QByteArray temp = target + ".featheros-new";
     const int fd = ::open(temp.constData(), O_WRONLY | O_CREAT | O_TRUNC | O_CLOEXEC | O_NOFOLLOW, mode);
     if (fd < 0) {
         return false;
@@ -214,7 +214,7 @@ void writeKeyboard(const struct passwd *pw)
 
 QString defaultAvatar()
 {
-    for (const QString &path : {QStringLiteral("/usr/share/wildos/avatar-default-256.png"), QStringLiteral("/usr/share/wildos/avatar-default.png")}) {
+    for (const QString &path : {QStringLiteral("/usr/share/featheros/avatar-default-256.png"), QStringLiteral("/usr/share/featheros/avatar-default.png")}) {
         if (QFileInfo(path).isReadable()) {
             return path;
         }
@@ -258,13 +258,13 @@ void setAvatar(const QString &userName, const QString &avatar)
     writeAtomically(users + QLatin1Char('/') + userName, "[User]\nIcon=" + QFile::encodeName(icon) + "\nSystemAccount=false\n", 0600);
 }
 
-// Only the pictures the setup page offers: Wild OS's own and the photos
+// Only the pictures the setup page offers: FeatherOS's own and the photos
 // that come with the desktop. Anything else would let the setup account
 // have root copy a file of its choosing.
 QString allowedPicture(const QString &path)
 {
     const QString real = QFileInfo(path).canonicalFilePath();
-    const QStringList places = {QStringLiteral("/usr/share/wildos/"), QStringLiteral("/usr/share/plasma/avatars/photos/")};
+    const QStringList places = {QStringLiteral("/usr/share/featheros/"), QStringLiteral("/usr/share/plasma/avatars/photos/")};
     for (const QString &place : places) {
         if (real.startsWith(place) && (real.endsWith(QLatin1String(".png")) || real.endsWith(QLatin1String(".jpg")))
             && QFileInfo(real).size() < 4 * 1024 * 1024) {
@@ -310,13 +310,13 @@ QString accountFolder(const struct passwd *pw, const QStringList &parts)
     return dir;
 }
 
-// ~/.local/state/wildos-welcome/first-run.json, owned by the account.
+// ~/.local/state/featheros-welcome/first-run.json, owned by the account.
 bool writePlan(const struct passwd *pw, const QByteArray &plan)
 {
     if (plan.size() > 1024 * 1024 || !QJsonDocument::fromJson(plan).isObject()) {
         return false;
     }
-    const QString dir = accountFolder(pw, {QStringLiteral(".local"), QStringLiteral("state"), QStringLiteral("wildos-welcome")});
+    const QString dir = accountFolder(pw, {QStringLiteral(".local"), QStringLiteral("state"), QStringLiteral("featheros-welcome")});
     return !dir.isEmpty() && writeAtomically(dir + QStringLiteral("/first-run.json"), plan, 0600, pw->pw_uid, pw->pw_gid);
 }
 
@@ -368,7 +368,7 @@ bool setHostname(const QString &hostname)
 
 QByteArray autoLoginFile(const QString &userName, const QByteArray &comment)
 {
-    return "# " + comment + "\n[Autologin]\nUser=" + userName.toUtf8() + "\nSession=wildos\nRelogin=false\n";
+    return "# " + comment + "\n[Autologin]\nUser=" + userName.toUtf8() + "\nSession=featheros\nRelogin=false\n";
 }
 
 bool namesUser(const QString &path, const QString &userName)
@@ -402,7 +402,7 @@ void SetupService::touch()
 
 bool SetupService::refuse(const QString &name, const QString &sentence)
 {
-    sendErrorReply(QStringLiteral("org.wildos.Setup1.Error.") + name, sentence);
+    sendErrorReply(QStringLiteral("org.featheros.Setup1.Error.") + name, sentence);
     return false;
 }
 
@@ -472,7 +472,7 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
         refuse(QStringLiteral("Finished"), QStringLiteral("Setup has already finished."));
         return {};
     }
-    if (!authorised(QStringLiteral("org.wildos.setup.create-account"))) {
+    if (!authorised(QStringLiteral("org.featheros.setup.create-account"))) {
         refuse(QStringLiteral("NotAllowed"), QStringLiteral("Only the setup screen can create the first account."));
         return {};
     }
@@ -504,7 +504,7 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
         return {};
     }
     if (!groupExists(QStringLiteral("console"))) {
-        refuse(QStringLiteral("Broken"), QStringLiteral("Wild OS is missing the console group, so a new account could not sign in."));
+        refuse(QStringLiteral("Broken"), QStringLiteral("FeatherOS is missing the console group, so a new account could not sign in."));
         return {};
     }
 
@@ -512,7 +512,7 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
 
     const QString userName = userNameFor(name);
     if (!writeAtomically(stateFile, userName.toUtf8() + '\n', 0600)) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not save its progress. The disk may be full."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("FeatherOS could not save its progress. The disk may be full."));
         return {};
     }
 
@@ -556,7 +556,7 @@ QString SetupService::CreateAccount(const QString &realName, const QString &pass
     }
 
     if (autoLogin) {
-        if (!writeAtomically(autoLoginConf, autoLoginFile(userName, "Written by Wild OS setup. Settings > Accounts > Sign-in options turns it off."), 0644)) {
+        if (!writeAtomically(autoLoginConf, autoLoginFile(userName, "Written by FeatherOS setup. Settings > Accounts > Sign-in options turns it off."), 0644)) {
             refuse(QStringLiteral("Failed"), QStringLiteral("Automatic sign-in could not be turned on."));
             return {};
         }
@@ -620,7 +620,7 @@ void SetupService::Finish(const QString &plan)
         refuse(QStringLiteral("Finished"), QStringLiteral("Setup has already finished."));
         return;
     }
-    if (!authorised(QStringLiteral("org.wildos.setup.finish"))) {
+    if (!authorised(QStringLiteral("org.featheros.setup.finish"))) {
         refuse(QStringLiteral("NotAllowed"), QStringLiteral("Only the setup screen can finish setup."));
         return;
     }
@@ -634,15 +634,15 @@ void SetupService::Finish(const QString &plan)
     // Steps 4 to 7 were chosen before the account could sign in; its own
     // welcome applies them, as itself, the first time it does.
     if (!plan.isEmpty() && !writePlan(pw, plan.toUtf8())) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not save your choices. The disk may be full."));
+        refuse(QStringLiteral("Failed"), QStringLiteral("FeatherOS could not save your choices. The disk may be full."));
         return;
     }
 
     // Signed straight in, once. When automatic sign-in was chosen its own
     // file already does that, every time.
     if (!namesUser(autoLoginConf, userName)
-        && !writeAtomically(firstSignIn, autoLoginFile(userName, "Written by Wild OS setup for the first sign-in only. Removed once it has happened."), 0644)) {
-        refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not sign you in. Restart the computer to try again."));
+        && !writeAtomically(firstSignIn, autoLoginFile(userName, "Written by FeatherOS setup for the first sign-in only. Removed once it has happened."), 0644)) {
+        refuse(QStringLiteral("Failed"), QStringLiteral("FeatherOS could not sign you in. Restart the computer to try again."));
         return;
     }
     removeDurably(setupConf);
@@ -669,7 +669,7 @@ void SetupService::handOver(const QString &userName, uint uid)
     }
 
     // SDDM reads its configuration when it starts, so the one-time file can
-    // go as soon as the new account has a session. wildos-setup-boot also
+    // go as soon as the new account has a session. featheros-setup-boot also
     // removes it at the next start, whatever happens here.
     auto *poll = new QTimer(this);
     auto *waited = new int(0);
@@ -699,11 +699,11 @@ bool SetupService::SetLocale(const QString &language, const QString &formats)
     if (m_finishing || !QFile::exists(marker)) {
         return refuse(QStringLiteral("Finished"), QStringLiteral("Setup has already finished."));
     }
-    if (!authorised(QStringLiteral("org.wildos.setup.create-account"))) {
+    if (!authorised(QStringLiteral("org.featheros.setup.create-account"))) {
         return refuse(QStringLiteral("NotAllowed"), QStringLiteral("Only the setup screen can change the language here."));
     }
     if (!supportedLocale(language) || !supportedLocale(formats)) {
-        return refuse(QStringLiteral("InvalidLocale"), QStringLiteral("Wild OS doesn't have that language or region."));
+        return refuse(QStringLiteral("InvalidLocale"), QStringLiteral("FeatherOS doesn't have that language or region."));
     }
 
     // locale.gen lists every locale the computer can use; locale-gen makes
@@ -735,7 +735,7 @@ bool SetupService::SetLocale(const QString &language, const QString &formats)
     const Result made = run(QStringLiteral("locale-gen"), {});
     if (made.code != 0) {
         qWarning("locale-gen failed: %s", qPrintable(made.error));
-        return refuse(QStringLiteral("Failed"), QStringLiteral("Wild OS could not prepare that language."));
+        return refuse(QStringLiteral("Failed"), QStringLiteral("FeatherOS could not prepare that language."));
     }
 
     QByteArray text = "LANG=" + language.toUtf8() + "\n";
@@ -758,7 +758,7 @@ QString SetupService::FirmwareLicence()
         refuse(QStringLiteral("Finished"), QStringLiteral("Setup has already finished."));
         return {};
     }
-    if (!authorised(QStringLiteral("org.wildos.setup.create-account"))) {
+    if (!authorised(QStringLiteral("org.featheros.setup.create-account"))) {
         refuse(QStringLiteral("NotAllowed"), QStringLiteral("Only the setup screen can check for a Windows licence."));
         return {};
     }

@@ -68,7 +68,7 @@ Session::Session(QObject *parent)
 void Session::desktopReady()
 {
     // Names this plasmashell, so a mark left by an earlier one never counts.
-    QSaveFile file(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-desktop-ready"));
+    QSaveFile file(QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-desktop-ready"));
     if (file.open(QIODevice::WriteOnly)) {
         file.write(QByteArray::number(QCoreApplication::applicationPid()));
         file.commit();
@@ -76,7 +76,7 @@ void Session::desktopReady()
     // The start-up animation watches for this name and opens onto the real
     // desktop once it appears. It goes with plasmashell, so it never counts
     // for a later one.
-    QDBusConnection::sessionBus().registerService(QStringLiteral("org.wildos.shell.DesktopReady"));
+    QDBusConnection::sessionBus().registerService(QStringLiteral("org.featheros.shell.DesktopReady"));
 }
 
 bool Session::windowWithin(QWindow *window, QWindow *ancestor) const

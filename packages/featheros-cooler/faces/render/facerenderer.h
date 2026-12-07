@@ -14,7 +14,7 @@ class QQuickItem;
 class QQuickRenderControl;
 class QQuickWindow;
 
-// Draws a face from WildOS.Cooler.Faces into a picture without ever showing
+// Draws a face from FeatherOS.Cooler.Faces into a picture without ever showing
 // a window. Nothing in here runs on a clock: each call to render() draws the
 // face as it is at the time it is given, so a caller can step a face at the
 // cooler's own frame rate, or ask for the same frame twice and get the same

@@ -7,7 +7,7 @@
 #include <QVariantMap>
 
 // The saved hosts, desktop (Remote Desktop) and terminal (SSH) alike, with
-// their groups. Kept in ~/.config/wildos-remote/hosts.json, which never
+// their groups. Kept in ~/.config/featheros-remote/hosts.json, which never
 // holds a password: those go to the keyring (Secrets) and only when the
 // person ticks it. Screens from the end of a desktop session are kept in
 // the cache folder, on this PC only.

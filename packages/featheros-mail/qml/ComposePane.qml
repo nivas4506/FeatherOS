@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Writing a message, in the reading pane's place (MailMsCompose.dc): Send
 // and Discard, From, To, Cc and Bcc, Subject, the words, the message being

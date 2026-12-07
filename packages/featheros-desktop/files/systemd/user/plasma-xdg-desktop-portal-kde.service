@@ -1,4 +1,4 @@
-# Plasma's own unit (diverted to /usr/share/wildos/diverted/), ordered after
+# Plasma's own unit (diverted to /usr/share/featheros/diverted/), ordered after
 # the compositor instead of after the desktop. The desktop asks the portal
 # for its settings while it starts, and the portal waits for this backend:
 # ordered after the desktop, the two waited on each other until a 25 second

@@ -1,21 +1,21 @@
 #!/bin/bash
-# Fills the rebuild cache with the patched Debian packages Wild OS already
+# Fills the rebuild cache with the patched Debian packages FeatherOS already
 # publishes, so a build takes them instead of compiling them. CI starts with
 # an empty cache, and LibreOffice alone compiles for longer than a CI job may
-# run. build-iso.sh runs this in the builder when WILDOS_REBUILDS_FROM is set
+# run. build-iso.sh runs this in the builder when FEATHEROS_REBUILDS_FROM is set
 # (CI), or on its own with --fetch-rebuilds.
 #
 #   /src       the checkout, read-only
 #   /rebuilds  the rebuild cache build.sh reads (build-iso.sh mounts it)
 #
 # Nothing here lists the rebuilds. Each one is found in build/build.sh by its
-# cache line, cached="$REBUILDS/<dir>/$version$(wildos_suffix <name>)-$stamp",
+# cache line, cached="$REBUILDS/<dir>/$version$(featheros_suffix <name>)-$stamp",
 # and the lines of its block down to that one run unchanged, so the cache
 # entry filled is exactly the one build.sh then looks for. A rebuild added to
 # build.sh in the same shape is fetched without changing this script.
 #
 # A published copy is used only when it is the same build:
-#   - its version is exactly Debian's current version plus the +wildosN
+#   - its version is exactly Debian's current version plus the __PROTECT_PLUS_FEATHEROS__N
 #     build.sh would give it, and
 #   - the stamp hashes nothing but build/patches/<name>, the folder whose
 #     commits N counts. Published packages come from main, so on main a given
@@ -26,21 +26,21 @@
 # Anything else is compiled by build.sh as before, and said so loudly.
 #
 # Every file is checked before it is used: InRelease against the update
-# signing key in wildos-base, Packages against the SHA256 in the signed
+# signing key in featheros-base, Packages against the SHA256 in the signed
 # release, and each .deb against the SHA256 and size in Packages. A failed
 # check stops the build rather than compile around it.
 #
-# WILDOS_REBUILDS_FROM   the repository (https://deb.wildos.io)
-# WILDOS_REBUILDS_PRUNE  1 removes cache entries this checkout doesn't use
+# FEATHEROS_REBUILDS_FROM   the repository (__PROTECT_DEB_FEATHEROS_IO__)
+# FEATHEROS_REBUILDS_PRUNE  1 removes cache entries this checkout doesn't use
 #                        (CI's own cache folder only, never the shared one)
 set -euo pipefail
 
 SRC=/src
 REBUILDS=/rebuilds
-REPO=${WILDOS_REBUILDS_FROM:-https://deb.wildos.io}
+REPO=${FEATHEROS_REBUILDS_FROM:-__PROTECT_DEB_FEATHEROS_IO__}
 REPO=${REPO%/}
 SUITES="stable beta"
-KEYRING=$SRC/packages/featheros-base/files/apt/wildos-updates-keyring.asc
+KEYRING=$SRC/packages/featheros-base/files/apt/featheros-updates-keyring.asc
 
 say() { printf '==> %s\n' "$*"; }
 die() { echo "fetch-rebuilds: $*" >&2; exit 1; }
@@ -91,7 +91,7 @@ for suite in $SUITES; do
     fetch "$REPO/dists/$suite/InRelease" "$TMP/$suite.InRelease"
     # Only what gpgv verified is read: the text it writes out, not the file.
     gpgv --quiet --keyring "$TMP/keyring.gpg" --output "$TMP/$suite.Release" "$TMP/$suite.InRelease" 2>"$TMP/gpgv.log" \
-        || { cat "$TMP/gpgv.log" >&2; die "$suite's InRelease is not signed by the Wild OS update key"; }
+        || { cat "$TMP/gpgv.log" >&2; die "$suite's InRelease is not signed by the FeatherOS update key"; }
     [ "$(sed -n 's/^Suite: //p' "$TMP/$suite.Release")" = "$suite" ] || die "$suite's InRelease names another suite"
     until=$(sed -n 's/^Valid-Until: //p' "$TMP/$suite.Release")
     [ -n "$until" ] && [ "$(date -u -d "$until" +%s)" -gt "$(date -u +%s)" ] || die "$suite's InRelease has expired ($until)"
@@ -117,11 +117,11 @@ apt-get update -qq
 # Every rebuild's block in build.sh: from the "(" that opens it to its cache
 # line, run as build.sh runs it.
 BUILD=$SRC/build/build.sh
-suffix_fn=$(sed -n '/^wildos_suffix() {$/,/^}$/p' "$BUILD")
+suffix_fn=$(sed -n '/^featheros_suffix() {$/,/^}$/p' "$BUILD")
 # The Debian release the blocks build for, as build.sh sets it.
 SUITE=$(sed -n 's/^SUITE=\([a-z]*\)$/\1/p' "$BUILD")
 [ -n "$SUITE" ] || die "build.sh no longer sets SUITE"
-[ -n "$suffix_fn" ] || die "build.sh no longer defines wildos_suffix"
+[ -n "$suffix_fn" ] || die "build.sh no longer defines featheros_suffix"
 mapfile -t ends < <(grep -n '^[[:space:]]*cached="\$REBUILDS/' "$BUILD" | cut -d: -f1)
 [ ${#ends[@]} -gt 0 ] || die "found no rebuilds in build.sh"
 
@@ -131,7 +131,7 @@ for end in "${ends[@]}"; do
     block=$(sed -n "$((start + 1)),${end}p" "$BUILD")
     line=$(sed -n "${end}p" "$BUILD")
     dir=$(sed -n 's|.*cached="\$REBUILDS/\([^/]*\)/.*|\1|p' <<<"$line")
-    name=$(sed -n 's/.*wildos_suffix \([A-Za-z0-9_.-]*\).*/\1/p' <<<"$line")
+    name=$(sed -n 's/.*featheros_suffix \([A-Za-z0-9_.-]*\).*/\1/p' <<<"$line")
     # policy or madison (FreeRDP reads its backports version with madison).
     # No match must not end the script: with pipefail a grep that finds
     # nothing stopped it there, silently.
@@ -145,7 +145,7 @@ for end in "${ends[@]}"; do
     out=$(cd "$TMP/work" && SRC=$SRC REBUILDS=$REBUILDS WORK=$TMP/work SUITE=$SUITE bash -c \
         "set -euo pipefail; $suffix_fn
 $block
-printf '%s\t%s\t%s\n' \"\$cached\" \"\$version\$(wildos_suffix $name)\" \"\$stamp\"") \
+printf '%s\t%s\t%s\n' \"\$cached\" \"\$version\$(featheros_suffix $name)\" \"\$stamp\"") \
         || die "build.sh line $end: the $dir block failed"
     IFS=$'\t' read -r cached full stamp <<<"$out"
     [ -n "$full" ] && [ -n "$stamp" ] && [[ "$cached" == "$REBUILDS/$dir/"* ]] || die "build.sh line $end: odd result: $out"
@@ -159,7 +159,7 @@ printf '%s\t%s\t%s\n' \"\$cached\" \"\$version\$(wildos_suffix $name)\" \"\$stam
     # build/patches/<name>, and the stamp must hash those patches and nothing else.
     expected="stamp=\$(cat \"\$SRC\"/build/patches/$name/*.patch | sha256sum | cut -c1-12)"
     if [ "$stampline" != "$expected" ] || [ ! -d "$SRC/build/patches/$name" ] \
-        || [[ " ${WILDOS_PATCH_COUNTS:-} " != *" $name="* ]]; then
+        || [[ " ${FEATHEROS_PATCH_COUNTS:-} " != *" $name="* ]]; then
         loud "$dir $full will be COMPILED: its stamp is not tied to its version number, so a published copy can't be trusted to match"
         compile+=("$dir")
         continue
@@ -193,7 +193,7 @@ printf '%s\t%s\t%s\n' \"\$cached\" \"\$version\$(wildos_suffix $name)\" \"\$stam
     fetched+=("$dir $full ($n packages from $pick)")
 done
 
-if [ "${WILDOS_REBUILDS_PRUNE:-}" = 1 ]; then
+if [ "${FEATHEROS_REBUILDS_PRUNE:-}" = 1 ]; then
     for entry in "$REBUILDS"/*/*/; do
         [ -d "$entry" ] || continue
         entry=${entry%/}

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // A page in Cooler's list (10.9): 34px, radius 6, 8px in from the column's
 // edges, a 16px line icon and the name in 13px. The current page sits on

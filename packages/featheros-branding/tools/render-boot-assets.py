@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the Wild OS start-up animation and disk unlock artwork.
+"""Render the FeatherOS start-up animation and disk unlock artwork.
 
 Plymouth cannot blur, draw soft gradients or render text reliably inside the
 initramfs, so every frame of the boot screen is drawn here, from the logo
@@ -19,7 +19,7 @@ s240); HANDOFF receives the same folders with the frames only the sign-in
 screen plays (the final trace), kept out of the initramfs. Every number below
 is in the artboards' 1440x900 CSS pixels, measured from the centre of the
 screen, and every canvas edge is a multiple of 5 so it lands on a whole device
-pixel at every scale; wildos.script and BootHandoff.qml use the same canvases.
+pixel at every scale; featheros.script and BootHandoff.qml use the same canvases.
 
 The W appears in two places: in the start-up animation's 240px logo box
 (BootPace.dc.html) and, after the disk is unlocked, smaller and lower, where
@@ -42,10 +42,10 @@ REPO = os.path.dirname(os.path.dirname(PKG))
 # The package build copies the repo's branding folder into the package.
 LOGOS = next(p for p in (os.path.join(PKG, "branding", "logo"), os.path.join(REPO, "branding", "logo"))
              if os.path.isdir(p))
-MARK = os.path.join(LOGOS, "wild-os-mark.svg")
-TILE = os.path.join(LOGOS, "wild-os-icon.svg")
+MARK = os.path.join(LOGOS, "featheros-mark.svg")
+TILE = os.path.join(LOGOS, "featheros-icon.svg")
 
-# Albert Sans is not in Debian, so rsvg finds the copy wildos-branding ships
+# Albert Sans is not in Debian, so rsvg finds the copy featheros-branding ships
 # through a font configuration of its own.
 FONTS = os.path.join(PKG, "files", "fonts", "albert-sans")
 _fontconf = tempfile.NamedTemporaryFile("w", suffix=".conf", delete=False)
@@ -304,13 +304,13 @@ def jobs_for_scale(scale, dest):
         + stops([(0, (255, 255, 255, 0.95)), (0.45, (185, 207, 255, 0.4)), (1, (185, 207, 255, 0))])
         + '</radialGradient>')
 
-    # "Wild OS" settling from wide to its final tracking as it fades in, per
+    # "FeatherOS" settling from wide to its final tracking as it fades in, per
     # step of its eased progress.
     for k in range(WORD_FRAMES):
         e = k / (WORD_FRAMES - 1)
         tracking = 0.3 + (0.02 - 0.3) * e
         add(f"word-{k:02d}", WORD_CANVAS,
-            f'<g opacity="{e:.4f}">{text_el("Wild OS", 30, 480, INK, 50, tracking)}</g>')
+            f'<g opacity="{e:.4f}">{text_el("FeatherOS", 30, 480, INK, 50, tracking)}</g>')
 
     # The glass W and its running light, for each place the W appears.
     for g, pose in (("i", POSE_I), ("u", POSE_U)):
@@ -354,11 +354,11 @@ def jobs_for_scale(scale, dest):
     tile = re.sub(r'<svg xmlns="http://www.w3.org/2000/svg" width="\d+" height="\d+"',
                   '<svg x="-44" y="-200" width="88" height="88"', tile, count=1)
     add("tile", TILE_CANVAS, tile)
-    add("name", NAME_CANVAS, text_el("Wild OS", 22, 550, INK, -94, -0.02))
+    add("name", NAME_CANVAS, text_el("FeatherOS", 22, 550, INK, -94, -0.02))
     add("prompt", PROMPT_CANVAS, text_el("Enter your disk password to start", 14, 400, LABEL, -31))
     add("prompt-retry", PROMPT_CANVAS,
         text_el("That password did not work. Try again.", 14, 400, LABEL, -31))
-    # The other ways in that Protect this PC sets up (wildos.script picks one
+    # The other ways in that Protect this PC sets up (featheros.script picks one
     # from the words systemd-cryptsetup asks with).
     add("prompt-pin", PROMPT_CANVAS, text_el("Enter your PIN to start", 14, 400, LABEL, -31))
     add("prompt-pin-retry", PROMPT_CANVAS,

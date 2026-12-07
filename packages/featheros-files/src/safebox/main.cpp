@@ -1,4 +1,4 @@
-// wildos-safebox FILE: opens a file, or runs a program, in a bubblewrap
+// featheros-safebox FILE: opens a file, or runs a program, in a bubblewrap
 // sandbox that is thrown away when it closes (Settings > Privacy and
 // security > Advanced protection > Safe box).
 //
@@ -98,7 +98,7 @@ int seccompFilter()
     }
     seccomp_rule_add(ctx, SCMP_ACT_ERRNO(ENOSYS), SCMP_SYS(clone3), 0);
 
-    const int fd = memfd_create("wildos-safebox-seccomp", 0);
+    const int fd = memfd_create("featheros-safebox-seccomp", 0);
     if (fd < 0 || seccomp_export_bpf(ctx, fd) != 0 || lseek(fd, 0, SEEK_SET) != 0) {
         seccomp_release(ctx);
         return -1;
@@ -159,10 +159,10 @@ int main(int argc, char *argv[])
         return reap(argv + 3);
     }
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-safebox"));
+    app.setApplicationName(QStringLiteral("featheros-safebox"));
     const QStringList arguments = app.arguments();
     if (arguments.size() != 2 || arguments.at(1).startsWith(QLatin1Char('-'))) {
-        std::fprintf(stderr, "usage: wildos-safebox FILE\n");
+        std::fprintf(stderr, "usage: featheros-safebox FILE\n");
         return 2;
     }
     const QFileInfo file(arguments.at(1));
@@ -298,7 +298,7 @@ int main(int argc, char *argv[])
 
     args << QStringLiteral("--seccomp") << QString::number(seccomp);
     args << QStringLiteral("--json-status-fd") << QString::number(status[1]);
-    args << QStringLiteral("--") << QStringLiteral("/usr/bin/wildos-safebox") << QStringLiteral("--reap") << QStringLiteral("--") << command;
+    args << QStringLiteral("--") << QStringLiteral("/usr/bin/featheros-safebox") << QStringLiteral("--reap") << QStringLiteral("--") << command;
 
     QList<QByteArray> encoded;
     encoded << QByteArrayLiteral("bwrap");
@@ -348,7 +348,7 @@ int main(int argc, char *argv[])
     }
     const int code = WIFEXITED(wstatus) ? WEXITSTATUS(wstatus) : 128 + WTERMSIG(wstatus);
     if (!report.contains("child-pid")) {
-        return fail(QStringLiteral("Wild OS couldn't make the sealed space for it."));
+        return fail(QStringLiteral("FeatherOS couldn't make the sealed space for it."));
     }
     // An app that closes at once with an error most likely needs something
     // the box keeps out, such as the network or its own sandbox.

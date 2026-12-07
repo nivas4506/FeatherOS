@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The window menu (MenusShell.dc "Window title bar") in a clear window over
 // the screen, so its submenus have room. The window is a pop-up to KWin:

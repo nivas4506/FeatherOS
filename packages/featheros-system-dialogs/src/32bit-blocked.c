@@ -3,14 +3,14 @@
  * person gets a prompt instead of a bare "Exec format error".
  *
  * The kernel hands every 32-bit x86 program to this through binfmt_misc
- * (wildos-32bit-prompt.service registers it only when the running kernel was
+ * (featheros-32bit-prompt.service registers it only when the running kernel was
  * started with ia32_emulation=0, so it never stands in for a program that
  * could have run). It runs as whoever started the program, often inside a
  * sandbox such as Steam's Flatpak, so it is built static (the sandbox has
  * its own libraries, or none) and the kernel opens it once at registration
  * (the F flag), which is why the sandbox's own /usr does not need it.
  *
- * It says why on stderr, then asks this user's wildos-dialogs, if there is
+ * It says why on stderr, then asks this user's featheros-dialogs, if there is
  * one, to show the prompt: one datagram to an abstract socket named after
  * the user. Abstract sockets belong to the network namespace, so this
  * reaches the desktop from the host and from sandboxes that share the
@@ -72,7 +72,7 @@ int main(int argc, char **argv)
         struct sockaddr_un addr;
         memset(&addr, 0, sizeof addr);
         addr.sun_family = AF_UNIX;
-        int len = snprintf(addr.sun_path + 1, sizeof addr.sun_path - 1, "wildos-32bit-%u", (unsigned)getuid());
+        int len = snprintf(addr.sun_path + 1, sizeof addr.sun_path - 1, "featheros-32bit-%u", (unsigned)getuid());
         char message[1024];
         /* "program\napp", each cut short rather than dropped. */
         int n = snprintf(message, sizeof message, "%.700s\n%.255s", program, app);

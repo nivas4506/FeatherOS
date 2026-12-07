@@ -39,7 +39,7 @@ App::App(QObject *parent)
 
 QString App::version() const
 {
-    return QStringLiteral(WILDOS_REMOTE_VERSION);
+    return QStringLiteral(FEATHEROS_REMOTE_VERSION);
 }
 
 QString App::homePath() const
@@ -75,7 +75,7 @@ bool App::fullScreenOn(QQuickWindow *window, const QString &screenName)
 
 QUrl App::testScript() const
 {
-    const QString path = qEnvironmentVariable("WILDOS_REMOTE_TEST");
+    const QString path = qEnvironmentVariable("FEATHEROS_REMOTE_TEST");
     return path.isEmpty() ? QUrl() : QUrl::fromLocalFile(path);
 }
 
@@ -83,7 +83,7 @@ void App::testShot(const QString &name)
 {
     // A folder: every window Remote has open, as drawn (headless KWin has no
     // screenshot effect without a GPU).
-    const QString dir = qEnvironmentVariable("WILDOS_REMOTE_TEST_SHOT");
+    const QString dir = qEnvironmentVariable("FEATHEROS_REMOTE_TEST_SHOT");
     if (dir.isEmpty()) {
         return;
     }
@@ -135,7 +135,7 @@ void App::testKey(int key)
 
 void App::testRun(const QString &command)
 {
-    if (qEnvironmentVariableIsSet("WILDOS_REMOTE_TEST")) {
+    if (qEnvironmentVariableIsSet("FEATHEROS_REMOTE_TEST")) {
         QProcess::startDetached(QStringLiteral("/bin/sh"), {QStringLiteral("-c"), command});
     }
 }

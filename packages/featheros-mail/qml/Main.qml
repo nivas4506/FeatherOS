@@ -2,10 +2,10 @@ import QtCore
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
-// Wild OS Mail (MailMicrosoft.dc and the boards after it): the title bar
+// FeatherOS Mail (MailMicrosoft.dc and the boards after it): the title bar
 // with search, the app rail, the ribbon, then folders, messages and the
 // reading pane, which turns into the message being written.
 UI.AppWindow {
@@ -766,7 +766,7 @@ UI.AppWindow {
                             CommandButton {
                                 text: qsTr("Help with Mail")
                                 iconName: "question"
-                                onClicked: Qt.openUrlExternally("https://help.wildos.io/using/mail/")
+                                onClicked: Qt.openUrlExternally("https://help.featheros.io/using/mail/")
                             }
                             CommandButton {
                                 text: qsTr("Keyboard shortcuts")
@@ -776,7 +776,7 @@ UI.AppWindow {
                             CommandButton {
                                 text: qsTr("Report a problem")
                                 iconName: "warning"
-                                onClicked: Qt.openUrlExternally("wildos-report:mail")
+                                onClicked: Qt.openUrlExternally("featheros-report:mail")
                             }
                             CommandButton {
                                 text: qsTr("Send feedback")
@@ -998,7 +998,7 @@ UI.AppWindow {
                         }
                         UI.Label {
                             Layout.alignment: Qt.AlignHCenter
-                            text: qsTr("Bring your mail to Wild OS")
+                            text: qsTr("Bring your mail to FeatherOS")
                             size: 22
                             font.weight: UI.Style.weightSemiBold
                         }

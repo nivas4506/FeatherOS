@@ -11,17 +11,17 @@
 WindowsMode WindowsMode::query()
 {
     WindowsMode w;
-    w.present = QFileInfo::exists(QStringLiteral("/usr/libexec/wildos/winmoded"));
+    w.present = QFileInfo::exists(QStringLiteral("/usr/libexec/featheros/winmoded"));
     if (!w.present) {
         return w;
     }
-    const QString name = QStringLiteral("org.wildos.WindowsMode1");
+    const QString name = QStringLiteral("org.featheros.WindowsMode1");
     QDBusConnection bus = QDBusConnection::systemBus();
     if (!bus.interface() || !bus.interface()->isServiceRegistered(name).value()) {
         w.state = QStringLiteral("Stopped");
         return w;
     }
-    QDBusInterface host(name, QStringLiteral("/org/wildos/WindowsMode1"), QStringLiteral("org.wildos.WindowsMode1.Host"), bus);
+    QDBusInterface host(name, QStringLiteral("/org/featheros/WindowsMode1"), QStringLiteral("org.featheros.WindowsMode1.Host"), bus);
     host.setTimeout(5000);
     const QDBusReply<QString> reply = host.call(QStringLiteral("Status"));
     if (!reply.isValid()) {

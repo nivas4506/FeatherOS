@@ -4,15 +4,15 @@ import Qt.labs.folderlistmodel
 import org.kde.coreaddons as KCoreAddons
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.plasma.private.sessions
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 import "timer.js" as AutoTriggerTimer
 
-// Wild OS power and sign-out screen, shown by ksmserver-logout-greeter on every
+// FeatherOS power and sign-out screen, shown by ksmserver-logout-greeter on every
 // screen. The signals, the context properties it reads (sdtype, maysd,
 // canLogout, spdMethods, softwareUpdatePending, rebootToFirmwareSetup,
 // rebootToBootLoaderMenu, screenGeometry) and the 30 second countdown follow
-// Breeze's Logout.qml; only the look is Wild OS, drawn from the power menu in
+// Breeze's Logout.qml; only the look is FeatherOS, drawn from the power menu in
 // PowerMenu.dc.html at full-screen size.
 Item {
     id: root
@@ -107,12 +107,12 @@ Item {
     }
 
     // The power menu's sign-out screen offers Task Manager too, when it is
-    // installed (Ctrl+Alt+Del has its own screen, wildos-system-dialogs). A
+    // installed (Ctrl+Alt+Del has its own screen, featheros-system-dialogs). A
     // folder model filtered to the one desktop file is how QML can tell.
     FolderListModel {
         id: taskManagerEntry
         folder: "file:///usr/share/applications"
-        nameFilters: ["org.wildos.taskmanager.desktop"]
+        nameFilters: ["org.featheros.taskmanager.desktop"]
         showDirs: false
     }
 
@@ -125,7 +125,7 @@ Item {
     }
 
     function openTaskManager(): void {
-        runner.connectSource("kstart --application org.wildos.taskmanager");
+        runner.connectSource("kstart --application org.featheros.taskmanager");
         root.cancelRequested();
     }
 

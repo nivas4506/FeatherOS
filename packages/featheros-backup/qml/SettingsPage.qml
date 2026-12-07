@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Settings: the backup password, the folders left out, notifications, and
 // checking that the backups can still be read.

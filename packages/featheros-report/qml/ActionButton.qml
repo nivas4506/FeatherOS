@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The boards' 32px buttons: 16px either side, radius 6, 13px text, an
 // optional 15px icon. Secondary sits on a 0.06 fill with a 0.10 edge;

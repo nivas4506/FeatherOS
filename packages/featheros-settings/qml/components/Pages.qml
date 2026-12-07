@@ -1,10 +1,10 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.Settings
+import FeatherOS.Settings
 
 // Every page Settings can show, under the names Windows 11 uses. A page is
-// either a Wild OS page ("component"), a KDE module shown inside the window
+// either a FeatherOS page ("component"), a KDE module shown inside the window
 // ("kcm") or a KDE module that is still built from widgets and opens in a
 // window of its own ("window"). KDE-only modules such as Plasma Search,
 // User Feedback or Desktop Effects are deliberately absent, so neither the
@@ -40,7 +40,7 @@ QtObject {
             description: QT_TR_NOOP("Volume, output and input devices"),
             keywords: "volume audio speaker speakers headphones headset earphones microphone mic input output device mute unmute loud quiet balance mixer volume mixer app volume per app system sounds notification sounds windows apps hdmi bluetooth sound scheme sound theme startup sound start-up sound login sound beeps test" },
         "notifications": { title: QT_TR_NOOP("Notifications"), parent: "system", icon: "bell", component: "NotificationsPage", fallback: "kcm_notifications",
-            description: QT_TR_NOOP("Alerts from apps and Wild OS, do not disturb"),
+            description: QT_TR_NOOP("Alerts from apps and FeatherOS, do not disturb"),
             keywords: "alerts do not disturb dnd focus focus assist quiet hours urgent banners popups toasts badges notification centre notification sounds how long" },
         "power": { title: QT_TR_NOOP("Power and battery"), parent: "system", icon: "battery", component: "PowerPage", fallback: "kcm_powerdevilprofilesconfig",
             description: QT_TR_NOOP("Sleep, screen off and battery saving"),
@@ -49,12 +49,12 @@ QtObject {
             description: QT_TR_NOOP("Disk space and the Recycle Bin"),
             keywords: "disk disks space drive drives free space free up space full bin trash recycle recycle bin empty hard drive hard disk ssd clean up cleanup disk cleanup storage sense volumes partitions usage" },
         "freespace": { title: QT_TR_NOOP("Free up space"), parent: "storage", icon: "storage", component: "FreeSpacePage",
-            description: QT_TR_NOOP("Clear what Wild OS and your apps no longer need"),
+            description: QT_TR_NOOP("Clear what FeatherOS and your apps no longer need"),
             keywords: "free up space clean up cleanup disk cleanup storage sense disk full low disk space cache caches app caches temporary files temp files thumbnails recycle bin trash old restore points update files downloaded updates apt cache old kernels flatpak unused runtimes leftovers removed apps windows mode disk compact shrink large files downloads tidy up automatically" },
         "recovery": { title: QT_TR_NOOP("Recovery"), parent: "system", icon: "restore", component: "RecoveryPage",
             description: QT_TR_NOOP("Restore points, reset and start-up options"),
             keywords: "recovery restore restore point restore points system restore go back roll back rollback undo update earlier version previous version snapshot snapshots reset reset this pc factory reset reinstall fresh start start-up options startup options advanced startup safe mode repair boot shift restart backup" },
-        // Only on a PC with wildos-startup (exists).
+        // Only on a PC with featheros-startup (exists).
         "startupdisk": { title: QT_TR_NOOP("Start-up disk"), parent: "system", icon: "drive", component: "StartupDiskPage",
             description: QT_TR_NOOP("What this PC starts by default, and restarting into Windows"),
             keywords: "startup disk start-up disk start up boot boot disk boot order boot menu boot manager start-up manager startup manager dual boot dual-boot multi boot grub default operating system default os choose operating system other system another system windows restart into windows boot into windows linux usb stick boot from usb hold space countdown timeout bios uefi firmware firmware settings boot password" },
@@ -82,12 +82,12 @@ QtObject {
             keywords: "virtual desktops multiple desktops workspaces add desktop new desktop rename remove switch task view" },
         "about": { title: QT_TR_NOOP("About"), parent: "system", icon: "info", component: "AboutPage",
             description: QT_TR_NOOP("Device specifications, rename this PC"),
-            keywords: "device name rename pc computer name hostname specifications specs system information system info pc info processor cpu memory ram graphics gpu model version build operating system os wild os secure boot" },
+            keywords: "device name rename pc computer name hostname specifications specs system information system info pc info processor cpu memory ram graphics gpu model version build operating system os featheros secure boot" },
 
-        // Only on a PC with wildos-link (exists).
+        // Only on a PC with featheros-link (exists).
         "phone": { title: QT_TR_NOOP("Phone"), icon: "phone", component: "PhonePage",
             description: QT_TR_NOOP("Link your phone for notifications, texts, calls and files"),
-            keywords: "phone mobile smartphone link phone link your phone phone companion wild os mobile pair phone pairing notifications texts sms messages calls answer calls clipboard shared clipboard copy paste files photos send files hotspot instant hotspot tethering webcam phone as webcam camera ring phone find my phone battery unpair continuity" },
+            keywords: "phone mobile smartphone link phone link your phone phone companion featheros mobile pair phone pairing notifications texts sms messages calls answer calls clipboard shared clipboard copy paste files photos send files hotspot instant hotspot tethering webcam phone as webcam camera ring phone find my phone battery unpair continuity" },
 
         "devices": { title: QT_TR_NOOP("Bluetooth and devices"), icon: "bluetooth", component: "CategoryPage",
             children: ["bluetooth", "mouse", "touchpad", "touchscreen", "pen", "keyboard", "printers", "gamecontrollers", "autoplay", "thunderbolt"],
@@ -141,7 +141,7 @@ QtObject {
             fallback: "kcm_networkmanagement",
             description: QT_TR_NOOP("VPN, proxy, IP addresses and saved networks"),
             keywords: "vpn wireguard openvpn kill switch proxy dns encrypted dns over tls quad9 cloudflare mullvad ip address ipv4 ipv6 static ip gateway subnet mask mac address hardware address random private metered advanced connections saved networks saved wifi wi-fi forget adapter" },
-        // KDE's editor for what Wild OS has no page for: work Wi-Fi that
+        // KDE's editor for what FeatherOS has no page for: work Wi-Fi that
         // signs in with a username (802.1X), other kinds of VPN, bridges.
         // Search finds it.
         "networkconnections": { title: QT_TR_NOOP("All connection settings"), parent: "networkadvanced", icon: "globe", window: "kcm_networkmanagement",
@@ -222,7 +222,7 @@ QtObject {
             keywords: "gaming games game steam play gamer gamemode game mode performance fps" },
         "steamgames": { title: QT_TR_NOOP("Steam and games"), parent: "gaming", icon: "games", component: "SteamGamesPage",
             description: QT_TR_NOOP("Steam, Windows games, GameMode and the performance overlay"),
-            keywords: "wild os proton ge-proton windows games hdr in games mods mod loader reshade windows drive fast startup steam 32-bit 32 bit i386 multiarch proton games gamemode game mode feral performance overlay mangohud fps counter frame rate frametime older games lutris heroic" },
+            keywords: "featheros proton ge-proton windows games hdr in games mods mod loader reshade windows drive fast startup steam 32-bit 32 bit i386 multiarch proton games gamemode game mode feral performance overlay mangohud fps counter frame rate frametime older games lutris heroic" },
         // Whether games with Easy Anti-Cheat for Linux (version 2) can start
         // here, and getting the PC ready for them.
         "anticheat": { title: QT_TR_NOOP("Anti-cheat"), parent: "gaming", icon: "shield-check", component: "AntiCheatPage",
@@ -321,7 +321,7 @@ QtObject {
 
     // Other names callers use for a page: Windows' own spellings, the ids
     // Start's search used before it knew these, and KDE module names, so
-    // "wildos-settings --page kcm_bluetooth" lands on Bluetooth.
+    // "featheros-settings --page kcm_bluetooth" lands on Bluetooth.
     readonly property var aliases: ({
         "personalization": "personalisation",
         "colors": "colours",
@@ -354,7 +354,7 @@ QtObject {
         "kcm_energyinfo": "power",
         "kcm_kwin_virtualdesktops": "desktops",
         "kcm_smserver": "signin",
-        // From the saved passwords notification (wildos-setup-wallet).
+        // From the saved passwords notification (featheros-setup-wallet).
         "signin-wallet": "signin",
         "kcm_keyboard": "keyboard",
         "kcm_device_automounter": "autoplay",
@@ -371,7 +371,7 @@ QtObject {
         "kcm_access": "accessibility",
         "easeofaccess": "accessibility",
         "ease-of-access": "accessibility",
-        // Text size in Personalisation is the Wild OS way to change the
+        // Text size in Personalisation is the FeatherOS way to change the
         // fonts apps use; installing fonts has its own page.
         "kcm_fonts": "personalisation",
         "kcm_fontinst": "fonts",
@@ -389,7 +389,7 @@ QtObject {
         if (aliases[id]) {
             return aliases[id];
         }
-        // A module Wild OS has its own page for opens that page.
+        // A module FeatherOS has its own page for opens that page.
         for (const key in all) {
             if (all[key].fallback === id) {
                 return key;

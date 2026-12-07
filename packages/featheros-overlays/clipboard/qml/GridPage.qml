@@ -3,8 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import WildOS.UI as UI
-import WildOS.Clipboard
+import FeatherOS.UI as UI
+import FeatherOS.Clipboard
 
 // The emoji and symbols tabs (ClipboardEmoji.dc, Win+full stop): a search
 // box, then the characters in groups under 12px headings, eight to a row in

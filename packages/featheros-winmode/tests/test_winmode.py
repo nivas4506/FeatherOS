@@ -103,7 +103,7 @@ class Paths(unittest.TestCase):
             os.makedirs(os.path.join(self.home, d))
 
     def test_user_folders_map_to_the_drive(self):
-        m = paths.folder_map(["Documents", "Downloads"], "/var/lib/wildos/winmode/share", self.home)
+        m = paths.folder_map(["Documents", "Downloads"], "/var/lib/featheros/winmode/share", self.home)
         self.assertEqual(m["Documents"], os.path.join(self.home, "Dokumente"))
         f = os.path.join(self.home, "Dokumente", "Work", "Budget 2027.xlsx")
         self.assertEqual(paths.to_guest(f, m), "Z:\\Documents\\Work\\Budget 2027.xlsx")
@@ -140,11 +140,11 @@ class Launchers(unittest.TestCase):
 
     def test_entry(self):
         a = launchers.describe({"name": "Excel", "target": r"C:\X\EXCEL.EXE"})
-        text = launchers.entry_text(a, "wildos-winmode-excel")
-        self.assertIn("Exec=wildos-winmode launch excel %F\n", text)
-        self.assertIn("StartupWMClass=wildos-winmode-excel\n", text)
-        self.assertIn("X-WildOS-Engine=windows-mode\n", text)
-        self.assertNotIn("X-WildOS-WindowsMode", text)
+        text = launchers.entry_text(a, "featheros-winmode-excel")
+        self.assertIn("Exec=featheros-winmode launch excel %F\n", text)
+        self.assertIn("StartupWMClass=featheros-winmode-excel\n", text)
+        self.assertIn("X-FeatherOS-Engine=windows-mode\n", text)
+        self.assertNotIn("X-FeatherOS-WindowsMode", text)
 
     def test_windows_map_to_apps_by_program(self):
         reg = {"word": {"target": r"C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"},
@@ -163,8 +163,8 @@ class Launchers(unittest.TestCase):
               {"image": r"C:\Windows\System32\rdpinit.exe", "title": "", "owner": 0},
               {"image": r"C:\Tools\notepad.exe", "title": "Notepad", "owner": 0}]
         self.assertEqual(launchers.open_windows(ws, reg), [
-            {"id": "word", "name": "Word", "icon": "wildos-winmode-word", "title": "Quarterly report.docx", "installed": True},
-            {"id": "notepad", "name": "Notepad", "icon": "wildos-windows-app", "title": "", "installed": False}])
+            {"id": "word", "name": "Word", "icon": "featheros-winmode-word", "title": "Quarterly report.docx", "installed": True},
+            {"id": "notepad", "name": "Notepad", "icon": "featheros-windows-app", "title": "", "installed": False}])
         self.assertEqual(launchers.document_title("Budget 2027.xlsx - Excel", "Excel"), "Budget 2027.xlsx")
         self.assertEqual(launchers.document_title("Report - Draft - Word", "Microsoft Word"), "Report - Draft")
         self.assertEqual(launchers.document_title("Pay - Slip", "Invoices"), "Pay - Slip")
@@ -178,11 +178,11 @@ class Launchers(unittest.TestCase):
     def test_write_all_makes_and_removes_entries(self):
         reg = launchers.write_all([{"name": "Word", "target": r"C:\O\WINWORD.EXE"}, {"name": "Old", "target": r"C:\O\old.exe"}])
         apps = os.path.join(self.dir, "data", "applications")
-        self.assertTrue(os.path.exists(os.path.join(apps, "wildos-winmode-old.desktop")))
+        self.assertTrue(os.path.exists(os.path.join(apps, "featheros-winmode-old.desktop")))
         reg = launchers.write_all([{"name": "Word", "target": r"C:\O\WINWORD.EXE"}])
         self.assertEqual(sorted(reg), ["word"])
-        self.assertFalse(os.path.exists(os.path.join(apps, "wildos-winmode-old.desktop")))
-        self.assertTrue(os.path.exists(os.path.join(apps, "wildos-winmode-word.desktop")))
+        self.assertFalse(os.path.exists(os.path.join(apps, "featheros-winmode-old.desktop")))
+        self.assertTrue(os.path.exists(os.path.join(apps, "featheros-winmode-word.desktop")))
 
     def test_icon_from_ico(self):
         from PIL import Image
@@ -216,10 +216,10 @@ class Launchers(unittest.TestCase):
         self.assertEqual(sorted(reg), ["outlook-new", "teams-classroom", "word"])
         self.assertEqual(reg["outlook-new"]["aumid"], outlook["aumid"])
         apps = os.path.join(self.dir, "data", "applications")
-        with open(os.path.join(apps, "wildos-winmode-outlook-new.desktop")) as f:
+        with open(os.path.join(apps, "featheros-winmode-outlook-new.desktop")) as f:
             text = f.read()
-        self.assertIn("Exec=wildos-winmode launch outlook-new %F\n", text)
-        self.assertIn("Icon=wildos-winmode-outlook-new\n", text)
+        self.assertIn("Exec=featheros-winmode launch outlook-new %F\n", text)
+        self.assertIn("Icon=featheros-winmode-outlook-new\n", text)
         self.assertNotIn("MimeType", text)
         # The Store updates an app into a folder of a new version; its
         # windows still belong to the app.
@@ -237,23 +237,23 @@ class Launchers(unittest.TestCase):
             f.write("[Added Associations]\ntext/plain=kate.desktop;\n\n[Default Applications]\ntext/plain=kate.desktop;\n"
                     "application/msword=libreoffice-writer.desktop;\n")
         shipped = launchers.shipped_defaults(os.path.join(DATA, "mimeapps.list"))
-        self.assertEqual(shipped["application/msword"], "wildos-winmode-word.desktop")
+        self.assertEqual(shipped["application/msword"], "featheros-winmode-word.desktop")
         reg = {"word": {}}
         launchers.set_defaults(reg, True, shipped, path)
         text = read(path)
-        self.assertIn("application/msword=wildos-winmode-word.desktop;", text)
+        self.assertIn("application/msword=featheros-winmode-word.desktop;", text)
         self.assertNotIn("libreoffice-writer", text)
         self.assertIn("text/plain=kate.desktop;", text)
         self.assertNotIn("excel", text)
         launchers.set_defaults(reg, False, shipped, path)
         text = read(path)
-        self.assertNotIn("wildos-winmode", text)
+        self.assertNotIn("featheros-winmode", text)
         self.assertIn("[Added Associations]\ntext/plain=kate.desktop;", text)
 
     def test_mime_defaults_without_a_file(self):
         path = os.path.join(self.dir, "new", "mimeapps.list")
-        launchers.set_defaults({"word": {}}, True, {"application/msword": "wildos-winmode-word.desktop"}, path)
-        self.assertEqual(read(path), "[Default Applications]\napplication/msword=wildos-winmode-word.desktop;\n")
+        launchers.set_defaults({"word": {}}, True, {"application/msword": "featheros-winmode-word.desktop"}, path)
+        self.assertEqual(read(path), "[Default Applications]\napplication/msword=featheros-winmode-word.desktop;\n")
 
 
 class Guest(unittest.TestCase):
@@ -277,7 +277,7 @@ class Guest(unittest.TestCase):
 
     def test_rail_class(self):
         self.assertEqual(windows.rail_handle(("RAIL", "RAIL:000301C4")), 0x301C4)
-        self.assertIsNone(windows.rail_handle(("wildos-winmode-word", "wildos-winmode-word")))
+        self.assertIsNone(windows.rail_handle(("featheros-winmode-word", "featheros-winmode-word")))
         self.assertIsNone(windows.rail_handle(None))
 
 
@@ -308,18 +308,18 @@ NL = chr(10)
 
 
 class NativeClient(unittest.TestCase):
-    """wildos-rdp, Wild OS's own RemoteApp client, and its fallback."""
+    """featheros-rdp, FeatherOS's own RemoteApp client, and its fallback."""
 
     def setUp(self):
         self.dir = tempfile.mkdtemp()
-        self.client = os.path.join(self.dir, "wildos-rdp")
+        self.client = os.path.join(self.dir, "featheros-rdp")
         # Stands in for the client: keeps its arguments and what it is given
         # on standard input.
         with open(self.client, "w") as f:
             f.write('#!/bin/sh\nprintf "%s\\n" "$@" > "$0.argv"\ncat > "$0.stdin"\n')
         os.chmod(self.client, 0o755)
 
-    def test_the_desktop_opens_in_wildos_rdp(self):
+    def test_the_desktop_opens_in_featheros_rdp(self):
         conn = rdp.Connection(lambda o: None, lambda: None, os.path.join(self.dir, "log", "d.log"), desktop=True)
         conn.native_client = self.client
         conn.start(["/v:192.168.207.10:3389", "/u:wild", "/title:Windows desktop"], "secret")
@@ -329,9 +329,9 @@ class NativeClient(unittest.TestCase):
         self.assertEqual(read(self.client + ".stdin").splitlines()[-1], "/p:secret")
 
     def test_loading_arguments_are_one_line_each(self):
-        args = rdp.loading_arguments("wildos-winmode-word", "Word\n/drive:all,/", "wildos-winmode-word", "Slow, really",
+        args = rdp.loading_arguments("featheros-winmode-word", "Word\n/drive:all,/", "featheros-winmode-word", "Slow, really",
                                      r"C:\O\WINWORD.EXE")
-        self.assertEqual(args[:2], ["--app-id", "wildos-winmode-word"])
+        self.assertEqual(args[:2], ["--app-id", "featheros-winmode-word"])
         self.assertTrue(all("\n" not in a for a in args))
         # The name is the value of --title, never an argument of its own.
         self.assertEqual(args[args.index("--title") + 1], "Word /drive:all,/")
@@ -347,7 +347,7 @@ class NativeClient(unittest.TestCase):
         # It must never take the session back from the connection an app
         # opens with.
         self.assertNotIn("+auto-reconnect", args)
-        self.assertIn("/drive:wildos,/srv/share", args)
+        self.assertIn("/drive:featheros,/srv/share", args)
         self.assertFalse(any("secret" in a for a in args))
         ended = []
         proc = rdp.prepare_session(args, "secret", os.path.join(self.dir, "log", "p.log"), ended.append, native=self.client)
@@ -361,7 +361,7 @@ class NativeClient(unittest.TestCase):
         changes = []
         conn = rdp.Connection(changes.append, lambda: None, os.path.join(self.dir, "log", "c.log"))
         conn.native_client = self.client
-        self.assertTrue(conn.spawn("wildos-winmode-word", "Word", "wildos-winmode-word"))
+        self.assertTrue(conn.spawn("featheros-winmode-word", "Word", "featheros-winmode-word"))
         self.assertFalse(conn.open)
         self.assertTrue(conn.running)
         self.assertFalse(conn.spawn("x", "y", "z"))
@@ -393,7 +393,7 @@ class NativeClient(unittest.TestCase):
     def test_abandoned_before_connecting(self):
         conn = rdp.Connection(lambda o: None, lambda: None, os.path.join(self.dir, "log", "c.log"))
         conn.native_client = self.client
-        conn.spawn("wildos-winmode-word", "Word", "")
+        conn.spawn("featheros-winmode-word", "Word", "")
         conn.abandon()
         self.wait(conn)
         self.assertEqual(read(self.client + ".stdin"), "")
@@ -663,7 +663,7 @@ class Desktop(unittest.TestCase):
                 os.makedirs(os.path.join(tmp, folder))
                 open(os.path.join(tmp, folder, "x"), "w").close()
             svc = system.Service.__new__(system.Service)
-            svc.domain, svc.cfg = "wildos-windows", {"when_idle": "automatic"}
+            svc.domain, svc.cfg = "featheros-windows", {"when_idle": "automatic"}
             svc.busy_action, svc.saving, svc.upkeep_running = None, False, False
             svc.state = {"owner_uid": 1000, "tune": "1", "kept": {"at": 1}, "file_sharing": True, "when_idle": "save"}
             svc.save_state = lambda: None
@@ -689,8 +689,8 @@ class Desktop(unittest.TestCase):
             self.assertEqual(svc.usb.remembered, {})
 
     def test_removing_asks_for_an_administrator_every_time(self):
-        policy = read(os.path.join(DATA, "org.wildos.winmode.policy"))
-        block = policy.split('id="org.wildos.winmode.remove"', 1)[1].split("</action>", 1)[0]
+        policy = read(os.path.join(DATA, "org.featheros.winmode.policy"))
+        block = policy.split('id="org.featheros.winmode.remove"', 1)[1].split("</action>", 1)[0]
         self.assertIn("<allow_active>auth_admin</allow_active>", block)
 
     def test_windows_keeps_its_own_account_for_windows_mode(self):
@@ -900,11 +900,11 @@ class Theme(unittest.TestCase):
 
 class Firewall(unittest.TestCase):
     def test_file_sharing_opening_is_only_for_the_guest(self):
-        plain = firewall.rules("virbr-wildos", "192.168.207.1", "192.168.207.10")
+        plain = firewall.rules("virbr-featheros", "192.168.207.1", "192.168.207.10")
         self.assertNotIn("445", plain)
-        smb = firewall.rules("virbr-wildos", "192.168.207.1", "192.168.207.10", True)
-        self.assertIn('iifname "virbr-wildos" ip saddr 192.168.207.10 ip daddr 192.168.207.1 tcp dport 445 accept', smb)
-        self.assertLess(smb.index("dport 445"), smb.index('iifname "virbr-wildos" counter drop'))
+        smb = firewall.rules("virbr-featheros", "192.168.207.1", "192.168.207.10", True)
+        self.assertIn('iifname "virbr-featheros" ip saddr 192.168.207.10 ip daddr 192.168.207.1 tcp dport 445 accept', smb)
+        self.assertLess(smb.index("dport 445"), smb.index('iifname "virbr-featheros" counter drop'))
 
 
 def pe_with_version(product, company):
@@ -1080,7 +1080,7 @@ class Setup(unittest.TestCase):
         from winmode import setup
 
         class Svc:
-            cfg = {"domain": "wildos-windows"}
+            cfg = {"domain": "featheros-windows"}
 
             def __init__(self):
                 self.state = {}
@@ -1398,7 +1398,7 @@ class MicrosoftAccountActivation(unittest.TestCase):
         restore = script.index("-Name 'NoConnectedUser' -Value 1")
         self.assertLess(restore, script.index("logoff.exe"))
         self.assertLess(restore, script.index("Remove-LocalUser"))
-        self.assertLess(script.index("Remove-Item -Force 'C:\\ProgramData\\WildOS\\activation.json'"), script.index("logoff.exe"))
+        self.assertLess(script.index("Remove-Item -Force 'C:\\ProgramData\\FeatherOS\\activation.json'"), script.index("logoff.exe"))
         create = activation.create_script("activate", "wild")
         self.assertIn("-Name 'NoConnectedUser' -Value 0", create)
         # The marker tune.ps1 honours is written before the policy is lifted.

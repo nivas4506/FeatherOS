@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // What the backup tool itself said about a problem Backup has only a
 // general sentence for. It stays behind Details, for whoever is asked to

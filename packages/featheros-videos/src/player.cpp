@@ -153,7 +153,7 @@ Player::Player(QObject *parent)
         {"keep-open", "yes"},
         {"sub-auto", "fuzzy"},
         {"sub-font", "Albert Sans"},
-        {"audio-client-name", "wildos-videos"},
+        {"audio-client-name", "featheros-videos"},
         // No sound device (or one that will not open) still shows the
         // picture.
         {"audio-fallback-to-null", "yes"},
@@ -162,9 +162,9 @@ Player::Player(QObject *parent)
     for (const auto &option : options) {
         mpv_set_option_string(m_mpv, option[0], option[1]);
     }
-    // WILDOS_VIDEOS_MPV_LOG=1 prints mpv's own log, to see why a file
+    // FEATHEROS_VIDEOS_MPV_LOG=1 prints mpv's own log, to see why a file
     // will not play.
-    if (qEnvironmentVariableIntValue("WILDOS_VIDEOS_MPV_LOG") > 0) {
+    if (qEnvironmentVariableIntValue("FEATHEROS_VIDEOS_MPV_LOG") > 0) {
         mpv_set_option_string(m_mpv, "terminal", "yes");
         mpv_set_option_string(m_mpv, "msg-level", "all=v");
     }

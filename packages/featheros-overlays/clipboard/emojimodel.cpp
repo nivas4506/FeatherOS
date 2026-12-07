@@ -7,7 +7,7 @@
 EmojiData::EmojiData(QObject *parent)
     : QObject(parent)
 {
-    QFile file(QStringLiteral(":/wildos/emoji.json"));
+    QFile file(QStringLiteral(":/featheros/emoji.json"));
     if (!file.open(QIODevice::ReadOnly)) {
         qWarning("The emoji list is missing from this build");
         return;

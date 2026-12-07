@@ -2,8 +2,8 @@ import QtCore
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // Calendar's settings (CalMsSettings.dc), in the window in place of the

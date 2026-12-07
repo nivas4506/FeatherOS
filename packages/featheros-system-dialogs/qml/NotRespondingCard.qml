@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "Invoice Maker isn't responding" (SystemPrompts.dc, top left). Waiting is
 // the safe choice and the default, as on Windows; closing the app ends it
@@ -18,7 +18,7 @@ PromptCard {
     width: 440
     title: qsTr("%1 isn't responding").arg(appName)
     text: canEnd ? qsTr("You can wait for it to respond, or close it. If you close it, unsaved work may be lost.")
-                 : qsTr("It's running on another computer, so Wild OS can only wait for it to respond.")
+                 : qsTr("It's running on another computer, so FeatherOS can only wait for it to respond.")
 
     picture: AppPicture {
         iconName: card.iconName

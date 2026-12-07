@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Language and region, after Windows 11: the display language, then the
 // regional format with how it shows dates, times, numbers and money. Both

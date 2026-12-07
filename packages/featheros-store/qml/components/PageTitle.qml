@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A page's 32px bold title, an optional line under it, and anything given
 // (a button, filter pills) at the right, level with the bottom of the text.

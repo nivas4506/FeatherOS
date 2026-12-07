@@ -18,7 +18,7 @@ bool steamGameRunning()
 {
     // The words are separate arguments, so a nought sits between them.
     const QByteArray sign = QByteArray("SteamLaunch") + '\0' + QByteArray("AppId=");
-    const QString root = qEnvironmentVariable("WILDOS_COOLER_SYSROOT") + QStringLiteral("/proc");
+    const QString root = qEnvironmentVariable("FEATHEROS_COOLER_SYSROOT") + QStringLiteral("/proc");
     const QStringList entries = QDir(root).entryList(QDir::Dirs | QDir::NoDotAndDotDot);
     for (const QString &entry : entries) {
         if (!entry.at(0).isDigit()) {

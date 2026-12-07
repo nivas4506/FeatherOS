@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The MOK Manager's blue screen as it looks at start-up (AcSign3.dc), with
 // Enroll MOK picked. Its words are shim's, in English whatever the PC's

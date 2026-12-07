@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The column the queue and lyrics buttons open at the right of the page:
 // the songs still to play, which can be jumped to or taken out, or the

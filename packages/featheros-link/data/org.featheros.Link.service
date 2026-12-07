@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.featheros.Link
+Exec=/usr/libexec/featheros/featheros-link --type desktop
+SystemdService=featheros-link.service

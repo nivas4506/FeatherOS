@@ -1,6 +1,6 @@
 // The parts of Advanced protection that belong to each person's session.
 //
-// Presenting mode (presenting in /etc/wildos/advanced-protection) is the
+// Presenting mode (presenting in /etc/featheros/advanced-protection) is the
 // notification server's own "do not disturb while sharing or mirroring the
 // screen", which Settings > System > Notifications also switches. When the
 // store's value changes (from Advanced protection, a protection level or
@@ -54,7 +54,7 @@ extern char **environ;
 
 namespace {
 
-const QString storeDir = QStringLiteral("/etc/wildos");
+const QString storeDir = QStringLiteral("/etc/featheros");
 const QString storeName = QStringLiteral("advanced-protection");
 const QString storeFile = storeDir + QLatin1Char('/') + storeName;
 
@@ -91,7 +91,7 @@ QString stateDir()
             home.chop(1);
         base = home + "/.local/state";
     }
-    return QString::fromLocal8Bit(base) + QStringLiteral("/wildos");
+    return QString::fromLocal8Bit(base) + QStringLiteral("/featheros");
 }
 
 bool pySpace(char32_t c)
@@ -490,7 +490,7 @@ private:
 int main(int argc, char **argv)
 {
     if (argc > 1) {
-        std::fputs("usage: wildos-advanced-session\n", stderr);
+        std::fputs("usage: featheros-advanced-session\n", stderr);
         return 2;
     }
     QCoreApplication app(argc, argv);

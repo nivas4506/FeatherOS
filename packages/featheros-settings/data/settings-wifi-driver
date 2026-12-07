@@ -1,9 +1,9 @@
 #!/bin/sh
 # Broadcom's own Wi-Fi driver (wl, Debian's broadcom-sta-dkms) for the many
-# Broadcom chips the open drivers Wild OS ships don't cover (BCM4360, 4352,
+# Broadcom chips the open drivers FeatherOS ships don't cover (BCM4360, 4352,
 # 43142, 4313 and others): without it such a PC has no Wi-Fi at all. For
 # Settings > Network and internet. Runs as root through pkexec
-# (org.wildos.settings.wifi-driver).
+# (org.featheros.settings.wifi-driver).
 #
 #   check    exit 0 when this PC has a Broadcom Wi-Fi chip with no driver,
 #            1 when not
@@ -18,13 +18,13 @@
 #
 # Settings reads "step <what is happening>", "code <digits>" and "ready"
 # (Wi-Fi is working now) from what this prints. Everything apt and dkms say
-# goes to /var/log/wildos/wifi-driver.log.
+# goes to /var/log/featheros/wifi-driver.log.
 
 set -eu
 export DEBIAN_FRONTEND=noninteractive
 MOK_PUB=/var/lib/dkms/mok.pub
 APT="apt-get -y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
-LOG=/var/log/wildos/wifi-driver.log
+LOG=/var/log/featheros/wifi-driver.log
 # The open drivers Broadcom's package blocks; whichever half-claimed the
 # chip at start-up has to let go before wl can have it.
 OPEN="b43 b43legacy bcma ssb brcmsmac brcmutil"
@@ -75,7 +75,7 @@ check)
     chip >/dev/null
     ;;
 install)
-    export WILDOS_RESTORE_LABEL="Before installing the Wi-Fi driver"
+    export FEATHEROS_RESTORE_LABEL="Before installing the Wi-Fi driver"
     dev=$(chip) || dev=
     log "install: start, kernel $(uname -r), chip ${dev:-none}"
 

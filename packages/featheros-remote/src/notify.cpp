@@ -35,8 +35,8 @@ void Notify::send(const QString &title, const QString &body, const QString &acti
     QDBusMessage m = QDBusMessage::createMethodCall(service, path, service, QStringLiteral("Notify"));
     const QStringList actions = action.isEmpty() ? QStringList() : QStringList{QStringLiteral("default"), action, QStringLiteral("act"), action};
     QVariantMap hints;
-    hints.insert(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.remote"));
-    m << QStringLiteral("Remote") << uint(0) << QStringLiteral("org.wildos.remote") << title << body << actions << hints << int(-1);
+    hints.insert(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.remote"));
+    m << QStringLiteral("Remote") << uint(0) << QStringLiteral("org.featheros.remote") << title << body << actions << hints << int(-1);
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(m), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, onAction] {
         QDBusPendingReply<uint> reply = *watcher;

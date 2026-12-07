@@ -87,7 +87,7 @@ public:
     static Report *instance();
     static Report *create(QQmlEngine *, QJSEngine *) { return instance(); }
 
-    // From the command line or a second launch: wildos-report:<part>,
+    // From the command line or a second launch: featheros-report:<part>,
     // --part, --crash/--app after a crash notification, and --event FILE
     // from History.
     void handle(const QStringList &arguments);
@@ -204,7 +204,7 @@ private:
     QString describe() const;
     QString repeatText() const;
     // Reads what History handed over, then deletes it; returns the part
-    // of Wild OS it is about, or empty.
+    // of FeatherOS it is about, or empty.
     QString readEvent(const QString &path);
     void collected(const RawReport &raw);
     void redactAll();

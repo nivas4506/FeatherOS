@@ -41,11 +41,11 @@ const QSet<QString> &standardFolders()
 }
 
 // Host names that come with a system rather than being chosen, and appear
-// in program names too ("wildos-files"); removing them would garble the log
+// in program names too ("featheros-files"); removing them would garble the log
 // and protect nothing.
 bool genericHost(const QString &host)
 {
-    static const QSet<QString> names{QStringLiteral("localhost"), QStringLiteral("wildos"), QStringLiteral("debian"),
+    static const QSet<QString> names{QStringLiteral("localhost"), QStringLiteral("featheros"), QStringLiteral("debian"),
                                      QStringLiteral("kicksecure"), QStringLiteral("live"), QStringLiteral("host")};
     return host.size() < 2 || names.contains(host.toLower());
 }

@@ -22,7 +22,7 @@
 
 namespace
 {
-const QString rgbTool = QStringLiteral("/usr/libexec/wildos/rgb-devices");
+const QString rgbTool = QStringLiteral("/usr/libexec/featheros/rgb-devices");
 const QString defaultTheme = QStringLiteral("dawn");
 // The underglow renderer's default custom colour, Overclock's neon.
 const QColor defaultCustom(0x3d, 0xff, 0x7a);
@@ -67,7 +67,7 @@ Themes::Themes(QObject *parent)
 
     // Another Settings window, or the underglow pausing itself, can change
     // these too.
-    m_watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
+    m_watcher = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc")));
     if (m_watcher) {
         connect(m_watcher.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
             const QString name = group.name();
@@ -81,7 +81,7 @@ Themes::Themes(QObject *parent)
 void Themes::loadThemes()
 {
     QMap<QString, QJsonObject> found;
-    const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("wildos/themes"), QStandardPaths::LocateDirectory);
+    const QStringList dirs = QStandardPaths::locateAll(QStandardPaths::GenericDataLocation, QStringLiteral("featheros/themes"), QStandardPaths::LocateDirectory);
     for (const QString &dir : dirs) {
         const auto entries = QDir(dir).entryInfoList({QStringLiteral("*.json")}, QDir::Files);
         for (const QFileInfo &info : entries) {
@@ -140,7 +140,7 @@ QVariantMap Themes::currentTheme() const
 
 void Themes::read()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
 
     const QString current = config->group(QStringLiteral("Theme")).readEntry("Id", defaultTheme);
@@ -172,7 +172,7 @@ void Themes::read()
 
 namespace
 {
-// wildos-auto-theme keeps Start and the flyouts' Plasma style in step with
+// featheros-auto-theme keeps Start and the flyouts' Plasma style in step with
 // the theme. It starts with the session, so after an update the one running
 // is the old program until the next sign-in, and a version from before
 // themes never switches the style. A running copy whose program file has
@@ -188,13 +188,13 @@ void restartStaleAutoTheme()
             continue;
         }
         const QString exe = QFile::symLinkTarget(QStringLiteral("/proc/%1/exe").arg(pid));
-        if (exe.startsWith(QStringLiteral("/usr/bin/wildos-auto-theme")) && exe.endsWith(QStringLiteral(" (deleted)"))) {
+        if (exe.startsWith(QStringLiteral("/usr/bin/featheros-auto-theme")) && exe.endsWith(QStringLiteral(" (deleted)"))) {
             ::kill(value, SIGTERM);
             stale = true;
         }
     }
     if (stale) {
-        QProcess::startDetached(QStringLiteral("wildos-auto-theme"), {});
+        QProcess::startDetached(QStringLiteral("featheros-auto-theme"), {});
     }
 }
 }
@@ -211,7 +211,7 @@ void Themes::apply(const QString &id)
         return;
     }
 
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     config->group(QStringLiteral("Theme")).writeEntry("Id", id, KConfig::Notify);
 
@@ -233,11 +233,11 @@ void Themes::apply(const QString &id)
     restartStaleAutoTheme();
 
     QQmlEngine *engine = qmlEngine(this);
-    auto system = engine ? engine->singletonInstance<System *>("WildOS.Settings", "System") : nullptr;
+    auto system = engine ? engine->singletonInstance<System *>("FeatherOS.Settings", "System") : nullptr;
     if (!system) {
         return;
     }
-    const QString scheme = theme.value(QStringLiteral("mode")).toString() == QLatin1String("light") ? QStringLiteral("WildOSLight") : QStringLiteral("WildOS");
+    const QString scheme = theme.value(QStringLiteral("mode")).toString() == QLatin1String("light") ? QStringLiteral("FeatherOSLight") : QStringLiteral("FeatherOS");
     system->setColours(scheme, theme.value(QStringLiteral("accent")).value<QColor>());
     const QString wallpaper = theme.value(QStringLiteral("wallpaper")).toString();
     if (QFileInfo::exists(wallpaper)) {
@@ -249,7 +249,7 @@ void Themes::apply(const QString &id)
 // later theme without underglow leaves it on.
 void Themes::writeUnderglow(const QString &key, const QVariant &value)
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     KConfigGroup group = config->group(QStringLiteral("Underglow"));
     group.writeEntry(key.toUtf8().constData(), value, KConfig::Notify);
@@ -268,7 +268,7 @@ void Themes::setUnderglowColour(const QString &colour)
     if (colour != QLatin1String("accent") && colour != QLatin1String("custom") && colour != QLatin1String("rgb")) {
         return;
     }
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     KConfigGroup group = config->group(QStringLiteral("Underglow"));
     group.writeEntry("Colour", colour, KConfig::Notify);
@@ -305,7 +305,7 @@ void Themes::setUnderglowEffect(const QString &effect)
 
 void Themes::setLightingRgb(bool on)
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     config->group(QStringLiteral("Lighting")).writeEntry("Rgb", on, KConfig::Notify);
     config->sync();

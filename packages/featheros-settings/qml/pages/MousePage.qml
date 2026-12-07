@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Mouse, after Windows 11: primary button, pointer speed, double-click
 // speed and scrolling, for every mouse at once. The primary button is one

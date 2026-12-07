@@ -53,7 +53,7 @@ constexpr int closeQuietMs = 5000;
 // longer, to see whether it closes or is asking something (Windows 11's
 // Paint asks inside its own window after about 0.6 s). Either way a normal
 // close is over before the first deadline, and a question never flickers.
-// From the timings measured with WILDOS_RDP_CLOSE_TIMING (see the log).
+// From the timings measured with FEATHEROS_RDP_CLOSE_TIMING (see the log).
 constexpr int closeGraceMs = 500;
 // Programs with nothing to lose: they never ask before closing, so their
 // windows leave the screen the moment they are closed. Explorer redraws a
@@ -69,7 +69,7 @@ constexpr int closeAskingMs = 1200;
 constexpr int closeEndMs = 10000;
 constexpr int lostHideMs = 2000;
 // A Windows window nothing is known about. It must match no desktop entry:
-// "wildos-winmode" would give it Windows mode's own icon, the W, where the
+// "featheros-winmode" would give it Windows mode's own icon, the W, where the
 // icon Windows sends for the window belongs.
 const QString genericAppId = QStringLiteral("windows-app");
 
@@ -103,7 +103,7 @@ bool fullScreenStyle(quint32 style, quint32 exStyle)
 
 QString settingsPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos/windows-mode-windows.ini");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros/windows-mode-windows.ini");
 }
 
 QSize rememberedSize(const QString &appId)
@@ -284,7 +284,7 @@ void Rail::sendWorkAreas()
         }
     }
     if (!sent.isEmpty()) {
-        qInfo("wildos-rdp: Windows' work area now %s", qPrintable(sent.join(QStringLiteral(", "))));
+        qInfo("featheros-rdp: Windows' work area now %s", qPrintable(sent.join(QStringLiteral(", "))));
     }
 }
 
@@ -301,10 +301,10 @@ void Rail::relayout(const QList<Monitor> &layout)
         return;
     }
     if (!m_client->sendLayout(layout)) {
-        qInfo("wildos-rdp: the screens changed (%s); Windows is told when it can take a new layout", qPrintable(monitors::describe(layout)));
+        qInfo("featheros-rdp: the screens changed (%s); Windows is told when it can take a new layout", qPrintable(monitors::describe(layout)));
         return;
     }
-    qInfo("wildos-rdp: Windows' monitors now %s", qPrintable(monitors::describe(layout)));
+    qInfo("featheros-rdp: Windows' monitors now %s", qPrintable(monitors::describe(layout)));
     m_layout = layout;
     // Windows moves the windows of a monitor that went onto one that is
     // left; each then goes to the monitor of the screen it is on here.
@@ -413,7 +413,7 @@ bool Rail::update(quint32 token, const QString &stage, const QString &reason, in
     if (stage == QLatin1String("almost")) {
         w->setLoadingStage(LoadingView::Stage::AlmostReady);
     } else if (stage == QLatin1String("ended")) {
-        qInfo("wildos-rdp: loading window %u: the app ended before it opened", token);
+        qInfo("featheros-rdp: loading window %u: the app ended before it opened", token);
         w->setLoadingEnded();
         return true;
     }
@@ -661,7 +661,7 @@ void Rail::order(const RailOrder &o)
     }
     s.fields |= f;
 
-    if (qEnvironmentVariableIsSet("WILDOS_RDP_DEBUG")) {
+    if (qEnvironmentVariableIsSet("FEATHEROS_RDP_DEBUG")) {
         qInfo("window %08x%s fields=%08x style=%08x ex=%08x owner=%08x show=%u rect=%d,%d %dx%d title=%s", o.id, o.created ? " new" : "", f,
               s.style, s.exStyle, s.owner, s.showState, s.offset.x(), s.offset.y(), s.size.width(), s.size.height(), qPrintable(s.title));
     }
@@ -756,7 +756,7 @@ void Rail::realize(quint32 id)
         return;
     }
     // A full screen window is never a popup, whatever its styles: a popup
-    // here stays above every other window, Wild OS's own included, and
+    // here stays above every other window, FeatherOS's own included, and
     // cannot fill the screen (issue 92: LogMeIn's full screen view).
     const int fullMonitor = fullScreenMonitor(s);
     const bool popup = fullMonitor < 0 && isPopup(s.style, s.exStyle);
@@ -1010,7 +1010,7 @@ void Rail::log(quint32 id, const QString &what) const
     // One line for each decision about a window, always: what a test on real
     // hardware needs to tell why a window looks the way it does.
     const RailOrder s = m_pending.value(id).state;
-    qInfo("wildos-rdp: window %08x [%s, style %08x ex %08x owner %08x %dx%d] %s", id, qPrintable(m_processes.value(id, QStringLiteral("?"))),
+    qInfo("featheros-rdp: window %08x [%s, style %08x ex %08x owner %08x %dx%d] %s", id, qPrintable(m_processes.value(id, QStringLiteral("?"))),
           s.style, s.exStyle, s.owner, s.size.width(), s.size.height(), qPrintable(what));
 }
 
@@ -1022,7 +1022,7 @@ void Rail::process(quint32 id, const QString &image, const QString &appUserModel
     if (auto it = m_closing.find(id); it != m_closing.end()) {
         it->pid = pid;
     }
-    qInfo("wildos-rdp: window %08x belongs to %s (process %u%s%s)", id, qPrintable(image), pid, appUserModel.isEmpty() ? "" : ", ",
+    qInfo("featheros-rdp: window %08x belongs to %s (process %u%s%s)", id, qPrintable(image), pid, appUserModel.isEmpty() ? "" : ", ",
           qPrintable(appUserModel));
     if (m_deciding.remove(id)) {
         if (m_pending.contains(id) && !m_windows.contains(id)) {
@@ -1308,7 +1308,7 @@ void Rail::surface(quint64 id, quint16 surfaceId, const QRegion &damage, const Q
         const qint64 at = it->since.elapsed();
         if (it->firstDamage < 0) {
             it->firstDamage = at;
-            if (qEnvironmentVariableIsSet("WILDOS_RDP_CLOSE_TIMING")) {
+            if (qEnvironmentVariableIsSet("FEATHEROS_RDP_CLOSE_TIMING")) {
                 log(quint32(id), QStringLiteral("drew again %1 ms after its close").arg(at));
             }
         }
@@ -1397,7 +1397,7 @@ QJsonObject Rail::placements()
 
 void Rail::savePlacement(const QString &appId, const QPoint &at)
 {
-    if (!appId.startsWith(QLatin1String("wildos-winmode-")) && !appId.startsWith(QLatin1String("windows-"))) {
+    if (!appId.startsWith(QLatin1String("featheros-winmode-")) && !appId.startsWith(QLatin1String("windows-"))) {
         return;
     }
     QSettings s(settingsPath(), QSettings::IniFormat);

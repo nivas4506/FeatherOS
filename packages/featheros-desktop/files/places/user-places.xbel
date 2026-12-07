@@ -22,7 +22,7 @@
     <bookmark:icon name="user-home"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/0</ID>
+    <ID>featheros/0</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -35,7 +35,7 @@
     <bookmark:icon name="user-desktop"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/1</ID>
+    <ID>featheros/1</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -48,7 +48,7 @@
     <bookmark:icon name="folder-documents"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/2</ID>
+    <ID>featheros/2</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -61,7 +61,7 @@
     <bookmark:icon name="folder-download"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/3</ID>
+    <ID>featheros/3</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -74,7 +74,7 @@
     <bookmark:icon name="folder-pictures"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/4</ID>
+    <ID>featheros/4</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -87,7 +87,7 @@
     <bookmark:icon name="folder-music"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/5</ID>
+    <ID>featheros/5</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -100,7 +100,7 @@
     <bookmark:icon name="folder-videos"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/6</ID>
+    <ID>featheros/6</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>false</IsHidden>
    </metadata>
@@ -113,7 +113,7 @@
     <bookmark:icon name="user-trash"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/7</ID>
+    <ID>featheros/7</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>true</IsHidden>
    </metadata>
@@ -126,7 +126,7 @@
     <bookmark:icon name="folder-network"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/8</ID>
+    <ID>featheros/8</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>true</IsHidden>
    </metadata>
@@ -139,7 +139,7 @@
     <bookmark:icon name="document-open-recent"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/9</ID>
+    <ID>featheros/9</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>true</IsHidden>
    </metadata>
@@ -152,7 +152,7 @@
     <bookmark:icon name="folder-open-recent"/>
    </metadata>
    <metadata owner="http://www.kde.org">
-    <ID>wildos/10</ID>
+    <ID>featheros/10</ID>
     <isSystemItem>true</isSystemItem>
     <IsHidden>true</IsHidden>
    </metadata>

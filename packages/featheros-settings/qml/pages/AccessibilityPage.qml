@@ -3,15 +3,15 @@ import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Accessibility, laid out as SettingsAccessibility.dc.html: a line about the
 // shortcuts, then Seeing on the left beside Hearing and Keyboard and touch
 // on the right (one column when the window is narrow). Every switch is bound
 // to Accessibility, which reads the system each time this page is made, so
 // leaving and coming back always shows what is really set. Each row with a
-// shortcut shows its keys; wildos-access makes them work on the lock and
+// shortcut shows its keys; featheros-access makes them work on the lock and
 // sign-in screens as well.
 PageScroll {
     id: page
@@ -275,7 +275,7 @@ PageScroll {
 
                     UI.SettingRow {
                         title: qsTr("Stronger text on glass")
-                        description: qsTr("Solid backing and brighter text on the taskbar, Start, flyouts and Wild OS apps")
+                        description: qsTr("Solid backing and brighter text on the taskbar, Start, flyouts and FeatherOS apps")
                         status: page.onOff(Accessibility.strongerText)
 
                         UI.Toggle {

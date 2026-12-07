@@ -1,0 +1,23 @@
+[Unit]
+Description=Check or change a PIN
+CollectMode=inactive-or-failed
+
+[Service]
+ExecStart=/usr/libexec/featheros/featheros-pin --serve
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# Reads /etc/shadow through unix_chkpwd when a PIN is set and writes only
+# its own folders: /var/lib/featheros/pin, and /run/featheros-pin, where a PIN
+# sign-in is noted for featheros-wallet-keys until the session takes its key.
+StateDirectory=featheros/pin
+StateDirectoryMode=0755
+RuntimeDirectory=featheros-pin
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateNetwork=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX

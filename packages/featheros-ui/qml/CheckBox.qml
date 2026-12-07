@@ -3,8 +3,8 @@ import QtQuick.Templates as T
 
 // The design's check box (BringFiles.dc, StarterApps.dc): a 20px square
 // with a 6px radius, outlined at 1.5px when clear, accent filled with a
-// 13px on-accent tick (stroke 3) when ticked. From wildos-welcome
-// CheckMark, the only implementation that matches; wildos-files CheckRow
+// 13px on-accent tick (stroke 3) when ticked. From featheros-welcome
+// CheckMark, the only implementation that matches; featheros-files CheckRow
 // draws 18px at radius 5. A partly ticked box shows a dash.
 T.CheckBox {
     id: control

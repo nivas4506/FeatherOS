@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The mini player: a small window that stays above the others with the
 // cover, the song, the transport controls and the seek bar. Drag it by

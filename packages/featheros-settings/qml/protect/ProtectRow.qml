@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // A 58px row of Check this PC and Your plan: an icon (bare, or on an
 // accent tile with `tiled`), the title over a muted line, and whatever the

@@ -1,6 +1,6 @@
 import QtQuick
 import org.kde.plasma.networkmanagement as PlasmaNM
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 import "components"
 

@@ -38,7 +38,7 @@ for (let i = 0; i < list.length; i++) {
     const g = w.frameGeometry;
     out.push({id: w.internalId.toString(), x: g.x, y: g.y, width: g.width, height: g.height, caption: w.caption});
 }
-callDBus("org.wildos.screenshot", "/WindowList", "org.wildos.Screenshot", "setWindows", JSON.stringify(out));
+callDBus("org.featheros.screenshot", "/WindowList", "org.featheros.Screenshot", "setWindows", JSON.stringify(out));
 )JS";
 }
 
@@ -75,7 +75,7 @@ QImage Grabber::callKWin(const QString &method, const QVariantList &arguments)
         if (reply.errorName() == QLatin1String("org.kde.KWin.ScreenShot2.Error.NoAuthorized")
             || reply.errorName() == QLatin1String("org.freedesktop.DBus.Error.ServiceUnknown")) {
             m_kwinWorks = false;
-            qWarning("KWin will not take screenshots for Wild OS Capture: %s", qPrintable(reply.errorMessage()));
+            qWarning("KWin will not take screenshots for FeatherOS Capture: %s", qPrintable(reply.errorMessage()));
         }
         ::close(fds[0]);
         return {};
@@ -136,7 +136,7 @@ QImage Grabber::grabWindow(const QString &id, bool includePointer)
 
 void Grabber::requestWindows()
 {
-    auto *script = new QTemporaryFile(QStringLiteral("%1/wildos-capture-XXXXXX.js").arg(QDir::tempPath()), this);
+    auto *script = new QTemporaryFile(QStringLiteral("%1/featheros-capture-XXXXXX.js").arg(QDir::tempPath()), this);
     if (!script->open()) {
         delete script;
         Q_EMIT windowsArrived({});
@@ -145,7 +145,7 @@ void Grabber::requestWindows()
     script->write(windowScript);
     script->flush();
 
-    const QString plugin = QStringLiteral("wildos-capture-windows");
+    const QString plugin = QStringLiteral("featheros-capture-windows");
     auto scripting = [](const QString &method, const QVariantList &args) {
         QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Scripting"),
                                                               QStringLiteral("org.kde.kwin.Scripting"), method);

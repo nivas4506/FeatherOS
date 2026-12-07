@@ -4,15 +4,15 @@ using System.Globalization;
 using System.IO;
 using Microsoft.Win32;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
-    // Light or dark and the accent colour, from Wild OS (brief 5.4 step 8).
+    // Light or dark and the accent colour, from FeatherOS (brief 5.4 step 8).
     // Windows draws the title bars of RemoteApp windows itself, so these
     // decide whether they match the rest of the desktop. The values are the
     // ones Settings, Personalisation, Colours writes.
     static class Theme
     {
-        public const string StateFile = @"C:\ProgramData\WildOS\theme.json";
+        public const string StateFile = @"C:\ProgramData\FeatherOS\theme.json";
 
         public static void Save(Dictionary<string, object> theme)
         {

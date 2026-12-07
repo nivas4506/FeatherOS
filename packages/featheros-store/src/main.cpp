@@ -19,17 +19,17 @@
 
 namespace
 {
-const QString serviceName = QStringLiteral("org.wildos.Store");
+const QString serviceName = QStringLiteral("org.featheros.Store");
 const QString objectPath = QStringLiteral("/Store");
-const QString interfaceName = QStringLiteral("org.wildos.Store");
+const QString interfaceName = QStringLiteral("org.featheros.Store");
 }
 
-// A second "wildos-store --app x" (from Start, Welcome or the .exe handler)
+// A second "featheros-store --app x" (from Start, Welcome or the .exe handler)
 // brings the open Store forward on that app instead of opening another one.
 class Remote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Store")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Store")
 
 public:
     explicit Remote(QQmlApplicationEngine *engine)
@@ -66,15 +66,15 @@ int main(int argc, char *argv[])
     storeClock();
     QGuiApplication app(argc, argv);
     qCInfo(lcStore) << "timing: application up at" << storeClock() << "ms";
-    app.setApplicationName(QStringLiteral("wildos-store"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-store"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Store"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_STORE_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.store"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.store"), QIcon::fromTheme(QStringLiteral("plasmadiscover"))));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_STORE_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.store"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.store"), QIcon::fromTheme(QStringLiteral("plasmadiscover"))));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Store"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Store"));
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption appOption(QStringLiteral("app"), QStringLiteral("Open the page of this app (an AppStream ID, package or Flathub ID)."),
@@ -127,7 +127,7 @@ int main(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] {
         QCoreApplication::exit(1);
     }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.Store", "Main");
+    engine.loadFromModule("FeatherOS.Store", "Main");
     qCInfo(lcStore) << "timing: window built at" << storeClock() << "ms";
 
     // The first frame, and the first one drawn once the catalogue is in, are

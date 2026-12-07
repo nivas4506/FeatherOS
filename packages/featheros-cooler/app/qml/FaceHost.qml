@@ -1,8 +1,8 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.Cooler.Faces
+import FeatherOS.Cooler
+import FeatherOS.Cooler.Faces
 
-// A face from WildOS.Cooler.Faces at this item's size. Only FacePreview
+// A face from FeatherOS.Cooler.Faces at this item's size. Only FacePreview
 // loads this file, and only when that module is built into the window.
 Item {
     id: host

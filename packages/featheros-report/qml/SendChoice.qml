@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One way of sending it (ReportSend.dc): an 18px radio, a 20px icon, the
 // name with an optional chip, and a line on what happens. Chosen: a 2px

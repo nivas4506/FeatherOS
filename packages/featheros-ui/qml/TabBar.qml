@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // The tabs of a title bar: TabButtons share the room left of the window
 // buttons (72 to 220 each, 4 apart) with a 32px + after the last, which
-// emits newTabRequested. From wildos-files TitleBar. Sits on the bottom of
+// emits newTabRequested. From featheros-files TitleBar. Sits on the bottom of
 // a 42px TitleBar so the current tab joins the bar below it.
 //
 // With `reorderable`, dragging a tab sideways past its neighbour emits

@@ -9,10 +9,10 @@
 
 namespace
 {
-// Made by udev only while a cooler Wild OS drives is plugged in
-// (packages/wildos-cooler, 70-wildos-cooler.rules). Asking the service on a
+// Made by udev only while a cooler FeatherOS drives is plugged in
+// (packages/featheros-cooler, 70-featheros-cooler.rules). Asking the service on a
 // PC without one would start it for nothing.
-const QString coolerDevice = QStringLiteral("/dev/wildos-cooler");
+const QString coolerDevice = QStringLiteral("/dev/featheros-cooler");
 
 QVariantMap row(const QString &name, double degrees)
 {
@@ -63,8 +63,8 @@ void Temperatures::askCooler()
         m_liquid = -1;
         return;
     }
-    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("io.wildos.Cooler"), QStringLiteral("/io/wildos/Cooler"),
-                                                          QStringLiteral("io.wildos.Cooler1"), QStringLiteral("Readings"));
+    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("io.featheros.Cooler"), QStringLiteral("/io/featheros/Cooler"),
+                                                          QStringLiteral("io.featheros.Cooler1"), QStringLiteral("Readings"));
     message.setAutoStartService(false);
     m_askingCooler = true;
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(message, 2000), this);

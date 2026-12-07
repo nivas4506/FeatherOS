@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-overlays VERSION 0.1.0 LANGUAGES C CXX)
+project(featheros-overlays VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -24,37 +24,37 @@ qt_standard_project_setup(REQUIRES 6.8)
 # The pieces both the shell (toasts, on-screen displays) and the apps below
 # need: placing a window on a screen edge above everything, and the state of
 # Caps Lock and Num Lock.
-qt_add_qml_module(wildosoverlays
-    URI org.wildos.overlays
+qt_add_qml_module(featherosoverlays
+    URI org.featheros.overlays
     VERSION 1.0
-    PLUGIN_TARGET wildosoverlays
+    PLUGIN_TARGET featherosoverlays
     NO_PLUGIN_OPTIONAL
-    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/org/wildos/overlays
+    OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/qml/org/featheros/overlays
     SOURCES
         plugin/overlayplacement.cpp plugin/overlayplacement.h
         plugin/keystate.cpp plugin/keystate.h
 )
-target_include_directories(wildosoverlays PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugin)
-target_link_libraries(wildosoverlays PRIVATE
+target_include_directories(featherosoverlays PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugin)
+target_link_libraries(featherosoverlays PRIVATE
     Qt6::Gui Qt6::Qml Qt6::Quick
     KF6::WindowSystem KF6::GuiAddons LayerShellQt::Interface
 )
-set(OVERLAYS_QML_DIR ${QT6_INSTALL_QML}/org/wildos/overlays)
-install(TARGETS wildosoverlays LIBRARY DESTINATION ${OVERLAYS_QML_DIR})
+set(OVERLAYS_QML_DIR ${QT6_INSTALL_QML}/org/featheros/overlays)
+install(TARGETS featherosoverlays LIBRARY DESTINATION ${OVERLAYS_QML_DIR})
 install(FILES
-    ${CMAKE_BINARY_DIR}/qml/org/wildos/overlays/qmldir
-    ${CMAKE_BINARY_DIR}/qml/org/wildos/overlays/wildosoverlays.qmltypes
+    ${CMAKE_BINARY_DIR}/qml/org/featheros/overlays/qmldir
+    ${CMAKE_BINARY_DIR}/qml/org/featheros/overlays/featherosoverlays.qmltypes
     DESTINATION ${OVERLAYS_QML_DIR})
 
 # Ctrl+V on behalf of the clipboard and emoji panel, through KWin's fake
 # input.
-add_library(wildosoverlays-wayland STATIC common/fakekeyboard.cpp common/fakekeyboard.h)
-qt6_generate_wayland_protocol_client_sources(wildosoverlays-wayland FILES
+add_library(featherosoverlays-wayland STATIC common/fakekeyboard.cpp common/fakekeyboard.h)
+qt6_generate_wayland_protocol_client_sources(featherosoverlays-wayland FILES
     ${PLASMA_WAYLAND_PROTOCOLS_DIR}/fake-input.xml
 )
-target_include_directories(wildosoverlays-wayland PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries(wildosoverlays-wayland PUBLIC Qt6::Gui Qt6::WaylandClient Wayland::Client)
-set_target_properties(wildosoverlays-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(featherosoverlays-wayland PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(featherosoverlays-wayland PUBLIC Qt6::Gui Qt6::WaylandClient Wayland::Client)
+set_target_properties(featherosoverlays-wayland PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # Win+V and Win+full stop.
 add_custom_command(
@@ -67,14 +67,14 @@ add_custom_command(
     DEPENDS tools/make-emoji.py
     COMMENT "Building the emoji list from Unicode and CLDR data")
 
-qt_add_executable(wildos-clipboard clipboard/main.cpp)
+qt_add_executable(featheros-clipboard clipboard/main.cpp)
 file(GLOB CLIPBOARD_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} clipboard/qml/*.qml)
 foreach(file ${CLIPBOARD_QML})
     get_filename_component(name ${file} NAME)
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
-qt_add_qml_module(wildos-clipboard
-    URI WildOS.Clipboard
+qt_add_qml_module(featheros-clipboard
+    URI FeatherOS.Clipboard
     QML_FILES ${CLIPBOARD_QML}
     SOURCES
         clipboard/panelapp.cpp clipboard/panelapp.h
@@ -83,27 +83,27 @@ qt_add_qml_module(wildos-clipboard
         clipboard/emojimodel.cpp clipboard/emojimodel.h
 )
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/emoji.json PROPERTIES QT_RESOURCE_ALIAS emoji.json)
-qt_add_resources(wildos-clipboard emojidata PREFIX /wildos FILES ${CMAKE_CURRENT_BINARY_DIR}/emoji.json)
-target_include_directories(wildos-clipboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/clipboard)
-target_link_libraries(wildos-clipboard PRIVATE
+qt_add_resources(featheros-clipboard emojidata PREFIX /featheros FILES ${CMAKE_CURRENT_BINARY_DIR}/emoji.json)
+target_include_directories(featheros-clipboard PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/clipboard)
+target_link_libraries(featheros-clipboard PRIVATE
     Qt6::Widgets Qt6::DBus Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::DBusAddons KF6::GuiAddons KF6::ConfigCore KF6::WindowSystem
-    wildosoverlays-wayland
+    featherosoverlays-wayland
 )
 
-install(TARGETS wildos-clipboard RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS featheros-clipboard RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(FILES
-    data/org.wildos.clipboard.desktop
+    data/org.featheros.clipboard.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/org.wildos.clipboard-autostart.desktop
-    DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart RENAME org.wildos.clipboard.desktop)
+install(FILES data/org.featheros.clipboard-autostart.desktop
+    DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg/autostart RENAME org.featheros.clipboard.desktop)
 install(FILES data/klipperrc DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/xdg)
 # Plasma reads the on-screen display from its shell package only; this shim
-# there loads the Wild OS one from the look-and-feel package.
+# there loads the FeatherOS one from the look-and-feel package.
 install(FILES shell-osd/Osd.qml DESTINATION ${CMAKE_INSTALL_DATADIR}/plasma/shells/org.kde.plasma.desktop/contents/osd)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -117,4 +117,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

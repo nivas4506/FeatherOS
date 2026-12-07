@@ -15,7 +15,7 @@ class Service;
 //  - a ringing call offers Decline, On phone (stop showing it here) and
 //    Answer, and goes away when the phone stops ringing.
 // Packets: kdeconnect.sms.messages and kdeconnect.sms.request for texts,
-// kdeconnect.telephony and wildos.call.control for calls.
+// kdeconnect.telephony and featheros.call.control for calls.
 class Telephony : public QObject
 {
     Q_OBJECT

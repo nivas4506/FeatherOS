@@ -2,8 +2,8 @@
 
 #include <QColor>
 
-// The few WildOS.UI tokens the loading window needs, read the way
-// wildos-ui's Theme reads them (kdeglobals, wildosrc and the theme's JSON),
+// The few FeatherOS.UI tokens the loading window needs, read the way
+// featheros-ui's Theme reads them (kdeglobals, featherosrc and the theme's JSON),
 // so the window matches the rest of the desktop without loading QML.
 struct Style {
     bool dark = true;

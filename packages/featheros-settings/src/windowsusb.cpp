@@ -13,16 +13,16 @@
 
 namespace
 {
-const QString service = QStringLiteral("org.wildos.WindowsMode1");
-const QString path = QStringLiteral("/org/wildos/WindowsMode1");
-const QString host = QStringLiteral("org.wildos.WindowsMode1.Host");
-const QString allowHelper = QStringLiteral("/usr/libexec/wildos/usb-devices");
+const QString service = QStringLiteral("org.featheros.WindowsMode1");
+const QString path = QStringLiteral("/org/featheros/WindowsMode1");
+const QString host = QStringLiteral("org.featheros.WindowsMode1.Host");
+const QString allowHelper = QStringLiteral("/usr/libexec/featheros/usb-devices");
 }
 
 WindowsUsb::WindowsUsb(QObject *parent)
     : QObject(parent)
 {
-    m_installed = !QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty();
+    m_installed = !QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty();
     if (m_installed) {
         QDBusConnection::systemBus().connect(service, path, host, QStringLiteral("UsbChanged"), this, SLOT(reload()));
     }

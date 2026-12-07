@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // The 30px status bar: how many items, how many selected and their size,
 // and the details and icons switches.
@@ -12,7 +12,7 @@ Item {
     height: Metrics.statusHeight
     // This computer lists its six Home folders above the drives the model
     // holds, and counts both, as Windows does.
-    readonly property int itemCount: folder ? folder.count + (folder.url.toString() === "wildos:computer" ? 6 : 0) : 0
+    readonly property int itemCount: folder ? folder.count + (folder.url.toString() === "featheros:computer" ? 6 : 0) : 0
 
     // one is the whole phrase for 1; many is a qsTr("%Ln items", "", n) numerus
     // string, so languages with more than two plural forms get theirs.

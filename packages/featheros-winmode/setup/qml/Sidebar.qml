@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The left column of the setup sheet (WinModeCheck.dc to WinModeReady.dc):
 // 260 wide on the sunken 0.28 band, the 30px tile and "Windows mode" at
@@ -55,7 +55,7 @@ Item {
                 width: 30
                 height: 30
                 sourceSize: Qt.size(60, 60)
-                source: "qrc:/qt/qml/WildOS/WinMode/images/wild-os-icon.svg"
+                source: "qrc:/qt/qml/FeatherOS/WinMode/images/featheros-icon.svg"
             }
 
             UI.Label {

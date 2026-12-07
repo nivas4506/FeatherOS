@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -21,12 +21,12 @@ public:
         if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
             return nullptr;
         }
-        // The sign-in screen counts Shift itself (WildOS.UI AccessShortcuts)
+        // The sign-in screen counts Shift itself (FeatherOS.UI AccessShortcuts)
         // and has no prompt to show.
         if (qEnvironmentVariable("XDG_SESSION_CLASS") == QLatin1String("greeter")) {
             return nullptr;
         }
-        return std::make_unique<WildOS::StickyShortcut>();
+        return std::make_unique<FeatherOS::StickyShortcut>();
     }
 };
 

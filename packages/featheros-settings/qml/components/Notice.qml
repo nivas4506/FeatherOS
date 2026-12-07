@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The outcome of something a page just did ("Printer added", "The account
 // was not created"), as a status card at the top of the page that stays

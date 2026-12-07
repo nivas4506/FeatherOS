@@ -62,7 +62,7 @@ QStringList sharedRoots()
 const QStringList sharedNames = {QStringLiteral("applications"), QStringLiteral("icons"), QStringLiteral("pixmaps"), QStringLiteral("flatpak"),
                                  QStringLiteral("Trash"), QStringLiteral("fonts"), QStringLiteral("mime"), QStringLiteral("themes"),
                                  QStringLiteral("kservices6"), QStringLiteral("plasma"), QStringLiteral("dbus-1"), QStringLiteral("systemd"),
-                                 QStringLiteral("autostart"), QStringLiteral("wildos"), QStringLiteral("kde"), QStringLiteral("gtk-3.0"),
+                                 QStringLiteral("autostart"), QStringLiteral("featheros"), QStringLiteral("kde"), QStringLiteral("gtk-3.0"),
                                  QStringLiteral("gtk-4.0"), QStringLiteral("recently-used.xbel"), QStringLiteral("user-places.xbel")};
 
 // The program a launcher starts, past "env" and its VAR=value settings.
@@ -151,12 +151,12 @@ QDateTime flatpakChanged(const QString &launcher)
 }
 
 // Packages that make up the desktop itself. Removing any of them would take
-// Wild OS apart, whatever the dependency tree allows.
-const QStringList coreMetapackages = {QStringLiteral("wildos-desktop"), QStringLiteral("wildos-base"), QStringLiteral("wildos-branding")};
+// FeatherOS apart, whatever the dependency tree allows.
+const QStringList coreMetapackages = {QStringLiteral("featheros-desktop"), QStringLiteral("featheros-base"), QStringLiteral("featheros-branding")};
 
 // The Store and Settings are how people add, remove and fix everything else,
-// so they stay even though Wild OS only recommends the Store.
-const QStringList managementPackages = {QStringLiteral("plasma-discover"), QStringLiteral("systemsettings"), QStringLiteral("wildos-settings"),
+// so they stay even though FeatherOS only recommends the Store.
+const QStringList managementPackages = {QStringLiteral("plasma-discover"), QStringLiteral("systemsettings"), QStringLiteral("featheros-settings"),
                                         QStringLiteral("kinfocenter")};
 
 QStringList dependsOf(const QString &status, const QString &package)
@@ -206,7 +206,7 @@ AppsModel::AppsModel(QObject *parent)
 QHash<QString, QString> AppsModel::desktopOwners() const
 {
     QHash<QString, QString> owners;
-    // A Wild OS package that ships a launcher whole under a stock app's id
+    // A FeatherOS package that ships a launcher whole under a stock app's id
     // (Write is libreoffice-writer.desktop) owns that app, not the stock
     // package whose launcher it stands in for.
     QHash<QString, QString> shipped;
@@ -222,7 +222,7 @@ QHash<QString, QString> AppsModel::desktopOwners() const
             const QByteArray line = file.readLine().trimmed();
             if (line.startsWith("/usr/share/applications/") && line.endsWith(".desktop")) {
                 owners.insert(QFileInfo(QString::fromUtf8(line)).fileName(), package);
-            } else if (line.startsWith("/usr/share/wildos/launchers/") && line.endsWith(".desktop")) {
+            } else if (line.startsWith("/usr/share/featheros/launchers/") && line.endsWith(".desktop")) {
                 shipped.insert(QFileInfo(QString::fromUtf8(line)).fileName(), package);
             }
         }
@@ -271,17 +271,17 @@ void AppsModel::reload()
         app.flatpak = service->property<QString>(QStringLiteral("X-Flatpak"));
         app.userFlatpak = service->entryPath().contains(QLatin1String("/.local/share/flatpak/"));
         app.package = owners.value(QFileInfo(service->entryPath()).fileName());
-        // Wild OS's own apps are only recommended by the desktop, so they
+        // FeatherOS's own apps are only recommended by the desktop, so they
         // can go; what the desktop depends on cannot.
         app.protectedApp = app.flatpak.isEmpty() && (app.package.isEmpty() || core.contains(app.package));
         // A launcher in the home folder for a program in the home folder,
         // put there by the app's own installer. Windows mode writes its
         // apps' launchers there too.
         const QString entry = QFileInfo(service->entryPath()).canonicalFilePath();
-        if (id.startsWith(QLatin1String("wildos-winmode-")) && service->property<QString>(QStringLiteral("X-WildOS-Engine")) == QLatin1String("windows-mode")) {
+        if (id.startsWith(QLatin1String("featheros-winmode-")) && service->property<QString>(QStringLiteral("X-FeatherOS-Engine")) == QLatin1String("windows-mode")) {
             app.windowsApp = true;
             app.protectedApp = false;
-        } else if (app.flatpak.isEmpty() && app.package.isEmpty() && !id.startsWith(QLatin1String("wildos-"))
+        } else if (app.flatpak.isEmpty() && app.package.isEmpty() && !id.startsWith(QLatin1String("featheros-"))
             && entry.startsWith(homePath() + QStringLiteral("/.local/share/applications/"))) {
             findHomeFiles(app, entry, service->exec(), service->icon());
             app.homeApp = !app.files.isEmpty();
@@ -480,7 +480,7 @@ void AppsModel::applyFilter()
         std::reverse(m_shown.begin(), m_shown.end());
     } else if (m_sort == QLatin1String("date")) {
         // Apps with no date to go by come last, and apps that arrived
-        // together (everything Wild OS came with) stay in name order.
+        // together (everything FeatherOS came with) stay in name order.
         std::stable_sort(m_shown.begin(), m_shown.end(), [](const App &a, const App &b) {
             if (a.changed.isValid() != b.changed.isValid()) {
                 return a.changed.isValid();
@@ -620,9 +620,9 @@ void AppsModel::uninstall(const QString &id, bool withData)
 // long as a cold start and Windows finding the uninstaller take.
 void AppsModel::uninstallWindowsApp(const App &app)
 {
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("/org/wildos/WindowsMode1"),
-                                                       QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("UninstallApp"));
-    call << app.id.mid(QStringLiteral("wildos-winmode-").size());
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("/org/featheros/WindowsMode1"),
+                                                       QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("UninstallApp"));
+    call << app.id.mid(QStringLiteral("featheros-winmode-").size());
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(call, 600000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, app] {
         watcher->deleteLater();

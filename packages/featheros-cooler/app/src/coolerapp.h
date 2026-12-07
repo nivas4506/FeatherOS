@@ -13,7 +13,7 @@
 
 // Everything the Cooler window shows and changes. The cooler itself is
 // behind Cooler::Backend; the user's choices are kept in
-// ~/.config/wildoscoolerrc and handed to the backend as they change.
+// ~/.config/featheroscoolerrc and handed to the backend as they change.
 // Nothing else is written, and nothing goes online.
 class CoolerApp : public QObject
 {
@@ -28,7 +28,7 @@ class CoolerApp : public QObject
     Q_PROPERTY(int fanCount READ fanCount NOTIFY deviceChanged)
     Q_PROPERTY(bool fansConnected READ fansConnected NOTIFY deviceChanged)
     Q_PROPERTY(bool hasLighting READ hasLighting NOTIFY deviceChanged)
-    // The WildOS.Cooler.Faces module is installed, so previews can draw
+    // The FeatherOS.Cooler.Faces module is installed, so previews can draw
     // the real faces.
     Q_PROPERTY(bool facesAvailable READ facesAvailable CONSTANT)
 

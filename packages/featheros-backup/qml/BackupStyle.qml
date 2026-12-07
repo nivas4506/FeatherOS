@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The values the board gives Backup that the system tokens do not have
 // (AppBackup.dc, AppBackupLight.dc), and the words for sizes, times and
@@ -32,7 +32,7 @@ QtObject {
     readonly property color badSoft: dark ? Qt.rgba(242 / 255, 139 / 255, 130 / 255, 0.14) : Qt.rgba(197 / 255, 55 / 255, 44 / 255, 0.10)
     readonly property color link: dark ? UI.Style.accent : UI.Style.accentText
 
-    readonly property string icon: "qrc:/qt/qml/WildOS/Backup/data/wildos-backup.svg"
+    readonly property string icon: "qrc:/qt/qml/FeatherOS/Backup/data/featheros-backup.svg"
 
     // The Keep choices: what restic keeps, and how it reads.
     readonly property var keepWithin: [

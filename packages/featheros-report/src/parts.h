@@ -5,8 +5,8 @@
 #include <QStringList>
 #include <QVariantList>
 
-// The parts of Wild OS someone can report a problem with: the first
-// question in the app, and what `--part` and wildos-report:<part> name.
+// The parts of FeatherOS someone can report a problem with: the first
+// question in the app, and what `--part` and featheros-report:<part> name.
 struct Part {
     QString id;
     QString name;

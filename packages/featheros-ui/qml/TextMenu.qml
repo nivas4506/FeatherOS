@@ -22,7 +22,7 @@ TapHandler {
     readonly property bool opened: menu !== null && menu.visible
     signal focusLeft()
 
-    // A field with an enabled NoPaste in it (Wild OS's own password boxes).
+    // A field with an enabled NoPaste in it (FeatherOS's own password boxes).
     function pasteBlocked(f): bool {
         for (let i = 0; i < f.data.length; ++i) {
             if (f.data[i] instanceof NoPaste && f.data[i].enabled) {
@@ -69,8 +69,8 @@ TapHandler {
             entries.push({ separator: true });
         }
         entries.push({ text: qsTr("Select all"), icon: "select-all", shortcut: "Ctrl+A", enabled: f.length > 0, run: () => f.selectAll() });
-        if (editable && !secret && System.canRun("wildos-clipboard")) {
-            entries.push({ text: qsTr("Emoji"), icon: "emoji", shortcut: "Win+.", run: () => System.run("wildos-clipboard", ["--emoji"]) });
+        if (editable && !secret && System.canRun("featheros-clipboard")) {
+            entries.push({ text: qsTr("Emoji"), icon: "emoji", shortcut: "Win+.", run: () => System.run("featheros-clipboard", ["--emoji"]) });
         }
         f.forceActiveFocus(Qt.PopupFocusReason);
         menu.entries = entries;

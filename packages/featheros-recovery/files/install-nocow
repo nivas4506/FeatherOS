@@ -17,7 +17,7 @@ if [ "$(stat -f -c %T "$root")" = btrfs ]; then
     chmod 1777 "$root/var/tmp"
     chattr +C "$root/var/tmp"
 fi
-for d in "$root/var/lib/wildos/winmode" "$root/var/lib/libvirt"; do
+for d in "$root/var/lib/featheros/winmode" "$root/var/lib/libvirt"; do
     if [ -d "$d" ] && [ "$(stat -f -c %T "$d")" = btrfs ]; then
         chattr +C "$d"
     fi

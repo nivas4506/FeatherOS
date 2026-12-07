@@ -4,7 +4,7 @@
 
 // The on-screen keyboard's languages (Maliit's enabled-languages and
 // active-language). Shared by Settings, where they are chosen, and
-// wildos-access, which fills them from the keyboard layouts until then.
+// featheros-access, which fills them from the keyboard layouts until then.
 namespace OskLangs
 {
 // Maliit's language folders, such as "en", "ar" or "fr-ch".

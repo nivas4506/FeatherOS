@@ -13,9 +13,9 @@
 
 namespace
 {
-const QString service = QStringLiteral("io.wildos.Lighting");
-const QString path = QStringLiteral("/io/wildos/Lighting");
-const QString interface = QStringLiteral("io.wildos.Lighting1");
+const QString service = QStringLiteral("io.featheros.Lighting");
+const QString path = QStringLiteral("/io/featheros/Lighting");
+const QString interface = QStringLiteral("io.featheros.Lighting1");
 }
 
 Lighting::Lighting(QObject *parent)
@@ -42,13 +42,13 @@ Lighting::Lighting(QObject *parent)
     if (bus.interface() && bus.interface()->isServiceRegistered(service)) {
         refresh();
     } else {
-        // Straight after an update the copy of wildos-lighting still
+        // Straight after an update the copy of featheros-lighting still
         // running may be one from before it could be asked anything.
         // Starting its unit again brings up the new one; where OpenRGB is
         // not installed the unit declines to start and nothing changes.
         QDBusMessage restart = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.systemd1"), QStringLiteral("/org/freedesktop/systemd1"),
                                                               QStringLiteral("org.freedesktop.systemd1.Manager"), QStringLiteral("RestartUnit"));
-        restart << QStringLiteral("wildos-lighting.service") << QStringLiteral("replace");
+        restart << QStringLiteral("featheros-lighting.service") << QStringLiteral("replace");
         bus.asyncCall(restart, 3000);
     }
 }

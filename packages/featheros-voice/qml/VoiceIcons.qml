@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // Voice's own line icons, on the system set's 24px grid and stroke, taken
-// from the board (AppVoice.dc). Anything not here comes from WildOS.UI Icons.
+// from the board (AppVoice.dc). Anything not here comes from FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "mic": "M12 2a3 3 0 0 0 -3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0 -3 -3zM19 10v2a7 7 0 0 1 -14 0v-2M12 19v3",

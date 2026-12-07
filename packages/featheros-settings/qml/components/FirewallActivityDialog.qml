@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // What the firewall blocked (FirewallActivity.dc): the latest connections
 // it turned away, today or over the week it keeps them, each with when,

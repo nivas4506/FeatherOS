@@ -4,7 +4,7 @@ import QtQuick
 
 // Terminal's own layout measurements: the settings view is laid out as the
 // Settings window is (Settings.dc.html). Colours, type sizes, radii and the
-// title bar height come from WildOS.UI's Style; the terminal's colour
+// title bar height come from FeatherOS.UI's Style; the terminal's colour
 // scheme is separate and comes from Config.
 QtObject {
     readonly property int navWidth: 300

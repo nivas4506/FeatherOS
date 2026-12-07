@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Security, as a plain card: what security-status reports (through
 // Protection), one row per protection with its state, and Check now. Home
@@ -131,7 +131,7 @@ HomeCard {
         chevron: false
         enabled: !Protection.busy
         rowHeight: card.compact ? 30 : 40
-        title: Protection.busy ? qsTr("Results show here in a moment") : qsTr("Wild OS couldn't read your protection")
+        title: Protection.busy ? qsTr("Results show here in a moment") : qsTr("FeatherOS couldn't read your protection")
         titleColor: UI.Style.inkMuted
         value: Protection.busy ? "" : qsTr("Check again")
         valueColor: UI.Style.accentText

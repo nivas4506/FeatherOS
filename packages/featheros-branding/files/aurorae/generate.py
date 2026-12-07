@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Builds the WildOS Aurorae window decoration from the design tokens.
+"""Builds the FeatherOS Aurorae window decoration from the design tokens.
 
     python3 generate.py
 
-Writes decoration.svg, the button SVGs, WildOSrc and metadata.desktop
-for the dark theme into WildOS/ and the light one into WildOSLight/, each in
+Writes decoration.svg, the button SVGs, FeatherOSrc and metadata.desktop
+for the dark theme into FeatherOS/ and the light one into FeatherOSLight/, each in
 its colour scheme's window colour so the title bar and the app read as one
-sheet. wildos-auto-theme puts on the one that matches the colour scheme. The
+sheet. featheros-auto-theme puts on the one that matches the colour scheme. The
 drop shadow is shadow-window (0 30px 80px rgba(10,12,16,0.45)); Aurorae turns
 everything drawn in the padding into the KWin window shadow. It is computed
 here as a Gaussian and embedded as PNG, because the Qt SVG renderer that KWin
@@ -23,12 +23,12 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # Each variant's window colour and text colours come from its colour scheme
-# (WildOS.colors, WildOSLight.colors, [Colors:Window]). The edge is Windows
-# 11's 1px border, Style.windowEdge in Wild OS apps: faint white on dark, a
+# (FeatherOS.colors, FeatherOSLight.colors, [Colors:Window]). The edge is Windows
+# 11's 1px border, Style.windowEdge in FeatherOS apps: faint white on dark, a
 # grey hairline on light that still shows against a white window behind.
 VARIANTS = {
-    "WildOS": {
-        "name": "Wild OS",
+    "FeatherOS": {
+        "name": "FeatherOS",
         "title": "#181a22",
         "ink": "#ffffff",
         "text": "255,255,255",
@@ -38,8 +38,8 @@ VARIANTS = {
         "hover": "#ffffff",
         "shadow_alpha": 0.45,
     },
-    "WildOSLight": {
-        "name": "Wild OS Light",
+    "FeatherOSLight": {
+        "name": "FeatherOS Light",
         "title": "#f3f3f3",
         "ink": "#1a1a1a",
         "text": "26,26,26",
@@ -208,7 +208,7 @@ def decoration_svg():
         groups.append('<g id="decoration-%s">%s%s</g>' % (name, shadow_image(x, y, w, h), vec))
     # Windows in the background cast a lighter shadow than the one in use, as
     # on Windows 11, so the window in front stands out. The decoration fades
-    # between the two as focus moves (wildos-shell's aurorae.qml).
+    # between the two as focus moves (featheros-shell's aurorae.qml).
     for name, (x, y, w, h, vec) in pieces.items():
         groups.append('<g id="decoration-inactive-%s">%s%s</g>' % (name, shadow_image(x, y, w, h, INACTIVE_SHADOW), vec))
     groups.append('<g id="decoration-inactive-center">%s</g>' % rect(CW, CTH, mid_w, mid_h, "#000000", 0))
@@ -283,7 +283,7 @@ def close_maximized_svg():
 
     A maximised window has square corners, so as on Windows 11 its close
     hover fills the corner. Aurorae buttons have no maximised state, so Wild
-    OS's aurorae.qml (wildos-shell) puts these under the close button of a
+    OS's aurorae.qml (featheros-shell) puts these under the close button of a
     maximised window, where they show through outside the rounded hover.
     They live in a file of their own because KSvg caches which elements a
     file has, and a cache made from an older close.svg would hide new ones.
@@ -307,7 +307,7 @@ def sheet(w, h, groups):
 METADATA = """[Desktop Entry]
 Name={name}
 Comment=42px glass title bar with Windows-order controls
-X-KDE-PluginInfo-Author=Wild OS
+X-KDE-PluginInfo-Author=FeatherOS
 X-KDE-PluginInfo-Name={id}
 X-KDE-PluginInfo-Version=1.0
 X-KDE-PluginInfo-License=GPL-2.0-or-later

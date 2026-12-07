@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One icon as DesktopIcons.dc draws it: a 92px tile (at medium size) with
 // 8 4 6 padding, the 48px icon, 6px gap and a 12px white label carrying

@@ -14,8 +14,8 @@
 
 namespace
 {
-const QString service = QStringLiteral("org.wildos.WindowsMode1");
-const QString path = QStringLiteral("/org/wildos/WindowsMode1");
+const QString service = QStringLiteral("org.featheros.WindowsMode1");
+const QString path = QStringLiteral("/org/featheros/WindowsMode1");
 }
 
 WindowsModeState::WindowsModeState(QObject *parent)
@@ -35,15 +35,15 @@ WindowsModeState::WindowsModeState(QObject *parent)
 
 bool WindowsModeState::installed() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-winmode")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-winmode")).isEmpty();
 }
 
 bool WindowsModeState::setUp()
 {
     // What the service itself checks before it quits when unused, and what
-    // Settings checks before asking it (wildos-settings WindowsMode).
-    return QFile::exists(QStringLiteral("/var/lib/wildos/winmode/domain.xml"))
-        || QFile::exists(QStringLiteral("/var/lib/wildos/winmode/setting-up"));
+    // Settings checks before asking it (featheros-settings WindowsMode).
+    return QFile::exists(QStringLiteral("/var/lib/featheros/winmode/domain.xml"))
+        || QFile::exists(QStringLiteral("/var/lib/featheros/winmode/setting-up"));
 }
 
 void WindowsModeState::refresh()

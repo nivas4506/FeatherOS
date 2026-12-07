@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The one button every app has, in each state StoreStates.dc.html draws:
 // Get, the waiting, downloading and installing rings, Open, Update,
@@ -20,7 +20,7 @@ T.AbstractButton {
     // A curated line for when there is no status to give ("Opens PSD").
     property string note
     property color noteColor: Metrics.inkTertiary
-    // What Get says: "Reinstall" for one of Wild OS's own apps.
+    // What Get says: "Reinstall" for one of FeatherOS's own apps.
     property string getLabel: qsTr("Get")
 
     // Turned into Open (or Update, or Installed) from a ring: the app page

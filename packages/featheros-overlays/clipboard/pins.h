@@ -7,7 +7,7 @@
 
 // Pinned clipboard items. Clipboard history is wiped every time the
 // computer starts (Klipper keeps nothing on disk), so pins live here on
-// their own: ~/.local/share/wildos/clipboard/pins.json, with pinned
+// their own: ~/.local/share/featheros/clipboard/pins.json, with pinned
 // pictures copied beside it. They stay until unpinned.
 class Pins : public QObject
 {

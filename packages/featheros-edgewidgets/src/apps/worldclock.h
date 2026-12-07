@@ -21,7 +21,7 @@ public:
     Q_INVOKABLE QVariantList timeZones() const;
     // "Tokyo" from "Asia/Tokyo"; "Ho Chi Minh" from "Asia/Ho_Chi_Minh".
     Q_INVOKABLE QString city(const QString &zoneId) const;
-    // The time in that zone now, in a Qt time format (WildOS.UI's
+    // The time in that zone now, in a Qt time format (FeatherOS.UI's
     // TimeFormat.shortFormat, so the 12 or 24-hour choice holds).
     Q_INVOKABLE QString timeIn(const QString &zoneId, const QString &format) const;
     // -1, 0 or 1: that zone's date is yesterday, today or tomorrow here.

@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // The in-place name editor. Enter or clicking away keeps the new name,
 // Escape puts the old one back. With extensions hidden only the name is

@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Wild OS restore points.
+"""FeatherOS restore points.
 
 The one tool that makes, lists, prunes and applies restore points, for
 Settings, the apt hooks, the kernel hook, the initramfs and start-up
@@ -8,7 +8,7 @@ recovery. See docs/recovery-design.md.
 Two backends, picked from the root filesystem:
   btrfs  a read-only snapshot of @ in /.snapshots/<id>/snapshot
   ext4   an rsync copy hard-linked to the previous point, in
-         /var/lib/wildos/restore-points/<id>/tree
+         /var/lib/featheros/restore-points/<id>/tree
 
 Either way each point has info.json and a copy of /boot (kernels and
 initramfs files) beside it, and an index of every point is kept
@@ -50,12 +50,12 @@ import time
 
 import _posixsubprocess  # noqa: F401  (subprocess loads it lazily)
 
-LOCK = "/run/lock/wildos-restore-points.lock"
-RUN = "/run/wildos-restore-points"
-EXT4_STORE = "/var/lib/wildos/restore-points"
+LOCK = "/run/lock/featheros-restore-points.lock"
+RUN = "/run/featheros-restore-points"
+EXT4_STORE = "/var/lib/featheros/restore-points"
 BTRFS_STORE = "/.snapshots"
-LOG = "/var/log/wildos-restore-points.log"
-HOLD_FILE = "/etc/apt/preferences.d/wildos-hold-back"
+LOG = "/var/log/featheros-restore-points.log"
+HOLD_FILE = "/etc/apt/preferences.d/featheros-hold-back"
 DPKG_LOG = "/var/log/dpkg.log"
 
 DEFAULTS = {"enabled": True, "keep": 5, "max_gb": 20}
@@ -69,14 +69,14 @@ LABEL_MAX = 80
 NOT_SYSTEM = [
     "/proc", "/sys", "/dev", "/run", "/tmp", "/mnt", "/media", "/lost+found",
     "/home", "/swapfile", "/swap", "/.snapshots", "/boot/*",
-    "/var/lib/wildos/restore-points", "/var/lib/wildos/reset",
+    "/var/lib/featheros/restore-points", "/var/lib/featheros/reset",
     "/var/log", "/var/cache", "/var/tmp",
     # Settings > System > History: what happened stays, going back included.
-    "/var/lib/wildos/history",
+    "/var/lib/featheros/history",
     # Windows mode: its disk, firmware variables, TPM and saved memory, and
     # the VM's definition. Going back never rolls Windows back.
-    "/var/lib/wildos/winmode", "/var/lib/libvirt", "/etc/libvirt",
-    "/etc/wildos/winmode.json",
+    "/var/lib/featheros/winmode", "/var/lib/libvirt", "/etc/libvirt",
+    "/etc/featheros/winmode.json",
 ]
 
 # Part of the system, but what the go-back dialog promises stays: Wi-Fi,
@@ -89,29 +89,29 @@ CARRY = [
     "/etc/hostname", "/etc/hosts", "/etc/localtime", "/etc/timezone",
     "/etc/default/locale", "/etc/default/keyboard", "/etc/vconsole.conf",
     "/etc/locale.gen", "/etc/machine-id", "/var/lib/dbus/machine-id",
-    "/etc/fstab", "/etc/crypttab", "/etc/wildos/encrypted",
-    "/etc/grub.d/30_windows", "/etc/wildos/protection-level",
-    "/etc/wildos/cpu-threads", "/etc/default/grub.d/41_wildos_cpu_threads.cfg",
-    "/etc/wildos/32bit", "/etc/default/grub.d/41_wildos_32bit.cfg", "/etc/sysctl.d/991-wildos-32bit.conf",
+    "/etc/fstab", "/etc/crypttab", "/etc/featheros/encrypted",
+    "/etc/grub.d/30_windows", "/etc/featheros/protection-level",
+    "/etc/featheros/cpu-threads", "/etc/default/grub.d/41_featheros_cpu_threads.cfg",
+    "/etc/featheros/32bit", "/etc/default/grub.d/41_featheros_32bit.cfg", "/etc/sysctl.d/991-featheros-32bit.conf",
     "/etc/udev/rules.d/60-steam-input.rules", "/etc/udev/rules.d/60-steam-vr.rules",
-    "/etc/apt/sources.list.d/wildos.sources", "/etc/apt/apt.conf.d/20auto-upgrades",
-    "/etc/apt/apt.conf.d/52wildos-restart", HOLD_FILE,
+    "/etc/apt/sources.list.d/featheros.sources", "/etc/apt/apt.conf.d/20auto-upgrades",
+    "/etc/apt/apt.conf.d/52featheros-restart", HOLD_FILE,
     # First-start setup: once it is done it must never come back.
-    "/var/lib/wildos/first-boot-setup", "/var/lib/wildos/first-boot-account",
-    "/etc/sddm.conf.d/99-wildos-setup.conf", "/etc/sddm.conf.d/98-wildos-first-sign-in.conf",
+    "/var/lib/featheros/first-boot-setup", "/var/lib/featheros/first-boot-account",
+    "/etc/sddm.conf.d/99-featheros-setup.conf", "/etc/sddm.conf.d/98-featheros-first-sign-in.conf",
 ]
 ACCOUNT_FILES = ["/etc/passwd", "/etc/shadow", "/etc/group", "/etc/gshadow", "/etc/subuid", "/etc/subgid"]
 
 # /boot is copied with each point, except what belongs to the boot loader in
-# the EFI partition or to Wild OS's own boot files.
+# the EFI partition or to FeatherOS's own boot files.
 BOOT_EXCLUDES = ["/efi/", "/grub/grubenv", "/grub/x86_64-efi/", "/grub/i386-pc/",
-                 "/grub/fonts/", "/grub/themes/", "/grub/locale/", "/wildos-restore/",
-                 "/wildos-recovery/", "/lost+found/"]
+                 "/grub/fonts/", "/grub/themes/", "/grub/locale/", "/featheros-restore/",
+                 "/featheros-recovery/", "/lost+found/"]
 
 HUMAN_UIDS = range(1000, 60000)
 
 RSYNC = ["rsync", "-aHAX", "--numeric-ids", "--delete", "--modify-window=-1"]
-# Size and time are not enough to tell versions apart: Wild OS packages give
+# Size and time are not enough to tell versions apart: FeatherOS packages give
 # every file the changelog's date, so two builds of one version can differ
 # in a file of the same size and time. Going back compares contents; making
 # a point compares contents only for files whose inode changed since the
@@ -463,7 +463,7 @@ def read_lines(path):
 
 def write_lines(path, lines, like):
     st = os.stat(like) if os.path.exists(like) else None
-    tmp = path + ".wildos-new"
+    tmp = path + ".featheros-new"
     with open(tmp, "w") as f:
         f.write("".join(l + "\n" for l in lines))
     if st:
@@ -555,7 +555,7 @@ def merge_accounts(base_root, current_root, out_root):
 
 def carry_over(src_root, dst_root):
     """Copy what stays (CARRY and NOT_SYSTEM's /etc parts) from src to dst."""
-    for p in CARRY + ["/etc/libvirt", "/etc/wildos/winmode.json"]:
+    for p in CARRY + ["/etc/libvirt", "/etc/featheros/winmode.json"]:
         src = src_root.rstrip("/") + p
         dst = dst_root.rstrip("/") + p
         if os.path.isdir(src) and not os.path.islink(src):
@@ -637,9 +637,9 @@ def describe(changes):
             driver = True
             continue
         m = BUILD.search(new or "")
-        if pkg.startswith("wildos-") and m:
+        if pkg.startswith("featheros-") and m:
             build = max(build, int(m.group(1)))
-        if new and new != "<none>" and (pkg.startswith("wildos-") or "+wildos" in new):
+        if new and new != "<none>" and (pkg.startswith("featheros-") or "+wildos" in new):
             holdable.append([pkg, new])
         name = app_name(pkg) if action in ("install", "upgrade") else ""
         if name and name not in apps:
@@ -758,11 +758,11 @@ def prune(store, measured=True):
 
 # ---------------------------------------------------------------- kernels
 
-KEPT = "/boot/wildos-restore"
+KEPT = "/boot/featheros-restore"
 
 
 def prune_kept_kernels(store):
-    """Keep in /boot/wildos-restore only kernels some restore point uses."""
+    """Keep in /boot/featheros-restore only kernels some restore point uses."""
     kept = store.path(KEPT)
     if not os.path.isdir(kept):
         return
@@ -804,7 +804,7 @@ def write_hold(root, info, days=14):
     if not pins:
         return
     until = int(time.time()) + days * 86400
-    lines = [f"# Written by Wild OS when going back to \"{info.get('label', '')}\".",
+    lines = [f"# Written by FeatherOS when going back to \"{info.get('label', '')}\".",
              f"# Expires: {until}", ""]
     for pkg, ver in pins:
         lines += [f"Package: {pkg}", f"Pin: version {ver}", "Pin-Priority: -1", ""]
@@ -896,7 +896,7 @@ def ext4_restore(store, info, target, boot_dir):
     """Copy a restore point back over the root at `target` (not running)."""
     pid = info["id"]
     keep = system_excludes(target) + CARRY + ACCOUNT_FILES
-    tmp_current = tempfile.mkdtemp(prefix="wildos-accounts-", dir=store.dir)
+    tmp_current = tempfile.mkdtemp(prefix="featheros-accounts-", dir=store.dir)
     for f in ACCOUNT_FILES:
         src = target.rstrip("/") + f
         if os.path.exists(src):
@@ -908,14 +908,14 @@ def ext4_restore(store, info, target, boot_dir):
     restore_boot(store.boot(pid), boot_dir)
 
 
-PREVIEW_LOWER = "/run/wildos-snapshot/lower"
+PREVIEW_LOWER = "/run/featheros-snapshot/lower"
 
 
 def preview_id():
     """The restore point the start-up menu started to try, or None."""
     try:
         with open("/proc/cmdline") as f:
-            m = re.search(r"(?:^|\s)wildos\.snapshot=(\d+)(?:\s|$)", f.read())
+            m = re.search(r"(?:^|\s)featheros\.snapshot=(\d+)(?:\s|$)", f.read())
     except OSError:
         return None
     return int(m.group(1)) if m else None
@@ -924,7 +924,7 @@ def preview_id():
 def go_back_from_preview(pid, hold):
     """Keep the restore point that is being tried.
 
-    / is that point under a layer in memory (wildos-restore.sh) and the
+    / is that point under a layer in memory (featheros-restore.sh) and the
     installed system is not running, so this is start-up recovery's way of
     going back, reached from the desktop. Without it, trying a point from
     the start-up menu looked like a finished restore, and the next normal
@@ -1058,7 +1058,7 @@ def at_boot():
     drop_extra_swap(store)
     # The first point waits until first-start setup has made an account:
     # going back to before it would bring setup back.
-    if not store.points() and store.config()["enabled"] and not os.path.exists("/var/lib/wildos/first-boot-setup"):
+    if not store.points() and store.config()["enabled"] and not os.path.exists("/var/lib/featheros/first-boot-setup"):
         spawn_first_point()
 
 
@@ -1084,7 +1084,7 @@ def refresh_menu():
             text = f.read()
     except OSError:
         return
-    stale = os.path.exists("/boot/wildos-recovery/vmlinuz") and "wildos-recovery" not in text
+    stale = os.path.exists("/boot/featheros-recovery/vmlinuz") and "featheros-recovery" not in text
     flag = os.path.join(Store().dir, "refresh-menu")
     if stale or os.path.exists(flag):
         run(["update-grub"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -1093,7 +1093,7 @@ def refresh_menu():
 
 
 def spawn_first_point():
-    subprocess.Popen(["systemd-run", "--no-block", "--collect", "--unit", "wildos-restore-point-first",
+    subprocess.Popen(["systemd-run", "--no-block", "--collect", "--unit", "featheros-restore-point-first",
                       "-p", "Nice=19", "-p", "IOSchedulingClass=idle",
                       os.path.abspath(sys.argv[0]), "create", "--kind", "first",
                       "--label", "When restore points were turned on"],
@@ -1131,7 +1131,7 @@ def apt_pre():
                 return
         except (OSError, ValueError, KeyError):
             pass
-        label = os.environ.get("WILDOS_RESTORE_LABEL", "").strip() or "Before changes to apps"
+        label = os.environ.get("FEATHEROS_RESTORE_LABEL", "").strip() or "Before changes to apps"
         kind = "driver" if "driver" in label.lower() else "update"
         try:
             info = make_point(store, label, kind)
@@ -1140,7 +1140,7 @@ def apt_pre():
             return
         os.makedirs(RUN, exist_ok=True)
         store.write_json(run_marker(), {"id": info["id"], "time": info["time"],
-                                        "named": bool(os.environ.get("WILDOS_RESTORE_LABEL"))})
+                                        "named": bool(os.environ.get("FEATHEROS_RESTORE_LABEL"))})
         store.write_index()
 
 
@@ -1168,7 +1168,7 @@ def apt_pkgs():
             continue
         pkg, new = f[0], f[5]
         m = BUILD.search(new)
-        if pkg.startswith("wildos-") and m:
+        if pkg.startswith("featheros-") and m:
             build = max(build, int(m.group(1)))
         if DRIVER.match(pkg):
             driver = True
@@ -1208,7 +1208,7 @@ def spawn_prune():
     """Measure and prune in the background, at idle priority."""
     if not os.path.isdir("/run/systemd/system"):
         return
-    subprocess.Popen(["systemd-run", "--no-block", "--collect", "--unit", f"wildos-restore-points-prune-{now()}",
+    subprocess.Popen(["systemd-run", "--no-block", "--collect", "--unit", f"featheros-restore-points-prune-{now()}",
                       "-p", "Nice=19", "-p", "IOSchedulingClass=idle", os.path.abspath(sys.argv[0]), "prune"],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

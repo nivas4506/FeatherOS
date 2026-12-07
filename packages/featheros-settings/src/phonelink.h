@@ -9,7 +9,7 @@
 class QDBusInterface;
 
 // Settings > Phone: the paired phone, its switches and pairing, all through
-// wildos-link's org.wildos.Link on the session bus. The service starts on
+// featheros-link's org.featheros.Link on the session bus. The service starts on
 // the first call, so it runs only once someone opens this page or pairs.
 class PhoneLink : public QObject
 {
@@ -17,7 +17,7 @@ class PhoneLink : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
-    // wildos-link is on this PC. Without it the page does not exist.
+    // featheros-link is on this PC. Without it the page does not exist.
     Q_PROPERTY(bool installed READ installed CONSTANT)
     Q_PROPERTY(bool loaded READ loaded NOTIFY changed)
     // Paired phones, as Devices() gives them, newest first.
@@ -57,7 +57,7 @@ public:
     // Whether a switch is on for that phone (it may still wait on the phone).
     Q_INVOKABLE bool enabled(const QString &id, const QString &feature) const;
     // The phone may approve admin prompts and sudo: its key is in the
-    // system's approvers list (wildos-link-approve reads it).
+    // system's approvers list (featheros-link-approve reads it).
     Q_INVOKABLE bool approver(const QString &id) const;
     // On asks for the admin password (pkexec); off never does.
     Q_INVOKABLE void setApprover(const QString &id, bool on);

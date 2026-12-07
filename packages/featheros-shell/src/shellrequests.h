@@ -3,18 +3,18 @@
 #include <QObject>
 #include <QQmlEngine>
 
-// Requests from outside plasmashell for the Wild OS plasmoids: KWin's hot
+// Requests from outside plasmashell for the FeatherOS plasmoids: KWin's hot
 // corners and touchpad gestures open Start's app list or the notifications
 // card through it. plasmashell owns org.kde.plasmashell, and this registers
 // on that connection:
 //
 //   service    org.kde.plasmashell
-//   path       /org/wildos/Shell
-//   interface  org.wildos.Shell
+//   path       /org/featheros/Shell
+//   interface  org.featheros.Shell
 //   ToggleAllApps(int x, int y)        Start at All apps, or closes Start
 //   ToggleNotifications(int x, int y)  the clock's notifications card, or
 //                                      closes it
-//   TaskbarHidden(int x, int y, bool)  KWin's org.wildos.taskbarreveal: an
+//   TaskbarHidden(int x, int y, bool)  KWin's org.featheros.taskbarreveal: an
 //                                      auto-hiding taskbar slid out (true)
 //                                      or in (false)
 //

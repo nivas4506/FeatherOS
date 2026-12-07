@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "Battery low: 10%" (SystemPrompts.dc, top middle). Battery saver is the
 // power-saver profile; its button is only there when the computer has one

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A small segmented control, as the firewall boards draw it
 // (SettingsFirewall.dc, FirewallAllow.dc, FirewallActivity.dc): a 0.05

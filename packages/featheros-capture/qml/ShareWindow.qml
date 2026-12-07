@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Share, from the editor or a recording's notification: the picture and the ways
 // this computer can send it (email, Bluetooth, an image host), as rows.

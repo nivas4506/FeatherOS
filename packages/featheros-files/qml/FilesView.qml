@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import QtCore
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // Everything inside the Files window, laid out as Main.dc.html and
 // FilesDetails.dc.html: title bar with tabs, navigation row, command bar,
@@ -192,7 +192,7 @@ Item {
 
     function formatDrive(udi, name) {
         if (!DriveFormat.canFormat(udi)) {
-            showError(qsTr("Files only formats removable drives, such as USB sticks and SD cards, and never the drive Wild OS runs from."));
+            showError(qsTr("Files only formats removable drives, such as USB sticks and SD cards, and never the drive FeatherOS runs from."));
             return;
         }
         // A blank drive is named for what it needs; the dialog says it.
@@ -502,7 +502,7 @@ Item {
         entries.push({ text: qsTr("Reopen closed tab"), icon: "restore", shortcut: "Ctrl+Shift+T", enabled: closedTabs.length > 0, run: () => root.reopenTab() });
         entries.push({ text: qsTr("Reopen tabs next time"), icon: "new-tab", checked: Settings.restoreTabs, run: () => Settings.restoreTabs = !Settings.restoreTabs });
         entries.push({ separator: true });
-        entries.push({ text: qsTr("Report a problem"), icon: "warning", run: () => Qt.openUrlExternally("wildos-report:files") });
+        entries.push({ text: qsTr("Report a problem"), icon: "warning", run: () => Qt.openUrlExternally("featheros-report:files") });
         openMenu(entries, anchorItem, true, 0, 0, 252);
     }
 
@@ -1414,7 +1414,7 @@ Item {
         property string kind
         readonly property string lower: /^(USB|SD) /.test(kind) ? kind : kind.charAt(0).toLowerCase() + kind.slice(1)
         title: qsTr("Format this %1?").arg(lower)
-        text: qsTr("This %1 has nothing on it Wild OS can read, so it needs formatting before it can be used. Formatting erases anything on it.").arg(lower)
+        text: qsTr("This %1 has nothing on it FeatherOS can read, so it needs formatting before it can be used. Formatting erases anything on it.").arg(lower)
         onClosed: root.focusContent()
         buttons: [
             UI.Button {

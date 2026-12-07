@@ -54,7 +54,7 @@ void NotesApp::handle(const QStringList &arguments)
 void NotesApp::openNote(const QString &path)
 {
     if (!m_main && m_engine) {
-        QQmlComponent component(m_engine, QStringLiteral("WildOS.Notes"), QStringLiteral("Main"));
+        QQmlComponent component(m_engine, QStringLiteral("FeatherOS.Notes"), QStringLiteral("Main"));
         QObject *object = component.create();
         if (!object) {
             qWarning().noquote() << component.errorString();
@@ -82,7 +82,7 @@ void NotesApp::quickNote()
     if (!m_engine) {
         return;
     }
-    QQmlComponent component(m_engine, QStringLiteral("WildOS.Notes"), QStringLiteral("QuickNote"));
+    QQmlComponent component(m_engine, QStringLiteral("FeatherOS.Notes"), QStringLiteral("QuickNote"));
     QObject *object = component.create();
     auto *window = qobject_cast<QQuickWindow *>(object);
     if (!window) {

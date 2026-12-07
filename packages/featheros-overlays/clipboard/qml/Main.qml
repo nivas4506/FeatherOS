@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Clipboard
+import FeatherOS.Clipboard
 
 // The panel window lives for the whole session; shortcuts only show and
 // hide it, so the clipboard history behind it never stops listening.

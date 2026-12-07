@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.overlays
+import FeatherOS.UI as UI
+import org.featheros.overlays
 
 // While recording: a small bar at the top of the main screen with the time
 // so far and Stop, in the Capture toolbar's glass. Print Screen, Win+Shift+R
@@ -23,7 +23,7 @@ Window {
         edges: OverlayPlacement.Top
         marginTop: 24
         layer: OverlayPlacement.Overlay
-        scope: "wildos-capture-recording"
+        scope: "featheros-capture-recording"
     }
 
     UI.WindowFrame {

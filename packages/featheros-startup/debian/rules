@@ -8,8 +8,8 @@ override_dh_auto_configure:
 
 # Windows checkouts lose the executable bit; these must run.
 execute_after_dh_fixperms:
-	chmod 0755 debian/featheros-startup/usr/lib/wildos/grub.d/14_wildos_startup
-	chmod 0755 debian/featheros-startup/usr/lib/wildos/grub.d/16_wildos_startup
-	chmod 0755 debian/featheros-startup/usr/libexec/wildos/startup-ctl
-	chmod 0755 debian/featheros-startup/usr/libexec/wildos/startup-status
-	chmod 0755 debian/featheros-startup/usr/lib/dracut/modules.d/90wildos-startup/module-setup.sh
+	chmod 0755 debian/featheros-startup/usr/lib/featheros/grub.d/14_featheros_startup
+	chmod 0755 debian/featheros-startup/usr/lib/featheros/grub.d/16_featheros_startup
+	chmod 0755 debian/featheros-startup/usr/libexec/featheros/startup-ctl
+	chmod 0755 debian/featheros-startup/usr/libexec/featheros/startup-status
+	chmod 0755 debian/featheros-startup/usr/lib/dracut/modules.d/90featheros-startup/module-setup.sh

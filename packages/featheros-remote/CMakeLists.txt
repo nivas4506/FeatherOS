@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-remote VERSION 0.1.0 LANGUAGES C CXX)
+project(featheros-remote VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,11 +17,11 @@ find_package(KF6WindowSystem REQUIRED)
 # build copies it in beside this file (build/build.sh); a build from the
 # source tree reaches it next door.
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/rdp-engine/engine.cmake)
-    set(WILDOS_RDP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/rdp-engine)
+    set(FEATHEROS_RDP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/rdp-engine)
 else()
-    set(WILDOS_RDP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../wildos-rdp)
+    set(FEATHEROS_RDP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../featheros-rdp)
 endif()
-include(${WILDOS_RDP_DIR}/engine.cmake)
+include(${FEATHEROS_RDP_DIR}/engine.cmake)
 
 # "Send all shortcuts there" asks KWin through this protocol.
 pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
@@ -46,11 +46,11 @@ add_custom_command(
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-remote src/main.cpp)
-target_compile_definitions(wildos-remote PRIVATE
-    WILDOS_REMOTE_VERSION="${PROJECT_VERSION}"
-    WILDOS_REMOTE_DATADIR="${CMAKE_INSTALL_FULL_DATADIR}/wildos-remote"
-    WILDOS_REMOTE_SOURCEDIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
+qt_add_executable(featheros-remote src/main.cpp)
+target_compile_definitions(featheros-remote PRIVATE
+    FEATHEROS_REMOTE_VERSION="${PROJECT_VERSION}"
+    FEATHEROS_REMOTE_DATADIR="${CMAKE_INSTALL_FULL_DATADIR}/featheros-remote"
+    FEATHEROS_REMOTE_SOURCEDIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
 
 file(GLOB QML_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/*.qml)
 set_source_files_properties(qml/RemoteIcons.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -59,10 +59,10 @@ foreach(file ${QML_SOURCES})
     set_source_files_properties(${file} PROPERTIES QT_RESOURCE_ALIAS ${name})
 endforeach()
 
-qt_add_qml_module(wildos-remote
-    URI WildOS.Remote
+qt_add_qml_module(featheros-remote
+    URI FeatherOS.Remote
     QML_FILES ${QML_SOURCES}
-    RESOURCES data/org.wildos.remote.svg
+    RESOURCES data/org.featheros.remote.svg
     SOURCES
         src/app.cpp src/app.h
         src/askpass.cpp src/askpass.h
@@ -89,10 +89,10 @@ qt_add_qml_module(wildos-remote
         ${CMAKE_CURRENT_BINARY_DIR}/xdg-shell-protocol.c
 )
 
-target_include_directories(wildos-remote PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_BINARY_DIR})
+target_include_directories(featheros-remote PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_BINARY_DIR})
 
-target_link_libraries(wildos-remote PRIVATE
-    wildos-rdp-engine
+target_link_libraries(featheros-remote PRIVATE
+    featheros-rdp-engine
     Qt6::GuiPrivate PkgConfig::WAYLAND
     Qt6::Widgets Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickWidgets Qt6::QuickControls2
     qt6keychain
@@ -100,13 +100,13 @@ target_link_libraries(wildos-remote PRIVATE
     KF6::ConfigCore KF6::WindowSystem
 )
 
-install(TARGETS wildos-remote RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-install(FILES data/org.wildos.remote.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
-install(FILES data/org.wildos.remote.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
-install(FILES data/Remote.colorscheme DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos-remote)
+install(TARGETS featheros-remote RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES data/org.featheros.remote.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+install(FILES data/org.featheros.remote.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+install(FILES data/Remote.colorscheme DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros-remote)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -120,4 +120,4 @@ foreach(ts ${TS_FILES})
     list(APPEND QM_FILES ${qm})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
-install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)

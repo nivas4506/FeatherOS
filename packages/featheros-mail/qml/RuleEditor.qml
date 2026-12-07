@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Editing a rule (MailMsRuleEdit.dc): its name, conditions matched on any or
 // all, actions, whether later rules still run, and whether to run it now on

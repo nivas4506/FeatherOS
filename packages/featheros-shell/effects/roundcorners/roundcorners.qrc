@@ -1,5 +1,5 @@
 <!DOCTYPE RCC><RCC version="1.0">
-<qresource prefix="/wildos/roundcorners/">
+<qresource prefix="/featheros/roundcorners/">
     <file alias="roundcorners.frag">shaders/roundcorners.frag</file>
 </qresource>
 </RCC>

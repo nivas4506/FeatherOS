@@ -33,8 +33,8 @@ namespace
 {
 const QString kwinService = QStringLiteral("org.kde.KWin");
 const QString properties = QStringLiteral("org.freedesktop.DBus.Properties");
-const QString contrastScheme = QStringLiteral("WildOSHighContrast");
-const QString monoUnit = QStringLiteral("wildos-mono-audio.service");
+const QString contrastScheme = QStringLiteral("FeatherOSHighContrast");
+const QString monoUnit = QStringLiteral("featheros-mono-audio.service");
 
 KSharedConfigPtr fresh(const QString &file)
 {
@@ -174,11 +174,11 @@ bool hasScheme(const QString &name)
     return !QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/%1.colors").arg(name)).isEmpty();
 }
 
-void writeWildos(const char *group, const char *key, const QVariant &value)
+void writefeatheros(const char *group, const char *key, const QVariant &value)
 {
-    KSharedConfigPtr wildos = fresh(QStringLiteral("wildosrc"));
-    wildos->group(QString::fromLatin1(group)).writeEntry(key, value, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = fresh(QStringLiteral("featherosrc"));
+    featheros->group(QString::fromLatin1(group)).writeEntry(key, value, KConfig::Notify);
+    featheros->sync();
 }
 
 struct PointerColour {
@@ -189,22 +189,22 @@ struct PointerColour {
 };
 
 // White and black are Breeze's own cursors; yellow and sea glass are
-// recoloured from Breeze Light when wildos-branding is built.
+// recoloured from Breeze Light when featheros-branding is built.
 const PointerColour pointerList[] = {
     {"white", QT_TRANSLATE_NOOP("AccessCore", "White"), "#ffffff", "Breeze_Light"},
     {"black", QT_TRANSLATE_NOOP("AccessCore", "Black"), "#111111", "breeze_cursors"},
-    {"yellow", QT_TRANSLATE_NOOP("AccessCore", "Yellow"), "#f2d34a", "WildOS-Yellow"},
-    {"seaglass", QT_TRANSLATE_NOOP("AccessCore", "Sea glass"), "#7fd6c8", "WildOS-SeaGlass"},
+    {"yellow", QT_TRANSLATE_NOOP("AccessCore", "Yellow"), "#f2d34a", "FeatherOS-Yellow"},
+    {"seaglass", QT_TRANSLATE_NOOP("AccessCore", "Sea glass"), "#7fd6c8", "FeatherOS-SeaGlass"},
 };
 
 const QString customId = QStringLiteral("custom");
-const QString customTheme = QStringLiteral("WildOS-Custom");
+const QString customTheme = QStringLiteral("FeatherOS-Custom");
 
-// wildos-shell's effects, by their KWin plugin ids.
-const QString outlineEffect = QStringLiteral("wildos_outline");
-const QString blurEffect = QStringLiteral("wildos_blurinactive");
-const QString blurGroup = QStringLiteral("Effect-wildos_blurinactive");
-const QString outlineGroup = QStringLiteral("Effect-wildos_outline");
+// featheros-shell's effects, by their KWin plugin ids.
+const QString outlineEffect = QStringLiteral("featheros_outline");
+const QString blurEffect = QStringLiteral("featheros_blurinactive");
+const QString blurGroup = QStringLiteral("Effect-featheros_blurinactive");
+const QString outlineGroup = QStringLiteral("Effect-featheros_outline");
 
 void callEffects(const QString &method, const QString &effect)
 {
@@ -276,12 +276,12 @@ void setStickyKeys(bool on)
 
 bool stickyShortcut()
 {
-    return readAccess("Keyboard", "WildOSStickyShortcut", true);
+    return readAccess("Keyboard", "FeatherOSStickyShortcut", true);
 }
 
 void setStickyShortcut(bool on)
 {
-    writeAccess("Keyboard", "WildOSStickyShortcut", on);
+    writeAccess("Keyboard", "FeatherOSStickyShortcut", on);
 }
 
 bool slowKeys()
@@ -389,7 +389,7 @@ void setHighContrast(bool on, QObject *context, const std::function<void()> &don
 {
     KSharedConfigPtr globals = fresh(QStringLiteral("kdeglobals"));
     const KConfigGroup general = globals->group(QStringLiteral("General"));
-    const QString current = general.readEntry("ColorScheme", QStringLiteral("WildOS"));
+    const QString current = general.readEntry("ColorScheme", QStringLiteral("FeatherOS"));
     const bool tool = !QStandardPaths::findExecutable(QStringLiteral("plasma-apply-colorscheme")).isEmpty();
 
     QString scheme;
@@ -403,11 +403,11 @@ void setHighContrast(bool on, QObject *context, const std::function<void()> &don
         }
         // Remembered so turning high contrast off puts back exactly the
         // theme and accent that were there.
-        KSharedConfigPtr wildos = fresh(QStringLiteral("wildosrc"));
-        KConfigGroup access = wildos->group(QStringLiteral("Accessibility"));
+        KSharedConfigPtr featheros = fresh(QStringLiteral("featherosrc"));
+        KConfigGroup access = featheros->group(QStringLiteral("Accessibility"));
         access.writeEntry("SchemeBeforeContrast", current);
         access.writeEntry("AccentBeforeContrast", general.readEntry("AccentColor", QString()));
-        wildos->sync();
+        featheros->sync();
         scheme = contrastScheme;
     } else {
         if (current != contrastScheme) {
@@ -416,10 +416,10 @@ void setHighContrast(bool on, QObject *context, const std::function<void()> &don
             }
             return;
         }
-        const KConfigGroup access = fresh(QStringLiteral("wildosrc"))->group(QStringLiteral("Accessibility"));
-        scheme = access.readEntry("SchemeBeforeContrast", QStringLiteral("WildOS"));
+        const KConfigGroup access = fresh(QStringLiteral("featherosrc"))->group(QStringLiteral("Accessibility"));
+        scheme = access.readEntry("SchemeBeforeContrast", QStringLiteral("FeatherOS"));
         if (scheme == contrastScheme || !hasScheme(scheme)) {
-            scheme = QStringLiteral("WildOS");
+            scheme = QStringLiteral("FeatherOS");
         }
         accent = access.readEntry("AccentBeforeContrast", QString());
     }
@@ -446,9 +446,9 @@ void setHighContrast(bool on, QObject *context, const std::function<void()> &don
         return;
     }
 
-    // As Settings and wildos-auto-theme apply a scheme: the tool resets the
+    // As Settings and featheros-auto-theme apply a scheme: the tool resets the
     // accent key, so the accent goes back on afterwards through the tool's
-    // own option and then the key Wild OS widgets read.
+    // own option and then the key FeatherOS widgets read.
     auto apply = new QProcess(context);
     QPointer<QObject> guard(context);
     runAfter(apply, context, [accent, writeAccent, context, guard, done] {
@@ -566,7 +566,7 @@ void setOnScreenKeyboard(bool on, QObject *context, const std::function<void()> 
     }
     wayland.writeEntry("VirtualKeyboardEnabled", on);
     kwin->sync();
-    writeWildos("Accessibility", "OnScreenKeyboard", on);
+    writefeatheros("Accessibility", "OnScreenKeyboard", on);
 
     setProperty(kwinService, QStringLiteral("/VirtualKeyboard"), QStringLiteral("org.kde.kwin.VirtualKeyboard"), QStringLiteral("enabled"), on);
     if (!on) {
@@ -682,7 +682,7 @@ bool monoAudio()
 void setMonoAudio(bool on)
 {
     // The mono mix is a PipeWire filter in a process of its own (the unit
-    // runs "pipewire -c wildos-mono-audio.conf"), so turning it on or off
+    // runs "pipewire -c featheros-mono-audio.conf"), so turning it on or off
     // never restarts PipeWire or interrupts what is playing. Enabling the
     // unit keeps the choice for the next sign-in.
     const QString service = QStringLiteral("org.freedesktop.systemd1");
@@ -775,11 +775,11 @@ void setBlurDesktop(bool on)
 
 bool strongerText()
 {
-    return fresh(QStringLiteral("wildosrc"))->group(QStringLiteral("Accessibility")).readEntry("StrongerText", false);
+    return fresh(QStringLiteral("featherosrc"))->group(QStringLiteral("Accessibility")).readEntry("StrongerText", false);
 }
 
 void setStrongerText(bool on)
 {
-    writeWildos("Accessibility", "StrongerText", on);
+    writefeatheros("Accessibility", "StrongerText", on);
 }
 }

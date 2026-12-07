@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The round buttons under the waveform (AppVoice.dc): 48px for Mark and
 // Pause, 72px with a 6px halo for Stop, each with its name 14px below the

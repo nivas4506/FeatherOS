@@ -9,7 +9,7 @@
 
 // Step 4 and the flow around it: the accent, the taskbar layout and the
 // wallpaper the sheet sits on, plus the once-per-user flag. Changes go
-// through the same tools and config keys wildos-settings uses, so the
+// through the same tools and config keys featheros-settings uses, so the
 // desktop and Settings agree with what was picked here.
 class Setup : public QObject
 {
@@ -18,7 +18,7 @@ class Setup : public QObject
     QML_SINGLETON
 
     Q_PROPERTY(QColor accent READ accent NOTIFY accentChanged)
-    // WildOS (dark) or WildOSLight, as Settings > Personalisation sets it.
+    // FeatherOS (dark) or FeatherOSLight, as Settings > Personalisation sets it.
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY colourSchemeChanged)
     Q_PROPERTY(bool automaticTheme READ automaticTheme NOTIFY colourSchemeChanged)
     Q_PROPERTY(QString wallpaper READ wallpaper CONSTANT)

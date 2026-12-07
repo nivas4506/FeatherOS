@@ -29,7 +29,7 @@ Hotspot::Hotspot(Service *service)
         onPacket(type, id, body);
     });
     service->addSendObserver([this](const QString &deviceId, const Packet &packet) {
-        if (packet.type == QLatin1String("wildos.hotspot.request") && packet.body.value(QStringLiteral("enable")).toBool()) {
+        if (packet.type == QLatin1String("featheros.hotspot.request") && packet.body.value(QStringLiteral("enable")).toBool()) {
             requested(deviceId);
         }
     });
@@ -37,7 +37,7 @@ Hotspot::Hotspot(Service *service)
 
 void Hotspot::onPacket(const QString &type, const QString &deviceId, const QString &body)
 {
-    if (type != QLatin1String("wildos.hotspot.state")) {
+    if (type != QLatin1String("featheros.hotspot.state")) {
         return;
     }
     const QJsonObject state = QJsonDocument::fromJson(body.toUtf8()).object();
@@ -68,7 +68,7 @@ void Hotspot::join(const QString &deviceId, const QString &ssid, const QString &
     // account can read, deleted at once: never on a command line, where
     // any program could see it.
     const bool secured = !password.isEmpty() && security != QLatin1String("open");
-    const QString profile = QStringLiteral("wildos-hotspot-") + deviceId.left(8);
+    const QString profile = QStringLiteral("featheros-hotspot-") + deviceId.left(8);
     QStringList add{QStringLiteral("connection"), QStringLiteral("add"), QStringLiteral("save"), QStringLiteral("no"),
                     QStringLiteral("type"), QStringLiteral("wifi"), QStringLiteral("con-name"), profile,
                     QStringLiteral("ifname"), QStringLiteral("*"), QStringLiteral("ssid"), ssid,
@@ -79,7 +79,7 @@ void Hotspot::join(const QString &deviceId, const QString &ssid, const QString &
     }
     QString secrets;
     if (secured) {
-        secrets = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-hotspot-") + deviceId.left(8);
+        secrets = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-hotspot-") + deviceId.left(8);
         QFile file(secrets);
         if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
             return;
@@ -114,7 +114,7 @@ void Hotspot::join(const QString &deviceId, const QString &ssid, const QString &
         server.call(QDBus::NoBlock, QStringLiteral("Notify"), tr("Phone"), 0u, QStringLiteral("phone"),
                     code == 0 ? tr("Connected through %1").arg(name) : tr("Could not connect through %1").arg(name),
                     code == 0 ? QString() : tr("Check the phone's hotspot is on, then try again."), QStringList(),
-                    QVariantMap{{QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.Settings")}}, -1);
+                    QVariantMap{{QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.Settings")}}, -1);
     });
     m_nmcli->start(QStringLiteral("nmcli"), steps->takeFirst());
 }

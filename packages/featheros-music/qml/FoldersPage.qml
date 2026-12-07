@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The Music folder as a tree: folders open in place to show their own
 // folders and songs. Only folders with songs somewhere in them are shown.

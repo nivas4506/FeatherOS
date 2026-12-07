@@ -5,7 +5,7 @@
 #include <algorithm>
 
 // The curves of the three built-in cooling modes, shared by the app and by
-// wildos-cooler-faces, which runs one while a game is on.
+// featheros-cooler-faces, which runs one while a game is on.
 namespace Cooler
 {
 // Balanced is the curve board 10.10 draws; Quiet and Performance are the

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The app page's strip of facts under the title (StoreAppPage.dc.html):
 // hairlines above and below, cells split evenly with a hairline between,

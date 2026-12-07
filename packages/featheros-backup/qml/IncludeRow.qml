@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A row of What's included: an 18px icon, the part's name over what it
 // holds and its size, and the switch. Rows after the first draw the

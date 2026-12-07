@@ -39,7 +39,7 @@ public:
     bool splashShowing() const { return m_splashShowing; }
 
     // The taskbar has loaded and drawn what it draws ahead of time, so the
-    // sign-in splash can go (wildos-wait-desktop, before KSplash's "ready").
+    // sign-in splash can go (featheros-wait-desktop, before KSplash's "ready").
     Q_INVOKABLE void desktopReady();
 
     // The window is this one or one opened from it (its own menu or dialog).

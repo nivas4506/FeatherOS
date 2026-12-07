@@ -1,14 +1,14 @@
-// wildos-link-approvers: which phones may approve root actions for an
+// featheros-link-approvers: which phones may approve root actions for an
 // account, run through pkexec for the person who asked (PKEXEC_UID):
 //
-//   wildos-link-approvers-add DEVICE_ID KEY    (admin password, every time)
-//   wildos-link-approvers-remove DEVICE_ID     (no password: taking a way
+//   featheros-link-approvers-add DEVICE_ID KEY    (admin password, every time)
+//   featheros-link-approvers-remove DEVICE_ID     (no password: taking a way
 //                                               in away is always safe)
 // One program under the two names, so polkit can ask differently for each.
 //
 // KEY is the phone's raw Ed25519 public key, base64; DEVICE_ID must be the
 // id that key gives. Each is a root-owned file in
-// /etc/wildos/link-approvers/<uid>/, read by wildos-link-approve.
+// /etc/featheros/link-approvers/<uid>/, read by featheros-link-approve.
 
 #include "../src/crypto.h"
 
@@ -24,7 +24,7 @@
 
 namespace
 {
-const QString Registry = QStringLiteral("/etc/wildos/link-approvers");
+const QString Registry = QStringLiteral("/etc/featheros/link-approvers");
 
 int fail(const QString &message)
 {
@@ -47,7 +47,7 @@ int main(int argc, char *argv[])
     }
     static const QRegularExpression idPattern(QStringLiteral("^[0-9a-f]{32}$"));
     if (args.size() < 2 || !idPattern.match(args.at(1)).hasMatch()) {
-        return fail(QStringLiteral("usage: wildos-link-approvers-add DEVICE_ID KEY | wildos-link-approvers-remove DEVICE_ID"));
+        return fail(QStringLiteral("usage: featheros-link-approvers-add DEVICE_ID KEY | featheros-link-approvers-remove DEVICE_ID"));
     }
     const QString deviceId = args.at(1);
     const QString folder = Registry + QLatin1Char('/') + QString::number(uid);
@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
         return 0;
     }
     if (args.at(0) != QLatin1String("add") || args.size() != 3) {
-        return fail(QStringLiteral("usage: wildos-link-approvers-add DEVICE_ID KEY | wildos-link-approvers-remove DEVICE_ID"));
+        return fail(QStringLiteral("usage: featheros-link-approvers-add DEVICE_ID KEY | featheros-link-approvers-remove DEVICE_ID"));
     }
     const QByteArray key = QByteArray::fromBase64(args.at(2).toLatin1());
     if (key.size() != 32 || Crypto::deviceId(key) != deviceId) {

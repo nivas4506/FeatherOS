@@ -9,7 +9,7 @@
 // be written to match it member for member.
 //
 // Getters report what the cooler is doing now. The window keeps the user's
-// own choices in ~/.config/wildoscoolerrc and hands each one to the setter
+// own choices in ~/.config/featheroscoolerrc and hands each one to the setter
 // as it changes, and the choices of earlier runs once at start-up; a getter
 // is what it shows for anything the user has not chosen yet. Setters return
 // at once and never block on the device.
@@ -92,7 +92,7 @@ public:
     // The newest readings; readingsChanged() follows each new set.
     virtual Readings readings() const = 0;
 
-    // The face on the screen, by its id in WildOS.Cooler.Faces: liquid,
+    // The face on the screen, by its id in FeatherOS.Cooler.Faces: liquid,
     // clock, last-minute, both, cores, warp, tunnel, reactor, hive, matrix,
     // neon or rgb-ring. "limit", the red warning, is never set from here:
     // the program that draws the faces shows it by itself.
@@ -107,11 +107,11 @@ public:
     virtual int rotation() const = 0;
     virtual void setRotation(int degrees) = 0;
 
-    // The small Wild OS W is drawn on the face.
+    // The small FeatherOS W is drawn on the face.
     virtual bool showMark() const = 0;
     virtual void setShowMark(bool show) = 0;
 
-    // Faces take their colours from the Wild OS theme instead of their own.
+    // Faces take their colours from the FeatherOS theme instead of their own.
     virtual bool themeColours() const = 0;
     virtual void setThemeColours(bool use) = 0;
 

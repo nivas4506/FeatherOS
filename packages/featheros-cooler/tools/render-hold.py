@@ -3,7 +3,7 @@
 being sent: the boot screen's wait, the glass W with a point of light lapping
 its outline. One GIF per screen size, written to service/data.
 
-The W, its gradient, the light and its glow come from wildos-branding's
+The W, its gradient, the light and its glow come from featheros-branding's
 render-boot-assets.py, so the cooler and the boot screen stay the same.
 Needs rsvg-convert and Pillow. The GIFs are kept in the repo; run this again
 when the logo or the boot wait changes.
@@ -23,7 +23,7 @@ REPO = os.path.dirname(os.path.dirname(PKG))
 OUT = os.path.join(PKG, "service", "data")
 
 spec = importlib.util.spec_from_file_location(
-    "boot", os.path.join(REPO, "packages", "wildos-branding", "tools", "render-boot-assets.py"))
+    "boot", os.path.join(REPO, "packages", "featheros-branding", "tools", "render-boot-assets.py"))
 boot = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(boot)
 

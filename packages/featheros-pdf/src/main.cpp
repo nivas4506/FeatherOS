@@ -1,9 +1,9 @@
-// wildos-pdf: PDF, Wild OS's app for PDF files. Pages are drawn by Poppler;
+// featheros-pdf: PDF, FeatherOS's app for PDF files. Pages are drawn by Poppler;
 // notes, form filling and signatures are written back with Poppler too.
 // Nothing goes online.
 //
-//   wildos-pdf [file.pdf]
-//   wildos-pdf --sign file.pdf   opens with Sign chosen, for Capture's
+//   featheros-pdf [file.pdf]
+//   featheros-pdf --sign file.pdf   opens with Sign chosen, for Capture's
 //                                Open in PDF to sign
 //
 // Each file opens in a PDF of its own.
@@ -56,11 +56,11 @@ private:
 // at once and stays long enough to read, as Mail does.
 QObject *makeSplash(QQmlEngine *engine, const QString &fileName)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const bool opening = !fileName.isEmpty();
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("PDF")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-pdf.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-pdf.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#ff6b6b"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#c51f33"))},
         {QStringLiteral("status"),
@@ -82,18 +82,18 @@ QObject *makeSplash(QQmlEngine *engine, const QString &fileName)
 int main(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand open and save dialogs to the Wild OS file dialog,
+    // platform theme hand open and save dialogs to the FeatherOS file dialog,
     // and the print dialog is a widget.
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-pdf"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-pdf"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("PDF"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_PDF_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.pdf"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-pdf")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_PDF_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.pdf"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-pdf")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS PDF"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS PDF"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("file"), QStringLiteral("A PDF to open."));
@@ -180,7 +180,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.PDF", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.PDF", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

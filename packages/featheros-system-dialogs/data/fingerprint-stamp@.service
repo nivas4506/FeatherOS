@@ -3,13 +3,13 @@ Description=Note a password unlock for fingerprint sign-in
 CollectMode=inactive-or-failed
 
 [Service]
-ExecStart=/usr/libexec/wildos/fingerprint-stamp --serve
+ExecStart=/usr/libexec/featheros/fingerprint-stamp --serve
 StandardInput=socket
 StandardOutput=socket
 StandardError=journal
-# Reads /etc/shadow through unix_chkpwd and writes only /run/wildos.
+# Reads /etc/shadow through unix_chkpwd and writes only /run/featheros.
 ProtectSystem=strict
-ReadWritePaths=/run/wildos
+ReadWritePaths=/run/featheros
 ProtectHome=yes
 PrivateNetwork=yes
 PrivateTmp=yes

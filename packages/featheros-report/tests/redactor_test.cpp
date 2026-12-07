@@ -1,4 +1,4 @@
-// The redactor against log lines of the kind a Wild OS report carries. All
+// The redactor against log lines of the kind a FeatherOS report carries. All
 // of it is made up: the account is Alex Morgan (alex) on alex-laptop, at
 // home on "Morgan Family 5G" and at work on "BrightDesk Guest".
 
@@ -56,8 +56,8 @@ private Q_SLOTS:
     void hiddenProgramFoldersStay()
     {
         Redactor r = redactor();
-        QCOMPARE(r.redact(QStringLiteral("kf.config: Reading /home/alex/.config/wildos/filesrc")),
-                 QStringLiteral("kf.config: Reading /home/[user]/.config/wildos/filesrc"));
+        QCOMPARE(r.redact(QStringLiteral("kf.config: Reading /home/alex/.config/featheros/filesrc")),
+                 QStringLiteral("kf.config: Reading /home/[user]/.config/featheros/filesrc"));
         QCOMPARE(r.redact(QStringLiteral("Moved '/home/alex/.local/share/Trash/files/Bank letter.odt'")),
                  QStringLiteral("Moved '/home/[user]/.local/share/Trash/files/[file-1]'"));
     }
@@ -177,9 +177,9 @@ private Q_SLOTS:
     {
         Redactor r;
         Redactor::Known known = alex();
-        known.hostName = QStringLiteral("wildos");
+        known.hostName = QStringLiteral("featheros");
         r.setKnown(known);
-        const QString line = QStringLiteral("wildos-files: started");
+        const QString line = QStringLiteral("featheros-files: started");
         QCOMPARE(r.redact(line), line);
     }
 
@@ -207,7 +207,7 @@ private Q_SLOTS:
         Redactor r = redactor();
         QString log;
         for (int i = 0; i < 20000; ++i) {
-            log += QStringLiteral("13:10:%1 wildos-files[4127]: thumbnail for /home/alex/Pictures/Holiday/IMG_%2.jpg from 192.168.1.%3\n")
+            log += QStringLiteral("13:10:%1 featheros-files[4127]: thumbnail for /home/alex/Pictures/Holiday/IMG_%2.jpg from 192.168.1.%3\n")
                        .arg(i % 60, 2, 10, QLatin1Char('0'))
                        .arg(i)
                        .arg(i % 250);

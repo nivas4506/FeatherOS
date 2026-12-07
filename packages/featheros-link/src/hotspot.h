@@ -6,8 +6,8 @@ class QProcess;
 class Service;
 
 // Instant hotspot: the computer asks the phone to share its connection
-// (wildos.hotspot.request {enable}), the phone turns its hotspot on and
-// answers once with wildos.hotspot.state {enabled, ssid, password,
+// (featheros.hotspot.request {enable}), the phone turns its hotspot on and
+// answers once with featheros.hotspot.state {enabled, ssid, password,
 // security}, and the computer joins it through NetworkManager with an
 // in-memory profile that never joins by itself (see join()).
 class Hotspot : public QObject
@@ -17,7 +17,7 @@ class Hotspot : public QObject
 public:
     explicit Hotspot(Service *service);
 
-    // From org.wildos.Link's Send with wildos.hotspot.request: remembers
+    // From org.featheros.Link's Send with featheros.hotspot.request: remembers
     // that the next state packet from that phone is one this side asked for.
     void requested(const QString &deviceId) { m_asked = deviceId; }
 

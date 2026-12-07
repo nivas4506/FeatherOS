@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The path bar of DialogSave.dc: a sunken 34px field with the folder icon
 // and the way to here as clickable steps ("Home > Documents"). Clicking
@@ -141,7 +141,7 @@ Rectangle {
                 bar.editing = false;
                 bar.done();
             } else {
-                bar.folder.failed(qsTr("Wild OS cannot find \"%1\". Check the spelling and try again.").arg(text));
+                bar.folder.failed(qsTr("FeatherOS cannot find \"%1\". Check the spelling and try again.").arg(text));
             }
         }
         // The text menu holds focus while it is open; the location is still

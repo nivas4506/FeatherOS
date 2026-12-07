@@ -17,5 +17,5 @@ This policy covers:
 - FeatherOS desktop, installer, recovery, and Windows Mode packages (`packages/featheros-*`)
 
 ### Upstream Components
-- FeatherOS builds upon **Debian 13 (Trixie)**, **KDE Plasma 6**, **Kicksecure**, the **Linux Kernel**, and **[Wild OS (`wildorigins/wildos`)](https://github.com/wildorigins/wildos)**. Vulnerabilities originating in upstream packages should also be reported to the respective upstream project.
+- FeatherOS builds upon **Debian 13 (Trixie)**, **KDE Plasma 6**, **Kicksecure**, and the **Linux Kernel**. Vulnerabilities originating in upstream packages should also be reported to the respective upstream project.
 - Guest Windows installations running inside **Windows Mode** (`featheros-winmode`) are maintained by Microsoft; FeatherOS's security boundary covers how KVM/libvirt/AppArmor isolate the Windows VM on the host.

@@ -1,9 +1,9 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 import org.kde.notificationmanager as NotificationManager
-import org.wildos.edgewidgets
+import org.featheros.edgewidgets
 
 // The latest notifications, newest first: the app's icon and name, what it
 // said and when (model .w-notif); three in a card, two in the strip.

@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -29,7 +29,7 @@
 
 #include <cmath>
 
-Q_LOGGING_CATEGORY(WILDOS_OUTLINE, "wildos.outline", QtWarningMsg)
+Q_LOGGING_CATEGORY(FEATHEROS_OUTLINE, "featheros.outline", QtWarningMsg)
 
 static void ensureResources()
 {
@@ -44,8 +44,8 @@ namespace KWin
 static constexpr qreal s_lineWidth = 1.5;
 static constexpr qreal s_edgeWidth = 1.0;
 static constexpr qreal s_focusWidth = 4.0;
-// The Wild OS title bar and the corner effect round windows to 14
-// (packages/wildos-branding/files/aurorae/generate.py); GTK, browsers and
+// The FeatherOS title bar and the corner effect round windows to 14
+// (packages/featheros-branding/files/aurorae/generate.py); GTK, browsers and
 // Windows mode draw their own corners at about 12.
 static constexpr qreal s_decoratedRadius = 14.0;
 static constexpr qreal s_clientRadius = 12.0;
@@ -105,7 +105,7 @@ OutlineEffect::OutlineEffect()
     });
 
     connect(effects, &EffectsHandler::windowActivated, this, [this](EffectWindow *w) {
-        setFocus(WildOS::focusAfterActivation(w, m_focus));
+        setFocus(FeatherOS::focusAfterActivation(w, m_focus));
     });
     connect(effects, &EffectsHandler::windowAdded, this, &OutlineEffect::track);
     connect(effects, &EffectsHandler::windowClosed, this, [this](EffectWindow *w) {
@@ -113,7 +113,7 @@ OutlineEffect::OutlineEffect()
         if (m_focus == w) {
             // Back to the window a closing dialog belongs to, as KWin does,
             // without a frame with no ring at all in between.
-            setFocus(WildOS::focusAfterClosing(w));
+            setFocus(FeatherOS::focusAfterClosing(w));
         }
     });
     connect(effects, &EffectsHandler::windowDeleted, this, [this](EffectWindow *w) {
@@ -130,7 +130,7 @@ OutlineEffect::OutlineEffect()
     for (EffectWindow *w : windows) {
         track(w);
     }
-    m_focus = WildOS::focusAfterActivation(effects->activeWindow(), nullptr);
+    m_focus = FeatherOS::focusAfterActivation(effects->activeWindow(), nullptr);
     if (m_focus) {
         m_progress.insert(m_focus, 1.0);
     }
@@ -179,7 +179,7 @@ void OutlineEffect::reconfigure(ReconfigureFlags flags)
     m_duration = animationTime(std::chrono::milliseconds(150));
     KSharedConfig::Ptr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
     config->reparseConfiguration();
-    m_fillingScreen = config->group(QStringLiteral("Effect-wildos_outline")).readEntry("Maximised", true);
+    m_fillingScreen = config->group(QStringLiteral("Effect-featheros_outline")).readEntry("Maximised", true);
     readColours();
     effects->addRepaintFull();
 }
@@ -211,7 +211,7 @@ void OutlineEffect::readColours()
 
 bool OutlineEffect::outlined(EffectWindow *w) const
 {
-    if (!WildOS::isWorkWindow(w) || w->isDeleted() || w->isMinimized() || w->isFullScreen()) {
+    if (!FeatherOS::isWorkWindow(w) || w->isDeleted() || w->isMinimized() || w->isFullScreen()) {
         return false;
     }
     if (!m_fillingScreen && fillsScreen(w)) {
@@ -341,9 +341,9 @@ bool OutlineEffect::ensureShader()
         return false;
     }
     ensureResources();
-    QFile file(QStringLiteral(":/wildos/outline/outline.frag"));
+    QFile file(QStringLiteral(":/featheros/outline/outline.frag"));
     if (!file.open(QIODevice::ReadOnly)) {
-        qCWarning(WILDOS_OUTLINE) << "Could not read the outline shader";
+        qCWarning(FEATHEROS_OUTLINE) << "Could not read the outline shader";
         m_shaderFailed = true;
         return false;
     }
@@ -368,7 +368,7 @@ bool OutlineEffect::ensureShader()
     // carries each point's place relative to the frame.
     m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::TransformColorspace, QByteArray(), header + file.readAll());
     if (!m_shader || !m_shader->isValid()) {
-        qCWarning(WILDOS_OUTLINE) << "The outline shader failed to build";
+        qCWarning(FEATHEROS_OUTLINE) << "The outline shader failed to build";
         m_shader.reset();
         m_shaderFailed = true;
         return false;
@@ -406,7 +406,7 @@ void OutlineEffect::drawWindow(const RenderTarget &renderTarget, const RenderVie
     // A window blurred in the background loses its outline as it blurs:
     // a sharp line round a soft window draws the eye away from the window
     // in use, which is what both settings are for.
-    const qreal opacity = data.opacity() * (1.0 - std::clamp(w->data(WildOS::BlurProgressRole).toReal(), 0.0, 1.0));
+    const qreal opacity = data.opacity() * (1.0 - std::clamp(w->data(FeatherOS::BlurProgressRole).toReal(), 0.0, 1.0));
 
     if (!outlined(w) || opacity <= 0 || !ensureShader()) {
         return;

@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.featheros.Files
+Exec=/usr/bin/featheros-files --service

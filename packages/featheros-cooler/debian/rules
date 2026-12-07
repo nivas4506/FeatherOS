@@ -9,9 +9,9 @@ override_dh_auto_configure:
 # The tool that renders a face to a picture is for work on the faces, not
 # for every PC.
 execute_after_dh_auto_install:
-	rm -f debian/featheros-cooler/usr/bin/wildos-cooler-face-render
+	rm -f debian/featheros-cooler/usr/bin/featheros-cooler-face-render
 
-# wildos-coolerd is started by udev when a cooler is there and by the bus
+# featheros-coolerd is started by udev when a cooler is there and by the bus
 # when Cooler asks, never by being installed: most PCs have no such cooler.
 # The postinst restarts one that is running.
 override_dh_installsystemd:

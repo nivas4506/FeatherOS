@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
+            }
+        ],
+        "Description": "Tells FeatherOS when an app's window has opened, so the taskbar knows the app has finished starting",
+        "EnabledByDefault": true,
+        "Id": "org.featheros.launch",
+        "License": "GPL-3.0-or-later",
+        "Name": "App start tracking",
+        "Version": "0.1.0",
+        "Website": "https://featheros.io"
+    },
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

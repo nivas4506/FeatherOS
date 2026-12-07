@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // A drive that's plugged in: its name, kind and room, and Use this drive.
 // One Backup can't use is greyed, says why, and offers Format this drive

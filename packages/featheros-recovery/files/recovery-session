@@ -1,7 +1,7 @@
 #!/bin/sh
-# The recovery system's session (wildos-live, wildos.mode=recovery): the
+# The recovery system's session (featheros-live, featheros.mode=recovery): the
 # recovery app, alone in KWin. If it ever closes, it comes back, so the PC
 # is never left at an empty screen.
-until /usr/libexec/wildos/wildos-recovery; do
+until /usr/libexec/featheros/featheros-recovery; do
     sleep 1
 done

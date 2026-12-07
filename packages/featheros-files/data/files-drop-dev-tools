@@ -1,6 +1,6 @@
 #!/bin/sh
 # Files 0.1.11 to 0.1.16 listed two Qt build tools as needed to run it, so
-# updates brought Qt's developer packages onto every PC. Nothing in Wild OS
+# updates brought Qt's developer packages onto every PC. Nothing in FeatherOS
 # takes unneeded packages away again, so this does, once, a few minutes
 # after a start-up.
 #
@@ -10,7 +10,7 @@
 # needs, stays.
 set -u
 
-stamp=/var/lib/wildos/files-dev-tools-removed
+stamp=/var/lib/featheros/files-dev-tools-removed
 brought="assistant-qt6 designer-qt6 libclang-cpp19 libclang1-19 libgl-dev
 libglx-dev libopengl-dev libqt6designer6 libqt6designercomponents6
 libqt6help6 libqt6test6 libvulkan-dev libx11-dev libxau-dev libxcb1-dev

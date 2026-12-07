@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -17,7 +17,7 @@
 #include <chrono>
 #include <optional>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 // Windows' sticky keys shortcut: Shift, left or right, pressed and let go
@@ -25,13 +25,13 @@ namespace WildOS
 // Shift, starts the count again, so Ctrl+Shift and capital letters never
 // add up to it. Each press has to come within a second of the one before,
 // and a Shift held down for longer than that is not a tap.
-// The fifth asks the session's system dialogs (wildos-dialogs, which shows
+// The fifth asks the session's system dialogs (featheros-dialogs, which shows
 // the prompt or turns sticky keys off). It only watches: every key still
 // goes on to KWin's sticky keys and the app.
 //
-// kaccessrc [Keyboard] WildOSStickyShortcut, Settings > Accessibility's
+// kaccessrc [Keyboard] FeatherOSStickyShortcut, Settings > Accessibility's
 // switch for the shortcut, is followed live. The lock screen counts Shift
-// itself (WildOS.UI AccessShortcuts), so nothing is done while it is up.
+// itself (FeatherOS.UI AccessShortcuts), so nothing is done while it is up.
 class StickyShortcut : public KWin::Plugin, public KWin::InputEventFilter
 {
     Q_OBJECT

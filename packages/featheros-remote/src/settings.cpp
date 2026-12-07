@@ -17,7 +17,7 @@
 
 namespace
 {
-const QString terminalProgram = QStringLiteral("wildos-terminal");
+const QString terminalProgram = QStringLiteral("featheros-terminal");
 
 QString ownFile()
 {
@@ -26,8 +26,8 @@ QString ownFile()
 
 QString ownScheme()
 {
-    const QString installed = QStringLiteral(WILDOS_REMOTE_DATADIR "/Remote.colorscheme");
-    return QFileInfo::exists(installed) ? installed : QStringLiteral(WILDOS_REMOTE_SOURCEDIR "/Remote.colorscheme");
+    const QString installed = QStringLiteral(FEATHEROS_REMOTE_DATADIR "/Remote.colorscheme");
+    return QFileInfo::exists(installed) ? installed : QStringLiteral(FEATHEROS_REMOTE_SOURCEDIR "/Remote.colorscheme");
 }
 
 // One of the schemes Terminal ships, where Terminal installs them beside
@@ -37,7 +37,7 @@ QString terminalScheme(const QString &id)
     if (id.isEmpty() || id.contains(QLatin1Char('/'))) {
         return {};
     }
-    const QString path = QDir::cleanPath(QStringLiteral(WILDOS_REMOTE_DATADIR "/../wildos-terminal/schemes/") + id + QStringLiteral(".colorscheme"));
+    const QString path = QDir::cleanPath(QStringLiteral(FEATHEROS_REMOTE_DATADIR "/../featheros-terminal/schemes/") + id + QStringLiteral(".colorscheme"));
     return QFileInfo::exists(path) ? path : QString();
 }
 
@@ -51,7 +51,7 @@ QColor schemeColour(const QString &path, const QString &group, const QColor &fal
     return QColor(parts[0].toInt(), parts[1].toInt(), parts[2].toInt());
 }
 
-// Terminal's own default font (wildos-terminal config.cpp defaultFont), so
+// Terminal's own default font (featheros-terminal config.cpp defaultFont), so
 // Remote's terminal looks like Terminal until either is changed.
 QFont ownFont()
 {
@@ -84,7 +84,7 @@ RemoteSettings *RemoteSettings::create(QQmlEngine *, QJSEngine *)
 
 RemoteSettings::RemoteSettings(QObject *parent)
     : QObject(parent)
-    , m_terminal(KSharedConfig::openConfig(QStringLiteral("wildosterminalrc")))
+    , m_terminal(KSharedConfig::openConfig(QStringLiteral("featherosterminalrc")))
 {
     readOwn();
     checkTerminal();

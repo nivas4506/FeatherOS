@@ -57,12 +57,12 @@ void CallAudio::start()
     opus_encoder_ctl(m_encoder, OPUS_SET_BITRATE(32000));
     opus_encoder_ctl(m_encoder, OPUS_SET_INBAND_FEC(1));
     if (!m_opener) {
-        m_socket->write(Packet::make(QStringLiteral("wildos.stream.start")).serialise());
+        m_socket->write(Packet::make(QStringLiteral("featheros.stream.start")).serialise());
         m_started = true;
     }
     if (!m_echo) {
-        const QStringList rec = command("WILDOS_LINK_RECORD", QStringLiteral("pw-record --rate 48000 --channels 1 --format s16 --media-role Communication -"));
-        const QStringList play = command("WILDOS_LINK_PLAY", QStringLiteral("pw-play --rate 48000 --channels 1 --format s16 --media-role Communication -"));
+        const QStringList rec = command("FEATHEROS_LINK_RECORD", QStringLiteral("pw-record --rate 48000 --channels 1 --format s16 --media-role Communication -"));
+        const QStringList play = command("FEATHEROS_LINK_PLAY", QStringLiteral("pw-play --rate 48000 --channels 1 --format s16 --media-role Communication -"));
         m_record = new QProcess(this);
         m_record->setReadChannel(QProcess::StandardOutput);
         connect(m_record, &QProcess::readyReadStandardOutput, this, &CallAudio::onRecorded);
@@ -130,7 +130,7 @@ void CallAudio::onSocket()
     }
     if (!m_started) {
         while (m_socket->canReadLine()) {
-            if (Packet::parse(m_socket->readLine(MaxPacketLine)).type == QLatin1String("wildos.stream.start")) {
+            if (Packet::parse(m_socket->readLine(MaxPacketLine)).type == QLatin1String("featheros.stream.start")) {
                 m_started = true;
                 break;
             }

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Privacy and security, laid out as Settings.dc.html: the Security card
 // (security-status, one row per protection), the protection level, what
@@ -58,7 +58,7 @@ PageScroll {
         Layout.fillHeight: false
     }
 
-    // Standard is what Wild OS ships, firewall included. Strict also holds
+    // Standard is what FeatherOS ships, firewall included. Strict also holds
     // back unknown USB devices found at start-up; Maximum also blocks network
     // discovery, Bluetooth and the camera (settings-protection). Both
     // shorten the screen lock.
@@ -288,7 +288,7 @@ PageScroll {
             // Kicksecure's full set of processor flaw protections, forced on
             // whatever the processor, with every core's second thread off.
             // Off by default for speed; Strict and Maximum keep it on
-            // (settings-cpu-threads protect, read by 40_wildos.cfg).
+            // (settings-cpu-threads protect, read by 40_featheros.cfg).
             UI.SettingRow {
                 id: cpuRow
                 readonly property bool pending: Processor.extraProtectionPending

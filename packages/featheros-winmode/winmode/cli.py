@@ -1,29 +1,29 @@
-r"""wildos-winmode: the command behind Windows apps' Start entries, and the
+r"""featheros-winmode: the command behind Windows apps' Start entries, and the
 agent itself.
 
-  wildos-winmode                          set up Windows mode (the wizard, boards 9.1 to 9.7)
-  wildos-winmode start-over               stop a setup under way, keeping the downloads, and open the wizard
-  wildos-winmode launch <app> [file...]   open an app (Start entries, file types)
-  wildos-winmode launch-program <C:\path> [arg...]  open any Windows program (testing)
-  wildos-winmode run-installer <file>      run a Windows installer in Windows mode
-  wildos-winmode open <file>              open a Windows shortcut (.lnk) in Windows mode
-  wildos-winmode agent                     the per-user agent (user unit)
-  wildos-winmode status [--if-set-up]      the agent's and the system service's status; with
+  featheros-winmode                          set up Windows mode (the wizard, boards 9.1 to 9.7)
+  featheros-winmode start-over               stop a setup under way, keeping the downloads, and open the wizard
+  featheros-winmode launch <app> [file...]   open an app (Start entries, file types)
+  featheros-winmode launch-program <C:\path> [arg...]  open any Windows program (testing)
+  featheros-winmode run-installer <file>      run a Windows installer in Windows mode
+  featheros-winmode open <file>              open a Windows shortcut (.lnk) in Windows mode
+  featheros-winmode agent                     the per-user agent (user unit)
+  featheros-winmode status [--if-set-up]      the agent's and the system service's status; with
                                            --if-set-up, starts neither on a PC where this
                                            account hasn't set up Windows mode, and never
                                            notifies (the taskbar asks every few seconds)
-  wildos-winmode refresh-apps              make Start entries for Windows' apps again
-  wildos-winmode windows                   the Windows windows open now
-  wildos-winmode idle pause|save           pause or save Windows now, straight to the system service
-  wildos-winmode power <action>            pause, save, resume, start, restart or shutdown (the
+  featheros-winmode refresh-apps              make Start entries for Windows' apps again
+  featheros-winmode windows                   the Windows windows open now
+  featheros-winmode idle pause|save           pause or save Windows now, straight to the system service
+  featheros-winmode power <action>            pause, save, resume, start, restart or shutdown (the
                                            taskbar panel's buttons); restart and shutdown ask
                                            first when an app may have unsaved work
-  wildos-winmode documents                 what is open in Windows and whether it is saved
-  wildos-winmode launch-stats [--check]    launch times by state, 50th and 95th percentile;
+  featheros-winmode documents                 what is open in Windows and whether it is saved
+  featheros-winmode launch-stats [--check]    launch times by state, 50th and 95th percentile;
                                            --check fails when a 95th percentile misses its target
-  wildos-winmode check-iso <file>          whether a Windows 11 ISO can be used instead of the download
-  wildos-winmode install-guest             put this package's wild-guest into Windows
-  wildos-winmode guest '<json>'            send wild-guest one request (troubleshooting)
+  featheros-winmode check-iso <file>          whether a Windows 11 ISO can be used instead of the download
+  featheros-winmode install-guest             put this package's wild-guest into Windows
+  featheros-winmode guest '<json>'            send wild-guest one request (troubleshooting)
 """
 
 import json
@@ -74,7 +74,7 @@ def ask(question):
 def tell(sentence):
     print(sentence, file=sys.stderr)
     if shutil.which("notify-send"):
-        subprocess.run(["notify-send", "--app-name=Windows mode", "--icon=wildos-windows-app", "Windows mode", sentence])
+        subprocess.run(["notify-send", "--app-name=Windows mode", "--icon=featheros-windows-app", "Windows mode", sentence])
 
 
 def cmd_launch(app, files):
@@ -173,7 +173,7 @@ def taskbar_status():
     return 0
 
 
-SETUP_APP = "/usr/libexec/wildos/wildos-winmode-setup"
+SETUP_APP = "/usr/libexec/featheros/featheros-winmode-setup"
 # The system service's mark of a setup under way (setup.MARKER).
 SETTING_UP = os.path.join(config.STATE_DIR, "setting-up")
 

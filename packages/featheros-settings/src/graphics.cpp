@@ -11,10 +11,10 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-graphics-driver");
-const QString buildFile = QStringLiteral("/var/lib/wildos/graphics-driver/build");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-graphics-driver");
+const QString buildFile = QStringLiteral("/var/lib/featheros/graphics-driver/build");
 // The same list as BRANCHES in settings-graphics-driver: each series' newest
-// release was built for Wild OS's kernel before it was offered.
+// release was built for FeatherOS's kernel before it was offered.
 const QStringList seriesOffered{QStringLiteral("620"), QStringLiteral("615"), QStringLiteral("610"), QStringLiteral("595")};
 
 QByteArray readFile(const QString &path)
@@ -184,7 +184,7 @@ void Graphics::useDriver(const QString &driver, const QString &series)
 
 bool Graphics::trialFailed() const
 {
-    return QFile::exists(QStringLiteral("/var/lib/wildos/graphics-driver/failed"));
+    return QFile::exists(QStringLiteral("/var/lib/featheros/graphics-driver/failed"));
 }
 
 void Graphics::restart()

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A page in Task Manager's list (TaskManager.dc): 38px, radius 8, a 16px
 // line icon at 12, the name in 13px after it; the current page sits on the

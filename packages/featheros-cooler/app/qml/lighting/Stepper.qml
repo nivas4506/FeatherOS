@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // A whole number with a minus and a plus (10.15 "Lights plugged in"): 30px
 // tall, the number in the middle. Holding a button keeps counting; the

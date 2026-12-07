@@ -1,22 +1,22 @@
-// wildos-access: the accessibility shortcuts Plasma has no owner for, and
+// featheros-access: the accessibility shortcuts Plasma has no owner for, and
 // the switches the lock and sign-in screens flip.
 //
-//   wildos-access                       in the session (autostart): Super
+//   featheros-access                       in the session (autostart): Super
 //                                       Alt H for high contrast and Super
 //                                       Ctrl O for the on-screen keyboard,
 //                                       through KDE's global shortcuts
-//   wildos-access toggle WHAT           high-contrast, screen-reader or
+//   featheros-access toggle WHAT           high-contrast, screen-reader or
 //                                       sticky-keys, for the lock and
 //                                       sign-in screens, where global
 //                                       shortcuts do not reach
-//   wildos-access zoom in|out|reset     the magnifier, for the sign-in
+//   featheros-access zoom in|out|reset     the magnifier, for the sign-in
 //                                       screen
-//   wildos-access restore               starts the screen reader if it was
+//   featheros-access restore               starts the screen reader if it was
 //                                       left on (sign-in screen start-up)
 //
 // Super Alt S in the session belongs to kaccess and Super plus and minus
 // to KWin; both work as Plasma ships them. Shift pressed five times is
-// counted by KWin in the session (wildos-shell's sticky keys shortcut),
+// counted by KWin in the session (featheros-shell's sticky keys shortcut),
 // which asks before turning sticky keys on, as Windows does.
 
 #include "accesscore.h"
@@ -39,7 +39,7 @@ QAction *shortcut(QObject *parent, const QString &name, const QString &text, con
     auto action = new QAction(parent);
     action->setObjectName(name);
     action->setText(text);
-    action->setProperty("componentName", QStringLiteral("wildos-access"));
+    action->setProperty("componentName", QStringLiteral("featheros-access"));
     action->setProperty("componentDisplayName", QStringLiteral("Accessibility"));
     KGlobalAccel::self()->setGlobalShortcut(action, keys);
     return action;
@@ -60,11 +60,11 @@ int runService(int argc, char **argv)
     } else {
         qputenv("QT_QPA_PLATFORM", platform);
     }
-    app.setApplicationName(QStringLiteral("wildos-access"));
+    app.setApplicationName(QStringLiteral("featheros-access"));
     app.setQuitOnLastWindowClosed(false);
 
     // One per session, however often it is started.
-    if (!QDBusConnection::sessionBus().registerService(QStringLiteral("org.wildos.Access"))) {
+    if (!QDBusConnection::sessionBus().registerService(QStringLiteral("org.featheros.Access"))) {
         return 0;
     }
 
@@ -81,7 +81,7 @@ int runService(int argc, char **argv)
 
     // Earlier versions registered Shift on its own here for sticky keys.
     // KWin counts it now, so that stale entry is cleared from the list.
-    KGlobalAccel::cleanComponent(QStringLiteral("wildos-access"));
+    KGlobalAccel::cleanComponent(QStringLiteral("featheros-access"));
 
     OskLanguages languages(&app);
     TypingFollower typing(&app);
@@ -97,7 +97,7 @@ int main(int argc, char **argv)
     }
 
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-access"));
+    app.setApplicationName(QStringLiteral("featheros-access"));
     const QString command = QString::fromLocal8Bit(argv[1]);
     const QString what = argc > 2 ? QString::fromLocal8Bit(argv[2]) : QString();
 
@@ -128,7 +128,7 @@ int main(int argc, char **argv)
         AccessCore::restoreScreenReader();
         finish();
     } else {
-        qWarning("Usage: wildos-access [toggle high-contrast|screen-reader|sticky-keys] [zoom in|out|reset] [restore]");
+        qWarning("Usage: featheros-access [toggle high-contrast|screen-reader|sticky-keys] [zoom in|out|reset] [restore]");
         return 2;
     }
     return app.exec();

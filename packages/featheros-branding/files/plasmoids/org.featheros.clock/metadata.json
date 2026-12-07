@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "The time and date, with your notifications and a calendar",
+        "EnabledByDefault": true,
+        "Icon": "preferences-system-time",
+        "Id": "org.featheros.clock",
+        "License": "GPL-3.0-or-later",
+        "Name": "Clock and notifications",
+        "Version": "1.0.0",
+        "Website": "https://featheros.io"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

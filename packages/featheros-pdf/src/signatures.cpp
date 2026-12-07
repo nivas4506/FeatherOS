@@ -17,7 +17,7 @@
 
 namespace
 {
-const QString service = QStringLiteral("Wild OS PDF");
+const QString service = QStringLiteral("FeatherOS PDF");
 const QString key = QStringLiteral("signatures");
 // fonts-dancingscript, a Depends of this package.
 const QString handwriting = QStringLiteral("Dancing Script");
@@ -302,7 +302,7 @@ void Signatures::load()
             // keyring is closed or missing.
             m_kept = job->error() == QKeychain::EntryNotFound;
             if (!m_kept) {
-                qWarning("wildos-pdf: the keyring could not be read: %s", qPrintable(job->errorString()));
+                qWarning("featheros-pdf: the keyring could not be read: %s", qPrintable(job->errorString()));
             }
         }
         rebuild();
@@ -326,7 +326,7 @@ void Signatures::store()
     connect(job, &QKeychain::Job::finished, this, [this, job]() {
         const bool ok = job->error() == QKeychain::NoError;
         if (!ok) {
-            qWarning("wildos-pdf: the keyring did not take the signatures: %s", qPrintable(job->errorString()));
+            qWarning("featheros-pdf: the keyring did not take the signatures: %s", qPrintable(job->errorString()));
         }
         if (ok != m_kept) {
             m_kept = ok;

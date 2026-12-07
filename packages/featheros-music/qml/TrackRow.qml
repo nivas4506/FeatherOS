@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // A song in a track table (AppMusic.dc): 40px, radius 6, the number, the
 // title, the artist, the heart and the length. The song that is playing

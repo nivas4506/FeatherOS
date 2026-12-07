@@ -5,8 +5,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // Properties (Alt+Enter), DialogFileMenu.dc.html: a window of its own, as on
 // Windows, with General, Sharing, Details and Previous versions. Changes on

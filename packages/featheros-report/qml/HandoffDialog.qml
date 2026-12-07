@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // What happens after Open GitHub. The issue is finished in the browser,
 // where this app can't see; it only learns it was posted by finding it on

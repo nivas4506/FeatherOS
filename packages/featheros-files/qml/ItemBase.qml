@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // What a file or folder does under the pointer in either view: Windows
 // selection rules, open on double click, the context menu, middle click

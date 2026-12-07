@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A template on the start screen (WriteStart.dc): the first page of the
 // template, 134 by 176 on white, with its name under it. The blank card

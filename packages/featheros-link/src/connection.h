@@ -14,7 +14,7 @@ class Store;
 // One TLS 1.3 session with a paired device, either way round. Each side
 // shows a self-signed certificate made from its identity key; after the
 // handshake the peer's key must be a paired device's, or the connection is
-// dropped. The first packet each way is wildos.identity (deviceName,
+// dropped. The first packet each way is featheros.identity (deviceName,
 // deviceType, protocolVersion, features: the modules this side has
 // switched on for that peer). A kdeconnect.ping every 30 seconds keeps it
 // alive; 90 seconds of silence closes it.
@@ -24,7 +24,7 @@ class Connection : public QObject
 
 public:
     Connection(QSslSocket *socket, Store *store, const QString &deviceName, const QString &deviceType, QObject *parent = nullptr);
-    // The port this side listens on, sent in wildos.identity.
+    // The port this side listens on, sent in featheros.identity.
     void setListenPort(quint16 port) { m_listenPort = port; }
     // The port the peer listens on, from its identity, or 0.
     quint16 peerListenPort() const { return m_peerListenPort; }
@@ -62,9 +62,9 @@ Q_SIGNALS:
     // A later identity packet changed what the peer has switched on.
     void featuresChanged();
     void packetReceived(const Packet &packet);
-    // The peer opened this connection to fetch a payload (wildos.payload.fetch).
+    // The peer opened this connection to fetch a payload (featheros.payload.fetch).
     void payloadRequested(qint64 packetId);
-    // The peer opened this connection for a live stream (wildos.call.audio).
+    // The peer opened this connection for a live stream (featheros.call.audio).
     void streamRequested(const Packet &packet);
     void closed();
 

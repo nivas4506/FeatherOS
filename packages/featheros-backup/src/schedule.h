@@ -9,12 +9,12 @@ class Settings;
 // in /usr/lib/systemd/user but only switched on for a person once they set
 // a backup up:
 //
-//   wildos-backup.timer          the schedule (09:00 every day, Persistent,
+//   featheros-backup.timer          the schedule (09:00 every day, Persistent,
 //                                so a time missed while the PC was off runs
 //                                at the next start); the app overrides the
 //                                time and days with a drop-in
-//   wildos-backup@.service       one run: @scheduled, @manual or @catch-up
-//   wildos-backup-watch.service  waits for a backup drive to be plugged in
+//   featheros-backup@.service       one run: @scheduled, @manual or @catch-up
+//   featheros-backup-watch.service  waits for a backup drive to be plugged in
 //                                and starts @catch-up if a run was missed
 namespace Schedule
 {

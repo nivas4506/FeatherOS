@@ -2,10 +2,10 @@
 # Turns 32-bit programs on or off from the next start-up: "Steam and 32-bit
 # apps" in Settings > Privacy and security, also offered by the prompt that
 # appears when a 32-bit program is opened while they are off. Runs as root
-# through pkexec (org.wildos.settings.32bit), and from settings-protection,
+# through pkexec (org.featheros.settings.32bit), and from settings-protection,
 # which turns them off at Strict and Maximum.
 #
-# Wild OS ships with them off: Kicksecure's ia32_emulation=0 removes the
+# FeatherOS ships with them off: Kicksecure's ia32_emulation=0 removes the
 # kernel's 32-bit compatibility layer, a part of the kernel that has had
 # more than its share of security bugs. Steam's client and many older games
 # are 32-bit and cannot start without it. Turning it on drops that option,
@@ -39,17 +39,17 @@
 
 set -eu
 
-CHOICE=/etc/wildos/32bit
-DROPIN=/etc/default/grub.d/41_wildos_32bit.cfg
+CHOICE=/etc/featheros/32bit
+DROPIN=/etc/default/grub.d/41_featheros_32bit.cfg
 # Sorts after Kicksecure's 990-security-misc.conf, so this value wins.
-SYSCTL=/etc/sysctl.d/991-wildos-32bit.conf
-LEVEL_FILE=/etc/wildos/protection-level
-RULES_SRC=/usr/share/wildos/steam-devices
+SYSCTL=/etc/sysctl.d/991-featheros-32bit.conf
+LEVEL_FILE=/etc/featheros/protection-level
+RULES_SRC=/usr/share/featheros/steam-devices
 RULES_DST=/etc/udev/rules.d
 RULES="60-steam-input.rules 60-steam-vr.rules"
-NTSYNC=/etc/modules-load.d/wildos-ntsync.conf
-GAMEMODE_SRC=/usr/share/wildos/gamemode/50-wildos-gamemode.rules
-GAMEMODE_DST=/etc/polkit-1/rules.d/50-wildos-gamemode.rules
+NTSYNC=/etc/modules-load.d/featheros-ntsync.conf
+GAMEMODE_SRC=/usr/share/featheros/gamemode/50-featheros-gamemode.rules
+GAMEMODE_DST=/etc/polkit-1/rules.d/50-featheros-gamemode.rules
 # Takes the place of Kicksecure's file of the same name in /usr/lib/sysctl.d.
 # A later file cannot do it: that one sets 3, and the kernel never lets 3
 # be lowered again until the next start-up.
@@ -62,7 +62,7 @@ PTRACE=/etc/sysctl.d/30_security-misc_ptrace-disable.conf
 # from the next start-up, the restart the switch already asks for.
 ptrace_own() {
     cat > "$PTRACE" <<'EOF'
-# Written by Wild OS Settings: Steam and 32-bit apps are on, so a program may
+# Written by FeatherOS Settings: Steam and 32-bit apps are on, so a program may
 # watch the programs it started itself. Kicksecure's own file, which this one
 # stands in for, allows none.
 kernel.yama.ptrace_scope = 1
@@ -147,17 +147,17 @@ on)
         exit 3
         ;;
     esac
-    mkdir -p /etc/wildos
+    mkdir -p /etc/featheros
     echo on > "$CHOICE"
     # Sorts after 40_kernel_hardening.cfg, so it edits what that file added,
     # whatever an update of it changes around these two options.
     cat > "$DROPIN" <<'EOF'
-# Written by Wild OS Settings: Steam and 32-bit apps are on. Every other
+# Written by FeatherOS Settings: Steam and 32-bit apps are on. Every other
 # kernel hardening option stays.
 GRUB_CMDLINE_LINUX="$(printf '%s' "$GRUB_CMDLINE_LINUX" | sed -e 's/ ia32_emulation=0//g' -e 's/ vdso32=0//g')"
 EOF
     cat > "$SYSCTL" <<'EOF'
-# Written by Wild OS Settings: Steam and 32-bit apps are on, so they get the
+# Written by FeatherOS Settings: Steam and 32-bit apps are on, so they get the
 # 32-bit vDSO back.
 abi.vsyscall32 = 1
 # Some games use split locks, which newer Intel processors otherwise punish

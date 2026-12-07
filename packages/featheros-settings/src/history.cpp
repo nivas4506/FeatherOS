@@ -16,13 +16,13 @@
 
 namespace
 {
-const QString dir = QStringLiteral("/var/lib/wildos/history");
-const QString socketPath = QStringLiteral("/run/wildos-history.sock");
+const QString dir = QStringLiteral("/var/lib/featheros/history");
+const QString socketPath = QStringLiteral("/run/featheros-history.sock");
 constexpr qint64 keepSeconds = 30 * 24 * 3600;
 
 QString backupHistory()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos-backup/history.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros-backup/history.json");
 }
 
 QVariantMap techLine(const QDateTime &when, const QString &source, const QString &text)
@@ -135,11 +135,11 @@ void History::readBackups(QVariantList &into)
         const QString drive = o.value(QStringLiteral("driveName")).toString();
         const int files = o.value(QStringLiteral("filesNew")).toInt() + o.value(QStringLiteral("filesChanged")).toInt();
         QVariantList tech;
-        tech.append(techLine(at, QStringLiteral("wildos-backup"),
+        tech.append(techLine(at, QStringLiteral("featheros-backup"),
                              QStringLiteral("%1 backup started, to %2").arg(o.value(QStringLiteral("kind")).toString(QStringLiteral("scheduled")),
                                                                             drive.isEmpty() ? QStringLiteral("the backup drive") : drive)));
         if (result == QLatin1String("done")) {
-            tech.append(techLine(finished, QStringLiteral("wildos-backup"),
+            tech.append(techLine(finished, QStringLiteral("featheros-backup"),
                                  QStringLiteral("%1 new, %2 changed, %3 bytes added, snapshot %4")
                                      .arg(o.value(QStringLiteral("filesNew")).toInt())
                                      .arg(o.value(QStringLiteral("filesChanged")).toInt())
@@ -147,12 +147,12 @@ void History::readBackups(QVariantList &into)
                                      .arg(o.value(QStringLiteral("snapshot")).toString().left(8))));
         }
         if (!o.value(QStringLiteral("reason")).toString().isEmpty()) {
-            tech.append(techLine(finished, QStringLiteral("wildos-backup"), o.value(QStringLiteral("reason")).toString()));
+            tech.append(techLine(finished, QStringLiteral("featheros-backup"), o.value(QStringLiteral("reason")).toString()));
         }
         if (!o.value(QStringLiteral("warning")).toString().isEmpty()) {
-            tech.append(techLine(finished, QStringLiteral("wildos-backup"), o.value(QStringLiteral("warning")).toString()));
+            tech.append(techLine(finished, QStringLiteral("featheros-backup"), o.value(QStringLiteral("warning")).toString()));
         }
-        tech.append(techLine(finished, QStringLiteral("wildos-backup"), QStringLiteral("finished: ") + result));
+        tech.append(techLine(finished, QStringLiteral("featheros-backup"), QStringLiteral("finished: ") + result));
         QVariantMap data{{QStringLiteral("result"), result},
                          {QStringLiteral("drive"), drive},
                          {QStringLiteral("files"), files},
@@ -193,7 +193,7 @@ void History::load()
     const bool collectorMissing = !QFileInfo::exists(dir) && !QFileInfo::exists(socketPath);
     if (collectorMissing || (!systemReadable && QFileInfo::exists(dir + QStringLiteral("/system.jsonl")))) {
         problem = QStringLiteral("unreadable");
-        detail = collectorMissing ? tr("The part of Wild OS that keeps the history isn't installed.") : tr("The history files can't be opened.");
+        detail = collectorMissing ? tr("The part of FeatherOS that keeps the history isn't installed.") : tr("The history files can't be opened.");
     } else if (!ownReadable) {
         // What everyone on this PC sees is still there; this account's own
         // sign-ins and app crashes are not.
@@ -213,7 +213,7 @@ void History::load()
         detail = list.isEmpty() ? QString() : tr("%1 couldn't be read just now.").arg(list);
     } else if (m_reply.startsWith(QLatin1String("error"))) {
         problem = QStringLiteral("stale");
-        detail = tr("The part of Wild OS that keeps this list didn't answer.");
+        detail = tr("The part of FeatherOS that keeps this list didn't answer.");
     }
 
     m_events = list;
@@ -252,19 +252,19 @@ QUrl History::defaultSaveFile() const
 
 bool History::openReport() const
 {
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-report"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-report"));
     return !program.isEmpty() && QProcess::startDetached(program, {});
 }
 
 bool History::report(const QVariantMap &event, const QString &text)
 {
-    const QString program = QStandardPaths::findExecutable(QStringLiteral("wildos-report"));
+    const QString program = QStandardPaths::findExecutable(QStringLiteral("featheros-report"));
     if (program.isEmpty()) {
         return false;
     }
     // Handed over in this account's own runtime folder, which nobody else
     // can open; Report a problem deletes it once read.
-    const QString folder = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-history");
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-history");
     QDir().mkpath(folder);
     QFile::setPermissions(folder, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
     const QVariantMap data = event.value(QStringLiteral("data")).toMap();

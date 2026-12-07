@@ -225,7 +225,7 @@ QString ServiceBackend::report() const
             out << "  " << it.key() << ": " << it.value().toString() << "\n";
         }
     };
-    out << "Cooler service (io.wildos.Cooler)\n";
+    out << "Cooler service (io.featheros.Cooler)\n";
     if (!m_client.ready()) {
         out << "  has not answered yet\n";
     } else if (m_client.rawDevice().isEmpty()) {

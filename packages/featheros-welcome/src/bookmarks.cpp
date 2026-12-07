@@ -306,7 +306,7 @@ int importInto(const QString &braveHistory, const QList<BrowserProfile> &profile
         return -1;
     }
     int added = 0;
-    const QString connection = QStringLiteral("wildos-history");
+    const QString connection = QStringLiteral("featheros-history");
     {
         QSqlDatabase db = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), connection);
         db.setDatabaseName(braveHistory);
@@ -336,7 +336,7 @@ int importInto(const QString &braveHistory, const QList<BrowserProfile> &profile
                 ? query.value(0).toLongLong() : 0;
             db.transaction();
             // Only web pages: Edge's own pages (edge://) and files opened in
-            // the browser mean nothing on Wild OS.
+            // the browser mean nothing on FeatherOS.
             ok = query.exec(QStringLiteral(
                 "INSERT INTO main.urls (url, title, visit_count, typed_count, last_visit_time, hidden) "
                 "SELECT url, title, visit_count, typed_count, last_visit_time, hidden FROM windows.urls "

@@ -9,7 +9,7 @@
 #include <QVariant>
 
 // One widget's own settings, in [Widget][<widgetId>] of
-// ~/.config/wildosedgewidgetsrc (the clock's cities, the weather's place).
+// ~/.config/featherosedgewidgetsrc (the clock's cities, the weather's place).
 // Lists are written as KConfig lists. A change made by another copy of the
 // widget, or by hand, comes back through changed().
 class AppsConfig : public QObject

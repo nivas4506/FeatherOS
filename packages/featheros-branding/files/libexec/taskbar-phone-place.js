@@ -4,14 +4,14 @@
 // has no phone icon yet) and taskbar-phone-moved.js (one that has it in the
 // old place); taskbar-items runs each once per account, on a running shell.
 function placePhone(p) {
-    var settings = p.widgets("org.wildos.quicksettings");
+    var settings = p.widgets("org.featheros.quicksettings");
     if (settings.length === 0) {
         return;
     }
     // The layout locks the bar, and Plasma adds nothing to a locked one.
     var locked = p.locked;
     p.locked = false;
-    p.widgets("org.wildos.phone").forEach(function (w) {
+    p.widgets("org.featheros.phone").forEach(function (w) {
         w.remove();
     });
     // A widget dropped at the very start of another goes just before it:
@@ -21,8 +21,8 @@ function placePhone(p) {
     var g = settings[0].geometry;
     var vertical = p.formFactor === "vertical";
     var item = vertical
-        ? p.addWidget("org.wildos.phone", g.x + g.width / 2, g.y + 1, g.width, 27)
-        : p.addWidget("org.wildos.phone", g.x + 1, g.y + g.height / 2, 27, g.height);
+        ? p.addWidget("org.featheros.phone", g.x + g.width / 2, g.y + 1, g.width, 27)
+        : p.addWidget("org.featheros.phone", g.x + 1, g.y + g.height / 2, 27, g.height);
     if (item) {
         // Locked like the rest of the bar (see the layout).
         item.currentConfigGroup = [];

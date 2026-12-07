@@ -97,19 +97,19 @@ private Q_SLOTS:
         Rig rig;
         const QString drive = rig.drive(QStringLiteral("SanDisk"));
         const QString whole = rig.block(QStringLiteral("sdb"), drive, 115 * GB, QStringLiteral("filesystem"), QStringLiteral("iso9660"),
-                                        label(QStringLiteral("WILDOS"), QStringLiteral("2026-11-10-12-00-00-00")));
+                                        label(QStringLiteral("FEATHEROS"), QStringLiteral("2026-11-10-12-00-00-00")));
         rig.table(whole);
         rig.block(QStringLiteral("sdb1"), drive, 3 * GB, QStringLiteral("filesystem"), QStringLiteral("iso9660"),
-                  label(QStringLiteral("WILDOS"), QStringLiteral("2026-11-10-12-00-00-00")), true);
+                  label(QStringLiteral("FEATHEROS"), QStringLiteral("2026-11-10-12-00-00-00")), true);
         rig.block(QStringLiteral("sdb2"), drive, 10000000, QStringLiteral("filesystem"), QStringLiteral("vfat"),
                   label(QString(), QStringLiteral("ABCD-1234")), true);
 
         const QList<DriveInfo> rows = rig.shown();
         QCOMPARE(rows.size(), 1);
         QCOMPARE(rows[0].reason, QStringLiteral("installer"));
-        QCOMPARE(rows[0].reasonText, QStringLiteral("This is a Wild OS installer stick, so it can't hold backups."));
+        QCOMPARE(rows[0].reasonText, QStringLiteral("This is a FeatherOS installer stick, so it can't hold backups."));
         QCOMPARE(rows[0].device, QStringLiteral("/dev/sdb"));
-        QCOMPARE(rows[0].name, QStringLiteral("WILDOS"));
+        QCOMPARE(rows[0].name, QStringLiteral("FEATHEROS"));
         QVERIFY(!rows[0].usable);
         QVERIFY(rows[0].canFormat);
     }
@@ -303,7 +303,7 @@ private Q_SLOTS:
         Rig rig;
         const QString drive = rig.drive(QStringLiteral("SanDisk"));
         const QString whole = rig.block(QStringLiteral("sdb"), drive, 115 * GB, QStringLiteral("filesystem"), QStringLiteral("iso9660"),
-                                        label(QStringLiteral("WILDOS"), QStringLiteral("2026")));
+                                        label(QStringLiteral("FEATHEROS"), QStringLiteral("2026")));
         rig.mount(whole, QStringLiteral("/run/initramfs/live"));
         QVERIFY(rig.shown().isEmpty());
     }
@@ -315,7 +315,7 @@ private Q_SLOTS:
         Rig rig;
         const QString drive = rig.drive(QStringLiteral("Old"));
         rig.block(QStringLiteral("sdb"), drive, 2 * GB, QStringLiteral("filesystem"), QStringLiteral("iso9660"),
-                  {{QStringLiteral("IdLabel"), QStringLiteral("WILDOS")}, {QStringLiteral("ReadOnly"), true}});
+                  {{QStringLiteral("IdLabel"), QStringLiteral("FEATHEROS")}, {QStringLiteral("ReadOnly"), true}});
         QCOMPARE(rig.shown()[0].reason, QStringLiteral("installer"));
 
         Rig rig2;

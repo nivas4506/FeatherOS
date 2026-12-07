@@ -1,14 +1,14 @@
 // signin-note: notes that an account has just signed in with its
 // fingerprint on the sign-in screen, so the session it starts can have its
-// saved passwords opened (wildos-setup's wildos-wallet-keys hands over the
+// saved passwords opened (featheros-setup's featheros-wallet-keys hands over the
 // key it keeps, once, against this note).
 //
 // A fingerprint types no password, so pam_kwallet has nothing to make the
-// wallet's key from. The PIN works the same way: wildos-pin notes a right
-// PIN at sign-in in /run/wildos-pin/UID. This is the fingerprint's note,
-// in /run/wildos-signin/UID.
+// wallet's key from. The PIN works the same way: featheros-pin notes a right
+// PIN at sign-in in /run/featheros-pin/UID. This is the fingerprint's note,
+// in /run/featheros-signin/UID.
 //
-// The wildos-fingerprint PAM profile runs this with pam_exec straight after
+// The featheros-fingerprint PAM profile runs this with pam_exec straight after
 // pam_fprintd, in the line only a recognised finger reaches. It writes
 // only when all of these hold, so nothing but a real fingerprint sign-in
 // on the sign-in screen can leave a note:
@@ -37,7 +37,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#define NOTES "/run/wildos-signin"
+#define NOTES "/run/featheros-signin"
 
 static int name_ok(const char *user)
 {

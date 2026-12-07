@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.networkmanagement as PlasmaNM
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Network and internet: Wi-Fi on or off, flight mode, nearby networks with
 // connecting and password entry, and Ethernet. Everything goes through

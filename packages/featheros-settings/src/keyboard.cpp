@@ -475,12 +475,12 @@ void Keyboard::download()
         m_process->deleteLater();
         m_process = nullptr;
         m_step.clear();
-        // wildos-access hands the keyboard to Fcitx now it is there.
+        // featheros-access hands the keyboard to Fcitx now it is there.
         QDBusConnection::sessionBus().send(
             QDBusMessage::createSignal(TypingMethods::signalPath(), TypingMethods::signalInterface(), QStringLiteral("changed")));
         Q_EMIT methodChanged();
     });
-    m_process->start(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/wildos/settings-input-method"), QStringLiteral("install"), engine});
+    m_process->start(QStringLiteral("pkexec"), {QStringLiteral("/usr/libexec/featheros/settings-input-method"), QStringLiteral("install"), engine});
     Q_EMIT methodChanged();
 }
 

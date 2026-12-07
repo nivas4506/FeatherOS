@@ -1,15 +1,15 @@
 #!/bin/sh
 # Advanced protection's "Block everything unless the VPN is on": the VPN
 # kill switch of Advanced network settings, one switch shown in both
-# places. wildos-network watches the flag and does the blocking.
+# places. featheros-network watches the flag and does the blocking.
 set -eu
 
-FLAG=/etc/wildos/vpn-kill-switch
+FLAG=/etc/featheros/vpn-kill-switch
 
 case "${1:-}" in
     on)
         mkdir -p "$(dirname "$FLAG")"
-        echo "# Written by Wild OS Settings: the VPN kill switch is on." > "$FLAG"
+        echo "# Written by FeatherOS Settings: the VPN kill switch is on." > "$FLAG"
         ;;
     off)
         rm -f "$FLAG"
@@ -18,4 +18,4 @@ case "${1:-}" in
         exit 2
         ;;
 esac
-systemctl start wildos-network.service >/dev/null 2>&1 || true
+systemctl start featheros-network.service >/dev/null 2>&1 || true

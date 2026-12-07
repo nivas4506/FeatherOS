@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The heading of a list page (Songs, Albums, Artists, Folders, Search):
 // a 28px title, a quiet count under it, and the page's own buttons on the

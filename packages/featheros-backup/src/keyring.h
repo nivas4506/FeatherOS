@@ -7,7 +7,7 @@
 #include <functional>
 
 // The repository password in the person's keyring (KWallet or the Secret
-// Service, through QtKeychain), under "Wild OS Backup". It is the only
+// Service, through QtKeychain), under "FeatherOS Backup". It is the only
 // copy on this PC: Backup never writes it anywhere else.
 namespace Keyring
 {

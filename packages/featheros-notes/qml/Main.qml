@@ -1,10 +1,10 @@
 import QtCore
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Notes
-import WildOS.UI as UI
+import FeatherOS.Notes
+import FeatherOS.UI as UI
 
-// Wild OS Notes (AppNotes.dc): the title bar, the sidebar of notebooks and
+// FeatherOS Notes (AppNotes.dc): the title bar, the sidebar of notebooks and
 // tags, the list of notes, and the open note.
 UI.AppWindow {
     id: window
@@ -203,7 +203,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Notes/data/wildos-notes.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Notes/data/featheros-notes.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

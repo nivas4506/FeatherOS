@@ -83,7 +83,7 @@ void Notifications::show(const QString &deviceId, const QJsonObject &body)
         }
     }
     QVariantMap hints{
-        {QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.Settings")},
+        {QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.Settings")},
         {QStringLiteral("x-kde-origin-name"), app},
     };
     if (!replyId.isEmpty()) {

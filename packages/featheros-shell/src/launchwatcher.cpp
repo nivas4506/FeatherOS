@@ -18,9 +18,9 @@
 
 namespace
 {
-const QString service = QStringLiteral("org.wildos.Launch");
-const QString path = QStringLiteral("/org/wildos/Launch");
-const QString interface = QStringLiteral("org.wildos.Launch");
+const QString service = QStringLiteral("org.featheros.Launch");
+const QString path = QStringLiteral("/org/featheros/Launch");
+const QString interface = QStringLiteral("org.featheros.Launch");
 
 // The daemon sends LaunchWaiting straight after LaunchStarted for a launch
 // it follows, so an entry without one after this long is one it ignored.

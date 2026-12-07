@@ -259,7 +259,7 @@ QByteArray Composer::build(bool draft, int *cleanedPhotos) const
     }
     // No X-Mailer: what program wrote the mail is nobody's business.
     if (draft) {
-        camel_medium_set_header(CAMEL_MEDIUM(message), "X-Wildos-Draft-Account", m_accountId.toUtf8().constData());
+        camel_medium_set_header(CAMEL_MEDIUM(message), "X-featheros-Draft-Account", m_accountId.toUtf8().constData());
     }
 
     // Plain and HTML versions of the same words, so every mail program
@@ -281,7 +281,7 @@ QByteArray Composer::build(bool draft, int *cleanedPhotos) const
     static const QRegularExpression picture(QStringLiteral("src=\"data:(image/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=\\s]+)\""));
     QList<QPair<QByteArray, QByteArray>> pictures;
     for (auto m = picture.match(html); m.hasMatch(); m = picture.match(html)) {
-        const QByteArray cid = QUuid::createUuid().toString(QUuid::Id128).toLatin1() + "@wildos";
+        const QByteArray cid = QUuid::createUuid().toString(QUuid::Id128).toLatin1() + "@featheros";
         pictures.append({m.captured(1).toLatin1(), QByteArray::fromBase64(m.captured(2).toLatin1())});
         html.replace(m.capturedStart(), m.capturedLength(), QStringLiteral("src=\"cid:%1\"").arg(QString::fromLatin1(cid)));
         pictures.last().first += QByteArray("\x1f") + cid;

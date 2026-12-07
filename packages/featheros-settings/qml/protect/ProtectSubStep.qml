@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One numbered part of a step (Set up your YubiKey): a tick once passed,
 // the number on the accent while it is the current one, the title and

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // The little desktop inside each taskbar choice: the person's wallpaper
 // with a sketch of the bar, centred like Windows 11 or along the bottom

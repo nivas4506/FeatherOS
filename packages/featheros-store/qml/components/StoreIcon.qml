@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// A line icon from the Store's own set in Metrics, or from WildOS.UI when
+// A line icon from the Store's own set in Metrics, or from FeatherOS.UI when
 // the name is one of the system's.
 Item {
     id: icon

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A row in the side column (AppBackup.dc): 34px, 8px in from each side, a
 // 16px icon and the page's name. The open one has the neutral selected

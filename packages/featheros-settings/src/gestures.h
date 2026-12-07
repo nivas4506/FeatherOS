@@ -6,9 +6,9 @@
 #include <QQmlEngine>
 #include <QString>
 
-// Touchpad gestures, kept in wildosrc [Gestures]. KWin's wildos_gestures
+// Touchpad gestures, kept in featherosrc [Gestures]. KWin's featheros_gestures
 // effect reads the three and four-finger swipes and three-finger drag, and
-// Wild OS apps read the two-finger swipe between pages, each the moment it
+// FeatherOS apps read the two-finger swipe between pages, each the moment it
 // changes.
 class Gestures : public QObject
 {

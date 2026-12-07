@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
 // The 42px title bar with the tabs in it, built like Files': a tab per
 // shell (and one for the settings), + for another, the profiles menu

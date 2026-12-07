@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import WildOS.SystemDialogs
-import WildOS.SystemDialogs.Backend
+import FeatherOS.UI as UI
+import FeatherOS.SystemDialogs
+import FeatherOS.SystemDialogs.Backend
 
 // The Ctrl+Alt+Del screen on the desktop. The session service keeps it
 // loaded and hidden, so it appears the moment KWin sees the keys, and it
@@ -20,7 +20,7 @@ Window {
         id: surface
         window: window
         role: "overlay"
-        scope: "wildos-security"
+        scope: "featheros-security"
     }
 
     Rectangle {

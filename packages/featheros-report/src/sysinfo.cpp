@@ -33,7 +33,7 @@ QString readFile(const QString &path)
 
 QHash<QString, QString> osRelease()
 {
-    QString text = readFile(QStringLiteral("/usr/lib/wildos/os-release"));
+    QString text = readFile(QStringLiteral("/usr/lib/featheros/os-release"));
     if (text.isEmpty()) {
         text = readFile(QStringLiteral("/etc/os-release"));
     }
@@ -180,7 +180,7 @@ namespace SysInfo
 QString version()
 {
     const auto values = osRelease();
-    if (values.value(QStringLiteral("ID")) != QLatin1String("wildos")) {
+    if (values.value(QStringLiteral("ID")) != QLatin1String("featheros")) {
         return {};
     }
     return values.value(QStringLiteral("VERSION"), values.value(QStringLiteral("VERSION_ID")));
@@ -188,7 +188,7 @@ QString version()
 
 QString channel()
 {
-    const QString sources = readFile(QStringLiteral("/etc/apt/sources.list.d/wildos.sources"));
+    const QString sources = readFile(QStringLiteral("/etc/apt/sources.list.d/featheros.sources"));
     const auto match = QRegularExpression(QStringLiteral("^Suites:\\s*(\\S+)"), QRegularExpression::MultilineOption).match(sources);
     return match.hasMatch() ? match.captured(1) : QStringLiteral("stable");
 }
@@ -216,7 +216,7 @@ QString aboutPc(const QString &package, bool screens)
 {
     QStringList lines;
     const QString v = version();
-    lines << QStringLiteral("Wild OS: %1, %2 updates").arg(v.isEmpty() ? QStringLiteral("unknown version") : v, channel());
+    lines << QStringLiteral("FeatherOS: %1, %2 updates").arg(v.isEmpty() ? QStringLiteral("unknown version") : v, channel());
     if (!package.isEmpty()) {
         const QString pv = packageVersion(package);
         if (!pv.isEmpty()) {

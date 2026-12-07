@@ -15,7 +15,7 @@
 namespace
 {
 const QString objectPath = QStringLiteral("/org/mpris/MediaPlayer2");
-const QString serviceName = QStringLiteral("org.mpris.MediaPlayer2.wildosvideos");
+const QString serviceName = QStringLiteral("org.mpris.MediaPlayer2.featherosvideos");
 const QString playerInterface = QStringLiteral("org.mpris.MediaPlayer2.Player");
 
 qlonglong micro(double seconds)
@@ -61,7 +61,7 @@ QString MprisRoot::identity() const
 
 QString MprisRoot::desktopEntry() const
 {
-    return QStringLiteral("org.wildos.videos");
+    return QStringLiteral("org.featheros.videos");
 }
 
 QStringList MprisRoot::supportedUriSchemes() const
@@ -173,7 +173,7 @@ QDBusObjectPath MprisPlayer::trackId() const
         return QDBusObjectPath(QStringLiteral("/org/mpris/MediaPlayer2/TrackList/NoTrack"));
     }
     const QByteArray hash = QCryptographicHash::hash(path.toUtf8(), QCryptographicHash::Md5).toHex();
-    return QDBusObjectPath(QStringLiteral("/org/wildos/videos/video/") + QString::fromLatin1(hash));
+    return QDBusObjectPath(QStringLiteral("/org/featheros/videos/video/") + QString::fromLatin1(hash));
 }
 
 QVariantMap MprisPlayer::metadata() const

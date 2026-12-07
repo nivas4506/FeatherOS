@@ -26,7 +26,7 @@ void HistorySwipe::install()
     if (instance || !qGuiApp) {
         return;
     }
-    // The shell and KWin draw with WildOS.UI too, but have no pages to turn.
+    // The shell and KWin draw with FeatherOS.UI too, but have no pages to turn.
     const QString name = QCoreApplication::applicationName();
     if (name == QLatin1String("plasmashell") || name.startsWith(QLatin1String("kwin"))) {
         return;
@@ -36,7 +36,7 @@ void HistorySwipe::install()
 
 HistorySwipe::HistorySwipe(QObject *parent)
     : QObject(parent)
-    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc"))))
 {
     connect(m_watcher.get(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("Gestures")) {

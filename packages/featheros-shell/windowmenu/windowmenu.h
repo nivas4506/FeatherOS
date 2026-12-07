@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -23,20 +23,20 @@ namespace KWin
 class Window;
 }
 
-namespace WildOS
+namespace FeatherOS
 {
 
 // The window menu of MenusShell.dc ("Window title bar"): Minimise,
 // Maximise, Snap, Move to desktop, Keep on top, Move and Close, drawn with
-// the shared Wild OS menu instead of KWin's widget menu. It opens on a
+// the shared FeatherOS menu instead of KWin's widget menu. It opens on a
 // right click on a title bar KWin draws, on the shortcut KWin calls
-// "Window Operations Menu" (Alt+Space in Wild OS), and over D-Bus
-// (org.wildos.WindowMenu ShowAtPointer) for the apps that draw their own
-// title bar with WildOS.UI.
+// "Window Operations Menu" (Alt+Space in FeatherOS), and over D-Bus
+// (org.featheros.WindowMenu ShowAtPointer) for the apps that draw their own
+// title bar with FeatherOS.UI.
 class WindowMenu : public KWin::Plugin, public KWin::InputEventFilter
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.WindowMenu")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.WindowMenu")
 
 public:
     WindowMenu();
@@ -52,7 +52,7 @@ public Q_SLOTS:
     // A double click on a resize edge, as on Windows: top or bottom stretches
     // the window under the pointer to the screen's height, left or right to
     // its width, a corner fills the screen. For apps that draw their own
-    // frame with WildOS.UI (ResizeHandles); edges is Qt::Edges.
+    // frame with FeatherOS.UI (ResizeHandles); edges is Qt::Edges.
     Q_SCRIPTABLE void MaximizeEdgeAtPointer(int edges);
 
 private:

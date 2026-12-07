@@ -1,14 +1,14 @@
 #!/bin/sh
 # Writes Windows mode's disk to standard output for restic, run as root
-# through pkexec by `wildos-backup --run`. Only while Windows is shut down:
+# through pkexec by `featheros-backup --run`. Only while Windows is shut down:
 # a disk read while Windows runs, or while it is saved with its memory,
 # would come back as a Windows that crashed. If Windows starts during the
 # read, the copy is refused and restic keeps no snapshot of it.
 set -eu
 
-disk=/var/lib/wildos/winmode/windows.qcow2
-domain=wildos-windows
-conf=/etc/wildos/winmode.json
+disk=/var/lib/featheros/winmode/windows.qcow2
+domain=featheros-windows
+conf=/etc/featheros/winmode.json
 if [ -r "$conf" ]; then
     named=$(sed -n 's/.*"domain"[[:space:]]*:[[:space:]]*"\([A-Za-z0-9_.-]*\)".*/\1/p' "$conf" | head -n 1)
     [ -n "$named" ] && domain=$named

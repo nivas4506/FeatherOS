@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Settings, Rules (MailMsSetRules.dc): each account's rules in the order
 // they run, switched on and off and dragged into order, with New rule and

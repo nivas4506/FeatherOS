@@ -7,10 +7,10 @@
 
 // What the Windows apps page knows about the App Bridge: whether it is
 // installed, its two settings, and the Windows apps it has set up. Each app
-// lives in its own Wine prefix under ~/.local/share/wildos/windows-apps/<name>
+// lives in its own Wine prefix under ~/.local/share/featheros/windows-apps/<name>
 // and is started from a launcher whose Exec line points into that prefix.
 //
-// The settings are written to wildos-appbridgerc for the bridge to read:
+// The settings are written to featheros-appbridgerc for the bridge to read:
 //   [General] Enabled=true|false
 //             StartingPermissions=documents-offline|documents-online|own-offline
 // An app's own permissions are read from app.conf in its prefix, if the

@@ -21,7 +21,7 @@ class LogoFetch;
 // icon. Nothing else is asked: no logo or avatar service, no Gravatar.
 //
 // A domain is fetched once, when one of its senders first shows in a
-// message list, and kept in ~/.cache/wildos-mail/logos with an index of
+// message list, and kept in ~/.cache/featheros-mail/logos with an index of
 // what was found when, so a domain is asked again only after a month.
 // Free mail domains are never fetched: a gmail.com logo says nothing about
 // the person.

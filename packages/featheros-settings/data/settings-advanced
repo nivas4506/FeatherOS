@@ -1,7 +1,7 @@
 #!/bin/sh
 # The store behind Settings > Privacy and security > Advanced protection.
-# Runs as root through pkexec (org.wildos.settings.policy, action
-# org.wildos.settings.advanced), and from settings-protection when the
+# Runs as root through pkexec (org.featheros.settings.policy, action
+# org.featheros.settings.advanced), and from settings-protection when the
 # protection level changes. Takes only the requests below.
 #
 #   set KEY VALUE   The person's own choice. KEY goes on the chosen list,
@@ -14,18 +14,18 @@
 #   get             Every key and its value now, one KEY=VALUE per line.
 #                   Needs no privileges: the store is world-readable.
 #
-# /etc/wildos/advanced-protection holds KEY=VALUE lines; a missing key
-# means its default. /etc/wildos/advanced-protection.chosen lists the keys
+# /etc/featheros/advanced-protection holds KEY=VALUE lines; a missing key
+# means its default. /etc/featheros/advanced-protection.chosen lists the keys
 # set by hand. After a change, advanced-protection-apply runs each changed
-# key's hook in /usr/lib/wildos/advanced-protection.d.
+# key's hook in /usr/lib/featheros/advanced-protection.d.
 
 set -eu
 
-STORE=/etc/wildos/advanced-protection
-CHOSEN=/etc/wildos/advanced-protection.chosen
-LEVEL_FILE=/etc/wildos/protection-level
-APPLY=/usr/libexec/wildos/advanced-protection-apply
-LOCK=/run/wildos/advanced-protection.lock
+STORE=/etc/featheros/advanced-protection
+CHOSEN=/etc/featheros/advanced-protection.chosen
+LEVEL_FILE=/etc/featheros/protection-level
+APPLY=/usr/libexec/featheros/advanced-protection-apply
+LOCK=/run/featheros/advanced-protection.lock
 
 KEYS="usb_locked quiet_lock fingerprint_hours restart_locked_hours restart_locked_force radios_idle_off dns dns_strict dns_provider vpn_only clipboard_forget presenting scrub_files usb_encrypt guest safebox panic_key"
 
@@ -109,7 +109,7 @@ write_store() {
     tmp=$(mktemp "$STORE.XXXXXX")
     {
         echo "# Settings > Privacy and security > Advanced protection. Written by"
-        echo "# /usr/libexec/wildos/settings-advanced; change it from Settings."
+        echo "# /usr/libexec/featheros/settings-advanced; change it from Settings."
         for k in $KEYS; do
             v=$(eval "printf '%s' \"\${new_$k:-}\"")
             [ -n "$v" ] || v=$(current "$k")

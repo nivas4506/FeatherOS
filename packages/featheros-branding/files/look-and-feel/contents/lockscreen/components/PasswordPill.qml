@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 300x46 glass pill with the round accent arrow (Lock.dc). Used for the
 // password and, when the user list is hidden, for the username too. It is a

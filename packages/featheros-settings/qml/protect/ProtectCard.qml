@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The set-up's raised card: 12px corners, a hairline edge, 16 by 18
 // padding. `sunken` is the darker panel that holds "What this protects

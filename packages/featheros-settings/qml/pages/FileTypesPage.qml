@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Choose defaults by file type, after Windows 11: search for an extension
 // such as .pdf or .docx, or a kind of file, and pick the app that opens it.

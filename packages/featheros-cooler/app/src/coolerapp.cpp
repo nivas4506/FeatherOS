@@ -45,7 +45,7 @@ const QStringList faces{
 };
 const QStringList fits{QStringLiteral("fill"), QStringLiteral("fit")};
 const QStringList overlays{QStringLiteral("none"), QStringLiteral("one"), QStringLiteral("both")};
-const QString pictureTool = QStringLiteral(WILDOS_COOLER_PICTURE_TOOL);
+const QString pictureTool = QStringLiteral(FEATHEROS_COOLER_PICTURE_TOOL);
 
 QString picturesPath()
 {
@@ -186,7 +186,7 @@ void CoolerApp::setEngine(QQmlEngine *engine)
 {
     m_engine = engine;
     QQmlComponent faceView(engine);
-    faceView.loadFromModule("WildOS.Cooler.Faces", "FaceView");
+    faceView.loadFromModule("FeatherOS.Cooler.Faces", "FaceView");
     m_facesAvailable = faceView.isReady();
 }
 
@@ -774,7 +774,7 @@ QString CoolerApp::reportText() const
 {
     QString text;
     QTextStream out(&text);
-    out << "Wild OS Cooler report\n";
+    out << "FeatherOS Cooler report\n";
     out << "Saved: " << QDateTime::currentDateTime().toString(Qt::ISODate) << "\n";
     out << "Cooler version: " << QCoreApplication::applicationVersion() << "\n\n";
     if (!present()) {
@@ -797,7 +797,7 @@ QString CoolerApp::reportText() const
     out << "\nFace: " << m_face << "\n";
     out << "Brightness: " << m_brightness << "\n";
     out << "Rotation: " << m_rotation << "\n";
-    out << "Wild OS mark: " << (m_showMark ? "on" : "off") << "\n";
+    out << "FeatherOS mark: " << (m_showMark ? "on" : "off") << "\n";
     out << "Theme colours: " << (m_themeColours ? "on" : "off") << "\n";
     out << "Dim when idle: " << (m_dimWhenIdle ? "on" : "off") << "\n";
     out << "Warning: liquid above " << m_warnLiquidAbove << " C, CPU at its limit for " << m_warnCpuLimitSeconds << " s\n";

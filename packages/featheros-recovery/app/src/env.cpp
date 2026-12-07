@@ -11,7 +11,7 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/recovery-env");
+const QString helper = QStringLiteral("/usr/libexec/featheros/recovery-env");
 
 QVariantMap parse(const QByteArray &output)
 {
@@ -61,7 +61,7 @@ void Env::call(const QString &tag, const QStringList &args, const QString &input
 
 void Env::openTerminal()
 {
-    for (const QString &terminal : {QStringLiteral("wildos-terminal"), QStringLiteral("konsole")}) {
+    for (const QString &terminal : {QStringLiteral("featheros-terminal"), QStringLiteral("konsole")}) {
         const QString path = QStandardPaths::findExecutable(terminal);
         if (!path.isEmpty()) {
             QProcess::startDetached(path, {});
@@ -72,7 +72,7 @@ void Env::openTerminal()
 
 void Env::openInstaller()
 {
-    QProcess::startDetached(QStringLiteral("/usr/bin/install-wildos"), {});
+    QProcess::startDetached(QStringLiteral("/usr/bin/install-featheros"), {});
 }
 
 void Env::nextLayout()

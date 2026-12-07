@@ -4,7 +4,7 @@
 # is firmware (files a device loads, packaged separately by Debian) and the
 # drivers vendors keep out of the kernel (NVIDIA's, Broadcom's Wi-Fi).
 #
-#   scan          as root, from wildos-driver-check.service (a minute after
+#   scan          as root, from featheros-driver-check.service (a minute after
 #                 start-up and when a device is plugged in):
 #                 - firmware the kernel asked for and didn't find is
 #                   installed from Debian straight away (it only adds files),
@@ -20,13 +20,13 @@
 #   offer <what>  as the signed-in person: shows that notification and
 #                 opens Settings when it is clicked.
 #
-# Everything is logged to /var/log/wildos/driver-check.log.
+# Everything is logged to /var/log/featheros/driver-check.log.
 
 set -u
-TABLE=/usr/share/wildos/firmware-packages.tsv
-NVIDIA_IDS=/usr/share/wildos/nvidia-supported.ids
-STATE=/var/lib/wildos/driver-check
-LOG=/var/log/wildos/driver-check.log
+TABLE=/usr/share/featheros/firmware-packages.tsv
+NVIDIA_IDS=/usr/share/featheros/nvidia-supported.ids
+STATE=/var/lib/featheros/driver-check
+LOG=/var/log/featheros/driver-check.log
 APT="apt-get -y -q --no-install-recommends -o DPkg::Lock::Timeout=600 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
 
 log() { echo "$(date '+%F %T') $*" >> "$LOG"; }
@@ -89,9 +89,9 @@ firmware() {
     fi
     log "firmware: installed"
     people | while read -r uid user; do
-        as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=system-reboot \
+        as_person "$uid" "$user" notify-send --app-name="FeatherOS" --icon=system-reboot \
             "Drivers installed" \
-            "Wild OS installed drivers for hardware in this PC. Restart to start using them." || true
+            "FeatherOS installed drivers for hardware in this PC. Restart to start using them." || true
     done
 }
 
@@ -99,7 +99,7 @@ firmware() {
 # the driver Settings installs supports it: prints its PCI device ID.
 nvidia_card() {
     installed nvidia-driver && return 1
-    [ -e /var/lib/wildos/graphics-driver/failed ] && return 1
+    [ -e /var/lib/featheros/graphics-driver/failed ] && return 1
     for dev in /sys/bus/pci/devices/*; do
         [ "$(cat "$dev/vendor" 2>/dev/null)" = 0x10de ] || continue
         case $(cat "$dev/class" 2>/dev/null) in 0x03*) ;; *) continue ;; esac
@@ -121,7 +121,7 @@ offer() {
     shown=
     while read -r uid user; do
         as_person "$uid" "$user" systemd-run --user --quiet --collect \
-            /usr/libexec/wildos/driver-check offer "$what" >> "$LOG" 2>&1 && shown=1
+            /usr/libexec/featheros/driver-check offer "$what" >> "$LOG" 2>&1 && shown=1
     done <<EOF
 $(people)
 EOF
@@ -137,7 +137,7 @@ EOF
 # The older HDA driver drives the same speakers and jack without the DSP;
 # it can't use the built-in digital microphones, which the failed DSP
 # couldn't either. Applied once: removing the file goes back to SOF.
-SOUND_FALLBACK=/etc/modprobe.d/wildos-sound-legacy.conf
+SOUND_FALLBACK=/etc/modprobe.d/featheros-sound-legacy.conf
 
 sound() {
     [ -e "$SOUND_FALLBACK" ] && return 0
@@ -147,15 +147,15 @@ sound() {
     printf '%s\n' "$kernel" | grep -q 'hda codecs found' || return 0
     log "sound: the DSP didn't start, using the HDA driver from the next start-up"
     cat > "$SOUND_FALLBACK" <<'EOF'
-# Written by Wild OS's driver check: this PC's sound DSP failed to start
+# Written by FeatherOS's driver check: this PC's sound DSP failed to start
 # with the SOF driver, so sound uses the HDA driver instead. Delete this
 # file and restart to try SOF again.
 options snd_intel_dspcfg dsp_driver=1
 EOF
     people | while read -r uid user; do
-        as_person "$uid" "$user" notify-send --app-name="Wild OS" --icon=audio-speakers \
+        as_person "$uid" "$user" notify-send --app-name="FeatherOS" --icon=audio-speakers \
             "Restart to get sound" \
-            "This PC's sound chip didn't start with its usual driver. Wild OS switched it to another one, which works after a restart." || true
+            "This PC's sound chip didn't start with its usual driver. FeatherOS switched it to another one, which works after a restart." || true
     done
 }
 
@@ -163,7 +163,7 @@ offers() {
     if id=$(nvidia_card); then
         offer "nvidia-$id" nvidia
     fi
-    if /usr/libexec/wildos/settings-wifi-driver check 2>/dev/null; then
+    if /usr/libexec/featheros/settings-wifi-driver check 2>/dev/null; then
         offer broadcom-wifi broadcom
     fi
 }
@@ -194,10 +194,10 @@ offer)
         ;;
     *) exit 2 ;;
     esac
-    choice=$(notify-send --app-name="Wild OS" --icon="$icon" --expire-time=0 \
+    choice=$(notify-send --app-name="FeatherOS" --icon="$icon" --expire-time=0 \
         --action=default="Set up" --action=open="Set up" --wait "$title" "$body" 2>/dev/null)
     case $choice in
-    default | open) exec wildos-settings --page "$page" ;;
+    default | open) exec featheros-settings --page "$page" ;;
     esac
     ;;
 *)

@@ -1,9 +1,9 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One face on a round screen at any size. The faces are the QML module
-// WildOS.Cooler.Faces, the same components the cooler's own screen is
+// FeatherOS.Cooler.Faces, the same components the cooler's own screen is
 // drawn from; where that module is not there the screen is a plain dark
 // disc with the face's name.
 //

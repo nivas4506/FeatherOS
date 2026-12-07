@@ -1,10 +1,10 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
-// Today in Calendar (Wild OS Mail): the big date number and weekday, how
+// Today in Calendar (FeatherOS Mail): the big date number and weekday, how
 // many events there are, then each event's time and name (model .w-cal).
 // The strip puts the date beside two events. A click on an event opens it
 // in Calendar; anywhere else opens Calendar at today.

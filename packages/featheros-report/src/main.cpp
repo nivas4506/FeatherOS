@@ -1,23 +1,23 @@
-// wildos-report: Report a problem. Writes up what went wrong in Wild OS,
+// featheros-report: Report a problem. Writes up what went wrong in FeatherOS,
 // with the details that could identify someone removed, for the person to
-// send themselves. Wild OS has no server and nothing is sent for them.
+// send themselves. FeatherOS has no server and nothing is sent for them.
 //
-//   wildos-report                      the window
-//   wildos-report wildos-report:files  the window, with Files chosen (the
+//   featheros-report                      the window
+//   featheros-report featheros-report:files  the window, with Files chosen (the
 //                                      apps' Report a problem menu items)
-//   wildos-report --part files         the same
-//   wildos-report --crash USEC --app NAME
+//   featheros-report --part files         the same
+//   featheros-report --crash USEC --app NAME
 //                                      after "<App> closed unexpectedly"
-//   wildos-report --event FILE         with an event from Settings >
+//   featheros-report --event FILE         with an event from Settings >
 //                                      System > History attached (a JSON
 //                                      note in the runtime folder, deleted
 //                                      once read)
-//   wildos-report --save DIR [--part X] [--since SECS] [--until SECS]
+//   featheros-report --save DIR [--part X] [--since SECS] [--until SECS]
 //                 [--boot -1] [--description TEXT]
 //                                      no window: the whole report, saved
 //                                      to DIR as a zip (start-up recovery)
-//   wildos-report --crash-notify       the notice after a crash, from
-//                                      wildos-report-crash.service
+//   featheros-report --crash-notify       the notice after a crash, from
+//                                      featheros-report-crash.service
 //
 // One window: a second launch hands its arguments to the running one.
 
@@ -69,10 +69,10 @@ private:
 // The launch splash, in the icon's amber.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Report a problem")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-report.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-report.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#ffb36b"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#e5604f"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -100,12 +100,12 @@ bool has(int argc, char *argv[], const char *option)
 
 void setNames(QCoreApplication &app)
 {
-    // KDBusService takes org.wildos.report from these, the name in the
+    // KDBusService takes org.featheros.report from these, the name in the
     // desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("report"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_REPORT_VERSION));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_REPORT_VERSION));
 }
 
 int saveHeadless(int argc, char *argv[])
@@ -115,7 +115,7 @@ int saveHeadless(int argc, char *argv[])
     QCommandLineParser parser;
     parser.addHelpOption();
     parser.addOption({QStringLiteral("save"), QStringLiteral("Save the report to this folder."), QStringLiteral("dir")});
-    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of Wild OS."), QStringLiteral("part"), QStringLiteral("system")});
+    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of FeatherOS."), QStringLiteral("part"), QStringLiteral("system")});
     parser.addOption({QStringLiteral("since"), QStringLiteral("Logs from, in seconds since 1970."), QStringLiteral("secs")});
     parser.addOption({QStringLiteral("until"), QStringLiteral("Logs until, in seconds since 1970."), QStringLiteral("secs")});
     parser.addOption({QStringLiteral("boot"), QStringLiteral("0 for this start-up, -1 for the one before."), QStringLiteral("n"), QStringLiteral("0")});
@@ -129,7 +129,7 @@ int saveHeadless(int argc, char *argv[])
     const QString path = Report::instance()->saveHeadless(parser.value(QStringLiteral("save")), parser.value(QStringLiteral("part")), since, until,
                                                           parser.value(QStringLiteral("boot")).toInt(), parser.value(QStringLiteral("description")));
     if (path.isEmpty()) {
-        std::fprintf(stderr, "wildos-report: the report could not be saved\n");
+        std::fprintf(stderr, "featheros-report: the report could not be saved\n");
         return 1;
     }
     std::printf("%s\n", qPrintable(path));
@@ -160,25 +160,25 @@ int main(int argc, char *argv[])
     }
 
     // A QApplication, so the KDE platform theme hands the save dialog to
-    // the Wild OS file dialog.
+    // the FeatherOS file dialog.
     QApplication app(argc, argv);
     setNames(app);
     app.setApplicationDisplayName(QStringLiteral("Report a problem"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.report"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-report")));
+    app.setDesktopFileName(QStringLiteral("org.featheros.report"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-report")));
     // The window hides while Capture takes a screenshot; closing it is what
     // ends the app (Main.qml).
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Report a problem"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Report a problem"));
     parser.addHelpOption();
     parser.addVersionOption();
-    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of Wild OS to report a problem with."), QStringLiteral("part")});
+    parser.addOption({QStringLiteral("part"), QStringLiteral("The part of FeatherOS to report a problem with."), QStringLiteral("part")});
     parser.addOption({QStringLiteral("crash"), QStringLiteral("When it crashed, in microseconds since 1970."), QStringLiteral("usec")});
     parser.addOption({QStringLiteral("app"), QStringLiteral("The name of the app that crashed."), QStringLiteral("name")});
     parser.addOption({QStringLiteral("event"), QStringLiteral("An event from History to attach."), QStringLiteral("file")});
-    parser.addPositionalArgument(QStringLiteral("url"), QStringLiteral("wildos-report:<part>"));
+    parser.addPositionalArgument(QStringLiteral("url"), QStringLiteral("featheros-report:<part>"));
     parser.process(app);
 
     KDBusService service(KDBusService::Unique);
@@ -253,7 +253,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Report", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Report", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

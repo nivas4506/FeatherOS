@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Cooler
+import FeatherOS.Cooler
 
 // A run of lights drawn as a ring (10.11 "Pump ring" and the fans): the
 // first light at the top, the rest clockwise. A small ring is drawn round

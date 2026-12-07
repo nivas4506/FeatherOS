@@ -1,9 +1,9 @@
 // fingerprint-stamp: notes that a password was just typed, for Advanced
 // protection's "Fingerprint needs your password sometimes".
 //
-// fingerprint-turn and pam_wildos_fingerprint turn the finger down after a
+// fingerprint-turn and pam_featheros_fingerprint turn the finger down after a
 // restart until the password has been typed once, and again once the
-// chosen hours have passed. They read /run/wildos/fingerprint/USER, which
+// chosen hours have passed. They read /run/featheros/fingerprint/USER, which
 // holds the seconds since start-up at the last password sign-in: /run is
 // empty after a restart, and seconds since start-up don't move when the
 // clock is changed.
@@ -28,8 +28,8 @@
 //
 // On the sign-in screen it does one more thing. An account with a finger
 // set up needs the system to keep the key to its saved passwords, since a
-// fingerprint sign-in types no password to make it from (wildos-setup's
-// wildos-wallet-keys). Settings keeps it when a finger is set up; a finger
+// fingerprint sign-in types no password to make it from (featheros-setup's
+// featheros-wallet-keys). Settings keeps it when a finger is set up; a finger
 // set up before that, or a key lost to a password change, gets it here, at
 // the first sign-in with the password, once the password is known right.
 
@@ -50,12 +50,12 @@
 #include <time.h>
 #include <unistd.h>
 
-#define STAMPS "/run/wildos/fingerprint"
-#define LOCKDOWN "/run/wildos/lockdown"
-#define SOCKET_PATH "/run/wildos/fingerprint-stamp.socket"
+#define STAMPS "/run/featheros/fingerprint"
+#define LOCKDOWN "/run/featheros/lockdown"
+#define SOCKET_PATH "/run/featheros/fingerprint-stamp.socket"
 #define CHKPWD "/usr/sbin/unix_chkpwd"
-#define WALLET_KEYS "/usr/libexec/wildos/wildos-wallet-keys"
-#define KEYS "/var/lib/wildos/wallet"
+#define WALLET_KEYS "/usr/libexec/featheros/featheros-wallet-keys"
+#define KEYS "/var/lib/featheros/wallet"
 #define PRINTS "/var/lib/fprint"
 // PAM_MAX_RESP_SIZE, the most pam_exec hands over.
 #define MAX_PASSWORD 512
@@ -149,7 +149,7 @@ static int write_stamp(const char *user)
 
     if (clock_gettime(CLOCK_BOOTTIME, &now) < 0)
         return -1;
-    mkdir("/run/wildos", 0755);
+    mkdir("/run/featheros", 0755);
     if (mkdir(STAMPS, 0755) < 0 && errno != EEXIST)
         return -1;
     snprintf(path, sizeof path, "%s/%s", STAMPS, user);
@@ -185,7 +185,7 @@ static int found_print(const char *path, const struct stat *st, int kind, struct
 
 // The sign-in screen only, as root: when the account has a finger set up
 // and the system keeps no key for it yet, hands the password, already known
-// right, to wildos-wallet-keys, which checks it again with PAM and keeps the
+// right, to featheros-wallet-keys, which checks it again with PAM and keeps the
 // key. Nothing else depends on it, so any failure is quiet.
 static void keep_wallet_key(const char *user, const char *password, size_t len)
 {
@@ -199,7 +199,7 @@ static void keep_wallet_key(const char *user, const char *password, size_t len)
 
     if (!service || strcmp(service, "sddm") || getuid() != 0)
         return;
-    // One line to wildos-wallet-keys, so a password holding a line break
+    // One line to featheros-wallet-keys, so a password holding a line break
     // can't be passed on whole.
     if (memchr(password, '\n', len) || memchr(password, '\0', len))
         return;

@@ -16,7 +16,7 @@ class QLocalSocket;
 // How ssh, ssh-keygen and ssh-add ask Remote for a passphrase without one
 // ever appearing on a command line (where any process on the PC can read
 // it). Remote runs them with SSH_ASKPASS pointing back at itself; that copy
-// of Remote (`wildos-remote --askpass PROMPT`) passes the prompt over a
+// of Remote (`featheros-remote --askpass PROMPT`) passes the prompt over a
 // socket only this user can reach and prints the answer for the tool.
 //
 // Each run gets a token. An answer comes from the provider registered for

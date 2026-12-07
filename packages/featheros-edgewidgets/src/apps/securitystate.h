@@ -10,7 +10,7 @@
 class QProcess;
 
 // Protection and updates for the Security and updates widget, from
-// /usr/libexec/wildos/security-status: the tool Settings' Privacy and
+// /usr/libexec/featheros/security-status: the tool Settings' Privacy and
 // security page and the taskbar's Protected chip read, so the widget never
 // has a notion of "protected" or "up to date" of its own. Its updates keys
 // come from PackageKit, as Settings > Updates and the Store do.

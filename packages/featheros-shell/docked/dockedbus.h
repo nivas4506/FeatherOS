@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -9,18 +9,18 @@
 #include <QObject>
 #include <QString>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 class DockedEffect;
 
-// org.wildos.Docked on the session bus, for the taskbar's trail: which
+// org.featheros.Docked on the session bus, for the taskbar's trail: which
 // groups each screen has stepped into, stepping between them, and where the
 // trail's names sit so a dragged window can be held over one.
 class DockedBus : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Docked")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Docked")
 
 public:
     explicit DockedBus(DockedEffect *effect);

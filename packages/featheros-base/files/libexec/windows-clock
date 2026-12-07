@@ -12,7 +12,7 @@
 # last, and sdwdate sets it either way, then writes local time from here on.
 set -e
 
-marker=/var/lib/wildos/windows-clock
+marker=/var/lib/featheros/windows-clock
 
 if [ "$(sed -n 3p /etc/adjtime 2>/dev/null)" ]; then
     sed -i '3s/.*/LOCAL/' /etc/adjtime

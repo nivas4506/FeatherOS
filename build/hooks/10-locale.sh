@@ -2,9 +2,9 @@
 # the same default the installer, first start and Settings use. The
 # installer takes the live session's LANG, so an en_US here installed every
 # PC with a US keyboard and New York time. Every language the menu offers
-# (wildos-live's list) needs a generated UTF-8 locale, or Plasma and Qt apps
+# (featheros-live's list) needs a generated UTF-8 locale, or Plasma and Qt apps
 # fall back to ASCII.
-for code in $(grep -v '^#' /usr/share/wildos-live/languages | cut -f 1); do
+for code in $(grep -v '^#' /usr/share/featheros-live/languages | cut -f 1); do
     sed -i "s/^# *\($code\.UTF-8 UTF-8\)/\1/" /etc/locale.gen
 done
 locale-gen

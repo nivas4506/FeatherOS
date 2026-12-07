@@ -6,11 +6,11 @@
 #include <QQmlEngine>
 #include <QTimer>
 
-// What the system decides for every Wild OS surface: the accent chosen in
+// What the system decides for every FeatherOS surface: the accent chosen in
 // Settings > Personalisation, whether the session is dark or light, and the
 // theme's glass tint. The first two live in kdeglobals ([General]
-// AccentColor and ColorScheme), the theme in wildosrc ([Theme] Id, one of
-// /usr/share/wildos/themes/<id>.json). Settings writes all of them with
+// AccentColor and ColorScheme), the theme in featherosrc ([Theme] Id, one of
+// /usr/share/featheros/themes/<id>.json). Settings writes all of them with
 // KConfig::Notify, so apps, plasmoids and the shell repaint the moment any
 // changes.
 class Theme : public QObject
@@ -23,7 +23,7 @@ class Theme : public QObject
     Q_PROPERTY(bool dark READ dark NOTIFY darkChanged)
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY darkChanged)
     // Settings > Accessibility > High contrast, which applies the
-    // WildOSHighContrast scheme; Style then draws solid black surfaces,
+    // FeatherOSHighContrast scheme; Style then draws solid black surfaces,
     // white text and strong edges instead of glass.
     Q_PROPERTY(bool highContrast READ highContrast NOTIFY darkChanged)
     // Qt.application.font is a constant snapshot in QML, so a text size
@@ -34,10 +34,10 @@ class Theme : public QObject
     // speed to instant (kdeglobals [KDE] AnimationDurationFactor=0).
     Q_PROPERTY(bool reducedMotion READ reducedMotion NOTIFY reducedMotionChanged)
     // KDE's animation speed (AnimationDurationFactor) as a multiplier for
-    // every Style duration, so Wild OS apps keep pace with the window
+    // every Style duration, so FeatherOS apps keep pace with the window
     // manager. 0 with reduced motion.
     Q_PROPERTY(qreal animationFactor READ animationFactor NOTIFY reducedMotionChanged)
-    // Settings > Accessibility > Stronger text on glass (wildosrc
+    // Settings > Accessibility > Stronger text on glass (featherosrc
     // [Accessibility] StrongerText): Style makes glass nearly solid and
     // muted text brighter.
     Q_PROPERTY(bool strongerText READ strongerText NOTIFY strongerTextChanged)
@@ -72,7 +72,7 @@ public:
     QColor accent() const { return m_accent; }
     bool dark() const { return m_dark; }
     QString colourScheme() const { return m_scheme; }
-    bool highContrast() const { return m_scheme == QLatin1String("WildOSHighContrast"); }
+    bool highContrast() const { return m_scheme == QLatin1String("FeatherOSHighContrast"); }
     qreal fontPointSize() const;
     bool reducedMotion() const { return m_reducedMotion; }
     qreal animationFactor() const { return m_animationFactor; }
@@ -108,7 +108,7 @@ private:
     bool themeMode() const;
 
     KConfigWatcher::Ptr m_watcher;
-    KConfigWatcher::Ptr m_wildosWatcher;
+    KConfigWatcher::Ptr m_featherosWatcher;
     QTimer m_settle;
     QColor m_accent;
     bool m_dark = true;

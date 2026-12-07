@@ -1,14 +1,14 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Window
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // The first run: a glass sheet over the wallpaper, dimmed, as drawn in the
 // First run artboards (3.3 to 3.10). It covers the whole screen so nothing
 // else competes for attention until setup is done.
 //
-// With setupMode it is the first boot setup session (wildos-setup), all
+// With setupMode it is the first boot setup session (featheros-setup), all
 // seven steps before any account exists, with no way out but finishing:
 // the account is made at step 3, and steps 4 to 7 are saved for it and
 // applied when Finish signs in to it. Without, it is the same four steps
@@ -40,7 +40,7 @@ Window {
     visibility: windowed ? Window.Windowed : Window.FullScreen
     flags: windowed ? Qt.Window : (Qt.Window | Qt.FramelessWindowHint)
     color: UI.Style.lakeNavy
-    title: qsTr("Welcome to Wild OS")
+    title: qsTr("Welcome to FeatherOS")
 
     // Nothing may close the setup session but finishing it: the session
     // ends with this window, and SDDM would only start it again.
@@ -79,7 +79,7 @@ Window {
                 });
             } catch (error) {
                 console.warn("Finishing setup failed:", error);
-                FirstBoot.fail(qsTr("Wild OS could not finish setting up. Restart the computer to try again."));
+                FirstBoot.fail(qsTr("FeatherOS could not finish setting up. Restart the computer to try again."));
             }
         } else {
             if (windows.length > 0) {

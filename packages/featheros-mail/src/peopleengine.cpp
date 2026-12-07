@@ -20,7 +20,7 @@
 #include <algorithm>
 #include <memory>
 
-Q_LOGGING_CATEGORY(peopleLog, "wildos.people", QtInfoMsg)
+Q_LOGGING_CATEGORY(peopleLog, "featheros.people", QtInfoMsg)
 
 namespace
 {

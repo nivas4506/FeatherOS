@@ -29,7 +29,7 @@ class Store : public QObject
     Q_OBJECT
 
 public:
-    // useKeychain false never looks in the secret store (wildos-link-peer).
+    // useKeychain false never looks in the secret store (featheros-link-peer).
     explicit Store(const QString &directory, bool useKeychain = true, QObject *parent = nullptr);
 
     // Loads or makes the identity key, then the paired devices.

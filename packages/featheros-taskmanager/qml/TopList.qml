@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // "Using the most CPU" (TaskManagerPerf.dc): a 0.04 card, radius 10, with
 // the three entries using a resource most, each with its icon, a 90px bar

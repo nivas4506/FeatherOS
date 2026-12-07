@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // A single line of input: the sunken field from the artboards (surface
 // sunken, 1px 0.10 edge, radius 8, 36px, 13px text) whose edge turns
-// accent while typing, as wildos-settings SearchField does. `size: "large"`
+// accent while typing, as featheros-settings SearchField does. `size: "large"`
 // is the 42px, radius 10, 14px field of the account and installer forms
 // (Account.dc). A password field gets a show and hide button with
 // `revealable`. A right click, the Menu key or Shift+F10 opens the text

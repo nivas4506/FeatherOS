@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The left column (AppBackup.dc): the five pages.
 Rectangle {

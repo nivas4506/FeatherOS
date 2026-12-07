@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -12,12 +12,12 @@
 #include <window.h>
 #include <workspace.h>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 namespace
 {
-// The band outside the window, matching the Wild OS decoration's 7 px
+// The band outside the window, matching the FeatherOS decoration's 7 px
 // resize-only border plus its 1 px frame, which is Windows' 8 px at 100%.
 // KWin's pixels already follow the display's scaling, as Windows' do.
 constexpr qreal band = 8;
@@ -65,7 +65,7 @@ EdgesEffect::Hit EdgesEffect::hitTest(const QPointF &pos) const
     // Docked windows (docked/docked.cpp) are sized by their place in the
     // layout: they, their tab rows and the gaps between them, which resize
     // the windows either side, have no band of their own here.
-    if (KWin::workspace()->property("wildosDockedGap").toBool()) {
+    if (KWin::workspace()->property("featherosDockedGap").toBool()) {
         return {};
     }
     const auto &order = KWin::workspace()->stackingOrder();
@@ -76,7 +76,7 @@ EdgesEffect::Hit EdgesEffect::hitTest(const QPointF &pos) const
         }
         const QRectF frame = window->frameGeometry();
         // A window KWin frames has its own band from the decoration on the
-        // sides and the foot (wildos-shell's aurorae.qml: 7 px, none on a
+        // sides and the foot (featheros-shell's aurorae.qml: 7 px, none on a
         // maximised side). Aurorae drops the top one, so above the title
         // bar the band is drawn here as for any other window.
         if (window->isDecorated()) {
@@ -89,7 +89,7 @@ EdgesEffect::Hit EdgesEffect::hitTest(const QPointF &pos) const
         } else if (frame.contains(pos)) {
             return {};
         }
-        if (window->property("wildosDocked").toBool() || !resizable(window)) {
+        if (window->property("featherosDocked").toBool() || !resizable(window)) {
             continue;
         }
         if (window->isDecorated() && pos.y() >= frame.top()) {
@@ -209,6 +209,6 @@ bool EdgesEffect::pointerButton(KWin::PointerButtonEvent *event)
 
 }
 
-KWIN_EFFECT_FACTORY(WildOS::EdgesEffect, "metadata.json")
+KWIN_EFFECT_FACTORY(FeatherOS::EdgesEffect, "metadata.json")
 
 #include "edges.moc"

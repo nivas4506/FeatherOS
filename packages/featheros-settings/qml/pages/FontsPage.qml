@@ -2,8 +2,8 @@ import QtQuick
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Fonts, after Windows 11's Personalisation > Fonts: install a font file
 // for your account, search the fonts on this computer with a line of each,

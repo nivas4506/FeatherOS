@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A heading over a group of pages in the list (10.9 "NZXT Kraken", "This
 // PC"): 12px weight 550 in the subtle ink, 14px in from the edge.

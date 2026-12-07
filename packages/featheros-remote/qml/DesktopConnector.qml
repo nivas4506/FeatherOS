@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A Remote Desktop connection on its way in: the certificate questions
 // (RemoteCheck.dc and its changed twin), the sign-in (RemoteSignIn.dc),

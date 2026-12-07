@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Sign-in options (SignInOptions.dc): the ways to sign in (fingerprint,
 // password, PIN, security key), where a fingerprint is used, then signing in
@@ -121,17 +121,17 @@ PageScroll {
 
     function fingerprintText() {
         if (!Fingerprint.available) {
-            return qsTr("This PC's fingerprint reader doesn't work with Wild OS yet");
+            return qsTr("This PC's fingerprint reader doesn't work with FeatherOS yet");
         }
         if (Fingerprint.windowsKey) {
-            return qsTr("This reader still holds a key from Windows Hello, so Wild OS can't use it");
+            return qsTr("This reader still holds a key from Windows Hello, so FeatherOS can't use it");
         }
         const count = Fingerprint.fingers.length;
         return (Fingerprint.place.length > 0 ? qsTr("Reader found: %1.").arg(Fingerprint.place) : qsTr("Reader found.")) + " "
             + (count === 0 ? qsTr("No fingers added yet.") : count === 1 ? qsTr("1 finger added.") : qsTr("%1 fingers added.").arg(count));
     }
 
-    // The saved passwords notification (wildos-setup-wallet) opens this
+    // The saved passwords notification (featheros-setup-wallet) opens this
     // page with Navigator.request "wallet".
     function takeRequest() {
         if (Navigator.request === "wallet") {
@@ -476,13 +476,13 @@ PageScroll {
         ]
     }
 
-    // pam_u2f isn't part of Wild OS yet, so there is nothing to add a key
+    // pam_u2f isn't part of FeatherOS yet, so there is nothing to add a key
     // to; the row is here so the page reads as the design does.
     UI.Dialog {
         id: keyDialog
 
         title: qsTr("Security keys aren't ready yet")
-        text: qsTr("Wild OS can't sign in with a USB or NFC security key yet. Your password, and your fingerprint if you set one up, keep working as they do now.")
+        text: qsTr("FeatherOS can't sign in with a USB or NFC security key yet. Your password, and your fingerprint if you set one up, keep working as they do now.")
 
         buttons: [
             UI.Button {
@@ -501,7 +501,7 @@ PageScroll {
 
         title: qsTr("Open your saved passwords")
         text: needsOther
-            ? qsTr("Your saved passwords use a different password from your account. Type both, and Wild OS moves them to your account password so they open when you sign in.")
+            ? qsTr("Your saved passwords use a different password from your account. Type both, and FeatherOS moves them to your account password so they open when you sign in.")
             : page.autoOn
                 ? qsTr("This computer signs you in automatically, so your saved passwords need your password once. After this they open by themselves at every start.")
                 : qsTr("Type your account password to open your saved passwords. They open by themselves whenever you sign in with your password.")
@@ -575,8 +575,8 @@ PageScroll {
 
         title: qsTr("Sign in automatically")
         text: Protection.status.encryption === "on"
-            ? qsTr("Anyone who gets past the disk password when this computer starts will reach your files and your saved passwords, without your account password. Type your password so Wild OS can open your saved passwords for you.")
-            : qsTr("Anyone who turns this computer on will reach your files and your saved passwords, without a password. Type your password so Wild OS can open your saved passwords for you.")
+            ? qsTr("Anyone who gets past the disk password when this computer starts will reach your files and your saved passwords, without your account password. Type your password so FeatherOS can open your saved passwords for you.")
+            : qsTr("Anyone who turns this computer on will reach your files and your saved passwords, without a password. Type your password so FeatherOS can open your saved passwords for you.")
         onAboutToShow: {
             error = "";
             autoPasswordField.text = "";
@@ -742,7 +742,7 @@ PageScroll {
 
         title: qsTr("Change your password")
         text: Protection.status.encryption === "on"
-            ? qsTr("Type your current password, then the new one twice. The disk itself still unlocks with the password it was given when Wild OS was installed.")
+            ? qsTr("Type your current password, then the new one twice. The disk itself still unlocks with the password it was given when FeatherOS was installed.")
             : qsTr("Type your current password, then the new one twice.")
         onAboutToShow: {
             error = "";

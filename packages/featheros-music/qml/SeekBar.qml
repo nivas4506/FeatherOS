@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The player bar's seek and volume bars (AppMusic.dc): a 4px track with a
 // fill in the scheme's ink and, for seeking, a 12px knob of the same. The bar follows `source`

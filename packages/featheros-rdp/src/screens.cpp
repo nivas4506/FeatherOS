@@ -47,7 +47,7 @@ QList<Monitor> Screens::layout(double fallback) const
     };
     // Every screen's own scale, or none: a layout that mixes exact scales
     // with guesses would put some windows at the wrong size.
-    bool exact = qEnvironmentVariable("WILDOS_RDP_MONITORS") != QLatin1String("uniform") && !screens.isEmpty();
+    bool exact = qEnvironmentVariable("FEATHEROS_RDP_MONITORS") != QLatin1String("uniform") && !screens.isEmpty();
     for (const QScreen *s : std::as_const(screens)) {
         exact = exact && outputFor(s);
     }

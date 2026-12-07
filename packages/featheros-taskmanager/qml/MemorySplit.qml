@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // What the memory is made of, as Windows' memory composition bar shows
 // it: one bar across, each part in a deeper or paler shade of the memory

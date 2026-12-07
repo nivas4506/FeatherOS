@@ -7,8 +7,8 @@
 #include <QStringList>
 #include <QTimer>
 
-// What wildos-launchd remembers between sessions, in
-// ~/.local/state/wildos/launch/:
+// What featheros-launchd remembers between sessions, in
+// ~/.local/state/featheros/launch/:
 //
 //   usage.json  per desktop file: a launch score that fades over two weeks
 //               and the files its process had mapped (for preloading)

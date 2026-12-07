@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Voice
-import WildOS.UI as UI
+import FeatherOS.Voice
+import FeatherOS.UI as UI
 
 // The microphone drop-down at the top right (AppVoice.dc): the mic, its
 // name and a small chevron, opening a menu of the microphones there are.

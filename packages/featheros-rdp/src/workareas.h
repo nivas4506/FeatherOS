@@ -14,7 +14,7 @@
 class WorkAreas : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.RemoteApp.WorkArea")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.RemoteApp.WorkArea")
 
 public:
     explicit WorkAreas(QObject *parent = nullptr);

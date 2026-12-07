@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import WildOS.SystemDialogs
+import FeatherOS.UI as UI
+import FeatherOS.SystemDialogs
 
 // The dimmed, blurred cover on a screen other than the one with the
 // dialog, so nothing on any screen can be clicked or read past it.
@@ -24,7 +24,7 @@ Window {
         id: surface
         window: window
         role: "backdrop"
-        scope: "wildos-backdrop"
+        scope: "featheros-backdrop"
     }
 
     Rectangle {

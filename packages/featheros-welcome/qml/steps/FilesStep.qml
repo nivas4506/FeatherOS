@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // Step 5, from BringFiles.dc.html (3.7). The drive card names the Windows drive
 // and user folder that were found; the list shows each folder's real size
@@ -18,7 +18,7 @@ StepPage {
     readonly property bool tooBig: WindowsImport.selectedBytes > WindowsImport.freeBytes
 
     title: qsTr("Bring your files across")
-    subtitle: found ? qsTr("We found Windows on this computer. Choose what to copy into Wild OS. Nothing is removed from Windows.")
+    subtitle: found ? qsTr("We found Windows on this computer. Choose what to copy into FeatherOS. Nothing is removed from Windows.")
                     : state === "scanning" ? qsTr("Looking for Windows on this computer. Nothing on it will be changed.")
                     : qsTr("Copy your documents, photos and music from Windows. Nothing is removed from Windows.")
     note: {

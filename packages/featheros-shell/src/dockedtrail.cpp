@@ -12,9 +12,9 @@
 
 namespace
 {
-const QString service = QStringLiteral("org.wildos.Docked");
+const QString service = QStringLiteral("org.featheros.Docked");
 const QString path = QStringLiteral("/Docked");
-const QString interface = QStringLiteral("org.wildos.Docked");
+const QString interface = QStringLiteral("org.featheros.Docked");
 }
 
 DockedTrail::DockedTrail(QObject *parent)

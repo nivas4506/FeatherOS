@@ -1,0 +1,10 @@
+[Sound Theme]
+Name=FeatherOS
+Comment=Deep, warm and restrained, made for FeatherOS
+# Anything an app asks for that FeatherOS has no sound of its own for comes
+# from the freedesktop set, never KDE's Ocean, so the two styles don't mix.
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

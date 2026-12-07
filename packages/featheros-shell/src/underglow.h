@@ -11,8 +11,8 @@
 #include <QObject>
 #include <QQmlEngine>
 
-// The taskbar underglow as KWin's org.wildos.underglow script draws it:
-// what Settings chose in wildosrc [Underglow], and whether the effect may run
+// The taskbar underglow as KWin's org.featheros.underglow script draws it:
+// what Settings chose in featherosrc [Underglow], and whether the effect may run
 // now. Battery and Reduce motion are read here; whether an app is full
 // screen only KWin knows, so the script sets fullScreen.
 class Underglow : public QObject
@@ -78,7 +78,7 @@ private:
     void update();
     void readPills();
 
-    KConfigWatcher::Ptr m_wildos;
+    KConfigWatcher::Ptr m_featheros;
     KConfigWatcher::Ptr m_globals;
     UnderglowSettings::Settings m_settings;
     bool m_fullScreen = false;

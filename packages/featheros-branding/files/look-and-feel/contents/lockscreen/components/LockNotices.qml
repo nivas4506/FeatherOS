@@ -1,6 +1,6 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 import ".."
 

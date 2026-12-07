@@ -2,8 +2,8 @@ import QtCore
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // Performance (TaskManagerPerf.dc): a 280px column of resources, each a
 // 64px tile with its own 70 by 32 graph, and the chosen one's page: name

@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -13,7 +13,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace WildOS::Docked
+namespace FeatherOS::Docked
 {
 
 namespace

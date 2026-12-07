@@ -16,12 +16,12 @@
         "alpha": 0.96
     },
     "taskbarGlass": {"colour": "#eeeeee", "alpha": 0.94},
-    "wallpaper": "/usr/share/wallpapers/WildOS-snowdonia",
+    "wallpaper": "/usr/share/wallpapers/FeatherOS-snowdonia",
     "moreWallpapers": [
-        "/usr/share/wallpapers/WildOS-llandudno",
-        "/usr/share/wallpapers/WildOS-penmaenpool",
-        "/usr/share/wallpapers/WildOS-ogmore-by-sea"
+        "/usr/share/wallpapers/FeatherOS-llandudno",
+        "/usr/share/wallpapers/FeatherOS-penmaenpool",
+        "/usr/share/wallpapers/FeatherOS-ogmore-by-sea"
     ],
     "underglow": false,
-    "desktopTheme": "wildos-light"
+    "desktopTheme": "featheros-light"
 }

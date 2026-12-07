@@ -5,7 +5,7 @@ channels. It runs the lifecycle state machine and idle policy (5.6), keeps
 the guest's clock right after a pause or restore, and relays wild-guest's
 window list. Sleep and shutdown handling (logind's delay inhibitor, board
 9.9) are here too. The per-user agent (agent.py) reaches it on the
-system bus; polkit lets the active local user in (org.wildos.winmode.use).
+system bus; polkit lets the active local user in (org.featheros.winmode.use).
 """
 
 import hashlib
@@ -27,7 +27,7 @@ from . import activation, config, dbusutil, documents, firewall, guestlink, host
 
 XML = """
 <node>
-  <interface name="org.wildos.WindowsMode1.Host">
+  <interface name="org.featheros.WindowsMode1.Host">
     <method name="Status"><arg type="s" direction="out"/></method>
     <method name="Wake"><arg type="s" direction="out"/></method>
     <method name="Prestart"><arg type="s" direction="out"/></method>
@@ -133,7 +133,7 @@ WINDOW_LIST_HOLD = "window list"
 # A wild-guest that never reports must not keep Windows awake for good.
 WINDOW_LIST_WAIT = 600
 # Resume, Start, Restart and Shut down from the taskbar's panel, and keep
-# (saved to disk as Wild OS shuts down, signs out or restarts, board 9.9).
+# (saved to disk as FeatherOS shuts down, signs out or restarts, board 9.9).
 POWER_HOLD = "power"
 POWER_ACTIONS = ("resume", "start", "restart", "shutdown", "keep")
 # How long a clean Windows shutdown may take before Windows is switched
@@ -156,7 +156,7 @@ NEEDS_RESTART_SCRIPT = (
     r"$d = [int][math]::Floor(((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalDays); "
     r'"$p $d"')
 # Removing Windows mode needs an administrator every time.
-REMOVE_ACTION = "org.wildos.winmode.remove"
+REMOVE_ACTION = "org.featheros.winmode.remove"
 # What a removal keeps of the service's own state: choices about this PC
 # rather than about the Windows that was on it.
 KEPT_ON_REMOVE = ("file_sharing",)
@@ -188,7 +188,7 @@ def app_problems_script(since_ms):
     """PowerShell listing the Windows programs that stopped responding (event
     1002) or crashed (1000) since `since_ms` (Unix ms), one per line:
     ms|id|program|module, oldest first. Windows keeps the why there, and a
-    problem report only sees Wild OS's own log."""
+    problem report only sees FeatherOS's own log."""
     since_ms = max(0, int(since_ms))
     return ("$since = [DateTimeOffset]::FromUnixTimeMilliseconds(%d).UtcDateTime.ToLocalTime(); "
             "Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000,1002; StartTime=$since} "
@@ -237,7 +237,7 @@ def has_virtiofs(xml):
 def drop_virtiofs(xml):
     """The definition without its virtiofs shared folders, and without the
     shared memory backing that only virtiofs needed (it kept Windows'
-    memory from going back to Wild OS)."""
+    memory from going back to FeatherOS)."""
     xml = re.sub(r"\s*<filesystem\b(?:(?!</filesystem>).)*<driver\b[^>]*type=['\"]virtiofs['\"](?:(?!</filesystem>).)*</filesystem>",
                  "", xml, flags=re.S)
     return re.sub(r"\s*<memoryBacking>(?:(?!</memoryBacking>).)*<access mode=['\"]shared['\"]/>(?:(?!</memoryBacking>).)*</memoryBacking>",
@@ -249,7 +249,7 @@ BACKGROUND_CPU_WEIGHT = 20
 # Windows' share of memory follows what it uses (trim_memory), in KiB. An
 # idle Windows uses 1.2 to 1.5 GB; measured on Debian 13's libvirt, it barely
 # pages at what it uses plus 512 MB, and every MB the balloon takes comes
-# back to Wild OS. The old 1.5 GB headroom and 3 GB floor held about 1 GB
+# back to FeatherOS. The old 1.5 GB headroom and 3 GB floor held about 1 GB
 # more than that for nothing.
 TRIM_HEADROOM_KIB = 512 * 1024
 TRIM_FLOOR_KIB = 1536 * 1024
@@ -261,7 +261,7 @@ TRIM_SETTLE = 15
 # Guest scripts brought up to date in an existing Windows when wild-guest
 # connects (guest_upkeep), in this order, each by the $version line inside it.
 UPKEEP_SCRIPTS = ("prompts", "opengl", "tune")
-TUNE_DIR = r"C:\Program Files\Wild OS"
+TUNE_DIR = r"C:\Program Files\FeatherOS"
 
 
 class Service:
@@ -361,7 +361,7 @@ class Service:
     def hold_shutdown(self, on):
         """logind's delay lock while Windows runs: the PC's shutdown waits
         for Windows to be saved or shut down (up to InhibitDelayMaxSec, 60 s
-        with Wild OS's logind drop-in) instead of libvirt-guests switching
+        with FeatherOS's logind drop-in) instead of libvirt-guests switching
         it off part way through a save."""
         if on and self.inhibitor is None and not self.pc_shutting_down:
             try:
@@ -418,7 +418,7 @@ class Service:
 
     def stop_windows(self, wait=SHUTDOWN_WAIT):
         """Shuts Windows down cleanly, as its own Shut down would: through the
-        guest agent, which closes apps without asking (Wild OS asked first),
+        guest agent, which closes apps without asking (FeatherOS asked first),
         or the power button when the agent can't be reached. A saved
         Windows is loaded back first, so it shuts down properly rather than
         losing the save as a power cut would. Switched off if it hasn't
@@ -775,7 +775,7 @@ class Service:
             if not self.link.connected:
                 self.link.request({"type": "hello"}, self.link._hello, timeout=5)
             return
-        path = virsh.channel_path(self.domain, "org.wildos.guest.0")
+        path = virsh.channel_path(self.domain, "org.featheros.guest.0")
         if path:
             self.link.connect(path)
 
@@ -1272,7 +1272,7 @@ class Service:
             "since": self.state.get("since"),
             # {start, restore}: seconds the last of each took (note_timing).
             "timings": self.state.get("timings") or {},
-            # Saved as Wild OS shut down with apps open, for the next sign-in
+            # Saved as FeatherOS shut down with apps open, for the next sign-in
             # to reopen.
             "kept": bool(self.state.get("kept")) and st == "saved",
             "action": self.busy_action,
@@ -1423,7 +1423,7 @@ class Service:
 
     def m_power(self, sender, action, defer):
         """The panel's Resume, Start, Restart and Shut down, and keep: saved
-        to disk because Wild OS is shutting down or signing out with
+        to disk because FeatherOS is shutting down or signing out with
         Windows apps open, which the next sign-in reopens. Answers
         {ok, from, seconds, forced (switched off after SHUTDOWN_WAIT)} or
         {ok: false, error, message}. The agent asks about unsaved work
@@ -1821,7 +1821,7 @@ class Service:
         dbusutil.in_thread(work, done=finished)
 
     def resume_activation_cleanup(self):
-        """An activation this run of the service didn't start (Wild OS or
+        """An activation this run of the service didn't start (FeatherOS or
         Windows mode restarted part way), or one past its hour: the account
         goes and the policy comes back as soon as Windows runs."""
         if self.activation.needs_cleanup() and not self.busy_action:
@@ -1992,7 +1992,7 @@ class Service:
         def work():
             with open(self.cfg["guest_exe"], "rb") as f:
                 data = f.read()
-            target = r"C:\Program Files\Wild OS\wild-guest.exe"
+            target = r"C:\Program Files\FeatherOS\wild-guest.exe"
             qga.write_file(self.domain, target + ".new", data)
             code, out, err = qga.powershell(self.domain, INSTALL_GUEST_PS, 90)
             return code, (out + err).strip()[-300:]
@@ -2023,8 +2023,8 @@ class Service:
                 data = f.read()
             if virsh.state(self.domain) != "running":
                 self.wake()
-            target = r"C:\Program Files\Wild OS\wild-guest.exe"
-            qga.powershell(self.domain, "New-Item -ItemType Directory -Force 'C:\\Program Files\\Wild OS' | Out-Null", 60)
+            target = r"C:\Program Files\FeatherOS\wild-guest.exe"
+            qga.powershell(self.domain, "New-Item -ItemType Directory -Force 'C:\\Program Files\\FeatherOS' | Out-Null", 60)
             qga.write_file(self.domain, target + ".new", data)
             code, out, err = qga.powershell(self.domain, INSTALL_GUEST_PS, 90)
             if code == 0:
@@ -2044,14 +2044,14 @@ class Service:
 # The same registration setup.ps1 does, for a guest that already exists.
 INSTALL_GUEST_PS = r"""
 $ErrorActionPreference = 'Stop'
-$dir = 'C:\Program Files\Wild OS'
+$dir = 'C:\Program Files\FeatherOS'
 # A running program can be renamed but not replaced, and the service
 # restarts itself if stopped, so the old copy is moved aside instead.
 Get-ChildItem "$dir\wild-guest.*.old" -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 if (Test-Path "$dir\wild-guest.exe") { Rename-Item -Force "$dir\wild-guest.exe" ("wild-guest.{0}.old" -f (Get-Date -Format yyyyMMddHHmmss)) }
 Rename-Item -Force "$dir\wild-guest.exe.new" 'wild-guest.exe'
 if (-not (Get-Service WildGuest -ErrorAction SilentlyContinue)) {
-    New-Service -Name WildGuest -DisplayName 'Wild OS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
+    New-Service -Name WildGuest -DisplayName 'FeatherOS guest helper' -BinaryPathName "`"$dir\wild-guest.exe`" --service" -StartupType Automatic | Out-Null
     sc.exe failure WildGuest reset= 60 actions= restart/2000/restart/5000/restart/30000 | Out-Null
 }
 Get-Process wild-guest -ErrorAction SilentlyContinue | Stop-Process -Force

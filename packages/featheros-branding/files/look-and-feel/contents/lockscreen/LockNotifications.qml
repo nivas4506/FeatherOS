@@ -12,7 +12,7 @@ import org.kde.notificationmanager as NotificationManager
 // watcher per process.
 //
 // "Quiet lock screen" (Settings > Privacy and security > Advanced protection,
-// quiet_lock in /etc/wildos/advanced-protection, on unless set to off) keeps
+// quiet_lock in /etc/featheros/advanced-protection, on unless set to off) keeps
 // only the app's name and icon: the title and text are dropped as they arrive,
 // so they are never in the lock screen's memory, let alone on it.
 QtObject {
@@ -35,7 +35,7 @@ QtObject {
     }
 
     readonly property Settings store: Settings {
-        location: "file:///etc/wildos/advanced-protection"
+        location: "file:///etc/featheros/advanced-protection"
     }
 
     readonly property NotificationManager.WatchedNotificationsModel watcher: NotificationManager.WatchedNotificationsModel {}

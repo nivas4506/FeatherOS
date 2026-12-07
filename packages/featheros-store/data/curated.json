@@ -54,26 +54,26 @@
         "org.kde.discover",
         "org.kde.discover.flatpak",
         "org.kde.discover.packagekit",
-        "org.wildos.store"
+        "org.featheros.store"
     ],
-    "wildos": [
-        "org.wildos.write",
-        "org.wildos.tables",
-        "org.wildos.slides",
-        "org.wildos.mail",
-        "org.wildos.pdf",
-        "org.wildos.screenshot",
-        "org.wildos.notes",
-        "org.wildos.remote",
-        "org.wildos.music",
-        "org.wildos.videos",
-        "org.wildos.voice",
-        "org.wildos.backup",
-        "org.wildos.archive",
+    "featheros": [
+        "org.featheros.write",
+        "org.featheros.tables",
+        "org.featheros.slides",
+        "org.featheros.mail",
+        "org.featheros.pdf",
+        "org.featheros.screenshot",
+        "org.featheros.notes",
+        "org.featheros.remote",
+        "org.featheros.music",
+        "org.featheros.videos",
+        "org.featheros.voice",
+        "org.featheros.backup",
+        "org.featheros.archive",
         "org.kde.kcalc",
-        "org.wildos.terminal",
-        "org.wildos.cooler",
-        "io.wildos.ganger"
+        "org.featheros.terminal",
+        "org.featheros.cooler",
+        "io.featheros.ganger"
     ],
     "apps": [
         {
@@ -269,7 +269,7 @@
             "chip": "Plays Windows games",
             "swapTitle": "Your Steam library comes with you",
             "swapText": "Sign in and most of your Windows games install and play as they did before.",
-            "description": "Steam on Wild OS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.",
+            "description": "Steam on FeatherOS runs most Windows games through Proton, which is built in. Sign in and your library is there, with saves synced through Steam Cloud.",
             "icon": "steam"
         },
         {
@@ -525,173 +525,173 @@
             "category": "utilities"
         },
         {
-            "key": "org.wildos.write",
+            "key": "org.featheros.write",
             "ids": [
-                "org.wildos.write"
+                "org.featheros.write"
             ],
             "packages": [
-                "wildos-write"
+                "featheros-write"
             ],
             "desktop": "libreoffice-writer",
             "name": "Write",
             "tagline": "Opens your Word files.",
-            "icon": "org.wildos.write"
+            "icon": "org.featheros.write"
         },
         {
-            "key": "org.wildos.tables",
+            "key": "org.featheros.tables",
             "ids": [
-                "org.wildos.tables"
+                "org.featheros.tables"
             ],
             "packages": [
-                "wildos-tables"
+                "featheros-tables"
             ],
             "desktop": "libreoffice-calc",
             "name": "Tables",
             "tagline": "Opens your Excel files.",
-            "icon": "org.wildos.tables"
+            "icon": "org.featheros.tables"
         },
         {
-            "key": "org.wildos.slides",
+            "key": "org.featheros.slides",
             "ids": [
-                "org.wildos.slides"
+                "org.featheros.slides"
             ],
             "packages": [
-                "wildos-slides"
+                "featheros-slides"
             ],
             "desktop": "libreoffice-impress",
             "name": "Slides",
             "tagline": "Opens your PowerPoint files.",
-            "icon": "org.wildos.slides"
+            "icon": "org.featheros.slides"
         },
         {
-            "key": "org.wildos.mail",
+            "key": "org.featheros.mail",
             "ids": [
-                "org.wildos.mail"
+                "org.featheros.mail"
             ],
             "packages": [
-                "wildos-mail"
+                "featheros-mail"
             ],
-            "desktop": "org.wildos.mail",
+            "desktop": "org.featheros.mail",
             "name": "Mail",
             "tagline": "Mail, calendar and people.",
-            "icon": "org.wildos.mail"
+            "icon": "org.featheros.mail"
         },
         {
-            "key": "org.wildos.pdf",
+            "key": "org.featheros.pdf",
             "ids": [
-                "org.wildos.pdf"
+                "org.featheros.pdf"
             ],
             "packages": [
-                "wildos-pdf"
+                "featheros-pdf"
             ],
-            "desktop": "org.wildos.pdf",
+            "desktop": "org.featheros.pdf",
             "name": "PDF",
             "tagline": "Read, fill in and sign.",
-            "icon": "org.wildos.pdf"
+            "icon": "org.featheros.pdf"
         },
         {
-            "key": "org.wildos.screenshot",
+            "key": "org.featheros.screenshot",
             "ids": [
-                "org.wildos.screenshot"
+                "org.featheros.screenshot"
             ],
             "packages": [
-                "wildos-capture"
+                "featheros-capture"
             ],
-            "desktop": "org.wildos.screenshot",
+            "desktop": "org.featheros.screenshot",
             "name": "Capture",
             "tagline": "Screenshots and recording.",
-            "icon": "org.wildos.capture"
+            "icon": "org.featheros.capture"
         },
         {
-            "key": "org.wildos.notes",
+            "key": "org.featheros.notes",
             "ids": [
-                "org.wildos.notes"
+                "org.featheros.notes"
             ],
             "packages": [
-                "wildos-notes"
+                "featheros-notes"
             ],
-            "desktop": "org.wildos.notes",
+            "desktop": "org.featheros.notes",
             "name": "Notes",
             "tagline": "Notes that stay on this PC.",
-            "icon": "org.wildos.notes"
+            "icon": "org.featheros.notes"
         },
         {
-            "key": "org.wildos.remote",
+            "key": "org.featheros.remote",
             "ids": [
-                "org.wildos.remote"
+                "org.featheros.remote"
             ],
             "packages": [
-                "wildos-remote"
+                "featheros-remote"
             ],
-            "desktop": "org.wildos.remote",
+            "desktop": "org.featheros.remote",
             "name": "Remote",
             "tagline": "Remote Desktop and SSH.",
-            "icon": "org.wildos.remote"
+            "icon": "org.featheros.remote"
         },
         {
-            "key": "org.wildos.music",
+            "key": "org.featheros.music",
             "ids": [
-                "org.wildos.music"
+                "org.featheros.music"
             ],
             "packages": [
-                "wildos-music"
+                "featheros-music"
             ],
-            "desktop": "org.wildos.music",
+            "desktop": "org.featheros.music",
             "name": "Music",
             "tagline": "Plays your own music files.",
-            "icon": "org.wildos.music"
+            "icon": "org.featheros.music"
         },
         {
-            "key": "org.wildos.videos",
+            "key": "org.featheros.videos",
             "ids": [
-                "org.wildos.videos"
+                "org.featheros.videos"
             ],
             "packages": [
-                "wildos-videos"
+                "featheros-videos"
             ],
-            "desktop": "org.wildos.videos",
+            "desktop": "org.featheros.videos",
             "name": "Videos",
             "tagline": "Plays your own videos.",
-            "icon": "org.wildos.videos"
+            "icon": "org.featheros.videos"
         },
         {
-            "key": "org.wildos.voice",
+            "key": "org.featheros.voice",
             "ids": [
-                "org.wildos.voice"
+                "org.featheros.voice"
             ],
             "packages": [
-                "wildos-voice"
+                "featheros-voice"
             ],
-            "desktop": "org.wildos.voice",
+            "desktop": "org.featheros.voice",
             "name": "Voice",
             "tagline": "Record, with a transcript.",
-            "icon": "org.wildos.voice"
+            "icon": "org.featheros.voice"
         },
         {
-            "key": "org.wildos.backup",
+            "key": "org.featheros.backup",
             "ids": [
-                "org.wildos.backup"
+                "org.featheros.backup"
             ],
             "packages": [
-                "wildos-backup"
+                "featheros-backup"
             ],
-            "desktop": "org.wildos.backup",
+            "desktop": "org.featheros.backup",
             "name": "Backup",
             "tagline": "Encrypted backups to a drive.",
-            "icon": "org.wildos.backup"
+            "icon": "org.featheros.backup"
         },
         {
-            "key": "org.wildos.archive",
+            "key": "org.featheros.archive",
             "ids": [
-                "org.wildos.archive"
+                "org.featheros.archive"
             ],
             "packages": [
-                "wildos-archive"
+                "featheros-archive"
             ],
-            "desktop": "org.wildos.archive",
+            "desktop": "org.featheros.archive",
             "name": "Archive",
             "tagline": "Open and make zip files.",
-            "icon": "org.wildos.archive"
+            "icon": "org.featheros.archive"
         },
         {
             "key": "org.kde.kcalc",
@@ -707,22 +707,22 @@
             "icon": "accessories-calculator"
         },
         {
-            "key": "org.wildos.terminal",
+            "key": "org.featheros.terminal",
             "ids": [
-                "org.wildos.terminal"
+                "org.featheros.terminal"
             ],
             "packages": [
-                "wildos-terminal"
+                "featheros-terminal"
             ],
-            "desktop": "org.wildos.terminal",
+            "desktop": "org.featheros.terminal",
             "name": "Terminal",
             "tagline": "The command line.",
-            "icon": "org.wildos.terminal"
+            "icon": "org.featheros.terminal"
         },
         {
-            "key": "io.wildos.ganger",
+            "key": "io.featheros.ganger",
             "ids": [
-                "io.wildos.ganger"
+                "io.featheros.ganger"
             ],
             "packages": [
                 "ganger"
@@ -730,22 +730,22 @@
             "desktop": "Ganger",
             "name": "Ganger",
             "tagline": "AI coding agents on this PC. Beta.",
-            "icon": "wildos-ganger",
+            "icon": "featheros-ganger",
             "onlyIfAvailable": true,
             "optional": true
         },
         {
-            "key": "org.wildos.cooler",
+            "key": "org.featheros.cooler",
             "ids": [
-                "org.wildos.cooler"
+                "org.featheros.cooler"
             ],
             "packages": [
-                "wildos-cooler"
+                "featheros-cooler"
             ],
-            "desktop": "org.wildos.cooler",
+            "desktop": "org.featheros.cooler",
             "name": "Cooler",
             "tagline": "The screen, pump and fans of an NZXT Kraken.",
-            "icon": "wildos-cooler",
+            "icon": "featheros-cooler",
             "optional": true
         }
     ]

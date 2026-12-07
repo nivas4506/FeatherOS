@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import WildOS.UI as UI
-import WildOS.WinMode.Setup
+import FeatherOS.UI as UI
+import FeatherOS.WinMode.Setup
 
 // 9.7, when setup can't go ahead (WinModeProblems.dc): 420 wide, radius
 // 16, a 44px tile, a 17px title, plain words on what is wrong and what to

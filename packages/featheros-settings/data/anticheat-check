@@ -5,18 +5,18 @@ signed in (no root needed), printed as one JSON object.
 
   secure_boot  on | off | setup (no keys yet) | legacy (started without UEFI)
   tpm          on | off (there, but switched off or 1.2 only) | missing
-  iommu        on | off | kept_off (Wild OS or the start-up line turns it
+  iommu        on | off | kept_off (FeatherOS or the start-up line turns it
                off) | missing
   lockdown     on | off
   cpu          intel | amd | other
   signing      the key dkms signs drivers built on this PC with:
                {cert, serial, state: enrolled | pending | not_enrolled |
-               none, wildos: it is the key Anti-cheat made}
+               none, featheros: it is the key Anti-cheat made}
   built        drivers dkms built on this PC for the running kernel:
                [{name, nvidia, covered, loaded}], covered meaning signed
                with that key
   unsigned     other loaded drivers nobody the PC trusts has signed, which
-               Wild OS can't sign: [{name, kind, package}]
+               FeatherOS can't sign: [{name, kind, package}]
   bitlocker    a drive on this PC is encrypted with BitLocker
   boot_id      this start-up, so Settings can tell a restart happened
 
@@ -33,8 +33,8 @@ import subprocess
 
 EFI_GLOBAL = "8be4df61-93ca-11d2-aa0d-00e098032b8c"
 # Written by settings-anticheat: dkms signs with this key once it exists.
-WILDOS_CERT = "/var/lib/wildos/driver-signing/cert.der"
-WILDOS_DKMS_CONF = "/etc/dkms/framework.conf.d/50-wildos-driver-signing.conf"
+FEATHEROS_CERT = "/var/lib/featheros/driver-signing/cert.der"
+FEATHEROS_DKMS_CONF = "/etc/dkms/framework.conf.d/50-featheros-driver-signing.conf"
 DKMS_CERT = "/var/lib/dkms/mok.pub"
 NVIDIA_MODULES = ("nvidia", "nvidia_drm", "nvidia_modeset", "nvidia_uvm", "nvidia_peermem")
 
@@ -153,15 +153,15 @@ def normal_key(text):
 
 
 def signing():
-    cert = WILDOS_CERT if os.path.exists(WILDOS_DKMS_CONF) and os.path.exists(WILDOS_CERT) else DKMS_CERT
+    cert = FEATHEROS_CERT if os.path.exists(FEATHEROS_DKMS_CONF) and os.path.exists(FEATHEROS_CERT) else DKMS_CERT
     if not os.path.exists(cert):
-        return {"cert": "", "serial": "", "state": "none", "wildos": False}
+        return {"cert": "", "serial": "", "state": "none", "featheros": False}
     out = run("mokutil", "--test-key", cert)
     state = ("enrolled" if "already enrolled" in out
              else "pending" if "enrollment request" in out
              else "not_enrolled")
     return {"cert": cert, "serial": normal_key(der_serial(read(cert, "rb"))), "state": state,
-            "wildos": cert == WILDOS_CERT}
+            "featheros": cert == FEATHEROS_CERT}
 
 
 def modinfo(path):
@@ -184,7 +184,7 @@ def package_of(name):
 
 def built_here():
     """Every module dkms built for the running kernel, by name. Read from
-    dkms's own tree: Wild OS keeps /usr/lib/modules to root, but dkms's
+    dkms's own tree: FeatherOS keeps /usr/lib/modules to root, but dkms's
     copies of what it built, the same signed files, are readable."""
     kernel = os.uname().release
     found = {}
@@ -235,7 +235,7 @@ def main():
         # modules never carry it.
         if "E" not in taint:
             continue
-        # Built here by dkms: the key Wild OS sets up signs these too, so
+        # Built here by dkms: the key FeatherOS sets up signs these too, so
         # they are part of that fix, not this list.
         if name in here or name in NVIDIA_MODULES or name.startswith("nvidia"):
             continue

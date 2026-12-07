@@ -12,7 +12,7 @@
 namespace
 {
 const QString objectPath = QStringLiteral("/org/mpris/MediaPlayer2");
-const QString serviceName = QStringLiteral("org.mpris.MediaPlayer2.wildosmusic");
+const QString serviceName = QStringLiteral("org.mpris.MediaPlayer2.featherosmusic");
 const QString playerInterface = QStringLiteral("org.mpris.MediaPlayer2.Player");
 }
 
@@ -53,7 +53,7 @@ QString MprisRoot::identity() const
 
 QString MprisRoot::desktopEntry() const
 {
-    return QStringLiteral("org.wildos.music");
+    return QStringLiteral("org.featheros.music");
 }
 
 QStringList MprisRoot::supportedUriSchemes() const
@@ -161,7 +161,7 @@ void MprisPlayer::setShuffle(bool on)
 QDBusObjectPath MprisPlayer::trackId() const
 {
     const int index = Player::instance()->index();
-    return QDBusObjectPath(index >= 0 ? QStringLiteral("/org/wildos/music/queue/%1").arg(index) : QStringLiteral("/org/mpris/MediaPlayer2/TrackList/NoTrack"));
+    return QDBusObjectPath(index >= 0 ? QStringLiteral("/org/featheros/music/queue/%1").arg(index) : QStringLiteral("/org/mpris/MediaPlayer2/TrackList/NoTrack"));
 }
 
 QVariantMap MprisPlayer::metadata() const

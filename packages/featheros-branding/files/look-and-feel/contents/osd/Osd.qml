@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.overlays
-import org.wildos.shell as WildOS
+import FeatherOS.UI as UI
+import org.featheros.overlays
+import org.featheros.shell as FeatherOS
 
 // The on-screen display for the volume, brightness and other special keys
 // (Overlays.dc): a slim 300 by 52 pill, radius 26, centred 28px above the
@@ -46,13 +46,13 @@ Window {
         window: osd
         edges: osd.layoutSwitch ? OverlayPlacement.Bottom | OverlayPlacement.Right : OverlayPlacement.Bottom
         fromScreenEdge: true
-        marginBottom: (WildOS.TaskbarStyle.floating ? 76 : 52) + (osd.layoutSwitch ? 12 : 28)
+        marginBottom: (FeatherOS.TaskbarStyle.floating ? 76 : 52) + (osd.layoutSwitch ? 12 : 28)
         marginRight: 12
         layer: OverlayPlacement.Overlay
         keyboard: OverlayPlacement.NoKeyboard
         // Rises from the bottom edge, as the Windows volume flyout does.
         slideFrom: UI.Style.reducedMotion ? OverlayPlacement.NoEdge : OverlayPlacement.Bottom
-        scope: "wildos-osd"
+        scope: "featheros-osd"
     }
 
     UI.WindowFrame {
@@ -63,7 +63,7 @@ Window {
     }
 
     // Plasma's own words for its switches are title case and say "Wifi";
-    // these are the Wild OS ones.
+    // these are the FeatherOS ones.
     function wordsFor(icon: string, text: string): string {
         const known = {
             "audio-volume-muted": qsTr("Muted"),
@@ -87,7 +87,7 @@ Window {
         if (icon === "keyboard-layout") {
             // Undefined between an update and the next sign-in, while the
             // shell running is the one from before KeyboardName existed.
-            const named = WildOS.KeyboardName ? WildOS.KeyboardName.name : "";
+            const named = FeatherOS.KeyboardName ? FeatherOS.KeyboardName.name : "";
             return named || String(text || "");
         }
         return known[icon] || String(text || "");

@@ -51,7 +51,7 @@ TerminalWindow::TerminalWindow(const QString &directory, const QStringList &comm
     m_chrome->setResizeMode(QQuickWidget::SizeRootObjectToView);
     m_chrome->setFocusPolicy(Qt::ClickFocus);
     m_chrome->rootContext()->setContextProperty(QStringLiteral("host"), this);
-    m_chrome->setSource(QUrl(QStringLiteral("qrc:/qt/qml/WildOS/Terminal/qml/Chrome.qml")));
+    m_chrome->setSource(QUrl(QStringLiteral("qrc:/qt/qml/FeatherOS/Terminal/qml/Chrome.qml")));
     if (m_chrome->status() == QQuickWidget::Error) {
         for (const auto &e : m_chrome->errors()) {
             qWarning().noquote() << e.toString();

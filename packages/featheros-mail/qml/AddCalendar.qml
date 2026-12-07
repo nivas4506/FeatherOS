@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Adding a calendar: a Google account (Google's own sign-in page), iCloud
 // with an app-specific password, any other CalDAV server, a calendar from
@@ -171,7 +171,7 @@ Item {
                 UI.Label {
                     Layout.fillWidth: true
                     text: GoogleSignIn.waiting ? qsTr("We've opened Google's sign-in page in your browser. Sign in there and allow access to your calendars and contacts, then come back here.")
-                                               : qsTr("Your Google address. Google's own page opens in your browser to sign in; Wild OS never sees your password.")
+                                               : qsTr("Your Google address. Google's own page opens in your browser to sign in; FeatherOS never sees your password.")
                     size: 13
                     wrapMode: Text.WordWrap
                 }

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The accent New note button (AppNotes.dc): 32px, 16 in, radius 6, a pen on
 // paper 8px before 13px semibold words.

@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
-    // The top-level windows of this session that RemoteApp shows on Wild OS,
-    // with the program behind each. Wild OS matches them to its own windows
+    // The top-level windows of this session that RemoteApp shows on FeatherOS,
+    // with the program behind each. FeatherOS matches them to its own windows
     // by handle: FreeRDP names each RemoteApp window "RAIL:<handle>".
     static class Windows
     {
@@ -161,7 +161,7 @@ namespace WildOS.Guest
         }
 
         // A short fingerprint, so a change is only reported when something
-        // Wild OS cares about changed.
+        // FeatherOS cares about changed.
         public static string Fingerprint(List<object> windows)
         {
             var sb = new StringBuilder();

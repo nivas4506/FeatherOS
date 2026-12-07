@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Dialogs
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // System > History (SettingsHistory.dc): what happened on this PC, in plain
 // words, newest first and grouped by day. The records are settings-history's
@@ -70,13 +70,13 @@ PageScroll {
     }
 
     function exportText() {
-        const head = qsTr("Wild OS history: %1, %2").arg(filterName()).arg(page.periodSpan) + "\n"
+        const head = qsTr("FeatherOS history: %1, %2").arg(filterName()).arg(page.periodSpan) + "\n"
             + qsTr("Saved %1 at %2 from Settings > System > History").arg(Format.longDate(new Date())).arg(Format.time(new Date())) + "\n";
         const body = page.shown.map(x => HistoryWords.fullText(x.event, History.events)).join("\n----------------------------------------\n\n");
         return head + "\n" + (body.length > 0 ? body : emptyText() + "\n");
     }
 
-    // wildos-settings --page history-camera, from the lights' This week.
+    // featheros-settings --page history-camera, from the lights' This week.
     function takeRequest() {
         if (Navigator.request === "camera-mic") {
             Navigator.request = "";

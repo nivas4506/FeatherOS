@@ -20,7 +20,7 @@ Pins::Pins(QObject *parent)
 
 QString Pins::folder() const
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos/clipboard");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros/clipboard");
 }
 
 void Pins::load()

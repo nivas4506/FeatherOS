@@ -2,10 +2,10 @@ import QtQuick
 import QtQuick.Shapes
 
 // Minimise, maximise, restore and close: 46 by 42 (52 in the Store's taller
-// bar) with the thin 11px glyphs of the Wild OS window frame. Glyphs and
-// strokes are wildos-settings WindowButton, which matches the artboards
+// bar) with the thin 11px glyphs of the FeatherOS window frame. Glyphs and
+// strokes are featheros-settings WindowButton, which matches the artboards
 // exactly (12 unit paths, 1.3 and 1.2 strokes, flat ends on minimise);
-// dimming in a window that is not in front comes from wildos-files. Close
+// dimming in a window that is not in front comes from featheros-files. Close
 // turns the frame's red #c4463f (the Aurorae decoration's, so every window
 // agrees) and keeps the window's top right corner when it is the last
 // button.

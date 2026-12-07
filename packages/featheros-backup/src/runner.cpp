@@ -51,8 +51,8 @@ bool nearlyFull(const QString &mountPoint)
     return free < std::min(total / 20, 20 * gib);
 }
 
-const QString filesTag = QStringLiteral("wildos-files");
-const QString windowsTag = QStringLiteral("wildos-windows");
+const QString filesTag = QStringLiteral("featheros-files");
+const QString windowsTag = QStringLiteral("featheros-windows");
 }
 
 Runner::Runner(const QString &kind, QObject *parent)
@@ -350,7 +350,7 @@ void Runner::tidy()
         }
         if (code != Restic::Ok) {
             // The backup itself is safe; old ones just stay a while longer.
-            qWarning("wildos-backup: tidying old backups failed: %s", qPrintable(m_restic->errorText()));
+            qWarning("featheros-backup: tidying old backups failed: %s", qPrintable(m_restic->errorText()));
         } else if (prune) {
             Settings::instance()->setDriveValue(m_driveUuid, QStringLiteral("lastPrune"), QDateTime::currentDateTime().toString(Qt::ISODate));
         }
@@ -518,9 +518,9 @@ void Runner::notify()
         return;
     }
     auto *n = new KNotification(failed ? QStringLiteral("failed") : QStringLiteral("finished"));
-    n->setComponentName(QStringLiteral("wildos-backup"));
-    n->setIconName(QStringLiteral("wildos-backup"));
-    n->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.backup"));
+    n->setComponentName(QStringLiteral("featheros-backup"));
+    n->setIconName(QStringLiteral("featheros-backup"));
+    n->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.backup"));
     if (failed) {
         n->setTitle(QCoreApplication::translate("Runner", "Backup didn't finish"));
         n->setText(m_reason);

@@ -26,7 +26,7 @@ struct Known {
     const char *action;
     const char *group;
     const char *name;
-    // What Wild OS sets for new accounts where that is not the action's own
+    // What FeatherOS sets for new accounts where that is not the action's own
     // default (branding's kglobalshortcutsrc), alternatives tab separated.
     const char *keys;
 };
@@ -36,15 +36,15 @@ const Known known[] = {
     {"plasmashell", "activate application launcher", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"), QT_TRANSLATE_NOOP("Shortcuts", "Open Start"),
      "Meta\tMeta+R\tMeta+S\tAlt+F1"},
     {"kwin", "Overview", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"), QT_TRANSLATE_NOOP("Shortcuts", "Task view"), "Meta+W\tMeta+Tab"},
-    {"kwin", "Wild OS show desktop", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"), QT_TRANSLATE_NOOP("Shortcuts", "Show the desktop"), "Meta+D"},
+    {"kwin", "FeatherOS show desktop", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"), QT_TRANSLATE_NOOP("Shortcuts", "Show the desktop"), "Meta+D"},
     {"ksmserver", "Lock Session", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"), QT_TRANSLATE_NOOP("Shortcuts", "Lock the screen"), nullptr},
-    {"org.wildos.security.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"),
+    {"org.featheros.security.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Desktop"),
      QT_TRANSLATE_NOOP("Shortcuts", "Lock, switch user, sign out or Task Manager"), "Ctrl+Alt+Del"},
 
     {"kwin", "Walk Through Windows", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Switch between windows"), nullptr},
-    {"kwin", "Wild OS next window of this app", QT_TRANSLATE_NOOP("Shortcuts", "Windows"),
+    {"kwin", "FeatherOS next window of this app", QT_TRANSLATE_NOOP("Shortcuts", "Windows"),
      QT_TRANSLATE_NOOP("Shortcuts", "Next window of the same app"), "Meta+`"},
-    {"kwin", "Wild OS close window", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Close the window"), "Alt+F4"},
+    {"kwin", "FeatherOS close window", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Close the window"), "Alt+F4"},
     {"kwin", "Window Maximize", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Maximise the window"), nullptr},
     {"kwin", "Window Minimize", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Minimise the window"), nullptr},
     {"kwin", "Window Quick Tile Left", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Snap the window to the left"), nullptr},
@@ -53,7 +53,7 @@ const Known known[] = {
     {"kwin", "Window Quick Tile Top", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Snap the window to the top"), nullptr},
     {"kwin", "Window Quick Tile Bottom", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Snap the window to the bottom"),
      nullptr},
-    {"kwin", "Wild OS snap layouts", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Show snap layouts"), "Meta+Z"},
+    {"kwin", "FeatherOS snap layouts", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Show snap layouts"), "Meta+Z"},
     {"kwin", "Window to Next Screen", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Move the window to the next screen"),
      nullptr},
     {"kwin", "Window Operations Menu", QT_TRANSLATE_NOOP("Shortcuts", "Windows"), QT_TRANSLATE_NOOP("Shortcuts", "Open the window's menu"), "Alt+Space"},
@@ -67,26 +67,26 @@ const Known known[] = {
     {"kwin", "Window One Desktop to the Right", QT_TRANSLATE_NOOP("Shortcuts", "Desktops"),
      QT_TRANSLATE_NOOP("Shortcuts", "Move the window to the desktop on the right"), nullptr},
 
-    {"org.wildos.files.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Files"), "Meta+E"},
-    {"org.wildos.settings.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Settings"), "Meta+I"},
-    {"org.wildos.terminal.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Terminal"), nullptr},
-    {"org.wildos.taskmanager.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Task Manager"),
+    {"org.featheros.files.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Files"), "Meta+E"},
+    {"org.featheros.settings.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Settings"), "Meta+I"},
+    {"org.featheros.terminal.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Terminal"), nullptr},
+    {"org.featheros.taskmanager.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Task Manager"),
      "Ctrl+Shift+Esc"},
-    {"org.wildos.screenshot.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Take a screenshot"),
+    {"org.featheros.screenshot.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Take a screenshot"),
      "Meta+Shift+S\tPrint"},
-    {"org.wildos.screenshot.desktop", "Record", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Record the screen"),
+    {"org.featheros.screenshot.desktop", "Record", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Record the screen"),
      "Meta+Shift+R"},
-    {"org.wildos.clipboard.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Clipboard history"),
+    {"org.featheros.clipboard.desktop", "_launch", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Clipboard history"),
      "Meta+V"},
-    {"org.wildos.clipboard.desktop", "Emoji", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Emoji"), "Meta+."},
-    {"org.wildos.notes.desktop", "QuickNote", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Quick note"), "Meta+N"},
+    {"org.featheros.clipboard.desktop", "Emoji", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Emoji"), "Meta+."},
+    {"org.featheros.notes.desktop", "QuickNote", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Quick note"), "Meta+N"},
     {"kwin", "view_zoom_in", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Zoom the screen in"), nullptr},
     {"kwin", "view_zoom_out", QT_TRANSLATE_NOOP("Shortcuts", "Apps and tools"), QT_TRANSLATE_NOOP("Shortcuts", "Zoom the screen out"), nullptr},
 };
 
 const QChar separator = QLatin1Char('|');
 const QString launch = QStringLiteral("_launch");
-const QString ownPrefix = QStringLiteral("wildos-shortcut-");
+const QString ownPrefix = QStringLiteral("featheros-shortcut-");
 
 QString idOf(const QString &component, const QString &action)
 {
@@ -135,7 +135,7 @@ bool same(QList<QKeySequence> a, QList<QKeySequence> b)
 
 KConfigGroup ownGroup()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Shortcuts"));
+    return KSharedConfig::openConfig(QStringLiteral("featherosrc"))->group(QStringLiteral("Shortcuts"));
 }
 
 QString commandFolder()

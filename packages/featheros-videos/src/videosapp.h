@@ -19,7 +19,7 @@ class VideosApp : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.videos.PictureInPicture")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.videos.PictureInPicture")
 
 public:
     // No default constructor: QML would make a second one instead of

@@ -6,13 +6,13 @@ if [ -f /etc/apt/sources.list.d/debian.sources ]; then
     sed -i -e '/deb\.debian\.org/d' -e '/security\.debian\.org/d' /etc/apt/sources.list
 fi
 # The browsers' build-time sources are replaced by their permanent ones,
-# brave.sources and mullvad.sources from wildos-base.
+# brave.sources and mullvad.sources from featheros-base.
 sed -i -e '/brave-browser-apt-release/d' -e '/repository\.mullvad\.net/d' /etc/apt/sources.list
 sed -i '/^\s*$/d' /etc/apt/sources.list
 
 rm -f /var/lib/security-misc/skip_install_check
 
-# The essential packages are unpacked before dpkg reads 90-wildos-slim, so
+# The essential packages are unpacked before dpkg reads 90-featheros-slim, so
 # their documentation is removed here by the same rule.
 find /usr/share/doc -type f ! -name copyright -delete
 find /usr/share/doc -type d -empty -delete

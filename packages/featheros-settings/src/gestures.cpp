@@ -9,7 +9,7 @@ namespace
 {
 const QString groupName = QStringLiteral("Gestures");
 
-// Kept the same as the effect's own defaults (wildos-shell
+// Kept the same as the effect's own defaults (featheros-shell
 // effects/gestures/gestures.cpp), which apply when nothing is written.
 const QHash<QString, QString> defaults = {
     {QStringLiteral("ThreeUp"), QStringLiteral("taskview")},
@@ -31,7 +31,7 @@ const QStringList oldKeys = {
 
 Gestures::Gestures(QObject *parent)
     : QObject(parent)
-    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+    , m_watcher(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc"))))
 {
     connect(m_watcher.get(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &changedGroup) {
         if (changedGroup.name() == groupName) {

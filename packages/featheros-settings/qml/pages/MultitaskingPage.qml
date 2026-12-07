@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Multitasking: snapping, hot corners, Alt+Tab and the taskbar across
 // desktops. The snapping and Alt+Tab settings write kwinrc and ask KWin to
 // reload, so the change applies without signing out; hot corners are
-// wildosrc settings KWin's wildos_hotcorners plugin follows as they change;
+// featherosrc settings KWin's featheros_hotcorners plugin follows as they change;
 // the taskbar choice is the taskbar's own setting, changed through
 // plasmashell.
 PageScroll {
@@ -109,7 +109,7 @@ PageScroll {
 
             UI.LinkButton {
                 text: qsTr("Learn more")
-                onClicked: Qt.openUrlExternally("https://help.wildos.io/using/hot-corners/")
+                onClicked: Qt.openUrlExternally("https://help.featheros.io/using/hot-corners/")
             }
         }
 

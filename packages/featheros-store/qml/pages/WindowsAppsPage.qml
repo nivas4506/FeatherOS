@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Windows apps: for the programs that have no free swap, running the
 // Windows program itself, set up from Settings.
@@ -14,7 +14,7 @@ PageFlick {
 
     PageTitle {
         title: qsTr("Windows apps")
-        subtitle: qsTr("For the programs nothing here replaces, Wild OS can run the Windows version.")
+        subtitle: qsTr("For the programs nothing here replaces, FeatherOS can run the Windows version.")
     }
 
     ColumnLayout {

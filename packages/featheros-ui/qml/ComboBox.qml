@@ -4,7 +4,7 @@ import QtQuick.Templates as T
 
 // The design's drop-down (Personalisation.dc "Centred", Settings.dc "Ask
 // me first"): a 34px button, 0.06 fill with a 0.14 edge, radius 8, the
-// choice in 13px and a 12px chevron. From wildos-settings DropDown, rebuilt
+// choice in 13px and a 12px chevron. From featheros-settings DropDown, rebuilt
 // on T.ComboBox so it gains what that one lacked: arrow keys and type to
 // choose on the closed control, keyboard focus inside the list, and a list
 // that opens upwards when the window has no room below (it used to be cut

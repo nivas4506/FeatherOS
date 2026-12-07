@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Exec=/usr/libexec/featheros-live/live-session
+TryExec=/usr/bin/startplasma-wayland
+DesktopNames=KDE
+Name=FeatherOS (live)
+Comment=Try or install FeatherOS from the USB stick

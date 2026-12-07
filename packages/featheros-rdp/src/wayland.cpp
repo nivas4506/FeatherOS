@@ -239,7 +239,7 @@ bool WaylandExtras::setIcon(QWindow *window, const QImage &icon)
     }
     const int stride = int(square.bytesPerLine());
     const size_t bytes = size_t(stride) * side;
-    const int fd = memfd_create("wildos-rdp-icon", MFD_CLOEXEC);
+    const int fd = memfd_create("featheros-rdp-icon", MFD_CLOEXEC);
     if (fd < 0) {
         return false;
     }

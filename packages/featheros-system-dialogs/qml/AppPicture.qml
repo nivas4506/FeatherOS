@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The asking app's own icon at 40px, or a plain program icon when it has
 // none. `iconSource` takes a file path instead of a theme name.

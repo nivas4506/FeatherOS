@@ -1,6 +1,6 @@
 #!/bin/sh
 # Settings > System > Recovery's root helper. Runs as root through pkexec
-# (org.wildos.settings.recovery), and passes on only these requests:
+# (org.featheros.settings.recovery), and passes on only these requests:
 #
 #   create <label>             a restore point now, named by the person
 #   go-back <id> [hold]        go back to restore point <id>; "hold" keeps
@@ -8,10 +8,10 @@
 #   delete <id>                delete restore point <id>
 #   limits <3|5|10> <10|20|40> <on|off>
 #   restart-recovery           start in start-up recovery once
-#   reset keep|everything      Reset Wild OS, in start-up recovery
+#   reset keep|everything      Reset FeatherOS, in start-up recovery
 
 set -eu
-RP=/usr/libexec/wildos/restore-points
+RP=/usr/libexec/featheros/restore-points
 
 number() {
     case "$1" in
@@ -40,11 +40,11 @@ limits)
     exec "$RP" limits "${2:-}" "${3:-}" "${4:-}"
     ;;
 restart-recovery)
-    exec /usr/libexec/wildos/recovery-boot next
+    exec /usr/libexec/featheros/recovery-boot next
     ;;
 reset)
     case "${2:-}" in
-        keep | everything) exec /usr/libexec/wildos/recovery-boot next "reset-${2}" ;;
+        keep | everything) exec /usr/libexec/featheros/recovery-boot next "reset-${2}" ;;
     esac
     echo "usage: settings-recovery reset keep|everything" >&2
     exit 2

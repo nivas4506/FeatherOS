@@ -4,10 +4,10 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
 import org.kde.taskmanager as TaskManager
-import WildOS.UI as UI
-import org.wildos.overlays
-import org.wildos.shell as WildOS
-import WildOS.Clipboard
+import FeatherOS.UI as UI
+import org.featheros.overlays
+import org.featheros.shell as FeatherOS
+import FeatherOS.Clipboard
 
 // The clipboard and emoji panel (ClipboardEmoji.dc): 380 wide, the flyouts'
 // glass and 22px corners, 12px inside, with Emoji, Symbols and Clipboard as
@@ -56,12 +56,12 @@ Window {
         // 14px above the taskbar, as the flyouts sit: the docked bar is
         // 52px tall, the floating pills 62px and 14px off the screen edge.
         fromScreenEdge: true
-        marginBottom: (WildOS.TaskbarStyle.floating ? 76 : 52) + 14
+        marginBottom: (FeatherOS.TaskbarStyle.floating ? 76 : 52) + 14
         layer: OverlayPlacement.Overlay
         keyboard: OverlayPlacement.OnDemand
         // Coming back after an emoji went in, it is simply there again.
         slideFrom: UI.Style.reducedMotion || panel.stepping ? OverlayPlacement.NoEdge : OverlayPlacement.Bottom
-        scope: "wildos-clipboard"
+        scope: "featheros-clipboard"
     }
 
     UI.WindowFrame {
@@ -204,7 +204,7 @@ Window {
             layer: OverlayPlacement.Overlay
             keyboard: OverlayPlacement.NoKeyboard
             slideFrom: OverlayPlacement.NoEdge
-            scope: "wildos-clipboard-standin"
+            scope: "featheros-clipboard-standin"
         }
 
         UI.WindowFrame {

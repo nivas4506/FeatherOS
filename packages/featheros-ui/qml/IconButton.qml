@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // A button that is only an icon: navigation and command bar buttons in
 // Files (36 by 34, radius 8, FilesDetails.dc), Back in Settings (34 by 30,
-// radius 6), tray and flyout buttons. Based on wildos-files IconButton,
+// radius 6), tray and flyout buttons. Based on featheros-files IconButton,
 // whose hover label stays away once clicked so it never covers the menu
 // the button opened. Every icon button needs a `tip`: it is the tooltip and
 // the accessible name, shown under the pointer and when the keyboard lands

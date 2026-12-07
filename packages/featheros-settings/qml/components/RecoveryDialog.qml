@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The dialog of the recovery boards (RecoveryGoBack.dc, RecoveryReset.dc):
 // a 15px title beside an accent icon, the body, and a footer band with the

@@ -1,7 +1,7 @@
 Fluent UI System Icons
 https://github.com/microsoft/fluentui-system-icons
-settings_48_color, used as the Settings app icon (wildos-settings.svg and
-every name it is installed under in the WildOS icon theme). The drawing is
+settings_48_color, used as the Settings app icon (featheros-settings.svg and
+every name it is installed under in the FeatherOS icon theme). The drawing is
 unchanged; only its gradient definition is moved ahead of the shape.
 
 MIT License

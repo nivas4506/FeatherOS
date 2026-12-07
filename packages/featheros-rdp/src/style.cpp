@@ -57,9 +57,9 @@ Style Style::read()
     if (!s.accent.isValid()) {
         s.accent = glacier;
     }
-    const QString scheme = general.readEntry("ColorScheme", QStringLiteral("WildOS"));
+    const QString scheme = general.readEntry("ColorScheme", QStringLiteral("FeatherOS"));
     const QColor window = parseColour(globals->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal"));
-    s.contrast = scheme == QLatin1String("WildOSHighContrast");
+    s.contrast = scheme == QLatin1String("FeatherOSHighContrast");
     if (s.contrast) {
         s.dark = true;
     } else if (window.isValid()) {
@@ -69,9 +69,9 @@ Style Style::read()
     }
     s.reducedMotion = globals->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0) <= 0.0;
 
-    const QString id = KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Theme")).readEntry("Id", QStringLiteral("dawn"));
+    const QString id = KSharedConfig::openConfig(QStringLiteral("featherosrc"))->group(QStringLiteral("Theme")).readEntry("Id", QStringLiteral("dawn"));
     QJsonObject theme;
-    const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wildos/themes/%1.json").arg(id));
+    const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("featheros/themes/%1.json").arg(id));
     QFile file(path);
     if (!path.isEmpty() && file.open(QIODevice::ReadOnly)) {
         theme = QJsonDocument::fromJson(file.readAll()).object();

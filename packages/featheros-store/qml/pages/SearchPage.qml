@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Search results, StoreSearch.dc.html. Typing a Windows app's name
 // ("photoshop") puts the free apps that do its job first, under a note
@@ -100,7 +100,7 @@ AppGrid {
 
                 UI.Label {
                     width: parent.width
-                    text: qsTr("These free apps do the same job on Wild OS.")
+                    text: qsTr("These free apps do the same job on FeatherOS.")
                     size: 13.5
                     lineHeight: 1.45
                     color: Metrics.inkSecondary

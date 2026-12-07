@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // A file or folder in a backup: a tick box to pick it, its name, size and
 // when it was last changed. A folder opens with a click on its name or a

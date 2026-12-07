@@ -5,7 +5,7 @@
 FeatherOS v2.0 unifies two pillars into one cohesive, production-grade desktop operating system:
 
 1. **FeatherOS Custom Kernel & Local AI Core:** A custom **Linux `7.3.4`** kernel paired with a zero-bloat C/GTK local AI subsystem (`featherd`, `feather-ai`, `feather-hud`, `feather-assistant`, `feather-rag`, `<feather/ai.h>`) communicating over `/run/feather/ai.sock`.
-2. **Hardened Debian 13 + KDE Plasma 6 Desktop Foundation:** Derived from Wild OS (`wildorigins/wildos`), providing SDDM login management, Wayland KDE Plasma 6 (`featheros-shell`), Calamares installation (`featheros-installer`), Kicksecure + AppArmor hardening (`featheros-protect`), LUKS2 encryption, Btrfs snapshot auto-rollback (`featheros-recovery`), native Steam/Proton (`featheros-proton`), and seamless Windows 11 Pro KVM/FreeRDP3 RemoteApp integration (`featheros-winmode` + `featheros-rdp`).
+2. **Hardened Debian 13 + KDE Plasma 6 Desktop Foundation:** Provides SDDM login management, Wayland KDE Plasma 6 (`featheros-shell`), Calamares installation (`featheros-installer`), Kicksecure + AppArmor hardening (`featheros-protect`), LUKS2 encryption, Btrfs snapshot auto-rollback (`featheros-recovery`), native Steam/Proton (`featheros-proton`), and seamless Windows 11 Pro KVM/FreeRDP3 RemoteApp integration (`featheros-winmode` + `featheros-rdp`).
 
 ---
 
@@ -37,7 +37,7 @@ FeatherOS v2.0 unifies two pillars into one cohesive, production-grade desktop o
 
 ## 3. Incremental Build & Caching Pipeline
 
-1. **`wildos-rebuilds` Docker volume:** Caches GPG/SHA-256 verified patched Debian packages (`calamares`, `kio`, `kvantum`, `plasma-workspace`, `libreoffice`, `freerdp3`, etc.) fetched via `tools/fetch-rebuilds.sh`.
-2. **`wildos-ccache` Docker volume:** Caches C/C++ object files across package builds.
-3. **`wildos-cache` (`/cache/debs` + `/cache/apt`):** Content-addressed cache of built `featheros-*.deb` packages (`build/incremental.sh`) and downloaded Debian `.deb` archives.
-4. **`wildos-work` (`/work/inc`):** Preserves the bootstrapped rootfs for fast `--incremental` ISO rebuilds (`zstd` SquashFS + hybrid BIOS/UEFI `xorriso` image in `out/`).
+1. **`featheros-rebuilds` Docker volume:** Caches GPG/SHA-256 verified patched Debian packages (`calamares`, `kio`, `kvantum`, `plasma-workspace`, `libreoffice`, `freerdp3`, etc.) fetched via `tools/fetch-rebuilds.sh`.
+2. **`featheros-ccache` Docker volume:** Caches C/C++ object files across package builds.
+3. **`featheros-cache` (`/cache/debs` + `/cache/apt`):** Content-addressed cache of built `featheros-*.deb` packages (`build/incremental.sh`) and downloaded Debian `.deb` archives.
+4. **`featheros-work` (`/work/inc`):** Preserves the bootstrapped rootfs for fast `--incremental` ISO rebuilds (`zstd` SquashFS + hybrid BIOS/UEFI `xorriso` image in `out/`).

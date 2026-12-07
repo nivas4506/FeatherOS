@@ -195,7 +195,7 @@ QString StoreApp::serviceName() const
 
 QString StoreApp::name() const
 {
-    // Wild OS gives some apps plainer names than their makers do; once
+    // FeatherOS gives some apps plainer names than their makers do; once
     // installed, the Store calls them what Start does.
     const QString fromStart = serviceName();
     if (!fromStart.isEmpty()) {
@@ -521,7 +521,7 @@ QString StoreApp::sizeText() const
         return size > 0 ? tr("Uses %1").arg(locale.formattedDataSize(size, 0, QLocale::DataSizeTraditionalFormat)) : QString();
     }
     const AppState &s = m_catalog->state(m_key);
-    // PackageKit sizes the Wild OS package; Flathub's figure is everything
+    // PackageKit sizes the FeatherOS package; Flathub's figure is everything
     // the install would download, shared parts included.
     const qint64 download = source() == QLatin1String("apt") ? s.downloadSize : s.planTotal;
     if (download > 0) {

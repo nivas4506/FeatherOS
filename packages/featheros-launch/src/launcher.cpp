@@ -40,7 +40,7 @@ constexpr int sampleAfterMs = 20000;
 const QSet<QString> wrappers = {
     QStringLiteral("env"),        QStringLiteral("sh"),        QStringLiteral("bash"),       QStringLiteral("flatpak"),
     QStringLiteral("python3"),    QStringLiteral("python"),    QStringLiteral("kioclient"),  QStringLiteral("kstart"),
-    QStringLiteral("gtk-launch"), QStringLiteral("snap"),      QStringLiteral("java"),       QStringLiteral("wildos-winmode"),
+    QStringLiteral("gtk-launch"), QStringLiteral("snap"),      QStringLiteral("java"),       QStringLiteral("featheros-winmode"),
 };
 
 // systemd unit names as KIO writes them for each app it starts.
@@ -69,7 +69,7 @@ QStringList keysFrom(const QJsonValue &value)
 }
 
 // The systemd unit a process runs in, from the last part of its cgroup:
-// app-org.wildos.files@1a2b.service, as KIO starts it.
+// app-org.featheros.files@1a2b.service, as KIO starts it.
 QString unitOf(int pid)
 {
     if (pid <= 0) {
@@ -109,7 +109,7 @@ Launcher::Launcher(QObject *parent)
         connect(activation, &Activation::finished, activation, &QObject::deleteLater);
     });
     connect(m_feedback, &QWaylandClientExtension::activeChanged, this, [this] {
-        qInfo("wildos-launchd: launch feedback %s", m_feedback->isActive() ? "connected" : "not available");
+        qInfo("featheros-launchd: launch feedback %s", m_feedback->isActive() ? "connected" : "not available");
     });
 
     QDBusConnection bus = QDBusConnection::sessionBus();
@@ -154,7 +154,7 @@ void Launcher::activationStarted(Activation *activation, const QString &appId)
 
     Launch launch;
     launch.desktopId = desktopId;
-    launch.windowsMode = group.readEntry("X-WildOS-Engine") == QLatin1String("windows-mode");
+    launch.windowsMode = group.readEntry("X-FeatherOS-Engine") == QLatin1String("windows-mode");
     launch.keys << desktopId.toLower();
     if (const QString wmClass = group.readEntry("StartupWMClass").toLower(); !wmClass.isEmpty()) {
         launch.keys << wmClass;
@@ -188,7 +188,7 @@ void Launcher::activationStarted(Activation *activation, const QString &appId)
     launch.giveUpTimer->setSingleShot(true);
     launch.giveUpTimer->setInterval(launch.windowsMode ? giveUpWindowsModeMs : giveUpMs);
     connect(launch.giveUpTimer, &QTimer::timeout, this, [this, id] {
-        qInfo("wildos-launchd: %s opened no window", qPrintable(m_launches.value(id).desktopId));
+        qInfo("featheros-launchd: %s opened no window", qPrintable(m_launches.value(id).desktopId));
         finish(id);
     });
     launch.giveUpTimer->start();
@@ -263,7 +263,7 @@ void Launcher::Windows(const QString &json)
         if (!sameUnit && !intersects(keys, launch.keys)) {
             continue;
         }
-        qInfo("wildos-launchd: %s opened in %lld ms", qPrintable(launch.desktopId), launch.clock.elapsed());
+        qInfo("featheros-launchd: %s opened in %lld ms", qPrintable(launch.desktopId), launch.clock.elapsed());
         // A Windows mode window belongs to the RemoteApp client, whose
         // files say nothing about the app inside Windows.
         if (!launch.windowsMode) {
@@ -322,7 +322,7 @@ void Launcher::unitRemoved(const QString &name, const QDBusObjectPath &)
         const QString id = launch.id;
         QTimer::singleShot(handOverGraceMs, this, [this, id] {
             if (m_launches.contains(id)) {
-                qInfo("wildos-launchd: %s ended without a window", qPrintable(m_launches.value(id).desktopId));
+                qInfo("featheros-launchd: %s ended without a window", qPrintable(m_launches.value(id).desktopId));
                 finish(id);
             }
         });

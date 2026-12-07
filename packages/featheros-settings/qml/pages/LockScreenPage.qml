@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Lock screen: the picture behind the sign-in panel, written to
 // kscreenlockerrc, and a way into when the screen locks.

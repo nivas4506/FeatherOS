@@ -7,7 +7,7 @@ SRC := build/zlib-ng-$(VERSION)
 DEST := debian/featheros-zlib-ng
 # Inside the multiarch directory, so every AppArmor profile that lets a
 # program load its libraries lets it load this one.
-LIBDIR := usr/lib/x86_64-linux-gnu/wildos-zlib-ng
+LIBDIR := usr/lib/x86_64-linux-gnu/featheros-zlib-ng
 
 %:
 	dh $@
@@ -30,19 +30,19 @@ override_dh_auto_test:
 	$(MAKE) -C $(SRC) test
 
 override_dh_auto_install:
-	install -d $(DEST)/$(LIBDIR) $(DEST)/usr/libexec/wildos $(DEST)/usr/share/wildos-zlib-ng
+	install -d $(DEST)/$(LIBDIR) $(DEST)/usr/libexec/featheros $(DEST)/usr/share/featheros-zlib-ng
 	install -m644 $(SRC)/libz.so.1.*.zlib-ng $(DEST)/$(LIBDIR)/
 	ln -s $$(basename $(SRC)/libz.so.1.*.zlib-ng) $(DEST)/$(LIBDIR)/libz.so.1
-	install -m755 build/selftest $(DEST)/usr/libexec/wildos/zlib-ng-selftest
-	install -m755 files/zlib-ng-check $(DEST)/usr/libexec/wildos/zlib-ng-check
-	install -m644 files/ld.so.conf $(DEST)/usr/share/wildos-zlib-ng/ld.so.conf
-	install -m644 $(SRC)/LICENSE.md $(DEST)/usr/share/wildos-zlib-ng/LICENSE.md
+	install -m755 build/selftest $(DEST)/usr/libexec/featheros/zlib-ng-selftest
+	install -m755 files/zlib-ng-check $(DEST)/usr/libexec/featheros/zlib-ng-check
+	install -m644 files/ld.so.conf $(DEST)/usr/share/featheros-zlib-ng/ld.so.conf
+	install -m644 $(SRC)/LICENSE.md $(DEST)/usr/share/featheros-zlib-ng/LICENSE.md
 	# The zlib version this build stands in for, read by the check.
-	sed -n 's/^#define ZLIB_VERSION "\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' $(SRC)/zlib.h > $(DEST)/usr/share/wildos-zlib-ng/stands-in-for
-	test -s $(DEST)/usr/share/wildos-zlib-ng/stands-in-for
+	sed -n 's/^#define ZLIB_VERSION "\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' $(SRC)/zlib.h > $(DEST)/usr/share/featheros-zlib-ng/stands-in-for
+	test -s $(DEST)/usr/share/featheros-zlib-ng/stands-in-for
 
 # The library is private to this package: nothing built later should come to
-# depend on wildos-zlib-ng for libz.so.1, and zlib1g stays the provider.
+# depend on featheros-zlib-ng for libz.so.1, and zlib1g stays the provider.
 override_dh_makeshlibs:
 
 override_dh_auto_clean:

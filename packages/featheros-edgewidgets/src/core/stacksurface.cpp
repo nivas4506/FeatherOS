@@ -168,7 +168,7 @@ void StackSurface::apply()
         anchors = {Anchor::AnchorTop, Anchor::AnchorBottom, Anchor::AnchorLeft, Anchor::AnchorRight};
         break;
     }
-    surface->setScope(QStringLiteral("wildos-edgewidgets"));
+    surface->setScope(QStringLiteral("featheros-edgewidgets"));
     surface->setLayer(m_above ? LayerShellQt::Window::LayerTop : LayerShellQt::Window::LayerBottom);
     surface->setKeyboardInteractivity(m_keyboard ? LayerShellQt::Window::KeyboardInteractivityOnDemand
                                                  : LayerShellQt::Window::KeyboardInteractivityNone);

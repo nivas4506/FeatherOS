@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A button on PDF's toolbar (AppPdf.dc): an icon, and a word for the tools
 // (32px high, 10px in, radius 6, 13px text 7px after a 16px icon), or an

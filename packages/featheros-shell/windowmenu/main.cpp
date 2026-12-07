@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -18,11 +18,11 @@ class KWIN_EXPORT WindowMenuFactory : public KWin::PluginFactory
 public:
     std::unique_ptr<KWin::Plugin> create() const override
     {
-        // Wild OS runs on Wayland only; on X11 KWin keeps its own menu.
+        // FeatherOS runs on Wayland only; on X11 KWin keeps its own menu.
         if (KWin::kwinApp()->operationMode() != KWin::Application::OperationModeWayland) {
             return nullptr;
         }
-        return std::make_unique<WildOS::WindowMenu>();
+        return std::make_unique<FeatherOS::WindowMenu>();
     }
 };
 

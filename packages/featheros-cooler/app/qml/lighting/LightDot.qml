@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.Cooler
+import FeatherOS.Cooler
 
 // One light of a strip or a ring: its colour with a soft glow of the same
 // colour around it (10.11). A light that is off is a dark socket with a

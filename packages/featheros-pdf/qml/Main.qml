@@ -2,10 +2,10 @@ import QtCore
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
-// Wild OS PDF (AppPdf.dc): the title bar with the file's name, the toolbar
+// FeatherOS PDF (AppPdf.dc): the title bar with the file's name, the toolbar
 // (pages, zoom, page number; Select, Highlight, Draw, Text, Sign and Fill
 // in; find, print, share and more), the page thumbnails, the pages, and the
 // Sign pane while signing.
@@ -406,7 +406,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/PDF/data/wildos-pdf.svg"
+                    source: "qrc:/qt/qml/FeatherOS/PDF/data/featheros-pdf.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }
@@ -675,7 +675,7 @@ UI.AppWindow {
                     { separator: true },
                     { text: qsTr("Close"), shortcut: "Ctrl+W", run: () => window.close() },
                     { separator: true },
-                    { text: qsTr("Report a problem"), run: () => Qt.openUrlExternally("wildos-report:pdf") }
+                    { text: qsTr("Report a problem"), run: () => Qt.openUrlExternally("featheros-report:pdf") }
                 ]
             }
         }
@@ -751,7 +751,7 @@ UI.AppWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: 72
                         height: 72
-                        source: "qrc:/qt/qml/WildOS/PDF/data/wildos-pdf.svg"
+                        source: "qrc:/qt/qml/FeatherOS/PDF/data/featheros-pdf.svg"
                         sourceSize.width: 144
                         sourceSize.height: 144
                     }

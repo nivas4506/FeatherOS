@@ -20,7 +20,7 @@
 // anything else waits to be allowed, with the taskbar asking about it now
 // that someone is there (security-notify waits for the unlock).
 //
-// Does nothing while usb_locked is off in /etc/wildos/advanced-protection
+// Does nothing while usb_locked is off in /etc/featheros/advanced-protection
 // or USBGuard is not running.
 //
 // This was a Python script; it keeps that script's behaviour exactly,
@@ -63,8 +63,8 @@ using namespace Qt::StringLiterals;
 namespace {
 
 // Only the tests set this, to point the files and sysfs at a scratch tree.
-const QString root = qEnvironmentVariable("WILDOS_USB_LOCK_TEST_ROOT");
-const QString STORE = root + u"/etc/wildos/advanced-protection"_s;
+const QString root = qEnvironmentVariable("FEATHEROS_USB_LOCK_TEST_ROOT");
+const QString STORE = root + u"/etc/featheros/advanced-protection"_s;
 const QString USBGUARD_CONF = root + u"/etc/usbguard/usbguard-daemon.conf"_s;
 const QString USB_DEVICES = root + u"/sys/bus/usb/devices"_s;
 const QString LOGIN1 = u"org.freedesktop.login1"_s;
@@ -568,7 +568,7 @@ void onSignal(int)
 int main(int argc, char **argv)
 {
     if (argc > 1) {
-        fputs("usage: wildos-usb-lock\n", stderr);
+        fputs("usage: featheros-usb-lock\n", stderr);
         return 2;
     }
     coerceLocale();

@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     static class Native
     {

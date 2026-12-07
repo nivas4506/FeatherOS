@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The values the board gives Videos that the system tokens do not have.
 // The picture and its controls stay dark in both schemes (AppVideos.dc and

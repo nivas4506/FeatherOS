@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // One row of the Processes table (TaskManager.dc): group headings 34px
 // ("Apps (5)", 12px weight 600), entries and their processes 36px. An

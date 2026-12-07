@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Welcome
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.UI as UI
 
 // Setup step 3, from FirstAccount.dc.html (3.5). The account is made by the
 // setup service as soon as Continue is pressed; steps 4 to 7 are then
@@ -30,7 +30,7 @@ StepPage {
 
     gap: 18
     title: qsTr("Create your account")
-    subtitle: qsTr("This account lives on this computer only. Wild OS never asks you to sign in online.")
+    subtitle: qsTr("This account lives on this computer only. FeatherOS never asks you to sign in online.")
     note: state === "failed" ? FirstBoot.error
         : working ? qsTr("Creating your account.")
         : hintBad ? qsTr("The hint can't contain the password itself.")

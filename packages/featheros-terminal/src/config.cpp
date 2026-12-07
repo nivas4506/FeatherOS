@@ -63,7 +63,7 @@ Config *Config::create(QQmlEngine *, QJSEngine *)
 
 Config::Config(QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("wildosterminalrc")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("featherosterminalrc")))
 {
     read();
     readProfiles();
@@ -112,7 +112,7 @@ void Config::write(const char *key, const QVariant &value)
     Q_EMIT changed();
 }
 
-#define WILDOS_SETTER(type, member, setter, key) \
+#define FEATHEROS_SETTER(type, member, setter, key) \
     void Config::setter(type v)                  \
     {                                            \
         if (member == v) {                       \
@@ -122,21 +122,21 @@ void Config::write(const char *key, const QVariant &value)
         write(key, QVariant::fromValue(member)); \
     }
 
-WILDOS_SETTER(const QString &, m_scheme, setScheme, "ColourScheme")
-WILDOS_SETTER(const QString &, m_fontFamily, setFontFamily, "FontFamily")
-WILDOS_SETTER(const QString &, m_cursorShape, setCursorShape, "CursorShape")
-WILDOS_SETTER(bool, m_cursorBlink, setCursorBlink, "CursorBlink")
-WILDOS_SETTER(bool, m_blur, setBlur, "Blur")
-WILDOS_SETTER(bool, m_boldBright, setBoldBright, "BoldBright")
-WILDOS_SETTER(const QString &, m_defaultProfile, setDefaultProfile, "DefaultProfile")
-WILDOS_SETTER(bool, m_launchMaximised, setLaunchMaximised, "LaunchMaximised")
-WILDOS_SETTER(bool, m_copyOnSelect, setCopyOnSelect, "CopyOnSelect")
-WILDOS_SETTER(bool, m_pasteOnRightClick, setPasteOnRightClick, "PasteOnRightClick")
-WILDOS_SETTER(bool, m_ctrlCopyPaste, setCtrlCopyPaste, "CtrlCopyPaste")
-WILDOS_SETTER(bool, m_warnMultilinePaste, setWarnMultilinePaste, "WarnMultilinePaste")
-WILDOS_SETTER(bool, m_confirmCloseTabs, setConfirmCloseTabs, "ConfirmCloseTabs")
-WILDOS_SETTER(int, m_scrollback, setScrollback, "Scrollback")
-#undef WILDOS_SETTER
+FEATHEROS_SETTER(const QString &, m_scheme, setScheme, "ColourScheme")
+FEATHEROS_SETTER(const QString &, m_fontFamily, setFontFamily, "FontFamily")
+FEATHEROS_SETTER(const QString &, m_cursorShape, setCursorShape, "CursorShape")
+FEATHEROS_SETTER(bool, m_cursorBlink, setCursorBlink, "CursorBlink")
+FEATHEROS_SETTER(bool, m_blur, setBlur, "Blur")
+FEATHEROS_SETTER(bool, m_boldBright, setBoldBright, "BoldBright")
+FEATHEROS_SETTER(const QString &, m_defaultProfile, setDefaultProfile, "DefaultProfile")
+FEATHEROS_SETTER(bool, m_launchMaximised, setLaunchMaximised, "LaunchMaximised")
+FEATHEROS_SETTER(bool, m_copyOnSelect, setCopyOnSelect, "CopyOnSelect")
+FEATHEROS_SETTER(bool, m_pasteOnRightClick, setPasteOnRightClick, "PasteOnRightClick")
+FEATHEROS_SETTER(bool, m_ctrlCopyPaste, setCtrlCopyPaste, "CtrlCopyPaste")
+FEATHEROS_SETTER(bool, m_warnMultilinePaste, setWarnMultilinePaste, "WarnMultilinePaste")
+FEATHEROS_SETTER(bool, m_confirmCloseTabs, setConfirmCloseTabs, "ConfirmCloseTabs")
+FEATHEROS_SETTER(int, m_scrollback, setScrollback, "Scrollback")
+#undef FEATHEROS_SETTER
 
 void Config::setFontSize(int v)
 {

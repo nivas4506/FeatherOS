@@ -8,7 +8,7 @@
 class QProcess;
 
 // Settings > System > Display > Graphics driver: an NVIDIA card can use the
-// open driver Wild OS ships (nouveau), NVIDIA's driver as Debian builds it,
+// open driver FeatherOS ships (nouveau), NVIDIA's driver as Debian builds it,
 // or NVIDIA's driver as NVIDIA builds it, in a series of its choosing.
 // settings-graphics-driver does the switching as root and reports its steps;
 // with Secure Boot on it also queues this PC's module key and prints the code

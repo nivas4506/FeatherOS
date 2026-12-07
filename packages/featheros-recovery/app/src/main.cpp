@@ -1,6 +1,6 @@
-// wildos-recovery: start-up recovery (RecoveryStartup.dc,
+// featheros-recovery: start-up recovery (RecoveryStartup.dc,
 // RecoveryStartupMore.dc). The recovery system's live session runs it
-// alone in KWin, full screen, when started with wildos.mode=recovery.
+// alone in KWin, full screen, when started with featheros.mode=recovery.
 
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
@@ -9,12 +9,12 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-recovery"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.recovery"));
+    app.setApplicationName(QStringLiteral("featheros-recovery"));
+    app.setDesktopFileName(QStringLiteral("org.featheros.recovery"));
     QQuickStyle::setStyle(QStringLiteral("Basic"));
 
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.Recovery", "Main");
+    engine.loadFromModule("FeatherOS.Recovery", "Main");
     return app.exec();
 }

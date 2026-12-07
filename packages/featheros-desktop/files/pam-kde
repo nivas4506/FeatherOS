@@ -1,4 +1,4 @@
-# Lock screen (kscreenlocker) authentication for Wild OS. Takes precedence over
+# Lock screen (kscreenlocker) authentication for FeatherOS. Takes precedence over
 # /usr/lib/pam.d/kde.
 #
 # The stock file includes common-auth, where Kicksecure adds pam_faillock to
@@ -13,16 +13,16 @@ auth    required        pam_succeed_if.so user != root quiet_success
 # The PIN from Settings > Accounts > Sign-in options, typed in the password
 # box. The right PIN skips the three password lines below; anything else,
 # a missing module included, carries on to the password as before. The
-# sign-in screen takes the PIN through common-auth (the wildos-pin PAM
+# sign-in screen takes the PIN through common-auth (the featheros-pin PAM
 # profile).
-auth    [success=3 default=ignore]      pam_wildos_pin.so
+auth    [success=3 default=ignore]      pam_featheros_pin.so
 # nullok: the live session user has no password; installed accounts always
 # do, because the installer refuses an empty one.
 auth    required        pam_unix.so nullok try_first_pass
 # A password unlock lets the fingerprint back in for Advanced protection's
 # "Fingerprint needs your password sometimes". fingerprint-stamp checks
 # the password again itself, so a wrong one notes nothing.
-auth    optional        pam_exec.so quiet seteuid expose_authtok /usr/libexec/wildos/fingerprint-stamp
+auth    optional        pam_exec.so quiet seteuid expose_authtok /usr/libexec/featheros/fingerprint-stamp
 auth    optional        pam_kwallet5.so
 # Where the right PIN lands. It changes nothing for a password: a wrong
 # one has already failed at pam_unix, which is required.

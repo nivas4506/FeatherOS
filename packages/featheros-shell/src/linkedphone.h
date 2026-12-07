@@ -9,7 +9,7 @@ class QFileSystemWatcher;
 
 // The linked phone for the taskbar's phone icon: whether one is paired,
 // whether it is in reach, its battery, and the files it sent lately. It
-// reads the paired list from wildos-link's own file first and only talks to
+// reads the paired list from featheros-link's own file first and only talks to
 // the service (starting it) once a phone is there, so a computer with no
 // phone runs nothing for it.
 class LinkedPhone : public QObject

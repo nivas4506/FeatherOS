@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install FeatherOS
+GenericName=System Installer
+Comment=Install FeatherOS to this computer
+Exec=install-featheros
+Icon=featheros
+Terminal=false
+Categories=Qt;System;
+Keywords=install;installer;calamares;setup;
+StartupWMClass=calamares
+StartupNotify=true

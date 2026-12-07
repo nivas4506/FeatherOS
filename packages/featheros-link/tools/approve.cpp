@@ -1,8 +1,8 @@
-// wildos-link-approve: asks the user's linked phone to approve something
+// featheros-link-approve: asks the user's linked phone to approve something
 // done as root (sudo, an admin prompt, signing in), and checks the answer
 // itself. Run as root by the PAM side:
 //
-//   wildos-link-approve USER KIND TITLE [CHANGES [SOURCE]]
+//   featheros-link-approve USER KIND TITLE [CHANGES [SOURCE]]
 //
 // KIND is admin, signin, unlock or ssh. Exit 0: the phone approved and its
 // signature checks out. 1: denied, or an answer that does not check out.
@@ -10,7 +10,7 @@
 // so the caller asks for the password without a word.
 //
 // The phone keys that may approve for an account are the files in
-// /etc/wildos/link-approvers/<uid>/, written by wildos-link-approvers
+// /etc/featheros/link-approvers/<uid>/, written by featheros-link-approvers
 // behind the admin password. The request (its id, a random nonce and a
 // 60 second expiry) is made here; the user's phone link only carries it,
 // through a child that has dropped to the user to reach their session
@@ -45,7 +45,7 @@ constexpr int Approved = 0;
 constexpr int Refused = 1;
 constexpr int Unavailable = 2;
 constexpr int Seconds = 60;
-const QString Registry = QStringLiteral("/etc/wildos/link-approvers");
+const QString Registry = QStringLiteral("/etc/featheros/link-approvers");
 
 // A file or folder only root can change.
 bool rootOnly(const QString &path)
@@ -60,8 +60,8 @@ int relay(const QString &deviceId)
 {
     QTextStream in(stdin);
     const QString request = in.readAll();
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Link"), QStringLiteral("/org/wildos/Link"),
-                                                       QStringLiteral("org.wildos.Link"), QStringLiteral("RelayApproval"));
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Link"), QStringLiteral("/org/featheros/Link"),
+                                                       QStringLiteral("org.featheros.Link"), QStringLiteral("RelayApproval"));
     call << deviceId << request;
     const QDBusMessage reply = QDBusConnection::sessionBus().call(call, QDBus::Block, (Seconds + 10) * 1000);
     if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty()) {
@@ -80,7 +80,7 @@ int main(int argc, char *argv[])
         return relay(args.at(2));
     }
     if (args.size() < 4 || ::geteuid() != 0) {
-        QTextStream(stderr) << "usage, as root: wildos-link-approve USER KIND TITLE [CHANGES [SOURCE]]\n";
+        QTextStream(stderr) << "usage, as root: featheros-link-approve USER KIND TITLE [CHANGES [SOURCE]]\n";
         return Unavailable;
     }
     const QString kind = args.at(2);

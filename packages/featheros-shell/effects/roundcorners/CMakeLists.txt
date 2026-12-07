@@ -10,10 +10,10 @@ find_package(KF6 6.10 REQUIRED COMPONENTS Config)
 # KWin loads binary effects with QPluginLoader and refuses one whose IID names
 # another KWin version, so this must be built against the KWin it runs under.
 # debian/control pins kwin-data to 6.3 for that reason.
-add_library(wildos_roundcorners MODULE roundcorners.cpp roundcorners.h roundcorners.qrc)
-set_target_properties(wildos_roundcorners PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
+add_library(featheros_roundcorners MODULE roundcorners.cpp roundcorners.h roundcorners.qrc)
+set_target_properties(featheros_roundcorners PROPERTIES AUTOMOC ON AUTORCC ON PREFIX "")
 # The factory macro declares the Q_OBJECT plugin class, so moc has to see it.
-set_property(TARGET wildos_roundcorners APPEND PROPERTY AUTOMOC_MACRO_NAMES KWIN_EFFECT_FACTORY_SUPPORTED)
-target_link_libraries(wildos_roundcorners PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui)
+set_property(TARGET featheros_roundcorners APPEND PROPERTY AUTOMOC_MACRO_NAMES KWIN_EFFECT_FACTORY_SUPPORTED)
+target_link_libraries(featheros_roundcorners PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::Gui)
 
-install(TARGETS wildos_roundcorners LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/effects/plugins)
+install(TARGETS featheros_roundcorners LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/effects/plugins)

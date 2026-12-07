@@ -10,7 +10,7 @@
 class QLocalSocket;
 
 // Settings > System > History. Reads the records settings-history keeps
-// as root (/var/lib/wildos/history: what anyone may see, and this
+// as root (/var/lib/featheros/history: what anyone may see, and this
 // account's own), plus this account's Backup runs, which Backup keeps in
 // the home folder. Asks settings-history to catch up through its socket
 // each time the page opens. The words for each kind of event are in

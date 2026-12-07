@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A resource in the Performance sidebar (TaskManagerPerf.dc): 64px, radius
 // 10, its 70 by 32 graph edged in its colour, the name in 13px weight 600

@@ -1,7 +1,7 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// A WildOS.UI Label set in the line boxes the Cooler boards were laid out
+// A FeatherOS.UI Label set in the line boxes the Cooler boards were laid out
 // with. The boards are web pages, where a line of text is a little taller
 // than the one Qt gives the same font, and every line is centred in its
 // box; a page built from plain labels ends up a few pixels short at every

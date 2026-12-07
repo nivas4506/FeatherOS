@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Choosing the part of a photo that becomes the account picture: the photo
 // fills a square, the circle shows what Start, the lock screen and the

@@ -31,15 +31,15 @@ const QString managerPath = QStringLiteral("/net/reactivated/Fprint/Manager");
 const QString managerInterface = QStringLiteral("net.reactivated.Fprint.Manager");
 const QString deviceInterface = QStringLiteral("net.reactivated.Fprint.Device");
 const QString errorPrefix = QStringLiteral("net.reactivated.Fprint.Error.");
-const QString useFile = QStringLiteral("/etc/wildos/fingerprint.conf");
-const QString useHelper = QStringLiteral("/usr/libexec/wildos/settings-fingerprint");
-const QString walletKeys = QStringLiteral("org.wildos.WalletKeys1");
+const QString useFile = QStringLiteral("/etc/featheros/fingerprint.conf");
+const QString useHelper = QStringLiteral("/usr/libexec/featheros/settings-fingerprint");
+const QString walletKeys = QStringLiteral("org.featheros.WalletKeys1");
 
 // Not waited for: the finger works either way, and without the key the
 // first fingerprint sign-in asks for the password once.
 void callWalletKeys(const QString &method, const QString &password = QString())
 {
-    QDBusMessage call = QDBusMessage::createMethodCall(walletKeys, QStringLiteral("/org/wildos/WalletKeys1"), walletKeys, method);
+    QDBusMessage call = QDBusMessage::createMethodCall(walletKeys, QStringLiteral("/org/featheros/WalletKeys1"), walletKeys, method);
     if (!password.isNull()) {
         call << password;
     }
@@ -176,7 +176,7 @@ public:
     bool start()
     {
         return registerListener(PolkitQt1::UnixProcessSubject(QCoreApplication::applicationPid()),
-                                QStringLiteral("/org/wildos/Settings/FingerprintAgent"));
+                                QStringLiteral("/org/featheros/Settings/FingerprintAgent"));
     }
 
     // Set when the password was put to polkit and turned down.
@@ -398,8 +398,8 @@ QString Fingerprint::interrupted(const QString &what, const QString &errorName) 
         return tr("Something else is using the fingerprint reader. Try again in a moment.");
     }
     if (errorName == errorPrefix + QLatin1String("PermissionDenied") || errorName == QLatin1String("org.freedesktop.DBus.Error.AccessDenied")) {
-        return what == QLatin1String("remove") ? tr("Wild OS needs your password to remove a fingerprint.")
-                                               : tr("Wild OS needs your password to add a fingerprint.");
+        return what == QLatin1String("remove") ? tr("FeatherOS needs your password to remove a fingerprint.")
+                                               : tr("FeatherOS needs your password to add a fingerprint.");
     }
     if (errorName == errorPrefix + QLatin1String("NoSuchDevice") || errorName == errorPrefix + QLatin1String("Internal")) {
         return tr("The fingerprint reader stopped answering. Try again, or restart the PC if it keeps happening.");
@@ -474,7 +474,7 @@ void Fingerprint::begin(const QString &password)
     setBusy(QStringLiteral("auth"));
     // Checked by PAM first, so a mistyped password says so plainly rather
     // than as a refusal from the reader.
-    QDBusMessage check = QDBusMessage::createMethodCall(walletKeys, QStringLiteral("/org/wildos/WalletKeys1"), walletKeys, QStringLiteral("CheckPassword"));
+    QDBusMessage check = QDBusMessage::createMethodCall(walletKeys, QStringLiteral("/org/featheros/WalletKeys1"), walletKeys, QStringLiteral("CheckPassword"));
     check << password;
     auto watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(check, 60000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, password, attempt = m_attempt] {
@@ -487,7 +487,7 @@ void Fingerprint::begin(const QString &password)
             setBusy(QString());
             Q_EMIT failed(QStringLiteral("password"), reply.error().name().endsWith(QLatin1String("WrongPassword"))
                                                           ? tr("That password isn't right.")
-                                                          : tr("Wild OS could not check your password. Try again."));
+                                                          : tr("FeatherOS could not check your password. Try again."));
             return;
         }
         dropAgent();
@@ -582,7 +582,7 @@ void Fingerprint::onEnrollStatus(const QString &result, bool done)
         m_passed = m_stages;
         m_retry.clear();
         // A fingerprint sign-in types no password, so the system keeps the
-        // key to the saved passwords for it (wildos-wallet-keys), as for a
+        // key to the saved passwords for it (featheros-wallet-keys), as for a
         // PIN.
         if (!m_password.isEmpty()) {
             callWalletKeys(QStringLiteral("Store"), m_password);
@@ -717,7 +717,7 @@ void Fingerprint::setUse(const QString &what, bool on)
         Q_EMIT useChanged();
         if (status != QProcess::NormalExit || code != 0) {
             Q_EMIT failed(QStringLiteral("use"), code == 126 || code == 127 ? tr("An administrator's password is needed to change this.")
-                                                  : error.isEmpty()            ? tr("Wild OS could not make the change.")
+                                                  : error.isEmpty()            ? tr("FeatherOS could not make the change.")
                                                                                : error);
         }
     });
@@ -734,15 +734,15 @@ QString Fingerprint::print() const
     return match.hasMatch() ? match.captured(1) : QString();
 }
 
-// Wild OS never changes the reader's key: a wrong write can't be undone and
+// FeatherOS never changes the reader's key: a wrong write can't be undone and
 // leaves the reader dead. The reader works here once it is back on its
 // factory key, which takes Dell's own driver, or once Windows Hello's key is
 // copied over from the Windows that set it.
 QString Fingerprint::windowsKeyMessage() const
 {
-    return tr("This reader still holds a key from Windows Hello, so Wild OS can't use it. Wild OS never changes that key, "
+    return tr("This reader still holds a key from Windows Hello, so FeatherOS can't use it. FeatherOS never changes that key, "
                "because a mistake would break the reader for good. If Windows is still on this PC, its key can be brought across: "
-               "see help.wildos.io/security/fingerprint-dell-xps/. Until then, sign in with your password.");
+               "see help.featheros.io/security/fingerprint-dell-xps/. Until then, sign in with your password.");
 }
 
 #include "fingerprint.moc"

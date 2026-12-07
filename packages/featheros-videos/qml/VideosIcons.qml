@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // Videos' line icons, on the system set's 24px grid, taken from the board
-// (AppVideos.dc). Anything not here comes from WildOS.UI Icons.
+// (AppVideos.dc). Anything not here comes from FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "play": "M6 3L20 12L6 21z",

@@ -2,9 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// The disk's current password, which wildos-protectd needs before it can
+// The disk's current password, which featheros-protectd needs before it can
 // add a new way in. It goes straight to the service with the step and is
 // kept nowhere else; the page that holds it is gone once it is left.
 ColumnLayout {

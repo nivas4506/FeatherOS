@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // The folder pane (MailMicrosoft.dc, 236px): Favourites, then each account
 // with its folders and "Create new folder".
@@ -218,7 +218,7 @@ Item {
                     id: drop
                     anchors.fill: parent
                     enabled: row.kind === "folder" && row.accountId.length > 0 && row.folderRole !== "outbox"
-                    keys: ["wildos-mail-messages"]
+                    keys: ["featheros-mail-messages"]
                     onDropped: function (event) {
                         const keys = event.source.keys || [];
                         const here = keys.filter(k => k.split("\x1f")[0] === row.accountId);

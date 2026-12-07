@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The Cooler window as boards 10.9 to 10.14 draw it: one sheet, 1384 by
 // 802, with a 44px title bar (icon, "Cooler", window buttons), the page list
@@ -56,7 +56,7 @@ UI.AppWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 20
                 height: 20
-                name: "wildos-cooler"
+                name: "featheros-cooler"
             }
 
             Words {
@@ -141,7 +141,7 @@ UI.AppWindow {
             width: parent.width - x
             height: parent.height
             clip: true
-            // Each page rises a little as it fades in, as the other Wild OS
+            // Each page rises a little as it fades in, as the other FeatherOS
             // apps with a page list do.
             transform: UI.Reveal {
                 item: content

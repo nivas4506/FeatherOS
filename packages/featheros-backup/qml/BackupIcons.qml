@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // Backup's own line icons, on the system set's 24px grid and stroke, taken
-// from the board (AppBackup.dc). Anything not here comes from WildOS.UI Icons.
+// from the board (AppBackup.dc). Anything not here comes from FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "overview": "M4 3h5a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1zM15 3h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1zM15 12h5a1 1 0 0 1 1 1v7a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1zM4 16h5a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-3a1 1 0 0 1 1 -1z",

@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A new host, or changes to one (RemoteNew.dc). Desktops: the computer,
 // how to sign in, how to show it, and what it may reach of this PC.
@@ -164,7 +164,7 @@ Panel {
             Image {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
-                source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+                source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
                 sourceSize: Qt.size(80, 80)
             }
             ColumnLayout {

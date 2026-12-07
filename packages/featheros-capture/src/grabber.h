@@ -43,7 +43,7 @@ private:
 class WindowListReceiver : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Screenshot")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Screenshot")
 
 public:
     explicit WindowListReceiver(Grabber *grabber);

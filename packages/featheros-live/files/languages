@@ -2,7 +2,7 @@
 # locale, keyboard layout (XKB, a second one for typing in Latin letters),
 # the name in that language, and in English. The first is the default.
 # build.sh makes the menu from this file, the image build generates each
-# locale, and wildos-live-language applies the one chosen.
+# locale, and featheros-live-language applies the one chosen.
 en_GB	gb	English (UK)	English (UK)
 en_US	us	English (US)	English (US)
 de_DE	de	Deutsch	German

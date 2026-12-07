@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The one-time code in eight boxes, two groups of four (AcSign2.dc), large
 // enough to copy from across a room or photograph.

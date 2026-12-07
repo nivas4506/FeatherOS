@@ -2,8 +2,8 @@ import QtQuick
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Advanced network settings, laid out as SettingsNetwork.dc.html: VPN and
 // saved Wi-Fi networks on the left, the network in use and the proxy on the

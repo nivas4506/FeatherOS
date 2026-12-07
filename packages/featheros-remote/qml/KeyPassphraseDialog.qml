@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A key's passphrase: saving it in the keyring (checked against the key
 // first), or giving the key a new one (ssh-keygen asks for the old one).

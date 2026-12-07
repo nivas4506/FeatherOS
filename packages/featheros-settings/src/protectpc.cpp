@@ -9,9 +9,9 @@
 
 namespace
 {
-const QString Service = QStringLiteral("org.wildos.Protect");
-const QString Path = QStringLiteral("/org/wildos/Protect");
-const QString Interface = QStringLiteral("org.wildos.Protect1");
+const QString Service = QStringLiteral("org.featheros.Protect");
+const QString Path = QStringLiteral("/org/featheros/Protect");
+const QString Interface = QStringLiteral("org.featheros.Protect1");
 // Adding a key slot runs Argon2id at 1 GiB, and a TPM or YubiKey step
 // rebuilds the start-up image: minutes, not the bus's default 25 seconds.
 const int StepTimeout = 15 * 60 * 1000;
@@ -25,9 +25,9 @@ QVariantMap fromJson(const QString &text)
 // own errors ("no reply", "not allowed") become one plain line.
 QString messageOf(const QDBusError &error)
 {
-    if (error.name() == QLatin1String("org.wildos.Protect.Failed"))
+    if (error.name() == QLatin1String("org.featheros.Protect.Failed"))
         return error.message();
-    if (error.name() == QLatin1String("org.wildos.Protect.NotAllowed"))
+    if (error.name() == QLatin1String("org.featheros.Protect.NotAllowed"))
         return ProtectPC::tr("The administrator password wasn't given, so nothing was changed.");
     return ProtectPC::tr("Protect this PC didn't answer, so nothing was changed.");
 }

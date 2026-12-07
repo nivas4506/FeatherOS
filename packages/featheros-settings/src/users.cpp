@@ -31,8 +31,8 @@ namespace
 {
 const QString accountsServiceName = QStringLiteral("org.freedesktop.Accounts");
 const QString userInterface = QStringLiteral("org.freedesktop.Accounts.User");
-const QString usersHelper = QStringLiteral("/usr/libexec/wildos/settings-users");
-const QString walletKeysName = QStringLiteral("org.wildos.WalletKeys1");
+const QString usersHelper = QStringLiteral("/usr/libexec/featheros/settings-users");
+const QString walletKeysName = QStringLiteral("org.featheros.WalletKeys1");
 
 bool isAdmin(const char *name, gid_t gid)
 {
@@ -103,24 +103,24 @@ QString sddmAutoLogin()
     return user;
 }
 
-// Changes your password through wildos-wallet-keys, as root: the hardened
+// Changes your password through featheros-wallet-keys, as root: the hardened
 // system keeps passwd without setuid, so an account cannot run it on its
 // own password. The service checks the current password and applies the
 // password rules as passwd would. Returns an empty string on success,
 // otherwise the sentence to show.
 QString changeOwnPassword(const QByteArray &current, const QByteArray &next)
 {
-    QDBusMessage change = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/wildos/WalletKeys1"), walletKeysName,
+    QDBusMessage change = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/featheros/WalletKeys1"), walletKeysName,
                                                          QStringLiteral("ChangePassword"));
     change << QString::fromUtf8(current) << QString::fromUtf8(next);
     const QDBusMessage reply = QDBusConnection::systemBus().call(change, QDBus::Block, 90000);
     if (reply.type() == QDBusMessage::ReplyMessage) {
         return {};
     }
-    if (reply.errorName().startsWith(QLatin1String("org.wildos.WalletKeys1.Error.")) && !reply.errorMessage().isEmpty()) {
+    if (reply.errorName().startsWith(QLatin1String("org.featheros.WalletKeys1.Error.")) && !reply.errorMessage().isEmpty()) {
         return reply.errorMessage();
     }
-    return QCoreApplication::translate("Users", "Wild OS could not change the password.");
+    return QCoreApplication::translate("Users", "FeatherOS could not change the password.");
 }
 
 // pam_kwallet's key: PBKDF2 SHA-512, 50000 rounds, 56 bytes (kwallet-pam's
@@ -132,7 +132,7 @@ QByteArray walletKey(const QByteArray &password, const QByteArray &salt)
 
 // After a password change, moves the wallet from the key made from the old
 // password to the one made from the new password, through kwalletd's
-// pamChangeHash (a Wild OS patch, build/patches/kwallet). kwalletd refuses
+// pamChangeHash (a FeatherOS patch, build/patches/kwallet). kwalletd refuses
 // when the old key does not open the wallet, which happens when someone
 // gave it a password of its own. Returns false only for a wallet that
 // exists and could not be moved.
@@ -206,10 +206,10 @@ bool moveWallet(const QByteArray &current, const QByteArray &next)
     return code == 0 || code == 1;
 }
 
-// wildos-pin keeps an account's PIN there; only that it exists shows here.
+// featheros-pin keeps an account's PIN there; only that it exists shows here.
 bool hasPin(const QString &userName)
 {
-    return !userName.isEmpty() && !userName.contains(QLatin1Char('/')) && QFile::exists(QStringLiteral("/var/lib/wildos/pin/") + userName);
+    return !userName.isEmpty() && !userName.contains(QLatin1Char('/')) && QFile::exists(QStringLiteral("/var/lib/featheros/pin/") + userName);
 }
 
 // The system's copy of the key, for the account that signs in
@@ -219,10 +219,10 @@ bool hasPin(const QString &userName)
 void refreshKeptKey(const QByteArray &next)
 {
     QDBusConnection bus = QDBusConnection::systemBus();
-    QDBusMessage store = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/wildos/WalletKeys1"), walletKeysName, QStringLiteral("Store"));
+    QDBusMessage store = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/featheros/WalletKeys1"), walletKeysName, QStringLiteral("Store"));
     store << QString::fromUtf8(next);
     if (bus.call(store, QDBus::Block, 60000).type() != QDBusMessage::ReplyMessage) {
-        bus.call(QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/wildos/WalletKeys1"), walletKeysName, QStringLiteral("Forget")),
+        bus.call(QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/featheros/WalletKeys1"), walletKeysName, QStringLiteral("Forget")),
                  QDBus::Block, 10000);
     }
 }
@@ -262,7 +262,7 @@ void Users::reload()
         }
         const QString name = QString::fromUtf8(pw->pw_name);
         // The guest session's account comes and goes with its switch on
-        // Advanced protection (wildos-base guest-account); making it an
+        // Advanced protection (featheros-base guest-account); making it an
         // administrator or removing it here would undo what that promises.
         if (!own && name == QLatin1String("guest") && pw->pw_passwd[0] == '\0') {
             continue;
@@ -330,8 +330,8 @@ void Users::callUser(const QString &method, const QVariant &argument, const QStr
         QDBusPendingReply<> reply = *watcher;
         reload();
         if (reply.isError()) {
-            Q_EMIT failed(what, reply.error().type() == QDBusError::AccessDenied ? tr("Wild OS was not allowed to change it.")
-                                                                                 : tr("Wild OS could not save the change."));
+            Q_EMIT failed(what, reply.error().type() == QDBusError::AccessDenied ? tr("FeatherOS was not allowed to change it.")
+                                                                                 : tr("FeatherOS could not save the change."));
         } else {
             Q_EMIT done(what, QString());
         }
@@ -367,7 +367,7 @@ void Users::setPicture(const QString &file, qreal x, qreal y, qreal size)
     reader.setAutoTransform(true);
     const QImage image = reader.read();
     if (image.isNull()) {
-        Q_EMIT failed(QStringLiteral("picture"), tr("That file isn't a picture Wild OS can open."));
+        Q_EMIT failed(QStringLiteral("picture"), tr("That file isn't a picture FeatherOS can open."));
         return;
     }
     const QRect square = QRectF(x, y, size, size).toRect().intersected(image.rect());
@@ -375,11 +375,11 @@ void Users::setPicture(const QString &file, qreal x, qreal y, qreal size)
     // and well under AccountsService's size limit.
     const QImage face = image.copy(square).scaled(512, 512, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
 
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-settings");
+    const QString dir = QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-settings");
     QDir().mkpath(dir);
     const QString staged = dir + QStringLiteral("/account-picture.png");
     if (!face.save(staged, "PNG")) {
-        Q_EMIT failed(QStringLiteral("picture"), tr("Wild OS could not save the picture."));
+        Q_EMIT failed(QStringLiteral("picture"), tr("FeatherOS could not save the picture."));
         return;
     }
     // ~/.face.icon is what KDE parts and the sign-in screen read for the
@@ -461,7 +461,7 @@ void Users::openWallet(const QString &password, const QString &walletPassword)
         // so it is asked first, and an account it keeps no key for has the
         // password checked alone.
         const auto ask = [&password](const QString &method) {
-            QDBusMessage call = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/wildos/WalletKeys1"), walletKeysName, method);
+            QDBusMessage call = QDBusMessage::createMethodCall(walletKeysName, QStringLiteral("/org/featheros/WalletKeys1"), walletKeysName, method);
             call << QString::fromUtf8(password);
             return QDBusConnection::systemBus().call(call, QDBus::Block, 60000);
         };
@@ -477,7 +477,7 @@ void Users::openWallet(const QString &password, const QString &walletPassword)
         QString error;
         if (checked.type() != QDBusMessage::ReplyMessage) {
             error = checked.errorName().endsWith(QLatin1String("WrongPassword")) ? tr("That password isn't right.")
-                                                                                  : tr("Wild OS could not check your password.");
+                                                                                  : tr("FeatherOS could not check your password.");
         } else {
             const int code = walletPassword.isEmpty() ? rekeyWalletOrEmpty(password, password, true) : rekeyWallet(walletPassword, password, true);
             if (wrongWalletKey(code)) {
@@ -486,7 +486,7 @@ void Users::openWallet(const QString &password, const QString &walletPassword)
                     ? tr("Your saved passwords use a different password from your account. Type that one too, and they will move to your account password.")
                     : tr("That isn't the password your saved passwords use.");
             } else if (code != 0 && code != 1) {
-                error = tr("Wild OS could not open your saved passwords.");
+                error = tr("FeatherOS could not open your saved passwords.");
             }
         }
         QMetaObject::invokeMethod(qApp, [self, what, error, automatic] {
@@ -521,7 +521,7 @@ void Users::helper(const QString &what, const QStringList &arguments, const QByt
         } else if (code == 126 || code == 127) {
             Q_EMIT failed(what, tr("An administrator's password is needed for this."));
         } else {
-            Q_EMIT failed(what, error.isEmpty() ? tr("Wild OS could not make the change.") : error);
+            Q_EMIT failed(what, error.isEmpty() ? tr("FeatherOS could not make the change.") : error);
         }
     });
     process->start(QStringLiteral("pkexec"), QStringList{usersHelper} + arguments);

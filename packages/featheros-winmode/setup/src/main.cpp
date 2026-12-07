@@ -1,7 +1,7 @@
-// wildos-winmode-setup: the Windows mode setup wizard, boards 9.1 to 9.7.
+// featheros-winmode-setup: the Windows mode setup wizard, boards 9.1 to 9.7.
 // The setup itself runs in the system service (winmoded), so closing this
 // window never stops it; opening it again shows where it has got to. The
-// checks and choices live in WildOS.WinMode.Setup, which first run shares.
+// checks and choices live in FeatherOS.WinMode.Setup, which first run shares.
 
 #include <QCommandLineParser>
 #include <QFileInfo>
@@ -17,11 +17,11 @@ int main(int argc, char *argv[])
     // widget applications its file dialog, and Qt Quick otherwise draws its
     // own light, out-of-place one.
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-winmode-setup"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-winmode-setup"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Windows mode"));
-    app.setDesktopFileName(QStringLiteral("org.wildos.winmode"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-windows-mode")));
+    app.setDesktopFileName(QStringLiteral("org.featheros.winmode"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-windows-mode")));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Set up Windows mode"));
@@ -42,6 +42,6 @@ int main(int argc, char *argv[])
         {QStringLiteral("board"), parser.value(previewOption)},
     });
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.WinMode", "Main");
+    engine.loadFromModule("FeatherOS.WinMode", "Main");
     return app.exec();
 }

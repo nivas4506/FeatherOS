@@ -3,7 +3,7 @@
 // the display language chosen in Settings (LANGUAGE), so a French Mail
 // says "lundi" whatever the regional format. Times also follow the
 // 12 or 24-hour clock chosen in Settings > Date and time, through UI, the
-// WildOS.UI import of the file that imports this one. The taskbar
+// FeatherOS.UI import of the file that imports this one. The taskbar
 // clock's Formats.js works the same way.
 
 function names() {

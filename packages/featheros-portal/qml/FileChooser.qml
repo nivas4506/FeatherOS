@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtCore
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // DialogSave.dc (8.1): the one Open and Save dialog every app gets. A 920
 // by 620 glass window (or the size it was last left at): title bar, a 52px tool row (back, forward, up, the

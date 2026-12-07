@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 // The design's radio (Settings.dc protection cards): a 16px ring, 1.5px in
 // radio-ring ink when off; on, a 5px accent ring round an on-accent centre.
-// From wildos-settings RadioCard. The radio sits left of its label, as on
+// From featheros-settings RadioCard. The radio sits left of its label, as on
 // Windows (TaskbarPage drew it on the right with the toggle's ring colour).
 T.RadioButton {
     id: control

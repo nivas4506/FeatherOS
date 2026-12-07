@@ -19,7 +19,7 @@ const QString tableIface = QStringLiteral("org.freedesktop.UDisks2.PartitionTabl
 const QString cryptIface = QStringLiteral("org.freedesktop.UDisks2.Encrypted");
 
 // The installer's ISO 9660 volume ID (build/build.sh VOLID).
-const QString installerLabel = QStringLiteral("WILDOS");
+const QString installerLabel = QStringLiteral("FEATHEROS");
 
 // UDisks2 sends paths as NUL-terminated byte arrays.
 QString bytes(const QVariant &v)
@@ -65,7 +65,7 @@ bool realPath(const QString &path)
 
 bool systemMount(const QString &mountPoint)
 {
-    // The last three are the live system's own medium, when Wild OS runs
+    // The last three are the live system's own medium, when FeatherOS runs
     // from the stick: that stick is not one the person plugged in.
     static const QStringList system{
         QStringLiteral("/"), QStringLiteral("/home"), QStringLiteral("/boot"), QStringLiteral("/boot/efi"),
@@ -86,7 +86,7 @@ bool liveMarker(const QStringList &mounts)
 {
     for (const QString &m : mounts) {
         QFile info(m + QStringLiteral("/.disk/info"));
-        if (info.open(QIODevice::ReadOnly) && info.read(256).startsWith("Wild OS")) {
+        if (info.open(QIODevice::ReadOnly) && info.read(256).startsWith("FeatherOS")) {
             return true;
         }
     }
@@ -313,7 +313,7 @@ void DriveClass::judge(DriveInfo &d, qint64 needed)
         }
     }
     if (d.reason == QLatin1String("installer")) {
-        d.reasonText = QCoreApplication::translate("Drives", "This is a Wild OS installer stick, so it can't hold backups.");
+        d.reasonText = QCoreApplication::translate("Drives", "This is a FeatherOS installer stick, so it can't hold backups.");
     } else if (d.reason == QLatin1String("image")) {
         d.reasonText = QCoreApplication::translate("Drives", "This drive holds a disc image, so it can't hold backups.");
     } else if (d.reason == QLatin1String("readOnly")) {

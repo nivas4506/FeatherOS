@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Templates as T
 
 // Accent-coloured words that act, for actions inside a sentence or a card
-// ("What's new", "Learn more"). wildos-settings LinkButton, without the grey
+// ("What's new", "Learn more"). featheros-settings LinkButton, without the grey
 // block that flashed behind the words when pressed.
 T.AbstractButton {
     id: control

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Pen and tablet, after Windows 11's Pen and Windows Ink: which hand you
 // write with, and which screen a drawing tablet's surface stands for.

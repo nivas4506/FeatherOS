@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -24,7 +24,7 @@
 #include <QVector2D>
 #include <QVector4D>
 
-Q_LOGGING_CATEGORY(WILDOS_ROUNDCORNERS, "wildos.roundcorners", QtWarningMsg)
+Q_LOGGING_CATEGORY(FEATHEROS_ROUNDCORNERS, "featheros.roundcorners", QtWarningMsg)
 
 static void ensureResources()
 {
@@ -34,7 +34,7 @@ static void ensureResources()
 namespace KWin
 {
 
-// These mirror packages/wildos-branding/files/aurorae/generate.py (RADIUS,
+// These mirror packages/featheros-branding/files/aurorae/generate.py (RADIUS,
 // the 1px edge and the shadow-window token) and must change with it.
 static constexpr qreal s_radius = 14.0;
 static constexpr qreal s_edgeWidth = 1.0;
@@ -44,18 +44,18 @@ static constexpr qreal s_shadowOffsetY = 30.0;
 static const QVector4D s_shadowColour(10 / 255.0, 12 / 255.0, 16 / 255.0, s_shadowAlpha);
 
 static const QString s_auroraeLibrary = QStringLiteral("org.kde.kwin.aurorae");
-static const QString s_wildosTheme = QStringLiteral("__aurorae__svg__WildOS");
+static const QString s_featherosTheme = QStringLiteral("__aurorae__svg__FeatherOS");
 
 // Our own apps draw their own radius 14 frame and shadow and ask for no
 // server side decoration. They are skipped by that alone; the list guards
 // against a compositor or rule that decorates them anyway.
-static bool isFramelessWildOSApp(EffectWindow *w)
+static bool isFramelessFeatherOSApp(EffectWindow *w)
 {
     static const QStringList apps = {
-        QStringLiteral("org.wildos.files"),
-        QStringLiteral("org.wildos.settings"),
-        QStringLiteral("org.wildos.store"),
-        QStringLiteral("org.wildos.terminal"),
+        QStringLiteral("org.featheros.files"),
+        QStringLiteral("org.featheros.settings"),
+        QStringLiteral("org.featheros.store"),
+        QStringLiteral("org.featheros.terminal"),
     };
     const Window *window = w->window();
     if (!window) {
@@ -113,7 +113,7 @@ bool RoundCornersEffect::readDecorationSetting()
     // The corners copy this theme's radius, edge and shadow. Any other
     // decoration brings its own shape, so leave its windows alone.
     const bool ours = group.readEntry("library", QString()) == s_auroraeLibrary
-        && group.readEntry("theme", QString()) == s_wildosTheme;
+        && group.readEntry("theme", QString()) == s_featherosTheme;
     const bool changed = ours != m_ourDecoration;
     m_ourDecoration = ours;
     return changed;
@@ -171,7 +171,7 @@ RoundCornersEffect::Shape RoundCornersEffect::shapeFor(EffectWindow *w) const
     if (!w->isNormalWindow() && !w->isDialog()) {
         return Shape::Untouched;
     }
-    if (!w->hasDecoration() || isFramelessWildOSApp(w) || w->isFullScreen()) {
+    if (!w->hasDecoration() || isFramelessFeatherOSApp(w) || w->isFullScreen()) {
         return Shape::Untouched;
     }
     const Window *window = w->window();
@@ -224,9 +224,9 @@ bool RoundCornersEffect::ensureShader()
         return false;
     }
     ensureResources();
-    QFile file(QStringLiteral(":/wildos/roundcorners/roundcorners.frag"));
+    QFile file(QStringLiteral(":/featheros/roundcorners/roundcorners.frag"));
     if (!file.open(QIODevice::ReadOnly)) {
-        qCWarning(WILDOS_ROUNDCORNERS) << "Could not read the corner shader";
+        qCWarning(FEATHEROS_ROUNDCORNERS) << "Could not read the corner shader";
         m_shaderFailed = true;
         return false;
     }
@@ -257,7 +257,7 @@ bool RoundCornersEffect::ensureShader()
     const ShaderTraits traits = ShaderTrait::MapTexture | ShaderTrait::Modulate | ShaderTrait::AdjustSaturation | ShaderTrait::TransformColorspace;
     m_shader = ShaderManager::instance()->generateCustomShader(traits, QByteArray(), header + file.readAll());
     if (!m_shader || !m_shader->isValid()) {
-        qCWarning(WILDOS_ROUNDCORNERS) << "The corner shader failed to build";
+        qCWarning(FEATHEROS_ROUNDCORNERS) << "The corner shader failed to build";
         m_shader.reset();
         m_shaderFailed = true;
         return false;

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The model's `h4`: a 13px line icon and the widget's name in 11.5px
 // muted text, with room on the right for a reading (Processor's

@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Steam and games: the 32-bit switch and the overlay (the same section as
 // in Privacy and security), and GameMode, which comes with it, can be
 // switched off on its own, and needs one launch option per game in Steam.
-// Then Windows games: Wild OS Proton and the Windows drives games are
+// Then Windows games: FeatherOS Proton and the Windows drives games are
 // played from.
 PageScroll {
     id: page

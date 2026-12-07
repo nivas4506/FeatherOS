@@ -4,7 +4,7 @@ import org.kde.plasma.private.weather as Weather
 
 // Finds weather places by the name the person types, through Plasma's
 // weather engine: the same providers and search as the top bar's Weather
-// (org.wildos.topbar WeatherLocator). Unlike the top bar it never starts
+// (org.featheros.topbar WeatherLocator). Unlike the top bar it never starts
 // from the time zone's city: the place comes only from what is typed.
 // Vietnam's provinces, districts and wards, which the providers don't
 // know, come from VietnamPlaces alongside.

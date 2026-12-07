@@ -15,8 +15,8 @@
 
 namespace
 {
-const char *tokenVariable = "WILDOS_REMOTE_ASKPASS_TOKEN";
-const char *socketVariable = "WILDOS_REMOTE_ASKPASS_SOCKET";
+const char *tokenVariable = "FEATHEROS_REMOTE_ASKPASS_TOKEN";
+const char *socketVariable = "FEATHEROS_REMOTE_ASKPASS_SOCKET";
 }
 
 AskPass *AskPass::instance()
@@ -48,7 +48,7 @@ void AskPass::listen()
     // Only this user: the folder already says so, and the socket agrees.
     m_server->setSocketOptions(QLocalServer::UserAccessOption);
     if (!m_server->listen(m_path)) {
-        qWarning("wildos-remote: could not listen for passphrase questions: %s", qPrintable(m_server->errorString()));
+        qWarning("featheros-remote: could not listen for passphrase questions: %s", qPrintable(m_server->errorString()));
         return;
     }
     connect(m_server, &QLocalServer::newConnection, this, &AskPass::incoming);
@@ -197,7 +197,7 @@ int AskPass::ask(const QString &prompt)
     const QString path = qEnvironmentVariable(socketVariable);
     const QString token = qEnvironmentVariable(tokenVariable);
     if (path.isEmpty() || token.isEmpty()) {
-        QTextStream(stderr) << "wildos-remote --askpass only answers for Remote\n";
+        QTextStream(stderr) << "featheros-remote --askpass only answers for Remote\n";
         return 1;
     }
     // SSH_ASKPASS_PROMPT is "confirm" for a yes or no question and "none"

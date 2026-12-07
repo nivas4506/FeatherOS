@@ -6,18 +6,18 @@
 override_dh_auto_configure:
 	dh_auto_configure -- -Wno-dev -DCMAKE_BUILD_TYPE=Release
 
-# Everything goes in wildos-office, the shared part, except each app's
+# Everything goes in featheros-office, the shared part, except each app's
 # launcher and its own LibreOffice settings: those are the app's own
 # package, so Write, Tables and Slides can be removed one at a time.
-L = usr/share/wildos/launchers
+L = usr/share/featheros/launchers
 R = usr/lib/libreoffice/share/registry
 override_dh_auto_install:
 	dh_auto_install --destdir=debian/featheros-office
 	mkdir -p debian/featheros-write/$(L) debian/featheros-tables/$(L) debian/featheros-slides/$(L)
 	mkdir -p debian/featheros-write/$(R) debian/featheros-tables/$(R) debian/featheros-slides/$(R)
-	mv debian/featheros-office/$(R)/wildos-write.xcd debian/featheros-write/$(R)/
-	mv debian/featheros-office/$(R)/wildos-tables.xcd debian/featheros-tables/$(R)/
-	mv debian/featheros-office/$(R)/wildos-slides.xcd debian/featheros-slides/$(R)/
+	mv debian/featheros-office/$(R)/featheros-write.xcd debian/featheros-write/$(R)/
+	mv debian/featheros-office/$(R)/featheros-tables.xcd debian/featheros-tables/$(R)/
+	mv debian/featheros-office/$(R)/featheros-slides.xcd debian/featheros-slides/$(R)/
 	mv debian/featheros-office/$(L)/libreoffice-writer.desktop debian/featheros-write/$(L)/
 	mv debian/featheros-office/$(L)/libreoffice-calc.desktop debian/featheros-tables/$(L)/
 	mv debian/featheros-office/$(L)/libreoffice-impress.desktop debian/featheros-slides/$(L)/
@@ -25,5 +25,5 @@ override_dh_auto_install:
 
 # Started by postinst once dpkg has finished, never during the install.
 override_dh_installsystemd:
-	dh_installsystemd --name=wildos-office-split --no-start
-	dh_installsystemd --name=wildos-office-slides --no-start
+	dh_installsystemd --name=featheros-office-split --no-start
+	dh_installsystemd --name=featheros-office-slides --no-start

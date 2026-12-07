@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-edgewidgets VERSION 0.1.0 LANGUAGES C CXX)
+project(featheros-edgewidgets VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,9 +15,9 @@ find_package(LayerShellQt REQUIRED)
 qt_standard_project_setup(REQUIRES 6.8)
 
 # One app, run as a user service while widgets are on, holding the QML
-# module org.wildos.edgewidgets: the core (stacks, edit mode, config, layer
+# module org.featheros.edgewidgets: the core (stacks, edit mode, config, layer
 # shell) and every widget with its backend.
-qt_add_executable(wildos-edgewidgets src/core/main.cpp)
+qt_add_executable(featheros-edgewidgets src/core/main.cpp)
 
 file(GLOB CORE_QML RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} qml/core/*.qml)
 set_source_files_properties(qml/core/EdgeMetrics.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
@@ -38,8 +38,8 @@ file(GLOB_RECURSE WIDGET_ASSETS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
 file(GLOB_RECURSE WIDGET_SOURCES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
     src/system/*.cpp src/system/*.h src/apps/*.cpp src/apps/*.h)
 
-qt_add_qml_module(wildos-edgewidgets
-    URI org.wildos.edgewidgets
+qt_add_qml_module(featheros-edgewidgets
+    URI org.featheros.edgewidgets
     VERSION 1.0
     QML_FILES ${CORE_QML} ${WIDGET_QML}
     RESOURCES ${WIDGET_ASSETS}
@@ -49,29 +49,29 @@ qt_add_qml_module(wildos-edgewidgets
         src/core/stacksurface.cpp src/core/stacksurface.h
         ${WIDGET_SOURCES}
 )
-target_include_directories(wildos-edgewidgets PRIVATE
+target_include_directories(featheros-edgewidgets PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core
     ${CMAKE_CURRENT_SOURCE_DIR}/src/system
     ${CMAKE_CURRENT_SOURCE_DIR}/src/apps
 )
-target_link_libraries(wildos-edgewidgets PRIVATE
+target_link_libraries(featheros-edgewidgets PRIVATE
     Qt6::Gui Qt6::DBus Qt6::Network Qt6::Qml Qt6::Quick Qt6::QuickControls2
     KF6::ConfigCore
     LayerShellQt::Interface
 )
 
 # Libraries the widgets need beyond these: each side adds its own
-# find_package and target_link_libraries(wildos-edgewidgets ...) here.
+# find_package and target_link_libraries(featheros-edgewidgets ...) here.
 include(src/system/build.cmake OPTIONAL)
 include(src/apps/build.cmake OPTIONAL)
 
-install(TARGETS wildos-edgewidgets RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS featheros-edgewidgets RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 # Under /usr/lib whatever the library layout: systemd only looks there.
-install(FILES data/wildos-edgewidgets.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
-install(FILES data/org.wildos.EdgeWidgets.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+install(FILES data/featheros-edgewidgets.service DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/systemd/user)
+install(FILES data/org.featheros.EdgeWidgets.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 
 # Translations: i18n/<package>_<lang>.ts, compiled to .qm and loaded by
-# WildOS.UI for the language chosen in Settings.
+# FeatherOS.UI for the language chosen in Settings.
 find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 file(GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.ts)
 set(QM_FILES)
@@ -86,5 +86,5 @@ foreach(ts ${TS_FILES})
 endforeach()
 add_custom_target(translations ALL DEPENDS ${QM_FILES})
 if(QM_FILES)
-    install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/wildos/translations)
+    install(FILES ${QM_FILES} DESTINATION ${CMAKE_INSTALL_DATADIR}/featheros/translations)
 endif()

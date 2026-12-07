@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // The Overview before there is a backup drive: what setting up takes, in
 // four steps, and the drives plugged in now to pick from.
@@ -116,7 +116,7 @@ Panel {
             Step {
                 number: 2
                 current: card.step
-                text: qsTr("Pick it below. Your files on the drive stay as they are: backups go in a WildOS Backup folder.")
+                text: qsTr("Pick it below. Your files on the drive stay as they are: backups go in a FeatherOS Backup folder.")
             }
             Step {
                 number: 3

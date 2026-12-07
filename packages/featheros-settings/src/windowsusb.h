@@ -6,8 +6,8 @@
 
 // Windows apps > Windows mode > USB devices: the devices plugged in, and
 // which of them Windows gets. The Windows mode system service
-// (org.wildos.WindowsMode1 on the system bus, winmode/usb.py in
-// wildos-winmode) decides and remembers; this only shows its list and
+// (org.featheros.WindowsMode1 on the system bus, winmode/usb.py in
+// featheros-winmode) decides and remembers; this only shows its list and
 // passes on the switch. Allowing a device USB protection blocked goes
 // through the same helper as the shield's "Allow once".
 class WindowsUsb : public QObject
@@ -17,8 +17,8 @@ class WindowsUsb : public QObject
     QML_SINGLETON
 
     // { port, name, kind, use, state, problem } per device, where state is
-    // windows, waiting, wildos, blocked or refused, and problem says why a
-    // device stays with Wild OS (keyboard, pointer, system, in-use, blocked)
+    // windows, waiting, featheros, blocked or refused, and problem says why a
+    // device stays with FeatherOS (keyboard, pointer, system, in-use, blocked)
     // or why Windows didn't take it (full, failed).
     Q_PROPERTY(QVariantList devices READ devices NOTIFY changed)
     // Windows is running or paused, so a remembered device is with it now.

@@ -19,7 +19,7 @@ class App : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Files")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Files")
     // Goes up each time the icon theme changes (a folder colour picked in
     // Settings, light or dark mode), and is part of every icon's address,
     // so open windows draw their icons again instead of keeping the

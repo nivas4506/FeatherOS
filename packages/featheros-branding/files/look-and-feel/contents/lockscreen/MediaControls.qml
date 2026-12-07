@@ -3,7 +3,7 @@ import QtQuick.Templates as T
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.mpris as Mpris
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 import "components"
 

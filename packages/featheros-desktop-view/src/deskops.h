@@ -74,7 +74,7 @@ class DeskOps : public QObject
     // What Ctrl+Z would take back: "delete", "move", "rename", or "" when
     // there is nothing.
     Q_PROPERTY(QString undoKind READ undoKind NOTIFY undoChanged)
-    // The widgets along the screen edges (wildos-edgewidgets) are installed.
+    // The widgets along the screen edges (featheros-edgewidgets) are installed.
     Q_PROPERTY(bool edgeWidgets READ edgeWidgets CONSTANT)
     // Per display (by output name) how far each edge's widget stack reaches
     // in, for the icons to keep clear of: {left, right, top, bottom}.
@@ -88,7 +88,7 @@ public:
     bool isCut(const QUrl &url) const { return m_cut.contains(url); }
     int binCount() const { return m_binCount; }
     QVariantMap prompt() const { return m_prompts.isEmpty() ? QVariantMap() : m_prompts.constFirst(); }
-    // Files' View > Show settings (wildosfilesrc), which the desktop follows
+    // Files' View > Show settings (featherosfilesrc), which the desktop follows
     // as Explorer's do on Windows.
     bool showExtensions() const { return m_showExtensions; }
     bool showHidden() const { return m_showHidden; }
@@ -96,7 +96,7 @@ public:
     bool edgeWidgets() const;
 
     Q_INVOKABLE void open(const QList<QUrl> &urls);
-    // Folders, This computer and the Recycle Bin open in Wild OS Files.
+    // Folders, This computer and the Recycle Bin open in FeatherOS Files.
     Q_INVOKABLE void openInFiles(const QList<QUrl> &urls);
     Q_INVOKABLE QVariantList appsFor(const QUrl &url) const;
     Q_INVOKABLE QVariantList allApps() const;

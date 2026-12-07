@@ -2,9 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
-import WildOS.Files
+import FeatherOS.Files
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The breadcrumb address bar. Each part opens its folder; each chevron
 // lists the folders inside it. Clicking the empty part, Ctrl+L or Alt+D
@@ -42,7 +42,7 @@ FocusScope {
             finish();
             view.focusContent();
         } else {
-            view.showMessage(qsTr("Wild OS cannot find “%1”. Check the spelling and try again.").arg(text));
+            view.showMessage(qsTr("FeatherOS cannot find “%1”. Check the spelling and try again.").arg(text));
         }
     }
 
@@ -229,7 +229,7 @@ FocusScope {
     function showChildren(anchorItem, crumbIndex) {
         let url;
         if (crumbIndex < 0) {
-            url = "wildos:computer";
+            url = "featheros:computer";
         } else {
             url = folder.crumbs[crumbIndex].url;
         }

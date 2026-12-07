@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Any colour: a square of shades (saturation across, brightness down) for
 // the hue picked on the strip under it, with the colour also typed as a hex

@@ -1,8 +1,8 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
-// One row of a card on the Cooler boards (10.9 "Show the Wild OS mark"):
+// One row of a card on the Cooler boards (10.9 "Show the FeatherOS mark"):
 // 50px, 16px side padding, a 17px line icon, the title over a 12px muted
 // line, and the row's control at the right. Rows after the first draw the
 // hairline above themselves. A switch, slider or drop-down on the right is

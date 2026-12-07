@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.featheros.Setup1
+Exec=/usr/libexec/featheros/featheros-setup-helper
+User=root
+SystemdService=featheros-setup-helper.service

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The desktop preview from Personalisation, or with lockScreen set, the
 // lock screen: the picture with the clock and date over it.

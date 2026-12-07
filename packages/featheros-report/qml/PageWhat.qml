@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import WildOS.Report
-import WildOS.UI as UI
+import FeatherOS.Report
+import FeatherOS.UI as UI
 
 // Step 1, What happened (ReportDescribe.dc): which part, when, what went
 // wrong, whether it happens again, and screenshots: a new one taken with
@@ -39,7 +39,7 @@ Item {
                 spacing: 7
 
                 FieldLabel {
-                    text: qsTr("Which part of Wild OS?")
+                    text: qsTr("Which part of FeatherOS?")
                 }
                 UI.ComboBox {
                     id: partBox
@@ -55,7 +55,7 @@ Item {
                         border.width: 1
                         border.color: partBox.popup.visible || partBox.visualFocus ? UI.Style.accent : Look.fieldEdge
                     }
-                    Accessible.name: qsTr("Which part of Wild OS?")
+                    Accessible.name: qsTr("Which part of FeatherOS?")
                 }
             }
 

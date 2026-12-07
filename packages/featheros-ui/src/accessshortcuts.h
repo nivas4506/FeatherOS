@@ -10,12 +10,12 @@
 // with none at all. Watching every key that comes to the screen's own
 // windows, it catches
 //
-//   Super Alt S     screen reader          wildos-access toggle screen-reader
-//   Super Alt H     high contrast          wildos-access toggle high-contrast
-//   Shift x5        sticky keys            wildos-access toggle sticky-keys
+//   Super Alt S     screen reader          featheros-access toggle screen-reader
+//   Super Alt H     high contrast          featheros-access toggle high-contrast
+//   Shift x5        sticky keys            featheros-access toggle sticky-keys
 //   Super Ctrl O    on-screen keyboard     keyboardRequested(), as each
 //                                          screen has its own keyboard panel
-//   Super + - 0     magnifier              wildos-access zoom, when
+//   Super + - 0     magnifier              featheros-access zoom, when
 //                                          `magnifier` is set (sign-in
 //                                          screen; the lock screen gets
 //                                          these from KWin already)
@@ -28,7 +28,7 @@ class AccessShortcuts : public QObject
     QML_ELEMENT
 
     Q_PROPERTY(bool magnifier MEMBER m_magnifier NOTIFY magnifierChanged)
-    // Whether the on-screen keyboard was left on (wildosrc [Accessibility]
+    // Whether the on-screen keyboard was left on (featherosrc [Accessibility]
     // OnScreenKeyboard, which Settings writes and the sign-in screen gets a
     // copy of), so a screen can show its keyboard from the start.
     Q_PROPERTY(bool keyboardOn READ keyboardOn CONSTANT)

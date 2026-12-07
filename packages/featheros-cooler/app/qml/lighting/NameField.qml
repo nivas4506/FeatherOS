@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // A zone's name with a pencil (10.15): click it, or press Enter on it, to
 // type another. Enter or clicking away keeps the new name, Escape the old.

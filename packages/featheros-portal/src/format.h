@@ -5,7 +5,7 @@
 #include <QString>
 
 // The house style for names, types, dates and sizes, copied from
-// wildos-files so the dialog names things as Files does (PDF alone reads
+// featheros-files so the dialog names things as Files does (PDF alone reads
 // "PDF document", as the Save as board writes it). Extensions
 // hidden for known types, plain type words, day-first dates, sizes the way
 // Windows writes them.

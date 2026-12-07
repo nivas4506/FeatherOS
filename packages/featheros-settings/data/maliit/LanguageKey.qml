@@ -14,12 +14,12 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-// Changed for Wild OS: the key reads the language it types in (EN, AR), as
+// Changed for FeatherOS: the key reads the language it types in (EN, AR), as
 // the Windows touch keyboard's does, instead of a globe or a smiley. A tap
 // moves to the next language, or opens the language menu (with Emoji and
 // Settings, where languages are chosen) when there is only one. Holding it
 // opens the menu either way. Installed over Maliit's own by a dpkg
-// diversion (wildos-settings' preinst), so a Maliit update keeps it.
+// diversion (featheros-settings' preinst), so a Maliit update keeps it.
 
 import QtQuick 2.4
 

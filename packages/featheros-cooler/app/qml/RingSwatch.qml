@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One ready-made ring colour: a rounded square running from its first
 // colour to its second, corner to corner, ringed when it is the one in use.

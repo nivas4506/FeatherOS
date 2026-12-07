@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The screen with the taskbar drawn in, and each corner's choices in that
 // corner of it, as the Mac lays out its hot corners: the action, a chip for
@@ -9,7 +9,7 @@ import WildOS.UI as UI
 Item {
     id: preview
 
-    // wildosrc [HotCorners], from System.hotCorners.
+    // featherosrc [HotCorners], from System.hotCorners.
     required property var settings
 
     readonly property var actions: [

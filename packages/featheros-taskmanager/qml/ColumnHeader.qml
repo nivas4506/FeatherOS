@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A column heading in the Processes table (TaskManager.dc): the column's
 // total in 15px weight 600 over its name in 11px, right aligned for

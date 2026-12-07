@@ -2,8 +2,8 @@ import QtCore
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // Calendar (CalendarMicrosoft.dc and the boards after it): the ribbon,
@@ -484,17 +484,17 @@ Item {
                             CommandButton {
                                 text: qsTr("Using Calendar")
                                 iconName: "external"
-                                onClicked: Qt.openUrlExternally("https://help.wildos.io/using/calendar/")
+                                onClicked: Qt.openUrlExternally("https://help.featheros.io/using/calendar/")
                             }
                             CommandButton {
                                 text: qsTr("Keyboard shortcuts")
                                 iconName: "external"
-                                onClicked: Qt.openUrlExternally("https://help.wildos.io/using/calendar/#keyboard-shortcuts")
+                                onClicked: Qt.openUrlExternally("https://help.featheros.io/using/calendar/#keyboard-shortcuts")
                             }
                             CommandButton {
                                 text: qsTr("Report a problem")
                                 iconName: "warning"
-                                onClicked: Qt.openUrlExternally("wildos-report:calendar")
+                                onClicked: Qt.openUrlExternally("featheros-report:calendar")
                             }
                             Item {
                                 Layout.fillWidth: true

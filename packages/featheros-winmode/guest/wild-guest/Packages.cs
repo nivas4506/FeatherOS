@@ -6,7 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     // Microsoft Store apps (packaged apps: the new Outlook, WhatsApp, Teams,
     // Microsoft 365 from the Store). They have no Start menu shortcut; the

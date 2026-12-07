@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // The first connection to a server or PC (RemoteCheck.dc): nothing vouches
 // for it yet, so its fingerprint is shown to check against the one the

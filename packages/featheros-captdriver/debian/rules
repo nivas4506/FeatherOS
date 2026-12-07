@@ -31,4 +31,4 @@ override_dh_auto_clean:
 override_dh_auto_install:
 	install -D -m755 $(SRC)/rastertocapt $(DEST)/usr/lib/cups/filter/rastertocapt
 	install -D -m644 $(SRC)/canon-lbp.drv $(DEST)/usr/share/cups/drv/captdriver.drv
-	install -D -m644 build/captdriver-$(COMMIT)/COPYING $(DEST)/usr/share/wildos-captdriver/COPYING
+	install -D -m644 build/captdriver-$(COMMIT)/COPYING $(DEST)/usr/share/featheros-captdriver/COPYING

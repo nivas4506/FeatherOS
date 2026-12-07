@@ -50,7 +50,7 @@ struct Known {
 const QHash<QString, Known> &known()
 {
     static const QHash<QString, Known> table = {
-        {QStringLiteral("plasmashell"), {QT_TRANSLATE_NOOP("Processes", "Wild OS desktop"), false, false, true}},
+        {QStringLiteral("plasmashell"), {QT_TRANSLATE_NOOP("Processes", "FeatherOS desktop"), false, false, true}},
         {QStringLiteral("kwin_wayland"), {QT_TRANSLATE_NOOP("Processes", "Window manager"), false, true}},
         {QStringLiteral("kwin_wayland_wrapper"), {QT_TRANSLATE_NOOP("Processes", "Window manager"), false, true}},
         {QStringLiteral("ksmserver"), {QT_TRANSLATE_NOOP("Processes", "Session manager"), false, true}},
@@ -83,10 +83,10 @@ const QHash<QString, Known> &known()
         {QStringLiteral("kaccess"), {QT_TRANSLATE_NOOP("Processes", "Accessibility")}},
         {QStringLiteral("at-spi-bus-launcher"), {QT_TRANSLATE_NOOP("Processes", "Accessibility")}},
         {QStringLiteral("at-spi2-registryd"), {QT_TRANSLATE_NOOP("Processes", "Accessibility")}},
-        {QStringLiteral("wildos-launchd"), {QT_TRANSLATE_NOOP("Processes", "App start helper")}},
+        {QStringLiteral("featheros-launchd"), {QT_TRANSLATE_NOOP("Processes", "App start helper")}},
         {QStringLiteral("DiscoverNotifier"), {QT_TRANSLATE_NOOP("Processes", "Update notifier")}},
         {QStringLiteral("ksgrd_network_helper"), {QT_TRANSLATE_NOOP("Processes", "Network use monitor")}},
-        {QStringLiteral("systemd"), {"Wild OS", false, true}},
+        {QStringLiteral("systemd"), {"FeatherOS", false, true}},
         {QStringLiteral("unattended-upgr"), {QT_TRANSLATE_NOOP("Processes", "Security updates"), true, false, false, "Working"}},
         {QStringLiteral("unattended-upgrade"), {QT_TRANSLATE_NOOP("Processes", "Security updates"), true, false, false, "Working"}},
         {QStringLiteral("apt-get"), {QT_TRANSLATE_NOOP("Processes", "Security updates"), true, false, false, "Working"}},
@@ -124,7 +124,7 @@ const QHash<QString, Known> &known()
         {QStringLiteral("flatpak-session-helper"), {QT_TRANSLATE_NOOP("Processes", "Sandboxed app helper")}},
         {QStringLiteral("flatpak-portal"), {QT_TRANSLATE_NOOP("Processes", "Sandboxed app helper")}},
         {QStringLiteral("winmoded"), {QT_TRANSLATE_NOOP("Processes", "Windows mode")}},
-        {QStringLiteral("wildos-rdp"), {QT_TRANSLATE_NOOP("Processes", "Windows mode")}},
+        {QStringLiteral("featheros-rdp"), {QT_TRANSLATE_NOOP("Processes", "Windows mode")}},
         {QStringLiteral("(sd-pam)"), {QT_TRANSLATE_NOOP("Processes", "Session helper"), false, true}},
         {QStringLiteral("dconf-service"), {QT_TRANSLATE_NOOP("Processes", "App settings storage")}},
         {QStringLiteral("drkonqi-coredump-processor"), {QT_TRANSLATE_NOOP("Processes", "Crash reporter")}},
@@ -164,10 +164,10 @@ const QHash<QString, Known> &known()
         {QStringLiteral("msgdispatcher"), {QT_TRANSLATE_NOOP("Processes", "System messages"), false, true}},
         {QStringLiteral("acpi_fakekeyd"), {QT_TRANSLATE_NOOP("Processes", "Power keys"), false, true}},
         {QStringLiteral("sdwdate-start-a"), {QT_TRANSLATE_NOOP("Processes", "Secure time"), true}},
-        {QStringLiteral("wildos-clipboar"), {QT_TRANSLATE_NOOP("Processes", "Clipboard history")}},
-        {QStringLiteral("wildos-clipboard"), {QT_TRANSLATE_NOOP("Processes", "Clipboard history")}},
-        {QStringLiteral("wildos-dialogs"), {QT_TRANSLATE_NOOP("Processes", "System dialogs")}},
-        {QStringLiteral("wildos-portal"), {QT_TRANSLATE_NOOP("Processes", "File dialogs")}},
+        {QStringLiteral("featheros-clipboar"), {QT_TRANSLATE_NOOP("Processes", "Clipboard history")}},
+        {QStringLiteral("featheros-clipboard"), {QT_TRANSLATE_NOOP("Processes", "Clipboard history")}},
+        {QStringLiteral("featheros-dialogs"), {QT_TRANSLATE_NOOP("Processes", "System dialogs")}},
+        {QStringLiteral("featheros-portal"), {QT_TRANSLATE_NOOP("Processes", "File dialogs")}},
     };
     return table;
 }
@@ -459,7 +459,7 @@ Processes::AppInfo Processes::appForProgram(const Proc &p)
                 static const QStringList helpers = {
                     QStringLiteral("env"), QStringLiteral("flatpak"), QStringLiteral("kstart"), QStringLiteral("kstart6"), QStringLiteral("sh"),
                     QStringLiteral("bash"), QStringLiteral("python3"), QStringLiteral("python"), QStringLiteral("java"), QStringLiteral("perl"),
-                    QStringLiteral("wildos-winmode"), QStringLiteral("wildos-appbridge"),
+                    QStringLiteral("featheros-winmode"), QStringLiteral("featheros-appbridge"),
                 };
                 if (helpers.contains(program)) {
                     continue;
@@ -674,7 +674,7 @@ void Processes::refresh()
         Item mode;
         mode.key = QStringLiteral("winmode");
         mode.name = QCoreApplication::translate("Processes", "Windows mode");
-        mode.icon = QStringLiteral("wildos-windows-mode");
+        mode.icon = QStringLiteral("featheros-windows-mode");
         mode.chip = QStringLiteral("Windows");
         mode.group = 0;
         mode.winMode = true;
@@ -745,7 +745,7 @@ void Processes::rebuild()
     };
 
     static const char *titles[] = {QT_TRANSLATE_NOOP("Processes", "Apps"), QT_TRANSLATE_NOOP("Processes", "Background processes"),
-                                   QT_TRANSLATE_NOOP("Processes", "Wild OS processes")};
+                                   QT_TRANSLATE_NOOP("Processes", "FeatherOS processes")};
     QList<Row> rows;
     for (int group = 0; group < (m_showSystem ? 3 : 2); ++group) {
         QList<const Item *> members;
@@ -1130,7 +1130,7 @@ void Processes::openFileLocation(const QString &key)
     if (exe.isEmpty()) {
         return;
     }
-    QProcess::startDetached(QStringLiteral("wildos-files"), {QStringLiteral("--select"), exe});
+    QProcess::startDetached(QStringLiteral("featheros-files"), {QStringLiteral("--select"), exe});
 }
 
 QVariantList Processes::top(const QString &metric, int count) const

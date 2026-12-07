@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // A theme in miniature (SettingsThemes.dc): its wallpaper with a window of
 // its glass on it, holding a button and a switch in its accent, and its

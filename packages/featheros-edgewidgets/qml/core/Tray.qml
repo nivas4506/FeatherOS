@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 import "../widgets/registry.js" as Registry
-import org.wildos.edgewidgets
+import org.featheros.edgewidgets
 
 // The widgets not on this display (the model's "More widgets"): drag one
 // onto an edge, or click it to add it to the edge used last. Widgets this

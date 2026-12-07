@@ -10,7 +10,7 @@
 
 // A client for OpenRGB's SDK network protocol, written from its published
 // description (Documentation/OpenRGBSDK.md in OpenRGB's repository). It
-// only ever connects to wildos-openrgb.service on the loopback.
+// only ever connects to featheros-openrgb.service on the loopback.
 //
 // It speaks protocol 5. OpenRGB 1.0 and 1.1, whose own newest is 6,
 // answer in the version asked for (checked against a real 1.1 server);

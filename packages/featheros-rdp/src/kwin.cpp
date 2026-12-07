@@ -59,7 +59,7 @@ bool KWinPlace::resizeAroundCentre(QWindow *window, const QString &appId, const 
         return false;
     }
     static int serial = 0;
-    const QString name = QStringLiteral("wildos-rdp-centre-%1-%2").arg(QCoreApplication::applicationPid()).arg(++serial);
+    const QString name = QStringLiteral("featheros-rdp-centre-%1-%2").arg(QCoreApplication::applicationPid()).arg(++serial);
     const QString path = dir + u'/' + name + QStringLiteral(".qml");
     QJsonObject want;
     want.insert(QStringLiteral("pid"), qint64(QCoreApplication::applicationPid()));

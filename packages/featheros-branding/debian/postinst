@@ -8,12 +8,12 @@ if [ "$1" = "configure" ]; then
     # now (debian/links), so the leftover goes.
     rm -f /etc/xdg/taskmanagerrulesrc.dpkg-dist /etc/xdg/taskmanagerrulesrc.dpkg-new
 
-    # Select the Wild OS boot screen with Plymouth's own tool: the initramfs
+    # Select the FeatherOS boot screen with Plymouth's own tool: the initramfs
     # helper only honours a theme set this way, and silently fell back to
     # Debian's when the line was edited in by hand. The initramfs itself is
     # rebuilt by the image build and by the installer, which pick up the
-    # plymouth dracut module from /etc/dracut.conf.d/40-wildos-plymouth.conf.
-    plymouth-set-default-theme wildos
+    # plymouth dracut module from /etc/dracut.conf.d/40-featheros-plymouth.conf.
+    plymouth-set-default-theme featheros
 
     # DeviceScale=1: the theme picks artwork drawn for the real screen size.
     # If Plymouth scaled HiDPI screens itself as well, the theme would see half
@@ -22,7 +22,7 @@ if [ "$1" = "configure" ]; then
     if grep -q '^DeviceScale=' "$conf"; then
         sed -i 's/^DeviceScale=.*/DeviceScale=1/' "$conf"
     else
-        sed -i '/^Theme=wildos/a DeviceScale=1' "$conf"
+        sed -i '/^Theme=featheros/a DeviceScale=1' "$conf"
     fi
 
     # The boot screen lives in the initramfs, so an upgrade that changes it
@@ -48,7 +48,7 @@ if [ "$1" = "configure" ]; then
                 [ -f "$f" ] && read -r saved < "$f" || true
             done
             [ "$saved" = 0 ] || continue
-            /usr/libexec/wildos/kbd-backlight-default "$name" || true
+            /usr/libexec/featheros/kbd-backlight-default "$name" || true
             read -r level < "$led/brightness" || continue
             for f in /var/lib/systemd/backlight/*:leds:"$name" /var/lib/systemd/backlight/leds:"$name"; do
                 [ -f "$f" ] && echo "$level" > "$f" || true
@@ -72,7 +72,7 @@ if [ "$1" = "configure" ]; then
     # protection was turned off before this fix is still holding every new
     # device back, so it is let go now rather than at the next restart.
     if [ -d /run/systemd/system ] && ! systemctl is-active --quiet usbguard.service; then
-        /usr/libexec/wildos/usb-release || true
+        /usr/libexec/featheros/usb-release || true
     fi
     # The rule for built-in devices applies now, not at the next restart.
     if [ -d /run/systemd/system ] && systemctl is-active --quiet usbguard.service; then
@@ -80,7 +80,7 @@ if [ "$1" = "configure" ]; then
     fi
 
     # The sign-in screen picks up the last person's accessibility choices
-    # through a PAM session step (see /usr/libexec/wildos/greeter-access);
+    # through a PAM session step (see /usr/libexec/featheros/greeter-access);
     # pam-auth-update adds it to common-session without touching the rest.
     if command -v pam-auth-update >/dev/null; then
         pam-auth-update --package
@@ -98,7 +98,7 @@ if [ "$1" = "configure" ]; then
     # GTK and X11 apps, and anything started before the desktop. Debian's
     # only candidate is Adwaita's black pointer at priority 90; a choice
     # made by hand with update-alternatives is left alone.
-    update-alternatives --install /usr/share/icons/default/index.theme x-cursor-theme /usr/share/wildos/cursor/white.theme 100
+    update-alternatives --install /usr/share/icons/default/index.theme x-cursor-theme /usr/share/featheros/cursor/white.theme 100
 
     # The shutdown guard starts with each session. People signed in while
     # this is installed get it (or its new version) now, so the next lid
@@ -109,10 +109,10 @@ if [ "$1" = "configure" ]; then
             [ "$uid" -ge 1000 ] 2>/dev/null || continue
             user=$(id -nu "$uid" 2>/dev/null) || continue
             systemctl --user -M "$user@" daemon-reload >/dev/null 2>&1 || true
-            systemctl --user -M "$user@" restart wildos-shutdown-guard.service >/dev/null 2>&1 || true
+            systemctl --user -M "$user@" restart featheros-shutdown-guard.service >/dev/null 2>&1 || true
             # The camera and microphone lights, likewise, without waiting
             # for the next sign-in.
-            systemctl --user -M "$user@" restart wildos-camera-mic.service >/dev/null 2>&1 || true
+            systemctl --user -M "$user@" restart featheros-camera-mic.service >/dev/null 2>&1 || true
         done
     fi
 fi

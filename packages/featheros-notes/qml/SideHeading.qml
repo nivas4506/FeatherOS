@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "Notebooks" and "Tags" over their rows: 12px semibold, muted.
 UI.Label {

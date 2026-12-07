@@ -1,9 +1,9 @@
-// wildos-notes: Notes, the Wild OS notes app. Every note is a Markdown file
+// featheros-notes: Notes, the FeatherOS notes app. Every note is a Markdown file
 // in ~/Notes, one folder per notebook, so they read the same in any editor.
 // Nothing goes online.
 //
-//   wildos-notes            the Notes window
-//   wildos-notes --quick    a quick note, the window Super+N opens
+//   featheros-notes            the Notes window
+//   featheros-notes --quick    a quick note, the window Super+N opens
 //
 // One instance: a second start hands its arguments to the running one.
 
@@ -52,10 +52,10 @@ private:
 // The launch splash (SplashDaily.dc), in the icon's yellow.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Notes")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-notes.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-notes.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#ffd040"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#e08c00"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -76,20 +76,20 @@ QObject *makeSplash(QQmlEngine *engine)
 int main(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand the picture dialog to the Wild OS file dialog.
+    // platform theme hand the picture dialog to the FeatherOS file dialog.
     QApplication app(argc, argv);
-    // KDBusService takes the D-Bus name org.wildos.notes from this domain
+    // KDBusService takes the D-Bus name org.featheros.notes from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("notes"));
     app.setApplicationDisplayName(QStringLiteral("Notes"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_NOTES_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.notes"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-notes")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_NOTES_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.notes"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-notes")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Notes"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Notes"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption({QStringLiteral("quick"), QStringLiteral("Open a quick note.")});
@@ -170,7 +170,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Notes", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Notes", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

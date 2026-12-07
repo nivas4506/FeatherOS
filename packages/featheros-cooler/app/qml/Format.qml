@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.Cooler
+import FeatherOS.Cooler
 
 // How Cooler writes numbers and names the faces.
 QtObject {

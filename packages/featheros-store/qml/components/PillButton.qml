@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The boards' pill for actions that are not an app's own button ("Update
 // all", "Windows app settings"): 28px with accent words on a light tint,

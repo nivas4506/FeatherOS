@@ -2,7 +2,7 @@
 
 ## v2.0.0 (2026-12-05)
 
-- **Debian 13 (Trixie) + KDE Plasma 6 + SDDM Foundation**: Rebuilt FeatherOS on top of the Wild OS (`wildorigins/wildos`) Debian 13 + KDE Plasma 6 + SDDM architecture with full `featheros-*` package naming (`47` native Debian source packages) and GPL-3.0 licensing.
+- **Debian 13 (Trixie) + KDE Plasma 6 + SDDM Foundation**: Rebuilt FeatherOS on a Debian 13 + KDE Plasma 6 + SDDM architecture with `47` native `featheros-*` Debian source packages and GPL-3.0 licensing.
 - **Custom Linux `7.3.4` Kernel `.deb` (`linux-image-7.3.4-featheros`)**: Added `kernel/build-kernel-deb.sh` and `kernel/kernel-featheros-debian.config` (`systemd`, `dracut` `dmsquash-live`, `KVM`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`, `simpledrm`, `EFI_STUB`) and wired `build/build.sh` to install `7.3.4` in place of Debian's stock `6.12` kernel.
 - **Native `featheros-ai` Debian Package**: Packaged the untouched FeatherOS Local AI Stack (`featherd`, `feather-ai`, `feather-hud`, `feather-assistant`, `feather-rag`, `/usr/include/feather/{ai,theme,ui}.h`, `featherd.service`) natively into the Debian 13 live & installed rootfs.
 - **Seamless Windows Mode, Proton & System Hardening**: Integrated `featheros-winmode` + `featheros-rdp` (Windows 11 Pro KVM + FreeRDP3 RemoteApp), `featheros-proton` (Steam/Proton), Kicksecure `security-misc` + AppArmor (`featheros-protect`), LUKS2 full-disk encryption, Calamares (`featheros-installer`), and Btrfs automatic boot rollback (`featheros-recovery`).

@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // One reading at the head of the Cooling page (10.10): what it is, with
 // its icon in the reading's own colour, the number in 34px weight 300 with

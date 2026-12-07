@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // An app in the boards' three-column lists: an optional place number, the
 // 56px icon, name and one line, and the app's button at the right. A right

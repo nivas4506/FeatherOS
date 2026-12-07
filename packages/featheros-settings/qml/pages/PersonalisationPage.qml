@@ -2,8 +2,8 @@ import QtQuick
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Personalisation, laid out as Personalisation.dc.html: a preview of the
 // desktop beside the theme and accent, then the desktop settings. Everything
@@ -41,7 +41,7 @@ PageScroll {
 
                 // Light and Automatic need the light colour scheme installed;
                 // without it they are held back with the reason on hover.
-                // Automatic switches at sunrise and sunset (wildos-auto-theme).
+                // Automatic switches at sunrise and sunset (featheros-auto-theme).
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 8
@@ -49,8 +49,8 @@ PageScroll {
                     Repeater {
                         model: [
                             // Each theme's page ground, as UI.Style draws it.
-                            { name: qsTr("Dark"), scheme: "WildOS", swatch: ["#16181c"] },
-                            { name: qsTr("Light"), scheme: "WildOSLight", swatch: ["#eef1f7"] },
+                            { name: qsTr("Dark"), scheme: "FeatherOS", swatch: ["#16181c"] },
+                            { name: qsTr("Light"), scheme: "FeatherOSLight", swatch: ["#eef1f7"] },
                             { name: qsTr("Automatic"), scheme: "", swatch: ["#eef1f7", "#16181c"] }
                         ]
 
@@ -58,7 +58,7 @@ PageScroll {
                             id: theme
                             required property var modelData
                             readonly property bool automatic: modelData.scheme.length === 0
-                            readonly property bool available: System.hasColourScheme(automatic ? "WildOSLight" : modelData.scheme)
+                            readonly property bool available: System.hasColourScheme(automatic ? "FeatherOSLight" : modelData.scheme)
                             readonly property string reason: qsTr("The light theme is not installed on this computer")
                             Layout.fillWidth: true
                             Layout.preferredWidth: 1
@@ -81,7 +81,7 @@ PageScroll {
                                 checkable: false
                                 checked: theme.automatic ? System.automaticTheme
                                     : !System.automaticTheme && (System.colourScheme === theme.modelData.scheme
-                                        || (theme.modelData.scheme === "WildOS" && System.colourScheme.length === 0))
+                                        || (theme.modelData.scheme === "FeatherOS" && System.colourScheme.length === 0))
                                 enabled: theme.available
                                 Accessible.name: theme.modelData.name
                                 Accessible.description: theme.available ? "" : theme.reason
@@ -291,7 +291,7 @@ PageScroll {
                 UI.SettingRow {
                     required property string modelData
                     readonly property var info: Pages.page(modelData)
-                    // Settings' own icons as well as WildOS.UI's (the top
+                    // Settings' own icons as well as FeatherOS.UI's (the top
                     // bar's is one of Settings').
                     leading: PathIcon {
                         name: info.icon

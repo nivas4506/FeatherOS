@@ -19,14 +19,14 @@
 
 namespace
 {
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-firewall");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-firewall");
 // Switching the firewall off asks for the password every time.
-const QString offHelper = QStringLiteral("/usr/libexec/wildos/settings-firewall-off");
-const QString configFile = QStringLiteral("/etc/wildos/firewall.json");
-const QString sessionFile = QStringLiteral("/run/wildos/firewall-session.json");
-const QString markFile = QStringLiteral("/run/wildos/firewall");
-const QString logDir = QStringLiteral("/var/lib/wildos/firewall");
-const QString logFile = QStringLiteral("/var/lib/wildos/firewall/blocked.log");
+const QString offHelper = QStringLiteral("/usr/libexec/featheros/settings-firewall-off");
+const QString configFile = QStringLiteral("/etc/featheros/firewall.json");
+const QString sessionFile = QStringLiteral("/run/featheros/firewall-session.json");
+const QString markFile = QStringLiteral("/run/featheros/firewall");
+const QString logDir = QStringLiteral("/var/lib/featheros/firewall");
+const QString logFile = QStringLiteral("/var/lib/featheros/firewall/blocked.log");
 const QString krdpUnit = QStringLiteral("app-org.kde.krdpserver.service");
 
 // The servers Settings can switch on, as settings-firewall knows them.
@@ -107,7 +107,7 @@ bool Firewall::available() const
 
 void Firewall::watch()
 {
-    const QStringList dirs{QStringLiteral("/etc/wildos"), QStringLiteral("/run/wildos"), logDir};
+    const QStringList dirs{QStringLiteral("/etc/featheros"), QStringLiteral("/run/featheros"), logDir};
     for (const QString &dir : dirs) {
         if (QFileInfo::exists(dir) && !m_watcher.directories().contains(dir)) {
             m_watcher.addPath(dir);
@@ -117,8 +117,8 @@ void Firewall::watch()
     if (QFileInfo::exists(logFile) && !m_watcher.files().contains(logFile)) {
         m_watcher.addPath(logFile);
     }
-    if (!QFileInfo::exists(logDir) && QFileInfo::exists(QStringLiteral("/var/lib/wildos")) && !m_watcher.directories().contains(QStringLiteral("/var/lib/wildos"))) {
-        m_watcher.addPath(QStringLiteral("/var/lib/wildos"));
+    if (!QFileInfo::exists(logDir) && QFileInfo::exists(QStringLiteral("/var/lib/featheros")) && !m_watcher.directories().contains(QStringLiteral("/var/lib/featheros"))) {
+        m_watcher.addPath(QStringLiteral("/var/lib/featheros"));
     }
 }
 
@@ -203,8 +203,8 @@ void Firewall::readBlocked()
 
 void Firewall::refreshListening()
 {
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Network"), QStringLiteral("/org/wildos/Network"),
-                                                       QStringLiteral("org.wildos.Network"), QStringLiteral("Listening"));
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Network"), QStringLiteral("/org/featheros/Network"),
+                                                       QStringLiteral("org.featheros.Network"), QStringLiteral("Listening"));
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 15000), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
         w->deleteLater();
@@ -428,8 +428,8 @@ void Firewall::removeRule(const QString &id)
 
 void Firewall::clearBlocked()
 {
-    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Network"), QStringLiteral("/org/wildos/Network"),
-                                                       QStringLiteral("org.wildos.Network"), QStringLiteral("ClearBlocked"));
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Network"), QStringLiteral("/org/featheros/Network"),
+                                                       QStringLiteral("org.featheros.Network"), QStringLiteral("ClearBlocked"));
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *w) {
         w->deleteLater();

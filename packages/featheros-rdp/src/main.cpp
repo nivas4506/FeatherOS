@@ -1,8 +1,8 @@
-// wildos-rdp: Windows mode's RemoteApp client. Each Windows app window is a
+// featheros-rdp: Windows mode's RemoteApp client. Each Windows app window is a
 // window of its own on the desktop, drawn at the screen's own scale.
 //
-//   wildos-rdp [--app-id ID --title TITLE --icon ICON --reason TEXT --program EXE] /args-from:stdin
-//   wildos-rdp --desktop /args-from:stdin
+//   featheros-rdp [--app-id ID --title TITLE --icon ICON --reason TEXT --program EXE] /args-from:stdin
+//   featheros-rdp --desktop /args-from:stdin
 //
 // The FreeRDP arguments are the ones xfreerdp3 takes, one per line on
 // standard input with the password last, so nothing secret is ever on a
@@ -128,7 +128,7 @@ int runDesktop(QGuiApplication &app, const Options &options)
         DesktopWindow window(title);
         QObject::connect(&window, &DesktopWindow::ended, &app, [&status](const QString &code) {
             if (!code.isEmpty()) {
-                qWarning("wildos-rdp: the Windows desktop ended: %s", qPrintable(code));
+                qWarning("featheros-rdp: the Windows desktop ended: %s", qPrintable(code));
                 status = 1;
             }
             QCoreApplication::quit();
@@ -138,7 +138,7 @@ int runDesktop(QGuiApplication &app, const Options &options)
             a.fill('\0');
         }
         if (!started) {
-            qWarning("wildos-rdp: the Windows desktop couldn't open: %s", qPrintable(error));
+            qWarning("featheros-rdp: the Windows desktop couldn't open: %s", qPrintable(error));
             return 1;
         }
         const int code = app.exec();
@@ -155,7 +155,7 @@ int main(int argc, char **argv)
     QElapsedTimer clock;
     clock.start();
     // Each window carries its own app's id; this is only the fallback.
-    QGuiApplication::setDesktopFileName(QStringLiteral("wildos-winmode"));
+    QGuiApplication::setDesktopFileName(QStringLiteral("featheros-winmode"));
     QGuiApplication app(argc, argv);
     QGuiApplication::setQuitOnLastWindowClosed(false);
 
@@ -175,7 +175,7 @@ int main(int argc, char **argv)
     Rail rail(&client, screen ? screen->devicePixelRatio() : 1.0);
     Service service(&rail, &client);
     if (!service.registerOnBus()) {
-        qInfo("wildos-rdp: org.wildos.RemoteApp is not available on the session bus");
+        qInfo("featheros-rdp: org.featheros.RemoteApp is not available on the session bus");
     }
 
     quint32 coldToken = 0;
@@ -189,7 +189,7 @@ int main(int argc, char **argv)
         }
     }
     QObject::connect(&rail, &Rail::loadingVisible, &app, [&clock](quint32 token, qint64 ms) {
-        qInfo("wildos-rdp: loading window %u on screen %lld ms after it was asked for (%lld ms after start)", token, ms, qint64(clock.elapsed()));
+        qInfo("featheros-rdp: loading window %u on screen %lld ms after it was asked for (%lld ms after start)", token, ms, qint64(clock.elapsed()));
     });
 
     QElapsedTimer connecting;
@@ -197,7 +197,7 @@ int main(int argc, char **argv)
     QObject::connect(&rail, &Rail::windowShown, &app, [&](quint32 id, const QString &title) {
         if (!firstFrame && connecting.isValid()) {
             firstFrame = true;
-            qInfo("wildos-rdp: first window (%08x \"%s\") %lld ms after connecting began", id, qPrintable(title), qint64(connecting.elapsed()));
+            qInfo("featheros-rdp: first window (%08x \"%s\") %lld ms after connecting began", id, qPrintable(title), qint64(connecting.elapsed()));
         }
     });
 
@@ -226,7 +226,7 @@ int main(int argc, char **argv)
         // so; the next connection takes it over in a moment instead of
         // signing in afresh.
         QObject::connect(&client, &Client::desktopSynced, &app, [&] {
-            qInfo("wildos-rdp: session ready; disconnecting");
+            qInfo("featheros-rdp: session ready; disconnecting");
             QTimer::singleShot(500, &app, [&] {
                 client.stop();
                 QTimer::singleShot(2000, &app, [] { QCoreApplication::exit(0); });
@@ -236,7 +236,7 @@ int main(int argc, char **argv)
     QObject::connect(&client, &Client::finished, &app, [&](const QString &error, bool authFailed) {
         rail.closeAll();
         if (authFailed) {
-            qWarning("wildos-rdp: Windows refused the account (%s)", qPrintable(error));
+            qWarning("featheros-rdp: Windows refused the account (%s)", qPrintable(error));
         }
         quitting = true;
         QCoreApplication::exit(error.isEmpty() ? 0 : authFailed ? 2 : 1);
@@ -245,7 +245,7 @@ int main(int argc, char **argv)
     auto begin = [&](const QList<QByteArray> &args) {
         QString error;
         if (!client.configure(args, &error)) {
-            qWarning("wildos-rdp: %s", qPrintable(error));
+            qWarning("featheros-rdp: %s", qPrintable(error));
             rail.closeAll();
             QCoreApplication::exit(1);
             return;
@@ -288,7 +288,7 @@ int main(int argc, char **argv)
         rail.setLayout(layout);
         client.setLayout(layout);
         client.setDisplay(layout.size() > 1 ? monitors::bounds(layout).size() : primary.rect.size(), primary.scale);
-        qInfo("wildos-rdp: connecting at scale %.2f, monitors %s", primary.scale, qPrintable(monitors::describe(layout)));
+        qInfo("featheros-rdp: connecting at scale %.2f, monitors %s", primary.scale, qPrintable(monitors::describe(layout)));
         connecting.start();
         client.start();
     };
@@ -361,7 +361,7 @@ int main(int argc, char **argv)
         // FreeRDP is stuck in a call that does not return (a connection to a
         // Windows that stopped answering): waiting for its thread would leave
         // this process, and its windows, behind. Nothing is left to save.
-        qWarning("wildos-rdp: the connection did not end in time; leaving without it");
+        qWarning("featheros-rdp: the connection did not end in time; leaving without it");
         fflush(stderr);
         std::_Exit(code);
     }

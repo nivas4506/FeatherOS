@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.private.battery
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Home, after Windows 11's: the PC and its name at the top with network and
 // update status beside it, then six cards in two equal columns and three
@@ -65,7 +65,7 @@ PageScroll {
     }
 
     function create(name) {
-        const component = Qt.createComponent("WildOS.Settings", name);
+        const component = Qt.createComponent("FeatherOS.Settings", name);
         return component.status === Component.Ready ? component.createObject(page) : null;
     }
 
@@ -444,7 +444,7 @@ PageScroll {
                     : WindowsMode.state === "setup" ? qsTr("Show progress")
                     : WindowsMode.state === "failed" ? qsTr("Try again") : qsTr("Set up")
                 valueColor: UI.Style.accentText
-                onClicked: WindowsMode.installed ? WindowsMode.openSetup() : Qt.openUrlExternally("appstream://org.wildos.winmode")
+                onClicked: WindowsMode.installed ? WindowsMode.openSetup() : Qt.openUrlExternally("appstream://org.featheros.winmode")
             }
 
             footer: RowLayout {

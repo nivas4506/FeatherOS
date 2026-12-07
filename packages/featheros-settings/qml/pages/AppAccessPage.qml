@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // One kind of access (camera, microphone, location, files, internet) and
 // the apps from the Store that have it, after Windows 11's camera and

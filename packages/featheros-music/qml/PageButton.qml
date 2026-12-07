@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Play and Shuffle under an album's title (AppMusic.dc): 32px high, radius
 // 6, 16px each side, a 15px icon and 13px text. Play is the accent fill;

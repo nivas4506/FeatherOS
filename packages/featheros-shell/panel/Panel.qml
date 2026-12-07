@@ -22,15 +22,15 @@ import Qt5Compat.GraphicalEffects
 import QtQuick.Templates as T
 import Qt.labs.folderlistmodel
 import org.kde.plasma.workspace.dbus as DBus
-import org.wildos.shell as WildOS
-import WildOS.UI as UI
+import org.featheros.shell as FeatherOS
+import FeatherOS.UI as UI
 
 Item {
     id: root
 
     property Item containment
 
-    // Wild OS draws the horizontal taskbar's glass itself, in one of the two
+    // FeatherOS draws the horizontal taskbar's glass itself, in one of the two
     // styles of the Taskbar artboard (Settings > Personalisation > Taskbar
     // style). Docked, the default: one bar 52 px tall across the bottom of
     // the screen. Floating: one pill around each run of widgets between
@@ -43,12 +43,12 @@ Item {
     // Taskbar > Where it sits) the same bar stands upright as a narrow rail
     // of icons, its thickness the same three sizes.
     readonly property bool usePills: !topBar
-    readonly property bool docked: !WildOS.TaskbarStyle.floating
+    readonly property bool docked: !FeatherOS.TaskbarStyle.floating
     // The height the bar is drawn at (Settings > Personalisation > Taskbar >
     // Size: 40, 52 or 64 px docked), live while it moves to a new size or its
     // edge is dragged. Floating pills keep their 62 to 52 proportion and
     // their 14 px gap.
-    readonly property real barHeight: WildOS.TaskbarStyle.height
+    readonly property real barHeight: FeatherOS.TaskbarStyle.height
     readonly property int pillHeight: docked ? Math.round(barHeight) : Math.round(barHeight * 62 / 52)
     readonly property int wantedThickness: docked ? pillHeight : pillHeight + 14
     readonly property int pillRadius: docked ? 0 : 20
@@ -89,11 +89,11 @@ Item {
         interval: 16
         onTriggered: root.syncThickness()
     }
-    // Where it sits: every taskbar follows wildosrc [Taskbar] Position, so a
+    // Where it sits: every taskbar follows featherosrc [Taskbar] Position, so a
     // choice in Settings or the taskbar's menu moves the bar on every
     // display. It fades out, moves and fades back in, 140 ms each way.
     readonly property int wantedLocation: {
-        switch (WildOS.TaskbarStyle.edge) {
+        switch (FeatherOS.TaskbarStyle.edge) {
         case "top": return PlasmaCore.Types.TopEdge;
         case "left": return PlasmaCore.Types.LeftEdge;
         case "right": return PlasmaCore.Types.RightEdge;
@@ -135,7 +135,7 @@ Item {
         const children = Array.from(layout.children).filter(c => c.applet);
         for (let i = 0; i + 1 < children.length; i++) {
             if (children[i].applet.plasmoid?.pluginName === "org.kde.plasma.panelspacer"
-                    && children[i + 1].applet.plasmoid?.pluginName === "org.wildos.start") {
+                    && children[i + 1].applet.plasmoid?.pluginName === "org.featheros.start") {
                 children[i].visible = !verticalPanel;
                 return;
             }
@@ -160,8 +160,8 @@ Item {
         // changes parent makes every widget again, in the saved order (#127).
         const all = Array.from(layout.children).filter(c => !(c instanceof Repeater));
         const name = c => c.applet?.plasmoid?.pluginName;
-        const chip = all.find(c => name(c) === "org.wildos.winmode");
-        const view = all.find(c => name(c) === "org.wildos.taskview") ?? all.find(c => name(c) === "org.wildos.start");
+        const chip = all.find(c => name(c) === "org.featheros.winmode");
+        const view = all.find(c => name(c) === "org.featheros.taskview") ?? all.find(c => name(c) === "org.featheros.start");
         if (!chip || !view) {
             return;
         }
@@ -198,16 +198,16 @@ Item {
     readonly property string screenName: Screen.name
     function publishPills() {
         if (kindKnown && !topBar) {
-            WildOS.PillMask.publish(screenName, pillRects, pillRadius);
+            FeatherOS.PillMask.publish(screenName, pillRects, pillRadius);
         }
     }
     onPillRectsChanged: publishPills()
     onScreenNameChanged: publishPills()
     onKindKnownChanged: publishPills()
 
-    // Wild OS has two kinds of panel: the taskbar, and the top bar
+    // FeatherOS has two kinds of panel: the taskbar, and the top bar
     // (Settings > Personalisation > Top bar), a panel on each screen holding
-    // only org.wildos.topbar. That widget draws the whole bar, glass and
+    // only org.featheros.topbar. That widget draws the whole bar, glass and
     // all, so its panel draws nothing: no pills, no background, no padding,
     // and the widget fills it. The panel still gives it the reserved space,
     // hiding at the edge and the blur behind the glass.
@@ -228,7 +228,7 @@ Item {
                 continue;
             }
             found = true;
-            if (child.applet.plasmoid?.pluginName === "org.wildos.topbar") {
+            if (child.applet.plasmoid?.pluginName === "org.featheros.topbar") {
                 item = child.applet;
                 break;
             }
@@ -310,7 +310,7 @@ Item {
         // 13 px and its pill starts 5 px in, 8 px before its button.
         pillRects = runs.map((r, i) => {
             const last = runs.length > 1 && i === runs.length - 1;
-            const winmode = i === 0 && runs.length > 2 && r.first === "org.wildos.winmode";
+            const winmode = i === 0 && runs.length > 2 && r.first === "org.featheros.winmode";
             const left = Math.round(r.left - (last ? 6 : winmode ? -5 : 9));
             const right = Math.round(r.right + (last ? 8 : winmode ? 6 : 9));
             return v ? Qt.rect(pillLeft, left, pillHeight, right - left) : Qt.rect(left, pillTop, right - left, pillHeight);
@@ -345,7 +345,7 @@ Item {
             const preferred = (verticalPanel ? child.Layout?.preferredHeight : child.Layout?.preferredWidth) ?? -1;
             want += (preferred > 0 ? preferred : verticalPanel ? child.height : child.width) + 4;
         }
-        WildOS.TaskbarStyle.reportCrowding(root, want / WildOS.TaskbarStyle.scale / length);
+        FeatherOS.TaskbarStyle.reportCrowding(root, want / FeatherOS.TaskbarStyle.scale / length);
     }
     // Apps opening and closing change the app buttons' width, which the
     // docked bar does not otherwise watch, so look again every second while
@@ -353,7 +353,7 @@ Item {
     Timer {
         interval: 1000
         repeat: true
-        running: WildOS.TaskbarStyle.shrinkWhenFull && root.usePills && !root.topBar
+        running: FeatherOS.TaskbarStyle.shrinkWhenFull && root.usePills && !root.topBar
         onTriggered: root.reportCrowding()
     }
     onWidthChanged: pillTimer.restart()
@@ -412,7 +412,7 @@ Item {
         id: textFace
         property var applets: []
         property int tries: 0
-        readonly property string netFace: "org.wildos.ksysguard.colourtext"
+        readonly property string netFace: "org.featheros.ksysguard.colourtext"
         // The face controller is made once the widget has loaded its preset.
         interval: 300
         onTriggered: {
@@ -592,12 +592,12 @@ Item {
     // follow the bar's size.
     readonly property int railPadding: Math.round(pillHeight * 0.1)
     readonly property int topPadding: topBar ? 0 : usePills && verticalPanel ? railPadding : Math.round(Math.min(thickPanelSvg.fixedMargins.top + Kirigami.Units.smallSpacing, spacingAtMinSize));
-    readonly property int bottomPadding: topBar || (usePills && verticalPanel && WildOS.TaskbarStyle.showDesktop) ? 0 : usePills && verticalPanel ? railPadding : Math.round(Math.min(thickPanelSvg.fixedMargins.bottom + Kirigami.Units.smallSpacing, spacingAtMinSize));
+    readonly property int bottomPadding: topBar || (usePills && verticalPanel && FeatherOS.TaskbarStyle.showDesktop) ? 0 : usePills && verticalPanel ? railPadding : Math.round(Math.min(thickPanelSvg.fixedMargins.bottom + Kirigami.Units.smallSpacing, spacingAtMinSize));
     readonly property int leftPadding: topBar ? 0 : Math.round(Math.min(thickPanelSvg.fixedMargins.left + Kirigami.Units.smallSpacing, spacingAtMinSize));
     // Plasma's panel moves every pointer event inside these paddings onto
     // the nearest widget, so the show desktop sliver in the last 8 px would
     // never see the pointer. With the sliver on, nothing is padded there.
-    readonly property int rightPadding: topBar || (usePills && !verticalPanel && WildOS.TaskbarStyle.showDesktop) ? 0 : Math.round(Math.min(thickPanelSvg.fixedMargins.right + Kirigami.Units.smallSpacing, spacingAtMinSize));
+    readonly property int rightPadding: topBar || (usePills && !verticalPanel && FeatherOS.TaskbarStyle.showDesktop) ? 0 : Math.round(Math.min(thickPanelSvg.fixedMargins.right + Kirigami.Units.smallSpacing, spacingAtMinSize));
 
     readonly property int minPanelHeight: translucentItem.minimumDrawingHeight
     readonly property int minPanelWidth: translucentItem.minimumDrawingWidth
@@ -610,8 +610,8 @@ Item {
 
     // The top bar's blur covers exactly the bar; a Clear bar has none (its
     // background hints, below).
-    property var panelMask: topBar ? WildOS.PillMask.region([Qt.rect(0, 0, width, height)], 0)
-        : usePills ? WildOS.PillMask.region(pillRects, pillRadius) : floatingness === 0 ? (panelOpacity === 1 ? opaqueItem.mask : translucentItem.mask) : (panelOpacity === 1 ? floatingOpaqueItem.mask : floatingTranslucentItem.mask)
+    property var panelMask: topBar ? FeatherOS.PillMask.region([Qt.rect(0, 0, width, height)], 0)
+        : usePills ? FeatherOS.PillMask.region(pillRects, pillRadius) : floatingness === 0 ? (panelOpacity === 1 ? opaqueItem.mask : translucentItem.mask) : (panelOpacity === 1 ? floatingOpaqueItem.mask : floatingTranslucentItem.mask)
 
     // The point is read from panelview.cpp and is used as an offset for the mask
     readonly property point floatingTranslucentItemOffset: Qt.point(floatingTranslucentItem.x, floatingTranslucentItem.y)
@@ -923,7 +923,7 @@ Item {
         height: root.topBar ? root.height : root.verticalPanel ? (root.usePills ? root.height : root.height - fixedBottomFloatingPadding - fixedTopFloatingPadding) : (root.usePills ? root.pillHeight : panel.thickness)
     }
 
-    // Wild OS: a right click on the taskbar's empty space (around the pills,
+    // FeatherOS: a right click on the taskbar's empty space (around the pills,
     // on a spacer, between app buttons) opens the taskbar menu of
     // MenusShell.dc in place of Plasma's widget menu. A press on any other
     // widget is passed on, so app buttons, Start and the status icons keep
@@ -942,10 +942,10 @@ Item {
                 continue;
             }
             const plugin = child.applet.plasmoid?.pluginName;
-            if (plugin === "org.kde.plasma.panelspacer" || plugin === "org.wildos.divider") {
+            if (plugin === "org.kde.plasma.panelspacer" || plugin === "org.featheros.divider") {
                 return true;
             }
-            if (plugin !== "org.wildos.tasks") {
+            if (plugin !== "org.featheros.tasks") {
                 return false;
             }
             // In the taskbar apps widget only the gaps are empty; each app
@@ -978,7 +978,7 @@ Item {
     MouseArea {
         id: edgeDrag
         z: 10
-        visible: root.usePills && root.settled && WildOS.TaskbarStyle.edgeResize
+        visible: root.usePills && root.settled && FeatherOS.TaskbarStyle.edgeResize
         x: !root.verticalPanel ? 0 : root.leftEdge ? root.pillLeft + root.pillHeight - width : root.pillLeft
         y: root.verticalPanel ? 0 : root.topEdge ? root.pillTop + root.pillHeight - height : root.pillTop
         width: root.verticalPanel ? 5 : root.width
@@ -997,21 +997,21 @@ Item {
             return root.docked ? reach : (reach - 14) * 52 / 62;
         }
         onPressed: mouse => {
-            WildOS.TaskbarStyle.startDrag();
+            FeatherOS.TaskbarStyle.startDrag();
             sizeLabel.open();
         }
         onPositionChanged: mouse => {
             if (pressed) {
-                WildOS.TaskbarStyle.dragTo(heightAt(mouse.x, mouse.y));
+                FeatherOS.TaskbarStyle.dragTo(heightAt(mouse.x, mouse.y));
             }
         }
         onReleased: {
             sizeLabel.close();
-            WildOS.TaskbarStyle.endDrag();
+            FeatherOS.TaskbarStyle.endDrag();
         }
         onCanceled: {
             sizeLabel.close();
-            WildOS.TaskbarStyle.endDrag();
+            FeatherOS.TaskbarStyle.endDrag();
         }
 
         Rectangle {
@@ -1049,7 +1049,7 @@ Item {
             rightPadding: 12
             topPadding: 6
             bottomPadding: 6
-            text: WildOS.TaskbarStyle.sizeName(WildOS.TaskbarStyle.nearest(WildOS.TaskbarStyle.height))
+            text: FeatherOS.TaskbarStyle.sizeName(FeatherOS.TaskbarStyle.nearest(FeatherOS.TaskbarStyle.height))
         }
     }
 
@@ -1065,13 +1065,13 @@ Item {
     // when it stands on the left or right), down to the screen's corner
     // pixel, so a flick of the pointer into the corner finds
     // it. Clicking minimises every window and clicking again brings the same
-    // windows back (the wildos_gestures KWin effect, also on Win+D).
+    // windows back (the featheros_gestures KWin effect, also on Win+D).
     // With peek on, resting the pointer there fades the windows out until it
     // moves away, and a click while peeking minimises them. Settings >
-    // Personalisation > Taskbar turns both on and off (wildosrc [Taskbar]).
+    // Personalisation > Taskbar turns both on and off (featherosrc [Taskbar]).
     MouseArea {
         id: showDesktopCorner
-        visible: root.usePills && WildOS.TaskbarStyle.showDesktop
+        visible: root.usePills && FeatherOS.TaskbarStyle.showDesktop
         x: root.verticalPanel ? 0 : root.width - width
         y: root.verticalPanel ? root.height - height : 0
         width: root.verticalPanel ? root.width : 8
@@ -1087,7 +1087,7 @@ Item {
 
         onContainsMouseChanged: {
             if (containsMouse) {
-                if (WildOS.TaskbarStyle.peek && !KWindowSystem.showingDesktop) {
+                if (FeatherOS.TaskbarStyle.peek && !KWindowSystem.showingDesktop) {
                     peekTimer.restart();
                 }
                 return;
@@ -1160,7 +1160,7 @@ Item {
     // Along the bottom it starts where the empty space before Start does;
     // upright there is no room for names and the step out button sits in
     // the space between the apps and the status icons.
-    readonly property var trailNames: WildOS.DockedTrail.trails[screenName] || []
+    readonly property var trailNames: FeatherOS.DockedTrail.trails[screenName] || []
     readonly property bool trailShown: !topBar && kindKnown && trailNames.length > 1
     property int trailHot: -1
 
@@ -1194,7 +1194,7 @@ Item {
 
     function publishTrail(): void {
         if (!trailShown) {
-            WildOS.DockedTrail.setGeometry(screenName, width, height, []);
+            FeatherOS.DockedTrail.setGeometry(screenName, width, height, []);
             return;
         }
         const rects = [];
@@ -1206,7 +1206,7 @@ Item {
             const p = c.mapToItem(null, 0, 0);
             rects.push({ x: p.x, y: p.y, width: c.width, height: c.height, level: c.level });
         }
-        WildOS.DockedTrail.setGeometry(screenName, root.Window.width, root.Window.height, rects);
+        FeatherOS.DockedTrail.setGeometry(screenName, root.Window.width, root.Window.height, rects);
     }
 
     Timer {
@@ -1227,7 +1227,7 @@ Item {
     }
 
     Connections {
-        target: WildOS.DockedTrail
+        target: FeatherOS.DockedTrail
         function onHot(screen: string, index: int): void {
             if (screen === root.screenName) {
                 root.trailHot = index;
@@ -1336,7 +1336,7 @@ Item {
             anchors.fill: parent
             hoverEnabled: true
             enabled: !crumbButton.current
-            onClicked: WildOS.DockedTrail.stepTo(root.screenName, crumbButton.level)
+            onClicked: FeatherOS.DockedTrail.stepTo(root.screenName, crumbButton.level)
         }
         UI.Tooltip {
             visible: buttonArea.containsMouse && crumbButton.iconName !== ""
@@ -1347,7 +1347,7 @@ Item {
         Accessible.name: label
     }
 
-    // The same as Win+D: runs the wildos_gestures KWin effect's
+    // The same as Win+D: runs the featheros_gestures KWin effect's
     // shortcut through the global shortcut service.
     function toggleDesktop(): var {
         return DBus.SessionBus.asyncCall({
@@ -1355,7 +1355,7 @@ Item {
             path: "/component/kwin",
             iface: "org.kde.kglobalaccel.Component",
             member: "invokeShortcut",
-            arguments: [new DBus.string("Wild OS show desktop")],
+            arguments: [new DBus.string("FeatherOS show desktop")],
         });
     }
 
@@ -1363,38 +1363,38 @@ Item {
         const entries = [];
         if (taskManagerEntry.count > 0) {
             entries.push({ text: qsTr("Task Manager"), icon: "menu-task-manager", shortcut: qsTr("Ctrl+Shift+Esc"),
-                run: () => WildOS.AppLauncher.start(root, "org.wildos.taskmanager", ["wildos-taskmanager"]) });
+                run: () => FeatherOS.AppLauncher.start(root, "org.featheros.taskmanager", ["featheros-taskmanager"]) });
             entries.push({ separator: true });
         }
         // Top stays listed only for a taskbar already there, so it can be
         // seen and left; Bottom, Left and Right are the three on offer.
         entries.push({ header: qsTr("Where it sits") });
         const edges = [{ edge: "bottom", text: qsTr("Bottom") }];
-        if (WildOS.TaskbarStyle.edge === "top") {
+        if (FeatherOS.TaskbarStyle.edge === "top") {
             edges.push({ edge: "top", text: qsTr("Top") });
         }
         edges.push({ edge: "left", text: qsTr("Left") }, { edge: "right", text: qsTr("Right") });
         for (const choice of edges) {
-            entries.push({ text: choice.text, radio: true, checked: WildOS.TaskbarStyle.edge === choice.edge,
-                run: () => WildOS.TaskbarStyle.setEdge(choice.edge) });
+            entries.push({ text: choice.text, radio: true, checked: FeatherOS.TaskbarStyle.edge === choice.edge,
+                run: () => FeatherOS.TaskbarStyle.setEdge(choice.edge) });
         }
         entries.push({ separator: true });
         entries.push({ header: qsTr("Taskbar size") });
         for (const size of [40, 52, 64]) {
-            entries.push({ text: WildOS.TaskbarStyle.sizeName(size), radio: true,
-                checked: WildOS.TaskbarStyle.size === size,
-                run: () => WildOS.TaskbarStyle.setSize(size) });
+            entries.push({ text: FeatherOS.TaskbarStyle.sizeName(size), radio: true,
+                checked: FeatherOS.TaskbarStyle.size === size,
+                run: () => FeatherOS.TaskbarStyle.setSize(size) });
         }
         if (settingsEntry.count > 0) {
             entries.push({ text: qsTr("Taskbar settings"), icon: "menu-settings",
-                run: () => WildOS.AppLauncher.start(root, "org.wildos.settings", ["wildos-settings", "--page", "taskbar"]) });
+                run: () => FeatherOS.AppLauncher.start(root, "org.featheros.settings", ["featheros-settings", "--page", "taskbar"]) });
         }
         entries.push({ separator: true });
         entries.push({ text: qsTr("Show the desktop"), icon: "menu-desktop", shortcut: "Win+D",
             run: () => root.toggleDesktop() });
         taskbarMenu.entries = entries;
-        if (WildOS.TaskbarStyle.edge !== "bottom") {
-            const at = WildOS.TaskbarStyle.popupPosition(root, taskbarMenu.implicitWidth, taskbarMenu.implicitHeight, x, y);
+        if (FeatherOS.TaskbarStyle.edge !== "bottom") {
+            const at = FeatherOS.TaskbarStyle.popupPosition(root, taskbarMenu.implicitWidth, taskbarMenu.implicitHeight, x, y);
             taskbarMenu.x = Math.round(at.x);
             taskbarMenu.y = Math.round(at.y);
         } else {
@@ -1414,14 +1414,14 @@ Item {
     FolderListModel {
         id: taskManagerEntry
         folder: "file:///usr/share/applications"
-        nameFilters: ["org.wildos.taskmanager.desktop"]
+        nameFilters: ["org.featheros.taskmanager.desktop"]
         showDirs: false
     }
 
     FolderListModel {
         id: settingsEntry
         folder: "file:///usr/share/applications"
-        nameFilters: ["org.wildos.settings.desktop"]
+        nameFilters: ["org.featheros.settings.desktop"]
         showDirs: false
     }
 }

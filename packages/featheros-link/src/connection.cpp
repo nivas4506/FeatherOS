@@ -71,7 +71,7 @@ void Connection::startServer()
 
 void Connection::startClient(const QString &host, quint16 port)
 {
-    m_socket->connectToHostEncrypted(host, port, QStringLiteral("wildos-link"));
+    m_socket->connectToHostEncrypted(host, port, QStringLiteral("featheros-link"));
 }
 
 QString Connection::peerAddress() const
@@ -132,13 +132,13 @@ void Connection::readLines()
         m_lastHeard = QDateTime::currentMSecsSinceEpoch();
         // A second connection that only fetches a payload: no identity,
         // no keep-alive, closed once the bytes are sent.
-        if (!m_ready && packet.type == QLatin1String("wildos.payload.fetch")) {
+        if (!m_ready && packet.type == QLatin1String("featheros.payload.fetch")) {
             m_payload = true;
             m_keepAlive->stop();
             Q_EMIT payloadRequested(packet.body.value(QStringLiteral("packetId")).toInteger());
             return;
         }
-        if (!m_ready && packet.type == QLatin1String("wildos.call.audio")) {
+        if (!m_ready && packet.type == QLatin1String("featheros.call.audio")) {
             m_payload = true;
             m_keepAlive->stop();
             Q_EMIT streamRequested(packet);
@@ -197,7 +197,7 @@ void Connection::streamPayload(QIODevice *source, qint64 size)
     source->setParent(this);
     m_source = source;
     m_remaining = size;
-    m_socket->write(Packet::make(QStringLiteral("wildos.payload.start"), {{QStringLiteral("size"), size}}).serialise());
+    m_socket->write(Packet::make(QStringLiteral("featheros.payload.start"), {{QStringLiteral("size"), size}}).serialise());
     connect(m_socket, &QSslSocket::encryptedBytesWritten, this, &Connection::pump);
     pump();
 }

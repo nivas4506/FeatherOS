@@ -14,7 +14,7 @@ progress in the stages board 9.5 shows:
   office    Microsoft 365, if chosen
 
 Every step is resumable. Progress lives in the service's state file; after
-a restart (of the service, or of the PC: wildos-winmode-setup-resume.service
+a restart (of the service, or of the PC: featheros-winmode-setup-resume.service
 wakes the service at boot while a setup is under way) the worker carries on
 from the step it was on. Downloads continue where they stopped.
 """
@@ -64,12 +64,12 @@ TUNE_LIMIT = 2 * 3600
 # How long Windows has to answer its agent once started for a later stage.
 AGENT_WAIT = 600
 # The task a retry of the tune stage runs setup.ps1 from again.
-RERUN_TASK = "Wild OS setup again"
+RERUN_TASK = "FeatherOS setup again"
 # setup.ps1's steps, in order (guest/setup.ps1), for the "tune" stage.
 GUEST_STEPS = ["guest-tools", "shared-folder", "wild-guest", "remote-desktop", "account", "tuning", "updates",
                "known-folders", "office-policies", "startup-trim", "opengl", "theme", "ready-task"]
 
-TOOL_AGENT = "wildos-winmode (+https://wildos.io)"
+TOOL_AGENT = "featheros-winmode (+https://featheros.io)"
 VIRTIO_BASE = "https://fedorapeople.org/groups/virt/virtio-win/direct-downloads"
 # Microsoft's published generic installation key for Pro: installs Pro but
 # never activates. Every setup installs with it, so Windows is always Pro,
@@ -113,7 +113,7 @@ def is_iso(path):
 
 
 def runtime_installed():
-    p = subprocess.run(["dpkg-query", "-W", "-f=${db:Status-Status}", "wildos-winmode-runtime"],
+    p = subprocess.run(["dpkg-query", "-W", "-f=${db:Status-Status}", "featheros-winmode-runtime"],
                        capture_output=True, text=True)
     return p.stdout.strip() == "installed"
 
@@ -140,9 +140,9 @@ OFFLINE_TEXT = "Waiting for the internet. Setup carries on by itself as soon as 
 # The units apt-get runs in, outside Windows mode's own service: one that
 # installs, which is always let finish, and one that only refreshes the
 # package lists, which can be stopped at any point.
-APT_UNIT = "wildos-winmode-runtime-install"
-APT_REFRESH_UNIT = "wildos-winmode-apt-refresh"
-APT_LOG = "/run/wildos-winmode-apt.log"
+APT_UNIT = "featheros-winmode-runtime-install"
+APT_REFRESH_UNIT = "featheros-winmode-apt-refresh"
+APT_LOG = "/run/featheros-winmode-apt.log"
 
 
 def online():
@@ -374,7 +374,7 @@ def _read_windows(dev, out):
     where = subprocess.run(["findmnt", "-nro", "TARGET", "-S", dev], capture_output=True, text=True).stdout.strip()
     tmp = None
     if not where:
-        tmp = where = f"/run/wildos-winmode-probe-{os.getpid()}"
+        tmp = where = f"/run/featheros-winmode-probe-{os.getpid()}"
         os.makedirs(tmp, exist_ok=True)
         if subprocess.run(["mount", "-t", "ntfs3", "-o", "ro,nodev,nosuid,noexec", dev, tmp], capture_output=True).returncode != 0:
             os.rmdir(tmp)
@@ -675,7 +675,7 @@ class Setup:
         if virsh.state(self.cfg["domain"]) != "":
             return "Windows mode is set up on this PC already."
         # The answer file skips Windows' own licence screen, and the Office
-        # Deployment Tool's, so the terms are accepted in Wild OS instead and
+        # Deployment Tool's, so the terms are accepted in FeatherOS instead and
         # kept with the setup they were accepted for.
         terms = request.get("terms") if isinstance(request.get("terms"), dict) else {}
         o = request.get("options") or {}
@@ -1027,10 +1027,10 @@ class Setup:
             self.save(licence=lic)
         elif stage == "tune":
             self.save(tune_started=None, rerun_guest=True)
-            self.guest_cleanup(r"Remove-Item 'C:\ProgramData\WildOS\stage.json', 'C:\ProgramData\WildOS\ready.json' "
+            self.guest_cleanup(r"Remove-Item 'C:\ProgramData\FeatherOS\stage.json', 'C:\ProgramData\FeatherOS\ready.json' "
                                r"-Force -ErrorAction SilentlyContinue")
         elif stage == "office":
-            self.guest_cleanup(r"Remove-Item 'C:\ProgramData\WildOS\odt' -Recurse -Force -ErrorAction SilentlyContinue")
+            self.guest_cleanup(r"Remove-Item 'C:\ProgramData\FeatherOS\odt' -Recurse -Force -ErrorAction SilentlyContinue")
 
     def guest_cleanup(self, script):
         """Best effort: Windows may not be running to clear up after itself."""
@@ -1079,8 +1079,8 @@ class Setup:
             raise Problem("space", f"Windows mode needs {size_text(need)} free and this PC has {size_text(free)}.")
 
     def runtime(self):
-        """The virtual PC (QEMU, libvirt, wildos-rdp) is its own package, which
-        the Wild OS image leaves out so that people who never set up Windows
+        """The virtual PC (QEMU, libvirt, featheros-rdp) is its own package, which
+        the FeatherOS image leaves out so that people who never set up Windows
         mode never download it."""
         if runtime_installed():
             return
@@ -1111,7 +1111,7 @@ class Setup:
         if p.returncode != 0:
             log("apt-get update:", (p.stderr or p.stdout).strip()[-500:])
         self.check()
-        install = apt + ["install", "-y", "-qq", "--no-install-recommends", "wildos-winmode-runtime"]
+        install = apt + ["install", "-y", "-qq", "--no-install-recommends", "featheros-winmode-runtime"]
         p = self.apt(install, env, 3600, progress=True)
         if p.returncode != 0 and dpkg_interrupted(p):
             # An install cut off part way, by anything: finishing it is what
@@ -1122,7 +1122,7 @@ class Setup:
         if p.returncode != 0:
             log("apt-get:", (p.stderr or p.stdout).strip()[-500:])
             if apt_locked(p):
-                raise Problem("download", "Wild OS is installing updates. Try again when they've finished.")
+                raise Problem("download", "FeatherOS is installing updates. Try again when they've finished.")
             if dpkg_interrupted(p):
                 raise Problem("failed", "An earlier software install on this PC was left half done, and Windows mode "
                                         "couldn't finish it. Send it with Report a problem so we can put it right.",
@@ -1600,31 +1600,31 @@ class Setup:
         with open(os.path.join(SECRETS, "key")) as f:
             key = f.read().strip()
         host = socket.gethostname().split(".")[0].upper()
-        computer = (re.sub(r"[^A-Z0-9-]", "", host)[:13] or "WILDOS") + "-W"
+        computer = (re.sub(r"[^A-Z0-9-]", "", host)[:13] or "FEATHEROS") + "-W"
         self.svc.state["computer_name"] = computer
         self.svc.save_state()
         work = os.path.join(CACHE, "payload")
         shutil.rmtree(work, ignore_errors=True)
-        os.makedirs(os.path.join(work, "wildos"), mode=0o700)
+        os.makedirs(os.path.join(work, "featheros"), mode=0o700)
         with open(os.path.join(work, "autounattend.xml"), "w", encoding="utf-8") as f:
             f.write(render("autounattend.xml.in", {
                 "LANG": lang, "INPUT_LOCALE": keyboard, "TIMEZONE": xml_escape(tz), "COMPUTER_NAME": computer,
-                "ACCOUNT": self.cfg["account"], "PASSWORD": xml_escape(pw), "PRODUCT_KEY": key, "FULL_NAME": "Wild OS"}))
+                "ACCOUNT": self.cfg["account"], "PASSWORD": xml_escape(pw), "PRODUCT_KEY": key, "FULL_NAME": "FeatherOS"}))
         guest = os.path.join(config.DATA, "guest")
-        shutil.copy(os.path.join(guest, "setup.ps1"), os.path.join(work, "wildos", "setup.ps1"))
-        shutil.copy(os.path.join(guest, "opengl.ps1"), os.path.join(work, "wildos", "opengl.ps1"))
-        shutil.copy(os.path.join(guest, "tune.ps1"), os.path.join(work, "wildos", "tune.ps1"))
-        shutil.copy(self.cfg["guest_exe"], os.path.join(work, "wildos", "wild-guest.exe"))
+        shutil.copy(os.path.join(guest, "setup.ps1"), os.path.join(work, "featheros", "setup.ps1"))
+        shutil.copy(os.path.join(guest, "opengl.ps1"), os.path.join(work, "featheros", "opengl.ps1"))
+        shutil.copy(os.path.join(guest, "tune.ps1"), os.path.join(work, "featheros", "tune.ps1"))
+        shutil.copy(self.cfg["guest_exe"], os.path.join(work, "featheros", "wild-guest.exe"))
         plan = (self.rec.get("options") or {}).get("officePlan", "personal")
-        with open(os.path.join(work, "wildos", "office.xml"), "w", encoding="utf-8") as f:
+        with open(os.path.join(work, "featheros", "office.xml"), "w", encoding="utf-8") as f:
             f.write(office_config(plan, lang))
-        with open(os.path.join(work, "wildos", "settings.json"), "w", encoding="utf-8") as f:
+        with open(os.path.join(work, "featheros", "settings.json"), "w", encoding="utf-8") as f:
             json.dump({"host": self.cfg["host_address"], "guest": self.cfg["guest_address"],
                        "account": self.cfg["account"], "folders": self.cfg["folders"], "drive": self.cfg["drive"],
                        "transport": "rdp"}, f)
         out = PAYLOAD
         # Windows Setup looks for autounattend.xml at the root of every drive.
-        p = subprocess.run(["xorriso", "-as", "mkisofs", "-quiet", "-J", "-joliet-long", "-r", "-V", "WILDOS_SETUP",
+        p = subprocess.run(["xorriso", "-as", "mkisofs", "-quiet", "-J", "-joliet-long", "-r", "-V", "FEATHEROS_SETUP",
                             "-o", out + ".new", work], capture_output=True, text=True)
         # The answer file holds the guest password; only the ISO keeps it.
         shutil.rmtree(work, ignore_errors=True)
@@ -1660,7 +1660,7 @@ class Setup:
         cpus = max(2, min(8, os.cpu_count() or 4))
         with open("/proc/cpuinfo") as f:
             cpu_off = "svm" if re.search(r"\bsvm\b", f.read()) else "vmx"
-        vendor = _read("/sys/class/dmi/id/sys_vendor") or "Wild OS"
+        vendor = _read("/sys/class/dmi/id/sys_vendor") or "FeatherOS"
         product = _read("/sys/class/dmi/id/product_name") or "Windows mode"
         msdm = os.path.join(SECRETS, "msdm.bin")
         # libvirt attaches the licence table itself, so it also lets QEMU read
@@ -1851,7 +1851,7 @@ class Setup:
             if virsh.state(domain) in ("shut off", "saved"):
                 self.prepare_start(domain)
                 virsh.start(domain)
-            ready = self._guest_json(r"C:\ProgramData\WildOS\ready.json")
+            ready = self._guest_json(r"C:\ProgramData\FeatherOS\ready.json")
             if ready:
                 lic = dict(self.rec.get("licence") or {})
                 edition = str(ready.get("edition", ""))
@@ -1859,10 +1859,10 @@ class Setup:
                 self.save(licence=lic)
                 if lic["edition"] == "home":
                     # Windows 11 Home has no Remote Desktop host (brief 2.2).
-                    raise Problem("home", "This licence is for Windows 11 Home, which can't show Windows apps on Wild OS.",
+                    raise Problem("home", "This licence is for Windows 11 Home, which can't show Windows apps on FeatherOS.",
                                   retry=False)
                 break
-            stage = self._guest_json(r"C:\ProgramData\WildOS\stage.json") or {}
+            stage = self._guest_json(r"C:\ProgramData\FeatherOS\stage.json") or {}
             if stage.get("state") == "failed":
                 raise Problem("failed", "Windows couldn't finish getting ready. Try again.")
             name = stage.get("name")
@@ -1883,12 +1883,12 @@ class Setup:
         password = self.svc.new_guest_password()
         account = self.cfg["account"]
         script = rf"""$ErrorActionPreference = 'Stop'
-$cd = Get-PSDrive -PSProvider FileSystem | Where-Object {{ Test-Path "$($_.Root)wildos\setup.ps1" }} | Select-Object -First 1
+$cd = Get-PSDrive -PSProvider FileSystem | Where-Object {{ Test-Path "$($_.Root)featheros\setup.ps1" }} | Select-Object -First 1
 if (-not $cd) {{ throw 'the setup disc is missing' }}
-Remove-Item 'C:\ProgramData\WildOS\stage.json', 'C:\ProgramData\WildOS\ready.json' -Force -ErrorAction SilentlyContinue
+Remove-Item 'C:\ProgramData\FeatherOS\stage.json', 'C:\ProgramData\FeatherOS\ready.json' -Force -ErrorAction SilentlyContinue
 $pw = '{password}'
 Set-LocalUser -Name '{account}' -Password (ConvertTo-SecureString $pw -AsPlainText -Force)
-$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$($cd.Root)wildos\setup.ps1`""
+$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$($cd.Root)featheros\setup.ps1`""
 Register-ScheduledTask -TaskName '{RERUN_TASK}' -Action $a -User '{account}' -Password $pw -RunLevel Highest -Force | Out-Null
 Start-ScheduledTask -TaskName '{RERUN_TASK}'
 'started'
@@ -1918,10 +1918,10 @@ Start-ScheduledTask -TaskName '{RERUN_TASK}'
         _, have, _ = qga.powershell(domain, check, 30)
         if have.strip() != "True":
             script = r"""$ErrorActionPreference = 'Stop'
-$d = 'C:\ProgramData\WildOS\odt'
+$d = 'C:\ProgramData\FeatherOS\odt'
 New-Item -ItemType Directory -Force $d | Out-Null
-$cd = Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path "$($_.Root)wildos\office.xml" } | Select-Object -First 1
-Copy-Item "$($cd.Root)wildos\office.xml" "$d\office.xml" -Force
+$cd = Get-PSDrive -PSProvider FileSystem | Where-Object { Test-Path "$($_.Root)featheros\office.xml" } | Select-Object -First 1
+Copy-Item "$($cd.Root)featheros\office.xml" "$d\office.xml" -Force
 Invoke-WebRequest -UseBasicParsing 'https://officecdn.microsoft.com/pr/wsus/setup.exe' -OutFile "$d\setup.exe"
 $sig = Get-AuthenticodeSignature "$d\setup.exe"
 if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notlike '*O=Microsoft Corporation*') { throw "setup.exe signature: $($sig.Status)" }
@@ -1962,7 +1962,7 @@ $p = Start-Process "$d\setup.exe" -ArgumentList '/configure', "$d\office.xml" -W
         # Upkeep keeps tune.ps1 current only in a Windows that has it, which
         # a setup started before it shipped does not.
         try:
-            code, out, _ = qga.powershell(domain, r"(Get-Content -Raw 'C:\ProgramData\WildOS\tune.json' | ConvertFrom-Json).version", 30)
+            code, out, _ = qga.powershell(domain, r"(Get-Content -Raw 'C:\ProgramData\FeatherOS\tune.json' | ConvertFrom-Json).version", 30)
             if code == 0 and out.strip():
                 self.svc.state["tune"] = out.strip().splitlines()[-1]
                 self.svc.save_state()

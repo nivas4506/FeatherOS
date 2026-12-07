@@ -6,8 +6,8 @@
 
 namespace
 {
-const QString storeDir = QStringLiteral("/etc/wildos");
-const QString store = QStringLiteral("/etc/wildos/advanced-protection");
+const QString storeDir = QStringLiteral("/etc/featheros");
+const QString store = QStringLiteral("/etc/featheros/advanced-protection");
 const char group[] = "RemoveDetails";
 }
 
@@ -27,7 +27,7 @@ Protection *Protection::create(QQmlEngine *, QJSEngine *)
 Protection::Protection(QObject *parent)
     : QObject(parent)
     , m_watcher(new QFileSystemWatcher(this))
-    , m_config(KSharedConfig::openConfig(QStringLiteral("wildosfilesrc")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("featherosfilesrc")))
 {
     // The helper replaces the file rather than writing into it, so the
     // folder is watched for it coming back.

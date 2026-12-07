@@ -1,7 +1,7 @@
 #!/bin/sh
 # Turns the system's daily update check on or off: apt's two timers, which
 # belong to the whole computer rather than one account. It runs as root
-# through pkexec under the org.wildos.update-checks policy, so it takes only
+# through pkexec under the org.featheros.update-checks policy, so it takes only
 # "on" or "off" and touches nothing else.
 set -eu
 

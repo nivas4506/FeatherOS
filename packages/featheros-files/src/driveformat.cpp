@@ -23,11 +23,11 @@ Q_DECLARE_METATYPE(ManagedObjects)
 namespace
 {
 // Settings > Privacy and security > Advanced protection's "Password-locked
-// USB sticks" (usb_encrypt in /etc/wildos/advanced-protection, on unless it
+// USB sticks" (usb_encrypt in /etc/featheros/advanced-protection, on unless it
 // says off): off, the format window leaves "Encrypt this drive" out.
 bool encryptOffered()
 {
-    QFile store(QStringLiteral("/etc/wildos/advanced-protection"));
+    QFile store(QStringLiteral("/etc/featheros/advanced-protection"));
     bool on = true;
     if (store.open(QIODevice::ReadOnly | QIODevice::Text)) {
         while (!store.atEnd()) {
@@ -266,7 +266,7 @@ Outcome run(const Request &request)
         return {false, QCoreApplication::translate("DriveFormat", "The drive isn't plugged in any more."), {}};
     }
     if (!allowed(objects, target)) {
-        return {false, QCoreApplication::translate("DriveFormat", "Files only formats removable drives, never the one Wild OS runs from."), {}};
+        return {false, QCoreApplication::translate("DriveFormat", "Files only formats removable drives, never the one FeatherOS runs from."), {}};
     }
     const InterfaceProps targetIfaces = objects.value(QDBusObjectPath(target));
     const QVariantMap block = targetIfaces.value(blockIface);

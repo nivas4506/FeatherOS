@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // The readings at the foot of the page list (10.9): the liquid's
 // temperature over the pump and fan speeds, whichever page is open. Fans

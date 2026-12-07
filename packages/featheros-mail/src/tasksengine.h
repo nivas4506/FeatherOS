@@ -31,9 +31,9 @@ class QJSEngine;
 // STATUS and COMPLETED, PRIORITY (1 for Important, as Apple Reminders and
 // Thunderbird read it), RRULE, a VALARM at an absolute time, ATTACH with
 // the file inline, CREATED. Two things have no field:
-//  - My day: X-WILDOS-MYDAY, the date it was added, so it empties itself
+//  - My day: X-FEATHEROS-MYDAY, the date it was added, so it empties itself
 //    each morning as Microsoft To Do's does.
-//  - Steps: one X-WILDOS-STEP per step, its text after "[ ] " or "[x] ".
+//  - Steps: one X-FEATHEROS-STEP per step, its text after "[ ] " or "[x] ".
 // CalDAV servers keep X- properties with the task; Google's task lists keep
 // only the title, notes, due date and done, so a task there loses the rest.
 class TasksEngine : public QObject

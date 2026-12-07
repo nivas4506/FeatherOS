@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // Remote's home window (RemoteHosts.dc, RemoteStart.dc): the title bar with
 // the address box, the side column, and the hosts, keychain, snippets,
@@ -182,7 +182,7 @@ UI.AppWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 24
                 height: 24
-                source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+                source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
                 sourceSize: Qt.size(48, 48)
             }
             UI.Label {

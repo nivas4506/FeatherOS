@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.private.battery
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // More power settings, after Windows' "Lid and power button controls": what
 // closing the lid and pressing the power button do, when the screen dims,
@@ -77,7 +77,7 @@ PageScroll {
     }
 
     // The low battery profile is powerdevil's third, used below the low
-    // battery level. Wild OS shows two like Windows, so the battery choice
+    // battery level. FeatherOS shows two like Windows, so the battery choice
     // covers it too and the lid never behaves differently at 9%.
     function setButtonAction(profile, key, value) {
         System.setConfig("powerdevilrc", profile + "/SuspendAndShutdown", key, value);
@@ -313,7 +313,7 @@ PageScroll {
                 UI.SettingRow {
                     iconName: "battery"
                     title: qsTr("Critical battery level")
-                    description: qsTr("Below this, Wild OS acts before the battery runs out")
+                    description: qsTr("Below this, FeatherOS acts before the battery runs out")
 
                     UI.ComboBox {
                         anchors.verticalCenter: parent.verticalCenter

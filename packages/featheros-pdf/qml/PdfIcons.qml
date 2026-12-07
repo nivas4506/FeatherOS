@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // PDF's own line icons, on the system set's 24px grid and stroke, taken
-// from the board (AppPdf.dc). Anything not here comes from WildOS.UI Icons.
+// from the board (AppPdf.dc). Anything not here comes from FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "pages": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V5a2 2 0 0 1 2 -2zM9 3v18",

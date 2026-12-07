@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs as root each time USBGuard stops (usbguard.service.d/wildos-release.conf).
+# Runs as root each time USBGuard stops (usbguard.service.d/featheros-release.conf).
 # While USBGuard runs it holds every new device back by setting each USB
 # controller's authorized_default to 0. USBGuard 1.1 leaves it at 0 when it
 # stops, even with RestoreControllerDeviceState, so turning USB protection off

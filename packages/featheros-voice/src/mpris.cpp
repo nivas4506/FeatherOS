@@ -11,7 +11,7 @@
 namespace
 {
 const QString objectPath = QStringLiteral("/org/mpris/MediaPlayer2");
-const QString serviceName = QStringLiteral("org.mpris.MediaPlayer2.wildosvoice");
+const QString serviceName = QStringLiteral("org.mpris.MediaPlayer2.featherosvoice");
 const QString playerInterface = QStringLiteral("org.mpris.MediaPlayer2.Player");
 
 // MPRIS counts in microseconds, Player in milliseconds.
@@ -75,7 +75,7 @@ QString MprisRoot::identity() const
 
 QString MprisRoot::desktopEntry() const
 {
-    return QStringLiteral("org.wildos.voice");
+    return QStringLiteral("org.featheros.voice");
 }
 
 void MprisRoot::Raise()
@@ -128,7 +128,7 @@ QString MprisPlayer::playbackStatus() const
 QDBusObjectPath MprisPlayer::trackId() const
 {
     return QDBusObjectPath(Player::instance()->path().isEmpty() ? QStringLiteral("/org/mpris/MediaPlayer2/TrackList/NoTrack")
-                                                               : QStringLiteral("/org/wildos/voice/recording"));
+                                                               : QStringLiteral("/org/featheros/voice/recording"));
 }
 
 QVariantMap MprisPlayer::metadata() const

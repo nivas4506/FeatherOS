@@ -18,7 +18,7 @@
 namespace
 {
 const QString openrgb = QStringLiteral("/usr/bin/openrgb");
-const QString serverUnit = QStringLiteral("wildos-openrgb.service");
+const QString serverUnit = QStringLiteral("featheros-openrgb.service");
 const QString login1 = QStringLiteral("org.freedesktop.login1");
 const QString upower = QStringLiteral("org.freedesktop.UPower");
 const QString properties = QStringLiteral("org.freedesktop.DBus.Properties");
@@ -41,7 +41,7 @@ void getProperty(const QDBusConnection &bus, const QString &service, const QStri
 
 Lighting::Lighting(QObject *parent)
     : QObject(parent)
-    , m_wildos(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+    , m_featheros(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc"))))
     , m_globals(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kdeglobals"))))
 {
     // Settings writes several keys at once; act on the last of them.
@@ -52,7 +52,7 @@ Lighting::Lighting(QObject *parent)
     m_retry.setInterval(500);
     connect(&m_retry, &QTimer::timeout, this, &Lighting::waitForServer);
 
-    connect(m_wildos.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+    connect(m_featheros.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("Underglow") || group.name() == QLatin1String("Lighting")) {
             readSettings();
         }
@@ -73,10 +73,10 @@ Lighting::Lighting(QObject *parent)
     connect(&m_lights, &Lights::legacyWanted, this, &Lighting::apply);
     // Cooler's "Turn on" is the same switch as the one in Settings.
     connect(&m_lights, &Lights::onRequested, this, [this](bool on) {
-        KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-        wildos->reparseConfiguration();
-        wildos->group(QStringLiteral("Lighting")).writeEntry("Rgb", on, KConfig::Notify);
-        wildos->sync();
+        KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+        featheros->reparseConfiguration();
+        featheros->group(QStringLiteral("Lighting")).writeEntry("Rgb", on, KConfig::Notify);
+        featheros->sync();
         readSettings();
     });
 
@@ -87,10 +87,10 @@ Lighting::Lighting(QObject *parent)
 
 void Lighting::readSettings()
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->reparseConfiguration();
-    m_rgb = wildos->group(QStringLiteral("Lighting")).readEntry("Rgb", false);
-    const KConfigGroup glow = wildos->group(QStringLiteral("Underglow"));
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->reparseConfiguration();
+    m_rgb = featheros->group(QStringLiteral("Lighting")).readEntry("Rgb", false);
+    const KConfigGroup glow = featheros->group(QStringLiteral("Underglow"));
     m_colour = glow.readEntry("Colour", QString());
     m_custom = glow.readEntry("Custom", QString());
     m_effect = glow.readEntry("Effect", QString());
@@ -265,7 +265,7 @@ void Lighting::run(const QStringList &arguments, std::function<void(const QStrin
     // --nodetect: if the server has gone, the command does nothing rather
     // than open the devices itself. Its settings stay apart from the
     // server's and out of ~/.config.
-    const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/wildos/openrgb-client");
+    const QString config = QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/featheros/openrgb-client");
     QDir().mkpath(config);
 
     m_running = new QProcess(this);

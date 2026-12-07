@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // Format... for a USB stick, SD card or external drive, after Windows 11's
 // Format dialog: a file system (exFAT first, as it works everywhere), the

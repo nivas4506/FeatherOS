@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One of the four cooling modes (10.10): its name in 14px weight 600 over
 // a line saying what it is like to live with. The chosen one takes the

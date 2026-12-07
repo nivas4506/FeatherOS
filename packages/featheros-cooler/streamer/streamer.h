@@ -59,7 +59,7 @@ private:
     KSharedConfig::Ptr m_config;
     KConfigWatcher::Ptr m_watcher;
 
-    // From wildoscoolerrc.
+    // From featheroscoolerrc.
     QString m_face;
     bool m_showFaces = true;
     bool m_showMark = true;

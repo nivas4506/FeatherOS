@@ -9,16 +9,16 @@
 # and unpack a test buffer on this PC.
 set -u
 
-DIR=/usr/lib/x86_64-linux-gnu/wildos-zlib-ng
-CONF=/etc/ld.so.conf.d/00-wildos-zlib-ng.conf
-SHARE=/usr/share/wildos-zlib-ng
+DIR=/usr/lib/x86_64-linux-gnu/featheros-zlib-ng
+CONF=/etc/ld.so.conf.d/00-featheros-zlib-ng.conf
+SHARE=/usr/share/featheros-zlib-ng
 
 use_system() {
     if [ -e "$CONF" ]; then
         rm -f "$CONF"
         ldconfig
     fi
-    logger -t wildos-zlib-ng "using the system's zlib: $1" 2>/dev/null || true
+    logger -t featheros-zlib-ng "using the system's zlib: $1" 2>/dev/null || true
     exit 0
 }
 
@@ -39,7 +39,7 @@ if dpkg --compare-versions "$system" gt "$ours"; then
     use_system "zlib1g is $system, this build stands in for $ours"
 fi
 
-if ! LD_LIBRARY_PATH=$DIR /usr/libexec/wildos/zlib-ng-selftest >/dev/null 2>&1; then
+if ! LD_LIBRARY_PATH=$DIR /usr/libexec/featheros/zlib-ng-selftest >/dev/null 2>&1; then
     use_system "the self-test failed"
 fi
 

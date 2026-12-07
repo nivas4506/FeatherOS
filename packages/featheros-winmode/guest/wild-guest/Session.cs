@@ -9,21 +9,21 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-namespace WildOS.Guest
+namespace FeatherOS.Guest
 {
     // The session helper: "wild-guest.exe --session", started by the
     // service in each session of the Windows mode account. It lists that
     // session's windows, starts programs inside it, so every app after the
-    // first joins the one RemoteApp connection Wild OS holds, and applies
-    // Wild OS's colours. It has no window of its own, so RemoteApp never
+    // first joins the one RemoteApp connection FeatherOS holds, and applies
+    // FeatherOS's colours. It has no window of its own, so RemoteApp never
     // shows it and Windows still ends the session's apps as it normally
     // would.
     static class SessionHelper
     {
         // The account's own folder: the session runs with its ordinary,
-        // non-elevated rights, which cannot write to ProgramData\WildOS.
+        // non-elevated rights, which cannot write to ProgramData\FeatherOS.
         static readonly string SessionLog = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"WildOS\wild-guest-session.log");
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"FeatherOS\wild-guest-session.log");
 
         // Year 9999, the last moment a DateTime holds.
         public const long MaxUnixMs = 253402300799000;
@@ -40,7 +40,7 @@ namespace WildOS.Guest
             {
                 try
                 {
-                    var p = new NamedPipeClientStream(".", "wildos-guest", PipeDirection.InOut, PipeOptions.Asynchronous);
+                    var p = new NamedPipeClientStream(".", "featheros-guest", PipeDirection.InOut, PipeOptions.Asynchronous);
                     p.Connect(2000);
                     pipe = p;
                 }
@@ -89,7 +89,7 @@ namespace WildOS.Guest
         }
 
         // Once a second is plenty for noticing that the last app closed and
-        // costs nothing measurable; Wild OS asks about a new window directly
+        // costs nothing measurable; FeatherOS asks about a new window directly
         // the moment it sees one, so taskbar grouping does not wait for it.
         static void Watch()
         {
@@ -130,7 +130,7 @@ namespace WildOS.Guest
         // Windows still thinks is open), and once more a moment later for
         // apps that paint late. Mapping the drive can take up to a minute,
         // so all of it runs beside the window list, which must keep going:
-        // Wild OS reads from it whether an app is still open.
+        // FeatherOS reads from it whether an app is still open.
         static void OnConnect(bool redraw)
         {
             var t = new Thread(delegate ()
@@ -149,16 +149,16 @@ namespace WildOS.Guest
             t.Start();
         }
 
-        // Z: is the folders Wild OS shares through the RemoteApp connection
-        // (FreeRDP's /drive:wildos), which exists only while it is connected,
+        // Z: is the folders FeatherOS shares through the RemoteApp connection
+        // (FreeRDP's /drive:featheros), which exists only while it is connected,
         // so it is mapped again on every connect. \\tsclient appears a moment
-        // after the connection does, and on a slow PC (Wild OS itself in a
+        // after the connection does, and on a slow PC (FeatherOS itself in a
         // virtual machine) that moment can be most of a minute.
         static string SharedDrive()
         {
             try
             {
-                var settings = Json.ParseObject(File.ReadAllText(@"C:\ProgramData\WildOS\settings.json"));
+                var settings = Json.ParseObject(File.ReadAllText(@"C:\ProgramData\FeatherOS\settings.json"));
                 string d = Json.Str(settings, "drive");
                 if (!string.IsNullOrEmpty(d)) return d + ":";
             }
@@ -166,7 +166,7 @@ namespace WildOS.Guest
             return "Z:";
         }
 
-        const string Share = @"\\tsclient\wildos";
+        const string Share = @"\\tsclient\featheros";
 
         static bool Mapped(string drive)
         {
@@ -425,7 +425,7 @@ namespace WildOS.Guest
 
         // Whether this start ("once", from the agent) hasn't been seen: the
         // last few are kept beside the session's log. A start without one
-        // (an older Wild OS) always runs.
+        // (an older FeatherOS) always runs.
         static bool FirstTime(string once)
         {
             if (string.IsNullOrEmpty(once)) return true;

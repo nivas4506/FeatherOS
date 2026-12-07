@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The column names over a track table: #, Title, Artist, the heart's
 // column and a clock over the lengths, 12px subtle on a hairline. It sits

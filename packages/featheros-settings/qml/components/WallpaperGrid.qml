@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // The installed wallpapers as a grid of thumbnails; the current one gets an
 // accent edge and a tick. Cells are sized from the width the page gives the

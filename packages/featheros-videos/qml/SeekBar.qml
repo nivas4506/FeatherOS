@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The seek bar over the picture (AppVideos.dc): a 5px track, the accent up
 // to a 12px white knob, and a dark tick where each chapter starts. Under

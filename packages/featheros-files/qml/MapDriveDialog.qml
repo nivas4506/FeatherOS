@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // Map network drive, as in File Explorer: a shared folder on another
 // computer or a NAS joins This computer and the sidebar, and opens at

@@ -1,7 +1,7 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
-// A WildOS.UI dialog filling its DialogHost window: the window is the
+// A FeatherOS.UI dialog filling its DialogHost window: the window is the
 // dialog, so there is no scrim and no margin round it.
 UI.Dialog {
     id: control

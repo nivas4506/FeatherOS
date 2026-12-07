@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Office
-import WildOS.UI as UI
+import FeatherOS.Office
+import FeatherOS.UI as UI
 
 // Write's, Tables' or Slides' loading splash (boards 12.5 and 12.17) while LibreOffice starts a
 // document cold, in place of LibreOffice's own.
@@ -12,7 +12,7 @@ UI.LoadingSplash {
     property bool launching: false
 
     appName: Office.appName
-    iconSource: Qt.resolvedUrl(Office.tables ? "data/org.wildos.tables.svg" : Office.slides ? "data/org.wildos.slides.svg" : "data/org.wildos.write.svg")
+    iconSource: Qt.resolvedUrl(Office.tables ? "data/org.featheros.tables.svg" : Office.slides ? "data/org.featheros.slides.svg" : "data/org.featheros.write.svg")
     accent: Office.tables ? "#2fd48a" : Office.slides ? "#ff8a5b" : "#9d7bff"
     accentDeep: Office.tables ? "#0d7a49" : Office.slides ? "#e0452a" : "#5631c9"
     status: launching ? qsTr("Starting up")

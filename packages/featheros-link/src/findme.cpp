@@ -13,7 +13,7 @@ namespace
 {
 const QString Server = QStringLiteral("org.freedesktop.Notifications");
 const QString ServerPath = QStringLiteral("/org/freedesktop/Notifications");
-const QString Sound = QStringLiteral("/usr/share/sounds/wildos/stereo/bell.oga");
+const QString Sound = QStringLiteral("/usr/share/sounds/featheros/stereo/bell.oga");
 const QString Fallback = QStringLiteral("/usr/share/sounds/freedesktop/stereo/bell.oga");
 }
 
@@ -48,7 +48,7 @@ void FindMe::start(const QString &deviceId)
         QStringLiteral("Notify"), tr("Phone"), 0u, QStringLiteral("phone"),
         tr("%1 is looking for this computer").arg(device ? device->name : tr("Your phone")), QString(),
         QStringList{QStringLiteral("stop"), tr("Stop")},
-        QVariantMap{{QStringLiteral("urgency"), QVariant::fromValue(uchar(2))}, {QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.Settings")}}, 0);
+        QVariantMap{{QStringLiteral("urgency"), QVariant::fromValue(uchar(2))}, {QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.Settings")}}, 0);
     m_notification = reply.isValid() ? reply.value() : 0;
     ringOnce();
 }

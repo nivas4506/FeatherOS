@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The left column of the sheet: the mark and name, then the steps, ticked
 // off as they are done.
@@ -12,7 +12,7 @@ Item {
     // The first boot setup session has no later: there is no account yet.
     property bool canLeave: true
 
-    // Wild OS asks once, but never traps anyone: this closes the welcome
+    // FeatherOS asks once, but never traps anyone: this closes the welcome
     // without marking it done, so it comes back at the next sign-in.
     signal later()
     property var steps: [qsTr("Welcome"), qsTr("Make it feel like home"), qsTr("Bring your files across"), qsTr("Your privacy"), qsTr("Apps to get started")]
@@ -58,7 +58,7 @@ Item {
 
             UI.Label {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Wild OS"
+                text: "FeatherOS"
                 size: 17
                 font.weight: UI.Style.weightSemiBold
             }

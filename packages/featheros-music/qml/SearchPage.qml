@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // Search through titles, artists and albums as you type: matching artists
 // and albums as covers, then the songs. The field stays above the results;

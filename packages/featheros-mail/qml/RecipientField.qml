@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // To, Cc or Bcc (MailMsCompose.dc): each address becomes a chip with the
 // person's initials once a comma, Enter or Tab follows it. A focus scope,

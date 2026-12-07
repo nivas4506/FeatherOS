@@ -37,7 +37,7 @@ namespace
 const QColor inkColour(0x1f, 0x2a, 0x6b);
 const QColor highlightColour(0xff, 0xe5, 0x8a);
 // Text added with the Text tool and the signing date. Liberation Sans is
-// installed with Wild OS and has Helvetica's widths, so what is typed on
+// installed with FeatherOS and has Helvetica's widths, so what is typed on
 // the page and what Poppler embeds for it line up.
 const QString textFamily = QStringLiteral("Liberation Sans");
 
@@ -349,7 +349,7 @@ void PdfDocument::touch(int page)
 
 QString PdfDocument::nextName()
 {
-    return QStringLiteral("wildos-pdf-%1-%2").arg(QDateTime::currentMSecsSinceEpoch()).arg(++m_names);
+    return QStringLiteral("featheros-pdf-%1-%2").arg(QDateTime::currentMSecsSinceEpoch()).arg(++m_names);
 }
 
 QVariantMap PdfDocument::selectText(int index, const QPointF &from, const QPointF &to)

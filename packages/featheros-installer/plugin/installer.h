@@ -44,7 +44,7 @@ class Installer : public QObject
     Q_PROPERTY(bool keySaved MEMBER m_keySaved NOTIFY keySavedChanged)
     Q_PROPERTY(QVariantList drives READ drives NOTIFY drivesChanged)
     /// "install" when the USB menu started straight into the installer
-    /// (wildos.mode=install), so there is no trial desktop behind it.
+    /// (featheros.mode=install), so there is no trial desktop behind it.
     Q_PROPERTY(QString startMode READ startMode CONSTANT)
 
 public:
@@ -88,7 +88,7 @@ public:
     QVariantList drives() const { return m_drives; }
     QString startMode() const;
     /// Lists USB drives the key can be saved on: removable, writable, with
-    /// a file system Windows and Wild OS can both read.
+    /// a file system Windows and FeatherOS can both read.
     Q_INVOKABLE void refreshDrives();
     /// Saves the key as a text file on @p device; returns "" or what went wrong.
     Q_INVOKABLE QString saveKey(const QString &device);

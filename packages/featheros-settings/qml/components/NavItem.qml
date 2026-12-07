@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A navigation entry: 38px, line icon and label. The current one gets the
 // selected fill, a short accent bar and an accent icon, as in the design;

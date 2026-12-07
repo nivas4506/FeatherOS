@@ -7,7 +7,7 @@
 #include <QQmlEngine>
 #include <QVariantMap>
 
-// ~/.config/wildosedgewidgetsrc, shared with Settings:
+// ~/.config/featherosedgewidgetsrc, shared with Settings:
 //
 //   [General]            Enabled, Style (cards or bare), Reserve
 //   [Display][<output>]  Top, Bottom, Left, Right: ordered widget ids

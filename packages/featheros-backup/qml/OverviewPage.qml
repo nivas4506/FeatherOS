@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Overview (AppBackup.dc): how the backups stand, the drive, the next
 // backup and the encryption, what's included and what's kept, with the

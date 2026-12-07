@@ -17,7 +17,7 @@
 #endif
 
 static double S = 1.0;
-static char assets_dir[256] = "/usr/share/wildos-startup";
+static char assets_dir[256] = "/usr/share/featheros-startup";
 
 void sm_ui_assets(const char *dir)
 {
@@ -291,7 +291,7 @@ static cairo_surface_t *backdrop(int w, int h)
 }
 
 static const struct { unsigned from, to; double to_at; } tile_fill[] = {
-    [K_WILDOS] = { 0x262b4a, 0x10121f, 0.7 },
+    [K_FEATHEROS] = { 0x262b4a, 0x10121f, 0.7 },
     [K_WINDOWS] = { 0x58b6ff, 0x1565d8, 1 },
     [K_LINUX] = { 0x4fc3a1, 0x1c6b63, 1 },
     [K_USB] = { 0x8b93a8, 0x454b5e, 1 },
@@ -314,7 +314,7 @@ static void tile(cairo_t *cr, enum sm_kind kind, double x, double y, double size
     cairo_pattern_destroy(p);
 
     switch (kind) {
-    case K_WILDOS: {
+    case K_FEATHEROS: {
         double s = size * (selected ? 104.0 / 168 : 82.0 / 132);
         logo(cr, x + (size - s) / 2, y + (size - s) / 2, s);
         break;
@@ -487,7 +487,7 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
         else if (ui->focus == F_SHUTDOWN)
             snprintf(sub, sizeof sub, "%s", tr("Turn this PC off."));
         else if (sel->kind == K_RESTORE)
-            snprintf(sub, sizeof sub, "%s", tr("Start Wild OS as it was on an earlier day."));
+            snprintf(sub, sizeof sub, "%s", tr("Start FeatherOS as it was on an earlier day."));
         else if (ui->selected == ui->default_index)
             snprintf(sub, sizeof sub, tr("This PC starts %s by default."), sel->name);
         else
@@ -591,7 +591,7 @@ static void tiles_view(cairo_t *cr, const struct sm_ui *ui, double top)
 static void points_view(cairo_t *cr, const struct sm_ui *ui, double top)
 {
     header(cr, ui, top + px(96), tr("Restore points"),
-           tr("Start Wild OS as it was then, to look. Nothing on the disk changes."));
+           tr("Start FeatherOS as it was then, to look. Nothing on the disk changes."));
     double w = px(560), rh = px(52), x = (ui->w - w) / 2, y = top + px(300);
     int rows = (int)((ui->h - px(150) - y) / rh);
     if (rows > ui->point_count)

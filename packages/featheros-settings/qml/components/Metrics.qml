@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // The Settings window's own layout measurements from Settings.dc.html.
-// Colours, type sizes and radii come from WildOS.UI's Style.
+// Colours, type sizes and radii come from FeatherOS.UI's Style.
 QtObject {
     readonly property int navWidth: 300
     readonly property int contentLeft: 20

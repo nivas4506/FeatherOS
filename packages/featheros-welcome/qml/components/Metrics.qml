@@ -4,7 +4,7 @@ import QtQuick
 
 // The welcome sheet's own measurements from the four Welcome artboards
 // (Welcome, BringFiles, WelcomePrivacy, StarterApps). Colours, text sizes
-// and the accent come from WildOS.UI, which follows the accent picked in
+// and the accent come from FeatherOS.UI, which follows the accent picked in
 // step 2 as soon as it is written.
 QtObject {
     readonly property int radiusSheet: 20

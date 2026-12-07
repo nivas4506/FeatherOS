@@ -42,7 +42,7 @@ QScreen *screenNamed(const QString &name)
 // delay people picked carry over.
 KConfigGroup settings()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosscreenshotrc"))->group(QStringLiteral("General"));
+    return KSharedConfig::openConfig(QStringLiteral("featherosscreenshotrc"))->group(QStringLiteral("General"));
 }
 
 void putOnClipboard(const QImage &image)
@@ -524,16 +524,16 @@ void CaptureApp::finish(const QImage &image)
 
     const QUrl file = QUrl::fromLocalFile(path);
     auto *notification = new KNotification(QStringLiteral("captured"));
-    notification->setComponentName(QStringLiteral("wildos-screenshot"));
+    notification->setComponentName(QStringLiteral("featheros-screenshot"));
     notification->setTitle(tr("Screenshot copied"));
     notification->setText(saved            ? tr("Also saved to Pictures › Screenshots.")
                               : m_autoSave ? tr("It could not be saved to Pictures › Screenshots, so paste it somewhere soon.")
                                            : tr("Paste it wherever you need it."));
-    notification->setIconName(QStringLiteral("wildos-capture"));
+    notification->setIconName(QStringLiteral("featheros-capture"));
     // Kept in the list after the toast goes, with its buttons still working
     // while this program waits for them.
     notification->setHint(QStringLiteral("resident"), true);
-    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.screenshot"));
+    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.screenshot"));
     if (saved) {
         notification->setUrls({file});
         auto *open = notification->addDefaultAction(tr("Open"));
@@ -561,12 +561,12 @@ void CaptureApp::recordingFinished(const QString &path)
 {
     const QUrl file = QUrl::fromLocalFile(path);
     auto *notification = new KNotification(QStringLiteral("recorded"));
-    notification->setComponentName(QStringLiteral("wildos-screenshot"));
+    notification->setComponentName(QStringLiteral("featheros-screenshot"));
     notification->setTitle(tr("Screen recording saved"));
     notification->setText(tr("In Videos › Screen recordings."));
-    notification->setIconName(QStringLiteral("wildos-capture"));
+    notification->setIconName(QStringLiteral("featheros-capture"));
     notification->setHint(QStringLiteral("resident"), true);
-    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.screenshot"));
+    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.screenshot"));
     notification->setUrls({file});
     auto *play = notification->addDefaultAction(tr("Play"));
     connect(play, &KNotificationAction::activated, this, [this, file, notification] {
@@ -591,11 +591,11 @@ void CaptureApp::recordingFinished(const QString &path)
 void CaptureApp::notifyFailure(const QString &title, const QString &text)
 {
     auto *notification = new KNotification(QStringLiteral("failed"));
-    notification->setComponentName(QStringLiteral("wildos-screenshot"));
+    notification->setComponentName(QStringLiteral("featheros-screenshot"));
     notification->setTitle(title);
     notification->setText(text);
     notification->setIconName(QStringLiteral("dialog-warning"));
-    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.screenshot"));
+    notification->setHint(QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.screenshot"));
     connect(notification, &KNotification::closed, this, &CaptureApp::quitWhenIdle);
     m_notifications.append(notification);
     notification->sendEvent();

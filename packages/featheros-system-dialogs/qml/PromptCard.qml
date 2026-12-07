@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One system prompt as SystemPrompts.dc draws them: dialog glass at radius
 // 14 with a 0.12 edge and the 0 30px 80px shadow; a 40px picture beside a

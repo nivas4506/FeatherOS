@@ -32,8 +32,8 @@
 
 namespace
 {
-const QString statusTool = QStringLiteral("/usr/libexec/wildos/security-status");
-const QString defaultWallpaper = QStringLiteral("/usr/share/wallpapers/WildOS");
+const QString statusTool = QStringLiteral("/usr/libexec/featheros/security-status");
+const QString defaultWallpaper = QStringLiteral("/usr/share/wallpapers/FeatherOS");
 
 QString readFile(const QString &path)
 {
@@ -90,13 +90,13 @@ QString largestImage(const QString &package)
 // chosen under another theme stays a still image.
 QString wallpaperPluginFor(const QString &path)
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->reparseConfiguration();
-    const QString id = wildos->group(QStringLiteral("Theme")).readEntry("Id");
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->reparseConfiguration();
+    const QString id = featheros->group(QStringLiteral("Theme")).readEntry("Id");
     if (id.isEmpty()) {
         return {};
     }
-    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("wildos/themes/%1.json").arg(id)));
+    QFile file(QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("featheros/themes/%1.json").arg(id)));
     if (!file.open(QIODevice::ReadOnly)) {
         return {};
     }
@@ -183,9 +183,9 @@ System::System(QObject *parent)
     refreshSecurity();
     readProtectionLevel();
     {
-        KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-        m_taskbarFloating = wildos->group(QStringLiteral("Taskbar")).readEntry("Style") == QLatin1String("floating");
-        m_taskbarPosition = wildos->group(QStringLiteral("Taskbar")).readEntry("Position", QStringLiteral("bottom"));
+        KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+        m_taskbarFloating = featheros->group(QStringLiteral("Taskbar")).readEntry("Style") == QLatin1String("floating");
+        m_taskbarPosition = featheros->group(QStringLiteral("Taskbar")).readEntry("Position", QStringLiteral("bottom"));
         if (!QStringList{QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")}.contains(m_taskbarPosition)) {
             m_taskbarPosition = QStringLiteral("bottom");
         }
@@ -213,11 +213,11 @@ System::System(QObject *parent)
         });
     }
 
-    // The bar writes its layout to wildosrc when edit mode is saved; the
+    // The bar writes its layout to featherosrc when edit mode is saved; the
     // size previews here draw it.
-    m_wildos = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc")));
-    if (m_wildos) {
-        connect(m_wildos.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+    m_featheros = KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc")));
+    if (m_featheros) {
+        connect(m_featheros.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
             readTopBarConfig();
             if (group.name() == QLatin1String("Taskbar")) {
                 Q_EMIT taskbarSizeChanged();
@@ -238,9 +238,9 @@ System::System(QObject *parent)
 
 void System::readOsRelease()
 {
-    // wildos-base installs its own copy here, whatever /etc/os-release and
+    // featheros-base installs its own copy here, whatever /etc/os-release and
     // the base-files diversion say.
-    QString text = readFile(QStringLiteral("/usr/lib/wildos/os-release"));
+    QString text = readFile(QStringLiteral("/usr/lib/featheros/os-release"));
     if (text.isEmpty()) {
         text = readFile(QStringLiteral("/etc/os-release"));
     }
@@ -259,15 +259,15 @@ void System::readOsRelease()
             values.insert(line.left(eq).trimmed(), value);
         }
     }
-    // Where the release file is not Wild OS's own (the diversion missing,
-    // or Settings running elsewhere), the product is still Wild OS and the
+    // Where the release file is not FeatherOS's own (the diversion missing,
+    // or Settings running elsewhere), the product is still FeatherOS and the
     // other system's name and version are not shown.
-    if (values.value(QStringLiteral("ID")) != QLatin1String("wildos")) {
-        m_osName = QStringLiteral("Wild OS");
+    if (values.value(QStringLiteral("ID")) != QLatin1String("featheros")) {
+        m_osName = QStringLiteral("FeatherOS");
         m_osVersion.clear();
         return;
     }
-    m_osName = values.value(QStringLiteral("NAME"), QStringLiteral("Wild OS"));
+    m_osName = values.value(QStringLiteral("NAME"), QStringLiteral("FeatherOS"));
     m_osVersion = values.value(QStringLiteral("VERSION"), values.value(QStringLiteral("VERSION_ID")));
 }
 
@@ -555,7 +555,7 @@ QVariantList System::wallpapers() const
                 {QStringLiteral("name"), isPackage ? packageName(path) : info.completeBaseName()},
                 {QStringLiteral("thumbnail"), thumbnailFor(path)},
             };
-            // The Wild OS photo leads, as it is the default.
+            // The FeatherOS photo leads, as it is the default.
             if (path == defaultWallpaper) {
                 list.prepend(entry);
             } else {
@@ -692,10 +692,10 @@ void System::readColourScheme()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
     config->reparseConfiguration();
-    const QString scheme = config->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("WildOS"));
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->reparseConfiguration();
-    const bool automatic = wildos->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
+    const QString scheme = config->group(QStringLiteral("General")).readEntry("ColorScheme", QStringLiteral("FeatherOS"));
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->reparseConfiguration();
+    const bool automatic = featheros->group(QStringLiteral("Theme")).readEntry("Mode") == QLatin1String("automatic");
     if (scheme != m_colourScheme || automatic != m_automaticTheme) {
         m_colourScheme = scheme;
         m_automaticTheme = automatic;
@@ -705,18 +705,18 @@ void System::readColourScheme()
 
 void System::setThemeMode(const QString &mode)
 {
-    // wildos-auto-theme watches this key and switches straight away when it
+    // featheros-auto-theme watches this key and switches straight away when it
     // becomes "automatic".
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Theme")).writeEntry("Mode", mode, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Theme")).writeEntry("Mode", mode, KConfig::Notify);
+    featheros->sync();
     m_automaticTheme = mode == QLatin1String("automatic");
     Q_EMIT colourSchemeChanged();
 }
 
 void System::setAutomaticTheme()
 {
-    if (hasColourScheme(QStringLiteral("WildOSLight"))) {
+    if (hasColourScheme(QStringLiteral("FeatherOSLight"))) {
         setThemeMode(QStringLiteral("automatic"));
     }
 }
@@ -741,7 +741,7 @@ void System::setColours(const QString &name, const QColor &newAccent)
         return;
     }
     // Choosing a theme by hand ends automatic switching.
-    setThemeMode(name == QLatin1String("WildOSLight") ? QStringLiteral("light") : QStringLiteral("dark"));
+    setThemeMode(name == QLatin1String("FeatherOSLight") ? QStringLiteral("light") : QStringLiteral("dark"));
     if (name == m_colourScheme) {
         if (newAccent.isValid() && newAccent != m_accent) {
             setAccent(newAccent);
@@ -751,10 +751,10 @@ void System::setColours(const QString &name, const QColor &newAccent)
     QColor accent = newAccent.isValid() ? newAccent : m_accent;
     // High contrast has no accent of its own; leaving it for a theme brings
     // back the accent from before it (Accessibility keeps it).
-    if (!newAccent.isValid() && m_colourScheme == QLatin1String("WildOSHighContrast")) {
-        KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-        wildos->reparseConfiguration();
-        const QStringList rgb = wildos->group(QStringLiteral("Accessibility")).readEntry("AccentBeforeContrast", QString()).split(QLatin1Char(','));
+    if (!newAccent.isValid() && m_colourScheme == QLatin1String("FeatherOSHighContrast")) {
+        KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+        featheros->reparseConfiguration();
+        const QStringList rgb = featheros->group(QStringLiteral("Accessibility")).readEntry("AccentBeforeContrast", QString()).split(QLatin1Char(','));
         if (rgb.size() >= 3) {
             accent = QColor(rgb[0].trimmed().toInt(), rgb[1].trimmed().toInt(), rgb[2].trimmed().toInt());
         }
@@ -805,7 +805,7 @@ void System::readAccent()
 
 void System::setAccent(const QColor &colour)
 {
-    // The key is what the colours module writes and what Wild OS widgets
+    // The key is what the colours module writes and what FeatherOS widgets
     // read; the tool alone recolours the scheme but leaves the key, and
     // /etc/xdg/kdeglobals would then keep reporting Glacier.
     const auto writeKey = [colour] {
@@ -836,15 +836,15 @@ void System::setAccent(const QColor &colour)
 }
 
 // Each folder colour is a small icon theme on top of the light or dark Wild
-// OS one (wildos-fluent-icons): WildOS-blue, WildOS-dark-blue and so on.
-// Yellow is the Wild OS themes themselves.
+// OS one (featheros-fluent-icons): FeatherOS-blue, FeatherOS-dark-blue and so on.
+// Yellow is the FeatherOS themes themselves.
 void System::readFolderColour()
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
-    const QString theme = config->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("WildOS-dark"));
+    const QString theme = config->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("FeatherOS-dark"));
     QString colour = QStringLiteral("yellow");
-    for (const QString &base : {QStringLiteral("WildOS-dark-"), QStringLiteral("WildOS-")}) {
-        if (theme.startsWith(base) && theme != QLatin1String("WildOS-dark")) {
+    for (const QString &base : {QStringLiteral("FeatherOS-dark-"), QStringLiteral("FeatherOS-")}) {
+        if (theme.startsWith(base) && theme != QLatin1String("FeatherOS-dark")) {
             colour = theme.mid(base.size());
             break;
         }
@@ -863,9 +863,9 @@ QColor System::folderCustomColour() const
 }
 
 // A folder colour of your own: the blue folder theme's icons (Fluent draws
-// every folder in one colour, #198ee6, which wildos-fluent-icons swaps for
+// every folder in one colour, #198ee6, which featheros-fluent-icons swaps for
 // the nine) with that colour swapped for yours, as a small theme in your own
-// icons folder on top of the light and the dark Wild OS icons. The colour is
+// icons folder on top of the light and the dark FeatherOS icons. The colour is
 // in the name, so apps see a new theme and redraw, and the light and dark
 // swap keeps it like any folder colour. Earlier ones are removed.
 void System::setFolderCustomColour(const QColor &colour)
@@ -875,18 +875,18 @@ void System::setFolderCustomColour(const QColor &colour)
     }
     const QString hex = colour.name(QColor::HexRgb).mid(1).toLower();
     const QString id = QStringLiteral("custom-") + hex;
-    const QString source = QStringLiteral("/usr/share/icons/WildOS-blue/scalable/places");
+    const QString source = QStringLiteral("/usr/share/icons/FeatherOS-blue/scalable/places");
     if (!QFileInfo(source).isDir()) {
         return;
     }
     const QString icons = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/icons");
-    for (const QString &old : QDir(icons).entryList({QStringLiteral("WildOS-custom-*"), QStringLiteral("WildOS-dark-custom-*")}, QDir::Dirs | QDir::NoDotAndDotDot)) {
+    for (const QString &old : QDir(icons).entryList({QStringLiteral("FeatherOS-custom-*"), QStringLiteral("FeatherOS-dark-custom-*")}, QDir::Dirs | QDir::NoDotAndDotDot)) {
         if (!old.endsWith(hex)) {
             QDir(icons + QLatin1Char('/') + old).removeRecursively();
         }
     }
-    const QString light = icons + QStringLiteral("/WildOS-") + id;
-    const QString dark = icons + QStringLiteral("/WildOS-dark-") + id;
+    const QString light = icons + QStringLiteral("/FeatherOS-") + id;
+    const QString dark = icons + QStringLiteral("/FeatherOS-dark-") + id;
     const QString places = light + QStringLiteral("/scalable/places");
     QDir().mkpath(places);
     QDir().mkpath(dark);
@@ -906,11 +906,11 @@ void System::setFolderCustomColour(const QColor &colour)
         }
     }
     QFile::remove(dark + QStringLiteral("/scalable"));
-    QFile::link(QStringLiteral("../WildOS-") + id + QStringLiteral("/scalable"), dark + QStringLiteral("/scalable"));
-    for (const auto &[dir, base] : {std::pair{light, QStringLiteral("WildOS")}, std::pair{dark, QStringLiteral("WildOS-dark")}}) {
+    QFile::link(QStringLiteral("../FeatherOS-") + id + QStringLiteral("/scalable"), dark + QStringLiteral("/scalable"));
+    for (const auto &[dir, base] : {std::pair{light, QStringLiteral("FeatherOS")}, std::pair{dark, QStringLiteral("FeatherOS-dark")}}) {
         QFile index(dir + QStringLiteral("/index.theme"));
         if (index.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-            index.write(QStringLiteral("[Icon Theme]\nName=Wild OS, your own folder colour\nInherits=%1\nHidden=true\n"
+            index.write(QStringLiteral("[Icon Theme]\nName=FeatherOS, your own folder colour\nInherits=%1\nHidden=true\n"
                                        "Directories=scalable/places\n\n[scalable/places]\nContext=Places\nSize=64\n"
                                        "MinSize=32\nMaxSize=512\nType=Scalable\n").arg(base).toUtf8());
         }
@@ -929,15 +929,15 @@ void System::setFolderColour(const QString &colour)
     }
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
     config->reparseConfiguration();
-    const QString current = config->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("WildOS-dark"));
-    // Light or dark follows the colour scheme; wildos-auto-theme swaps it
-    // later and keeps the colour. Icons from another theme become Wild OS's.
-    bool dark = current.startsWith(QLatin1String("WildOS-dark"));
-    if (!current.startsWith(QLatin1String("WildOS"))) {
+    const QString current = config->group(QStringLiteral("Icons")).readEntry("Theme", QStringLiteral("FeatherOS-dark"));
+    // Light or dark follows the colour scheme; featheros-auto-theme swaps it
+    // later and keeps the colour. Icons from another theme become FeatherOS's.
+    bool dark = current.startsWith(QLatin1String("FeatherOS-dark"));
+    if (!current.startsWith(QLatin1String("FeatherOS"))) {
         const QColor window = config->group(QStringLiteral("Colors:Window")).readEntry("BackgroundNormal", QColor(Qt::black));
         dark = window.lightness() < 128;
     }
-    QString theme = dark ? QStringLiteral("WildOS-dark") : QStringLiteral("WildOS");
+    QString theme = dark ? QStringLiteral("FeatherOS-dark") : QStringLiteral("FeatherOS");
     if (colour != QLatin1String("yellow")) {
         theme += QLatin1Char('-') + colour;
     }
@@ -971,8 +971,8 @@ QString System::evaluatePlasmaScript(const QString &script) const
     return reply.arguments().constFirst().toString().trimmed();
 }
 
-// Wild OS has two kinds of panel: the taskbar, and the top bar (a panel per
-// screen holding only org.wildos.topbar). Taskbar settings change only the
+// FeatherOS has two kinds of panel: the taskbar, and the top bar (a panel per
+// screen holding only org.featheros.topbar). Taskbar settings change only the
 // taskbar, found by its own widgets rather than by its place in panels(),
 // where a top bar can come first. A bar without Start or the apps, which the
 // layout never makes, still counts as long as it is not a top bar.
@@ -980,8 +980,8 @@ namespace
 {
 const QString taskbarsScript = QStringLiteral(
     "var taskbars = panels().filter(function (p) {"
-    "  return p.widgets('org.wildos.tasks').length > 0 || p.widgets('org.wildos.start').length > 0; });"
-    "if (!taskbars.length) taskbars = panels().filter(function (p) { return p.widgets('org.wildos.topbar').length === 0; });");
+    "  return p.widgets('org.featheros.tasks').length > 0 || p.widgets('org.featheros.start').length > 0; });"
+    "if (!taskbars.length) taskbars = panels().filter(function (p) { return p.widgets('org.featheros.topbar').length === 0; });");
 }
 
 void System::readTaskbar()
@@ -1015,7 +1015,7 @@ void System::setSnapEdges(bool on)
     reconfigureKWin();
 }
 
-// Snap layouts and snap assist are one KWin effect, org.wildos.snap, which
+// Snap layouts and snap assist are one KWin effect, org.featheros.snap, which
 // reads its two switches from its own kwinrc group. A switch only counts as
 // on while the effect is enabled, so turning both off unloads it, and
 // systems that turned snap layouts off before assist existed read as both
@@ -1023,8 +1023,8 @@ void System::setSnapEdges(bool on)
 bool System::snapLayouts() const
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
-    return config->group(QStringLiteral("Plugins")).readEntry("org.wildos.snapEnabled", true)
-        && config->group(QStringLiteral("Effect-org.wildos.snap")).readEntry("ShowLayouts", true);
+    return config->group(QStringLiteral("Plugins")).readEntry("org.featheros.snapEnabled", true)
+        && config->group(QStringLiteral("Effect-org.featheros.snap")).readEntry("ShowLayouts", true);
 }
 
 void System::setSnapLayouts(bool on)
@@ -1035,8 +1035,8 @@ void System::setSnapLayouts(bool on)
 bool System::snapAssist() const
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
-    return config->group(QStringLiteral("Plugins")).readEntry("org.wildos.snapEnabled", true)
-        && config->group(QStringLiteral("Effect-org.wildos.snap")).readEntry("SnapAssist", true);
+    return config->group(QStringLiteral("Plugins")).readEntry("org.featheros.snapEnabled", true)
+        && config->group(QStringLiteral("Effect-org.featheros.snap")).readEntry("SnapAssist", true);
 }
 
 void System::setSnapAssist(bool on)
@@ -1048,12 +1048,12 @@ void System::applySnapEffect(bool layouts, bool assist)
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
     KConfigGroup plugins = config->group(QStringLiteral("Plugins"));
-    const bool wasLoaded = plugins.readEntry("org.wildos.snapEnabled", true);
+    const bool wasLoaded = plugins.readEntry("org.featheros.snapEnabled", true);
     const bool load = layouts || assist;
-    KConfigGroup effect = config->group(QStringLiteral("Effect-org.wildos.snap"));
+    KConfigGroup effect = config->group(QStringLiteral("Effect-org.featheros.snap"));
     effect.writeEntry("ShowLayouts", layouts);
     effect.writeEntry("SnapAssist", assist);
-    plugins.writeEntry("org.wildos.snapEnabled", load);
+    plugins.writeEntry("org.featheros.snapEnabled", load);
     config->sync();
     // Effects are loaded and unloaded by name; a plain reconfigure neither
     // starts nor stops one, nor makes a running one read its settings again.
@@ -1065,18 +1065,18 @@ void System::applySnapEffect(bool layouts, bool assist)
     }
     if (!method.isEmpty()) {
         auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"), method);
-        message << QStringLiteral("org.wildos.snap");
+        message << QStringLiteral("org.featheros.snap");
         QDBusConnection::sessionBus().asyncCall(message);
     }
     reconfigureKWin();
 }
 
-// Docked windows are wildos-shell's wildos_docked KWin effect: loading it
+// Docked windows are featheros-shell's featheros_docked KWin effect: loading it
 // lets windows be docked (the windows that are open stay floating until they
 // are), unloading it puts docked windows back where they were. The Plugins key is what KWin reads at the next sign-in.
 bool System::dockedWindows() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("wildos_dockedEnabled", false);
+    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Plugins")).readEntry("featheros_dockedEnabled", false);
 }
 
 // Edge widgets that windows cover would sit under docked windows for good,
@@ -1085,7 +1085,7 @@ bool System::dockedWindows() const
 // only if docking was what changed it and nobody changed it since.
 static void fitEdgeWidgetsToDocking(bool docked)
 {
-    KSharedConfigPtr edge = KSharedConfig::openConfig(QStringLiteral("wildosedgewidgetsrc"), KConfig::SimpleConfig);
+    KSharedConfigPtr edge = KSharedConfig::openConfig(QStringLiteral("featherosedgewidgetsrc"), KConfig::SimpleConfig);
     edge->reparseConfiguration();
     KConfigGroup general = edge->group(QStringLiteral("General"));
     if (docked) {
@@ -1112,7 +1112,7 @@ void System::setDockedWindows(bool on)
     // A window dragged to the edge of the screen docks there, so snapping
     // at the edges is off while docking is on, and comes back when it goes
     // off if docking was what turned it off and nobody turned it on since.
-    KConfigGroup docked = config->group(QStringLiteral("Effect-wildos_docked"));
+    KConfigGroup docked = config->group(QStringLiteral("Effect-featheros_docked"));
     if (on) {
         if (snapEdges()) {
             setSnapEdges(false);
@@ -1124,28 +1124,28 @@ void System::setDockedWindows(bool on)
             setSnapEdges(true);
         }
     }
-    config->group(QStringLiteral("Plugins")).writeEntry("wildos_dockedEnabled", on, KConfig::Notify);
+    config->group(QStringLiteral("Plugins")).writeEntry("featheros_dockedEnabled", on, KConfig::Notify);
     config->sync();
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
                                                   on ? QStringLiteral("loadEffect") : QStringLiteral("unloadEffect"));
-    message << QStringLiteral("wildos_docked");
+    message << QStringLiteral("featheros_docked");
     QDBusConnection::sessionBus().asyncCall(message);
     Q_EMIT kwinChanged();
 }
 
 bool System::dockedGaps() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Effect-wildos_docked")).readEntry("Gaps", true);
+    return KSharedConfig::openConfig(QStringLiteral("kwinrc"))->group(QStringLiteral("Effect-featheros_docked")).readEntry("Gaps", true);
 }
 
 void System::setDockedGaps(bool on)
 {
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kwinrc"));
-    config->group(QStringLiteral("Effect-wildos_docked")).writeEntry("Gaps", on, KConfig::Notify);
+    config->group(QStringLiteral("Effect-featheros_docked")).writeEntry("Gaps", on, KConfig::Notify);
     config->sync();
     auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"), QStringLiteral("/Effects"), QStringLiteral("org.kde.kwin.Effects"),
                                                   QStringLiteral("reconfigureEffect"));
-    message << QStringLiteral("wildos_docked");
+    message << QStringLiteral("featheros_docked");
     QDBusConnection::sessionBus().asyncCall(message);
     Q_EMIT kwinChanged();
 }
@@ -1165,7 +1165,7 @@ void System::setAltTabAllDesktops(bool on)
 
 namespace
 {
-// The defaults for new accounts, which /etc/skel/.config/wildosrc also
+// The defaults for new accounts, which /etc/skel/.config/featherosrc also
 // holds: every corner does nothing until chosen, as on Windows, since a
 // corner that fires on its own is easy to set off by accident.
 const QVariantMap hotCornerDefaults = {
@@ -1184,7 +1184,7 @@ const QVariantMap hotCornerDefaults = {
 
 QVariantMap System::hotCorners() const
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const KConfigGroup group = config->group(QStringLiteral("HotCorners"));
     QVariantMap result;
@@ -1203,7 +1203,7 @@ void System::setHotCorner(const QString &key, const QVariant &value)
     if (!hotCornerDefaults.contains(key)) {
         return;
     }
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->group(QStringLiteral("HotCorners")).writeEntry(key, value, KConfig::Notify);
     config->sync();
     Q_EMIT hotCornersChanged();
@@ -1211,7 +1211,7 @@ void System::setHotCorner(const QString &key, const QVariant &value)
 
 void System::resetHotCorners()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     KConfigGroup group = config->group(QStringLiteral("HotCorners"));
     for (auto it = hotCornerDefaults.cbegin(); it != hotCornerDefaults.cend(); ++it) {
         group.writeEntry(it.key(), it.value(), KConfig::Notify);
@@ -1222,27 +1222,27 @@ void System::resetHotCorners()
 
 bool System::taskbarShowDesktop() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Taskbar")).readEntry("ShowDesktop", true);
+    return KSharedConfig::openConfig(QStringLiteral("featherosrc"))->group(QStringLiteral("Taskbar")).readEntry("ShowDesktop", true);
 }
 
 void System::setTaskbarShowDesktop(bool on)
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Taskbar")).writeEntry("ShowDesktop", on, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Taskbar")).writeEntry("ShowDesktop", on, KConfig::Notify);
+    featheros->sync();
     Q_EMIT taskbarShowDesktopChanged();
 }
 
 bool System::taskbarPeek() const
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Taskbar")).readEntry("PeekDesktop", false);
+    return KSharedConfig::openConfig(QStringLiteral("featherosrc"))->group(QStringLiteral("Taskbar")).readEntry("PeekDesktop", false);
 }
 
 void System::setTaskbarPeek(bool on)
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Taskbar")).writeEntry("PeekDesktop", on, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Taskbar")).writeEntry("PeekDesktop", on, KConfig::Notify);
+    featheros->sync();
     Q_EMIT taskbarShowDesktopChanged();
 }
 
@@ -1250,14 +1250,14 @@ namespace
 {
 KConfigGroup taskbarGroup()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"))->group(QStringLiteral("Taskbar"));
+    return KSharedConfig::openConfig(QStringLiteral("featherosrc"))->group(QStringLiteral("Taskbar"));
 }
 
 void writeTaskbar(const char *key, const QVariant &value)
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Taskbar")).writeEntry(key, value, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Taskbar")).writeEntry(key, value, KConfig::Notify);
+    featheros->sync();
 }
 }
 
@@ -1352,7 +1352,7 @@ QString System::thumbnail(const QString &path) const
     return thumbnailFor(localPath(path));
 }
 
-// The taskbar is centred by an expanding spacer before Start (see the Wild OS
+// The taskbar is centred by an expanding spacer before Start (see the FeatherOS
 // look-and-feel layout). Left-aligned, as on Windows 10, is that spacer
 // shrunk to nothing; it stays, so centring again is one change.
 namespace
@@ -1383,11 +1383,11 @@ void System::setTaskbarCentred(bool centred)
 }
 
 // The taskbar's showOnlyCurrentDesktop, the stock task manager's key, which
-// the Wild OS taskbar (org.wildos.tasks) binds its desktop filter to.
+// the FeatherOS taskbar (org.featheros.tasks) binds its desktop filter to.
 namespace
 {
 const QString tasksScript = QStringLiteral(
-    "var tasks = []; panels().forEach(function (p) { tasks = tasks.concat(p.widgets('org.wildos.tasks')); });");
+    "var tasks = []; panels().forEach(function (p) { tasks = tasks.concat(p.widgets('org.featheros.tasks')); });");
 }
 
 void System::readTaskbarDesktops()
@@ -1418,14 +1418,14 @@ void System::setTaskbarAllDesktops(bool all)
 namespace
 {
 const QString winModeScript = QStringLiteral(
-    "var items = []; panels().forEach(function (p) { items = items.concat(p.widgets('org.wildos.winmode')); });");
+    "var items = []; panels().forEach(function (p) { items = items.concat(p.widgets('org.featheros.winmode')); });");
 }
 
-// Plasma widgets on the Wild OS desktop (org.wildos.desktop's allowWidgets):
+// Plasma widgets on the FeatherOS desktop (org.featheros.desktop's allowWidgets):
 // off by default, never blocked; every desktop, one per screen, follows it.
 namespace
 {
-const QString desktopsScript = QStringLiteral("var d = desktops().filter(function (x) { return x.type === 'org.wildos.desktop'; });");
+const QString desktopsScript = QStringLiteral("var d = desktops().filter(function (x) { return x.type === 'org.featheros.desktop'; });");
 }
 
 void System::readDesktopWidgets()
@@ -1474,14 +1474,14 @@ void System::setTaskbarWidgets(bool allowed)
 }
 
 // The widgets someone added to the taskbar: everything on it that isn't
-// part of the Wild OS taskbar itself. Plasma's own way to remove a panel
+// part of the FeatherOS taskbar itself. Plasma's own way to remove a panel
 // widget is hidden with the rest of the taskbar's right-click menu, so
 // Settings lists them with a Remove button instead.
 void System::readAddedTaskbarWidgets()
 {
     const QString answer = evaluatePlasmaScript(taskbarsScript + QStringLiteral(
         "var out = []; taskbars.forEach(function (p) { p.widgets().forEach(function (w) {"
-        "  if (w.type.indexOf('org.wildos.') !== 0 && w.type !== 'org.kde.plasma.panelspacer') out.push(w.id + ' ' + w.type); }); });"
+        "  if (w.type.indexOf('org.featheros.') !== 0 && w.type !== 'org.kde.plasma.panelspacer') out.push(w.id + ' ' + w.type); }); });"
         "print(out.join(';'));"));
     QVariantList list;
     const auto lines = answer.split(QLatin1Char(';'), Qt::SkipEmptyParts);
@@ -1597,7 +1597,7 @@ void System::setTransparency(bool on)
 
 namespace
 {
-// The Wild OS defaults from /etc/xdg/kdeglobals, at 100%.
+// The FeatherOS defaults from /etc/xdg/kdeglobals, at 100%.
 struct FontKey {
     const char *group;
     const char *key;
@@ -1742,13 +1742,13 @@ void System::restartToFirmware()
 
 namespace
 {
-const QString policyHelper = QStringLiteral("/usr/libexec/wildos/settings-update-policy");
-const QString protectionHelper = QStringLiteral("/usr/libexec/wildos/settings-protection");
+const QString policyHelper = QStringLiteral("/usr/libexec/featheros/settings-update-policy");
+const QString protectionHelper = QStringLiteral("/usr/libexec/featheros/settings-protection");
 }
 
 void System::readProtectionLevel()
 {
-    QFile file(QStringLiteral("/etc/wildos/protection-level"));
+    QFile file(QStringLiteral("/etc/featheros/protection-level"));
     QString level = file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()).trimmed() : QString();
     if (level != QLatin1String("strict") && level != QLatin1String("maximum")) {
         level = QStringLiteral("standard");
@@ -1816,9 +1816,9 @@ void System::refreshUpdatePolicy()
                                    .match(dump);
             return match.hasMatch() ? match.captured(1) : QString();
         };
-        // The channel is the Suites line of the Wild OS source.
+        // The channel is the Suites line of the FeatherOS source.
         QString channel = QStringLiteral("stable");
-        QFile sources(QStringLiteral("/etc/apt/sources.list.d/wildos.sources"));
+        QFile sources(QStringLiteral("/etc/apt/sources.list.d/featheros.sources"));
         if (sources.open(QIODevice::ReadOnly)) {
             const auto match = QRegularExpression(QStringLiteral("^Suites:\\s*(\\S+)"), QRegularExpression::MultilineOption)
                                    .match(QString::fromUtf8(sources.readAll()));
@@ -1840,7 +1840,7 @@ void System::refreshUpdatePolicy()
 }
 
 // Writing apt's configuration needs root. The helper only ever writes the
-// Wild OS files, and polkit asks for the password.
+// FeatherOS files, and polkit asks for the password.
 void System::setUpdatePolicy(const QString &key, const QString &value)
 {
     auto process = new QProcess(this);
@@ -1897,8 +1897,8 @@ void System::refreshAppUpdates()
 
 QString System::storeApp() const
 {
-    if (hasProgram(QStringLiteral("wildos-store"))) {
-        return QStringLiteral("wildos-store");
+    if (hasProgram(QStringLiteral("featheros-store"))) {
+        return QStringLiteral("featheros-store");
     }
     if (hasProgram(QStringLiteral("plasma-discover"))) {
         return QStringLiteral("plasma-discover");
@@ -1910,7 +1910,7 @@ void System::openStore(const QString &mode)
 {
     const QString app = storeApp();
     const bool updates = mode == QLatin1String("updates");
-    if (app == QLatin1String("wildos-store")) {
+    if (app == QLatin1String("featheros-store")) {
         QProcess::startDetached(app, updates ? QStringList{QStringLiteral("--page"), QStringLiteral("updates")} : QStringList{});
     } else if (!app.isEmpty()) {
         QProcess::startDetached(app, updates ? QStringList{QStringLiteral("--mode"), QStringLiteral("update")} : QStringList{});
@@ -2033,13 +2033,13 @@ const QString placeWinModeScript = taskbarsScript + QStringLiteral(
     "  all.sort(function (a, b) { return a.geometry.x - b.geometry.x; });"
     "  var w = -1;"
     "  for (var i = 0; i < all.length; i++) {"
-    "    if (all[i].type === 'org.wildos.winmode') w = i;"
+    "    if (all[i].type === 'org.featheros.winmode') w = i;"
     "  }"
     "  if (w <= 0) return;"
     "  var locked = p.locked;"
     "  p.locked = false;"
     "  all[w].remove();"
-    "  var item = p.addWidget('org.wildos.winmode', 0, 0, -1, -1);"
+    "  var item = p.addWidget('org.featheros.winmode', 0, 0, -1, -1);"
     "  if (item) { item.currentConfigGroup = []; item.writeConfig('immutability', 2); item.locked = true; }"
     "  p.locked = locked;"
     "});");
@@ -2047,21 +2047,21 @@ const QString placeWinModeScript = taskbarsScript + QStringLiteral(
 
 // Windows 10 offered the top edge too, and some people want the taskbar
 // where a Mac or GNOME puts its bar. Plasma moves the panel and every popup
-// that hangs off it; the rest of Wild OS that has to know (hot corners, the
+// that hangs off it; the rest of FeatherOS that has to know (hot corners, the
 // floating style, the underglow) reads Position.
 void System::setTaskbarTop(bool top)
 {
     setTaskbarPosition(top ? QStringLiteral("top") : QStringLiteral("bottom"));
 }
 
-// Every taskbar (wildos-shell's panel) follows the key, fading out, moving
+// Every taskbar (featheros-shell's panel) follows the key, fading out, moving
 // and fading back in, so nothing is moved from here.
 void System::setTaskbarPosition(const QString &position)
 {
     const QString edge = QStringList{QStringLiteral("top"), QStringLiteral("left"), QStringLiteral("right")}.contains(position) ? position : QStringLiteral("bottom");
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Taskbar")).writeEntry("Position", edge, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Taskbar")).writeEntry("Position", edge, KConfig::Notify);
+    featheros->sync();
     if (edge != m_taskbarPosition) {
         m_taskbarPosition = edge;
         m_taskbarTop = edge == QLatin1String("top");
@@ -2069,12 +2069,12 @@ void System::setTaskbarPosition(const QString &position)
     }
 }
 
-// The panel (wildos-shell) watches this key and redraws straight away.
+// The panel (featheros-shell) watches this key and redraws straight away.
 void System::setTaskbarFloating(bool floating)
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(QStringLiteral("Taskbar")).writeEntry("Style", floating ? QStringLiteral("floating") : QStringLiteral("docked"), KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(QStringLiteral("Taskbar")).writeEntry("Style", floating ? QStringLiteral("floating") : QStringLiteral("docked"), KConfig::Notify);
+    featheros->sync();
     // The panel's height keeps maximised windows clear of the bar: 52 px
     // docked, 76 floating (62 px pills 14 px above the screen edge) at
     // Standard, in proportion at the other sizes. The panel keeps it in
@@ -2090,10 +2090,10 @@ void System::setTaskbarFloating(bool floating)
 }
 
 // The top bar (boards 4.15 to 4.20) is a Plasma panel per screen holding the
-// one widget org.wildos.topbar, which draws the whole bar. Plasma gives it
+// one widget org.featheros.topbar, which draws the whole bar. Plasma gives it
 // what a panel has: the space windows keep clear of, hiding at the edge,
 // upright placement on the left or right, and a bar on each screen.
-// wildosrc [TopBar] is the record the widget and this page share; the
+// featherosrc [TopBar] is the record the widget and this page share; the
 // panels are brought in line with it here through Plasma's scripting.
 namespace
 {
@@ -2134,7 +2134,7 @@ QStringList connectedScreens()
 // unplugged stay, and come back with them.
 const QString applyTopBarScript = QStringLiteral(
     "var want = %1;"
-    "var bars = panels().filter(function (p) { return p.widgets('org.wildos.topbar').length > 0; });"
+    "var bars = panels().filter(function (p) { return p.widgets('org.featheros.topbar').length > 0; });"
     "if (!want.enabled) {"
     "  bars.forEach(function (p) { p.remove(); });"
     "} else {"
@@ -2150,7 +2150,7 @@ const QString applyTopBarScript = QStringLiteral(
     "      p = new Panel;"
     "      p.screen = id;"
     "      p.location = location;"
-    "      p.addWidget('org.wildos.topbar');"
+    "      p.addWidget('org.featheros.topbar');"
     "    }"
     "    kept[p.id] = true;"
     "    placed.push({ panel: p, location: location, main: id === 0 });"
@@ -2164,7 +2164,7 @@ const QString applyTopBarScript = QStringLiteral(
     "    p.hiding = want.hiding;"
     "    p.height = want.height;"
     "    p.locked = true;"
-    "    p.widgets('org.wildos.topbar').forEach(function (w) {"
+    "    p.widgets('org.featheros.topbar').forEach(function (w) {"
     "      w.currentConfigGroup = [];"
     "      w.writeConfig('immutability', 2);"
     "      w.locked = true;"
@@ -2172,7 +2172,7 @@ const QString applyTopBarScript = QStringLiteral(
     "    });"
     "  });"
     "  placed.forEach(function (e) {"
-    "    if (e.main) e.panel.widgets('org.wildos.topbar').forEach(function (w) { w.globalShortcut = 'Meta+Alt+B'; });"
+    "    if (e.main) e.panel.widgets('org.featheros.topbar').forEach(function (w) { w.globalShortcut = 'Meta+Alt+B'; });"
     "  });"
     "}");
 
@@ -2180,7 +2180,7 @@ const QString readTopBarScript = QStringLiteral(
     "var connectors = %1;"
     "var out = { bars: 0, screens: {} };"
     "panels().forEach(function (p) {"
-    "  if (p.widgets('org.wildos.topbar').length === 0) return;"
+    "  if (p.widgets('org.featheros.topbar').length === 0) return;"
     "  out.bars++;"
     "  connectors.forEach(function (c) {"
     "    if (screenForConnector(c) === p.screen) out.screens[c] = { location: p.location, hiding: p.hiding, main: p.screen === 0 };"
@@ -2191,9 +2191,9 @@ const QString readTopBarScript = QStringLiteral(
 
 void System::readTopBarConfig()
 {
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->reparseConfiguration();
-    const KConfigGroup group = wildos->group(topBarGroup);
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->reparseConfiguration();
+    const KConfigGroup group = featheros->group(topBarGroup);
     QVariantMap positions;
     const auto groups = group.groupList();
     for (const QString &name : groups) {
@@ -2223,14 +2223,14 @@ void System::readTopBar()
     readTopBarConfig();
     const QString answer = evaluatePlasmaScript(readTopBarScript.arg(compactJson(QJsonDocument(QJsonArray::fromStringList(connectedScreens())))));
     const QJsonObject state = QJsonDocument::fromJson(answer.toUtf8()).object();
-    // No answer means plasmashell is not there to ask; wildosrc stands
+    // No answer means plasmashell is not there to ask; featherosrc stands
     // until it is.
     if (!state.contains(QLatin1String("bars"))) {
         return;
     }
 
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    KConfigGroup group = wildos->group(topBarGroup);
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    KConfigGroup group = featheros->group(topBarGroup);
     bool changed = false;
     const auto updateText = [&changed](KConfigGroup g, const char *key, const QString &value) {
         if (g.readEntry(key) != value) {
@@ -2262,7 +2262,7 @@ void System::readTopBar()
         }
     }
     if (changed) {
-        wildos->sync();
+        featheros->sync();
         readTopBarConfig();
     }
 }
@@ -2283,7 +2283,7 @@ void System::applyTopBar()
         {QStringLiteral("main"), main},
         {QStringLiteral("hiding"), m_topBar.value(QStringLiteral("autoHide")).toBool() ? QStringLiteral("autohide") : QStringLiteral("none")},
         // The bar's panel view sets the exact thickness from the widget once
-        // it is up (wildos-shell's Panel.qml); this gives it its room from
+        // it is up (featheros-shell's Panel.qml); this gives it its room from
         // the start.
         {QStringLiteral("height"), m_topBar.value(QStringLiteral("size")).toString() == QLatin1String("compact") ? 24 : 32},
         {QStringLiteral("screens"), screens},
@@ -2298,12 +2298,12 @@ void System::setTopBar(const QString &key, const QVariant &value)
     if (!keys.contains(key)) {
         return;
     }
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(topBarGroup).writeEntry(key, value, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(topBarGroup).writeEntry(key, value, KConfig::Notify);
+    featheros->sync();
     readTopBarConfig();
     // The look is drawn by the bar and its panel view, which both watch
-    // wildosrc; everything else changes the panels themselves.
+    // featherosrc; everything else changes the panels themselves.
     if (key != QLatin1String("Look")) {
         applyTopBar();
     }
@@ -2314,9 +2314,9 @@ void System::setTopBarScreenPosition(const QString &screen, const QString &posit
     if (screen.isEmpty() || !topBarEdges.contains(position)) {
         return;
     }
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(topBarGroup).group(topBarScreenGroup(screen)).writeEntry("Position", position, KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(topBarGroup).group(topBarScreenGroup(screen)).writeEntry("Position", position, KConfig::Notify);
+    featheros->sync();
     readTopBarConfig();
     applyTopBar();
 }
@@ -2326,9 +2326,9 @@ void System::editTopBar()
     if (!m_topBar.value(QStringLiteral("enabled")).toBool()) {
         setTopBar(QStringLiteral("Enabled"), true);
     }
-    KSharedConfigPtr wildos = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
-    wildos->group(topBarGroup).writeEntry("EditRequested", QString::number(QDateTime::currentMSecsSinceEpoch()), KConfig::Notify);
-    wildos->sync();
+    KSharedConfigPtr featheros = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
+    featheros->group(topBarGroup).writeEntry("EditRequested", QString::number(QDateTime::currentMSecsSinceEpoch()), KConfig::Notify);
+    featheros->sync();
 }
 
 QString System::topBarProjectsFolder() const

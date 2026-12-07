@@ -9,7 +9,7 @@
 // Music in the media controls (the taskbar's media flyout, the lock screen,
 // the keyboard's media keys), through MPRIS 2: org.mpris.MediaPlayer2 and
 // its Player interface on /org/mpris/MediaPlayer2, under the bus name
-// org.mpris.MediaPlayer2.wildosmusic. Everything is read from Player as it
+// org.mpris.MediaPlayer2.featherosmusic. Everything is read from Player as it
 // is asked for; changes go out as PropertiesChanged.
 class Mpris : public QObject
 {

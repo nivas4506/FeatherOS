@@ -15,7 +15,7 @@
 #include <pwd.h>
 #include <unistd.h>
 
-static const QString checker = QStringLiteral("/usr/libexec/wildos-installer/check-computer");
+static const QString checker = QStringLiteral("/usr/libexec/featheros-installer/check-computer");
 // From base-files, so it is on every Debian system; the image's slimming
 // only drops /usr/share/doc.
 static const QString licenceFile = QStringLiteral("/usr/share/common-licenses/GPL-3");
@@ -111,7 +111,7 @@ void Installer::runChecks()
             Q_EMIT checksChanged();
         }
     });
-    p->start(qEnvironmentVariable("WILDOS_CHECK_COMPUTER", checker), {});
+    p->start(qEnvironmentVariable("FEATHEROS_CHECK_COMPUTER", checker), {});
 }
 
 QString Installer::obscure(const QString &text) const
@@ -184,7 +184,7 @@ void Installer::refreshDrives()
 
 QString Installer::saveKey(const QString &device)
 {
-    const QString mountPoint = QStringLiteral("/run/wildos-installer/key-drive");
+    const QString mountPoint = QStringLiteral("/run/featheros-installer/key-drive");
     QDir().mkpath(mountPoint);
     QString target = run(QStringLiteral("findmnt"), {QStringLiteral("-n"), QStringLiteral("-o"), QStringLiteral("TARGET"),
                                                      QStringLiteral("--source"), device})
@@ -199,11 +199,11 @@ QString Installer::saveKey(const QString &device)
             return tr("That drive could not be opened. Try another one.");
         target = mountPoint;
     }
-    QFile file(target + QStringLiteral("/Wild OS recovery key.txt"));
+    QFile file(target + QStringLiteral("/FeatherOS recovery key.txt"));
     QString problem;
     if (file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
-        const QString text = tr("Wild OS recovery key\r\n\r\n%1\r\n\r\n"
-                                "This unlocks the disk of the computer you installed Wild OS on if its disk "
+        const QString text = tr("FeatherOS recovery key\r\n\r\n%1\r\n\r\n"
+                                "This unlocks the disk of the computer you installed FeatherOS on if its disk "
                                 "password is ever forgotten. Keep it somewhere other than that computer.\r\n")
                                  .arg(m_recoveryKey);
         if (file.write(text.toUtf8()) < 0)
@@ -229,7 +229,7 @@ QString Installer::startMode() const
         return QString();
     QString mode;
     for (const QByteArray &word : cmdline.readAll().simplified().split(' ')) {
-        if (word.startsWith("wildos.mode="))
+        if (word.startsWith("featheros.mode="))
             mode = QString::fromUtf8(word.mid(12));
     }
     return mode;

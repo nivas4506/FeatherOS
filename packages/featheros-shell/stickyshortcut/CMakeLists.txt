@@ -7,8 +7,8 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS DBus Quick Widgets)
 find_package(KWin 6.3 REQUIRED)
 find_package(KF6 6.10 REQUIRED COMPONENTS Config)
 
-add_library(wildos_stickyshortcut MODULE main.cpp stickyshortcut.cpp stickyshortcut.h)
-set_target_properties(wildos_stickyshortcut PROPERTIES AUTOMOC ON PREFIX "")
-target_link_libraries(wildos_stickyshortcut PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::DBus)
+add_library(featheros_stickyshortcut MODULE main.cpp stickyshortcut.cpp stickyshortcut.h)
+set_target_properties(featheros_stickyshortcut PROPERTIES AUTOMOC ON PREFIX "")
+target_link_libraries(featheros_stickyshortcut PRIVATE KWin::kwin KF6::ConfigCore Qt6::Core Qt6::DBus)
 
-install(TARGETS wildos_stickyshortcut LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)
+install(TARGETS featheros_stickyshortcut LIBRARY DESTINATION ${QT6_INSTALL_PLUGINS}/kwin/plugins)

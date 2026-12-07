@@ -8,8 +8,8 @@
 
 namespace
 {
-const QString busName = QStringLiteral("io.wildos.Lighting");
-const QString busPath = QStringLiteral("/io/wildos/Lighting");
+const QString busName = QStringLiteral("io.featheros.Lighting");
+const QString busPath = QStringLiteral("/io/featheros/Lighting");
 
 constexpr int frameInterval = 66;
 constexpr int flashFor = 3000;
@@ -59,8 +59,8 @@ Shape shapeOf(const Sdk::Zone &zone)
 
 Lights::Lights(QObject *parent)
     : QObject(parent)
-    , m_config(KSharedConfig::openConfig(QStringLiteral("wildoslightingrc"), KConfig::SimpleConfig))
-    , m_root(qEnvironmentVariable("WILDOS_LIGHTING_SYSFS", QStringLiteral("/sys")))
+    , m_config(KSharedConfig::openConfig(QStringLiteral("featheroslightingrc"), KConfig::SimpleConfig))
+    , m_root(qEnvironmentVariable("FEATHEROS_LIGHTING_SYSFS", QStringLiteral("/sys")))
 {
     m_clock.start();
     m_seen = Seen::graphicsCards(m_root);
@@ -105,7 +105,7 @@ Lights::Lights(QObject *parent)
 quint16 Lights::port()
 {
     bool ok = false;
-    const int port = qEnvironmentVariableIntValue("WILDOS_LIGHTING_PORT", &ok);
+    const int port = qEnvironmentVariableIntValue("FEATHEROS_LIGHTING_PORT", &ok);
     // OpenRGB's own default, which its command line looks for when it
     // joins a running server.
     return ok && port > 0 && port < 65536 ? quint16(port) : 6742;

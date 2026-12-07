@@ -29,7 +29,7 @@ double degrees(const QString &file)
     return ok ? value / 1000.0 : -1;
 }
 
-// The same choice Cooler makes (packages/wildos-cooler/sensors): coretemp's
+// The same choice Cooler makes (packages/featheros-cooler/sensors): coretemp's
 // "Package id 0" on Intel, the control temperature on AMD. Older Ryzens
 // report Tctl with an offset added for their fans and the true figure as
 // Tdie, which is preferred where it is there.

@@ -14,7 +14,7 @@ namespace
 {
 void usage()
 {
-    QTextStream(stdout) << "Usage: wildos-terminal [--workdir DIR] [--settings] [-e COMMAND [ARGS...]]\n"
+    QTextStream(stdout) << "Usage: featheros-terminal [--workdir DIR] [--settings] [-e COMMAND [ARGS...]]\n"
                            "  -d, --workdir DIR   Start in this folder\n"
                            "  --settings          Open with Terminal's settings in front\n"
                            "  -e COMMAND          Run COMMAND instead of the shell; the rest of the line is its arguments\n"
@@ -25,11 +25,11 @@ void usage()
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-terminal"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-terminal"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Terminal"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_TERMINAL_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.terminal"));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_TERMINAL_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.terminal"));
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("utilities-terminal")));
     app.setQuitOnLastWindowClosed(true);
 
@@ -53,7 +53,7 @@ int main(int argc, char *argv[])
             // How Remote, whose terminal follows these settings, opens them.
             settings = true;
         } else if (a == QLatin1String("--version") || a == QLatin1String("-v")) {
-            QTextStream(stdout) << "wildos-terminal " << WILDOS_TERMINAL_VERSION << "\n";
+            QTextStream(stdout) << "featheros-terminal " << FEATHEROS_TERMINAL_VERSION << "\n";
             return 0;
         } else if (a == QLatin1String("--help") || a == QLatin1String("-h")) {
             usage();

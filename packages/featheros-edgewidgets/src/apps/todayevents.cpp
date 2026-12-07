@@ -131,7 +131,7 @@ TodayEvents::~TodayEvents()
 
 bool TodayEvents::available() const
 {
-    return !QStandardPaths::findExecutable(QStringLiteral("wildos-calendar")).isEmpty();
+    return !QStandardPaths::findExecutable(QStringLiteral("featheros-calendar")).isEmpty();
 }
 
 void TodayEvents::open(const QString &key) const
@@ -140,7 +140,7 @@ void TodayEvents::open(const QString &key) const
     if (!key.isEmpty()) {
         arguments << QStringLiteral("--event") << key << QStringLiteral("--day") << m_day.toString(Qt::ISODate);
     }
-    QProcess::startDetached(QStringLiteral("wildos-calendar"), arguments);
+    QProcess::startDetached(QStringLiteral("featheros-calendar"), arguments);
 }
 
 void TodayEvents::onRegistryReady(GObject *, GAsyncResult *result, void *data)

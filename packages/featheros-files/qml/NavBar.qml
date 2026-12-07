@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // The 50px navigation row: back, forward, up, refresh, the address bar
 // and the search box.

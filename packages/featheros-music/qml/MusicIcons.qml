@@ -3,7 +3,7 @@ pragma Singleton
 import QtQuick
 
 // Music's own line icons, on the system set's 24px grid and stroke, taken
-// from the board (AppMusic.dc). Anything not here comes from WildOS.UI Icons.
+// from the board (AppMusic.dc). Anything not here comes from FeatherOS.UI Icons.
 QtObject {
     readonly property var paths: ({
         "search": "M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0zM21 21l-4.3 -4.3",

@@ -6,7 +6,7 @@
 class QFileSystemWatcher;
 
 // The processor's thread and flaw protection choices. Both are boot options
-// that /etc/default/grub.d/40_wildos.cfg builds from files settings-cpu-threads
+// that /etc/default/grub.d/40_featheros.cfg builds from files settings-cpu-threads
 // writes, so what was chosen and what the running kernel does can differ
 // until the next start-up.
 //

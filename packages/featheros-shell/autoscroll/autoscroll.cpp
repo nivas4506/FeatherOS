@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -16,7 +16,7 @@
 
 #include <cmath>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 namespace
@@ -37,7 +37,7 @@ const char *const ownMiddleButton[] = {
     "konsole", "terminal", "kitty", "alacritty", "foot", "wezterm",
     "steam", "lutris", "heroic", "gamescope", "wine", ".exe",
     // Windows mode apps are real Windows apps with their own middle button.
-    "wildos-rdp", "wildos-winmode",
+    "featheros-rdp", "featheros-winmode",
 };
 
 // Kinds of app that pan or orbit with the middle button held (CAD, 3D,

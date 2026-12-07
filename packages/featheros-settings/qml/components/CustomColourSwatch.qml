@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The last disc of a colour picker row: a rainbow with a plus that opens the
 // colour picker, or, once a colour of your own is in use, that colour,

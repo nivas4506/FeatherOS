@@ -23,7 +23,7 @@ struct udev_monitor;
 // Setting up a finger asks for your password first (begin), checks it, and
 // answers fprintd's polkit question with it, so the setup dialog is the only
 // prompt. Where a finger is taken (sign-in and lock screen, admin prompts)
-// is wildos-desktop's /etc/wildos/fingerprint.conf, read here and changed
+// is featheros-desktop's /etc/featheros/fingerprint.conf, read here and changed
 // through settings-fingerprint.
 class Fingerprint : public QObject
 {
@@ -35,7 +35,7 @@ class Fingerprint : public QObject
     Q_PROPERTY(bool available READ available NOTIFY changed)
     // A reader is plugged in, but libfprint lists it as one it can't drive.
     Q_PROPERTY(bool unsupported READ unsupported NOTIFY changed)
-    // The reader holds a key Windows Hello set, so Wild OS refuses it.
+    // The reader holds a key Windows Hello set, so FeatherOS refuses it.
     Q_PROPERTY(bool windowsKey READ windowsKey NOTIFY changed)
     Q_PROPERTY(QString windowsKeyMessage READ windowsKeyMessage CONSTANT)
     // Where the reader is, as far as the PC says: "built into this PC",
@@ -55,7 +55,7 @@ class Fingerprint : public QObject
     Q_PROPERTY(QString scanType READ scanType NOTIFY changed)
     // Why the last touch didn't count, in plain words; empty once one does.
     Q_PROPERTY(QString retry READ retry NOTIFY enrollChanged)
-    // Sign-in options' two switches, from /etc/wildos/fingerprint.conf.
+    // Sign-in options' two switches, from /etc/featheros/fingerprint.conf.
     Q_PROPERTY(bool signIn READ signIn NOTIFY useChanged)
     Q_PROPERTY(bool admin READ admin NOTIFY useChanged)
     // "signin" or "admin" while that switch is being changed.

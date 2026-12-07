@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Choosing the Weather widget's place: typed in, searched for by name
 // through Plasma's weather providers (and, for Vietnam, its own list of

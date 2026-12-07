@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Effects
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Draws an item with rounded corners; Qt Quick only clips to rectangles.
 Item {

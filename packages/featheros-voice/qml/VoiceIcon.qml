@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One of Voice's line icons (VoiceIcons), or a system one by the same name.
 Item {

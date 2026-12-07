@@ -10,9 +10,9 @@
 #include <QQuickWindow>
 #include <QTextStream>
 
-Q_IMPORT_QML_PLUGIN(WildOS_Cooler_FacesPlugin)
+Q_IMPORT_QML_PLUGIN(FeatherOS_Cooler_FacesPlugin)
 
-// wildos-cooler-face-render: one face from WildOS.Cooler.Faces to PNG.
+// featheros-cooler-face-render: one face from FeatherOS.Cooler.Faces to PNG.
 //
 //   --face liquid --time 2.5 --size 320 --out liquid.png
 //   --face warp --frames 39 --fps 13 --size 320 --out-dir frames/
@@ -29,7 +29,7 @@ int main(int argc, char **argv)
 {
     QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
     QGuiApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("wildos-cooler-face-render"));
+    QCoreApplication::setApplicationName(QStringLiteral("featheros-cooler-face-render"));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QStringLiteral("Renders a face of the cooler's screen to PNG."));
@@ -44,7 +44,7 @@ int main(int argc, char **argv)
         { QStringLiteral("out-dir"), QStringLiteral("Folder for --frames, written as 0000.png onwards."), QStringLiteral("folder") },
         { QStringLiteral("readings"), QStringLiteral("Readings as JSON, such as {\"cpuTemp\": 100}. \"now\" takes an ISO date and time."), QStringLiteral("json") },
         { QStringLiteral("theme"), QStringLiteral("Theme colours as accent,accentDeep,ink."), QStringLiteral("colours") },
-        { QStringLiteral("no-mark"), QStringLiteral("Leave the Wild OS mark off.") },
+        { QStringLiteral("no-mark"), QStringLiteral("Leave the FeatherOS mark off.") },
         { QStringLiteral("square"), QStringLiteral("Do not cut the face to a circle.") },
     });
     parser.process(app);

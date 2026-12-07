@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // A long list of apps in the boards' three columns, for categories and
 // search results that can run to thousands: only the rows in view are

@@ -24,7 +24,7 @@ const QString groupName = QStringLiteral("TopBar");
 
 KSharedConfigPtr config()
 {
-    return KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    return KSharedConfig::openConfig(QStringLiteral("featherosrc"));
 }
 
 QString oneOf(const QString &value, const QStringList &allowed)

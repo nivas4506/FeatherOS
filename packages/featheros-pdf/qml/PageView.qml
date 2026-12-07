@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // The pages, one under another on the dark canvas (AppPdf.dc: 22px above
 // the first page, centred). Every page's place is worked out from its size,

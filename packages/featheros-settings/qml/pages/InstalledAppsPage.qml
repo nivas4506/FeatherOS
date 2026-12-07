@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Installed apps: everything that shows in Start, with Uninstall for the
 // apps that can safely go. Store apps are removed with flatpak, others with
@@ -21,7 +21,7 @@ PageScroll {
         { value: "date", text: qsTr("Recently installed or updated") }
     ]
 
-    // Start's Uninstall for an app it can't remove itself (Wild OS's own,
+    // Start's Uninstall for an app it can't remove itself (FeatherOS's own,
     // one in the home folder or in Windows mode) opens this page with
     // Navigator.request "uninstall:<launcher id>".
     function takeRequest() {
@@ -38,7 +38,7 @@ PageScroll {
             page.ask(id, name);
         } else {
             page.messageIsError = true;
-            page.message = qsTr("%1 is part of Wild OS, so it can't be uninstalled.").arg(name);
+            page.message = qsTr("%1 is part of FeatherOS, so it can't be uninstalled.").arg(name);
         }
     }
 
@@ -136,7 +136,7 @@ PageScroll {
                     themeIcon: appIcon.length > 0 ? appIcon : "application-x-executable"
                     status: apps.sort === "date" && Format.isValid(lastChanged) ? Format.dayTitle(lastChanged) : ""
                     title: name
-                    description: source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of Wild OS")
+                    description: source === "store" ? qsTr("From the Store") : source === "home" ? qsTr("Installed in your home folder") : source === "windows" ? qsTr("Runs in Windows mode") : canUninstall ? qsTr("Installed app") : qsTr("Part of FeatherOS")
 
                     UI.Button {
                         anchors.verticalCenter: parent.verticalCenter

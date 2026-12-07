@@ -9,7 +9,7 @@
 
 #include <KConfigWatcher>
 
-// Everything the Wild OS pages read about the computer, and the small set of
+// Everything the FeatherOS pages read about the computer, and the small set of
 // changes they make directly. Each change goes through the same tool or
 // D-Bus service the desktop itself uses, so the rest of Plasma notices.
 class System : public QObject
@@ -39,25 +39,25 @@ class System : public QObject
     Q_PROPERTY(bool locationServices READ locationServices CONSTANT)
 
     Q_PROPERTY(QColor accent READ accent NOTIFY accentChanged)
-    // The folder colour from Settings > Colours: yellow (the Wild OS
+    // The folder colour from Settings > Colours: yellow (the FeatherOS
     // default), blue, green, grey, orange, pink, purple, red or teal.
     Q_PROPERTY(QString folderColour READ folderColour NOTIFY folderColourChanged)
     // A folder colour of your own ("custom-rrggbb" in folderColour), or
     // invalid while one of the nine is in use.
     Q_PROPERTY(QColor folderCustomColour READ folderCustomColour NOTIFY folderColourChanged)
     Q_PROPERTY(QString colourScheme READ colourScheme NOTIFY colourSchemeChanged)
-    // On while wildos-auto-theme picks the theme by time of day.
+    // On while featheros-auto-theme picks the theme by time of day.
     Q_PROPERTY(bool automaticTheme READ automaticTheme NOTIFY colourSchemeChanged)
     Q_PROPERTY(QString wallpaper READ wallpaper NOTIFY wallpaperChanged)
     Q_PROPERTY(QString lockWallpaper READ lockWallpaper NOTIFY lockWallpaperChanged)
     Q_PROPERTY(int taskbarHiding READ taskbarHiding NOTIFY taskbarHidingChanged)
     Q_PROPERTY(bool taskbarCentred READ taskbarCentred NOTIFY taskbarCentredChanged)
-    // Floating panels instead of the docked bar (wildos-shell reads it).
+    // Floating panels instead of the docked bar (featheros-shell reads it).
     Q_PROPERTY(bool taskbarFloating READ taskbarFloating NOTIFY taskbarFloatingChanged)
     // The taskbar along the top of the screen instead of the bottom.
     Q_PROPERTY(bool taskbarTop READ taskbarTop NOTIFY taskbarTopChanged)
     // The screen edge the taskbar sits on: "bottom", "top", "left" or
-    // "right" (wildosrc [Taskbar] Position). The taskbar moves itself to it.
+    // "right" (featherosrc [Taskbar] Position). The taskbar moves itself to it.
     Q_PROPERTY(QString taskbarPosition READ taskbarPosition WRITE setTaskbarPosition NOTIFY taskbarTopChanged)
     // The taskbar shows windows from every desktop, not only the one in
     // use. Read on demand, as it costs a call to plasmashell.
@@ -65,17 +65,17 @@ class System : public QObject
     Q_PROPERTY(bool desktopWidgets READ desktopWidgets NOTIFY desktopWidgetsChanged)
     Q_PROPERTY(bool taskbarWidgets READ taskbarWidgets NOTIFY taskbarWidgetsChanged)
     Q_PROPERTY(QVariantList addedTaskbarWidgets READ addedTaskbarWidgets NOTIFY addedTaskbarWidgetsChanged)
-    // Windows mode's status at the taskbar's left end (org.wildos.winmode),
+    // Windows mode's status at the taskbar's left end (org.featheros.winmode),
     // which only shows once Windows mode is set up. Read on demand too.
     Q_PROPERTY(bool taskbarWinModeStatus READ taskbarWinModeStatus NOTIFY taskbarWinModeStatusChanged)
     // The sliver at the taskbar's far right end that shows the desktop, and
     // whether resting the pointer on it shows the desktop until it moves
-    // away (wildosrc [Taskbar], which the panel in wildos-shell follows).
+    // away (featherosrc [Taskbar], which the panel in featheros-shell follows).
     Q_PROPERTY(bool taskbarShowDesktop READ taskbarShowDesktop WRITE setTaskbarShowDesktop NOTIFY taskbarShowDesktopChanged)
     Q_PROPERTY(bool taskbarPeek READ taskbarPeek WRITE setTaskbarPeek NOTIFY taskbarShowDesktopChanged)
     // The taskbar's size (40, 52 or 64 px docked), whether dragging its top
     // edge resizes it, and whether it drops a size while its apps don't fit
-    // (wildosrc [Taskbar] Size, EdgeResize, ShrinkWhenFull). The panel's
+    // (featherosrc [Taskbar] Size, EdgeResize, ShrinkWhenFull). The panel's
     // right-click menu and edge drag change the size too, so it follows the
     // file.
     Q_PROPERTY(int taskbarSize READ taskbarSize WRITE setTaskbarSize NOTIFY taskbarSizeChanged)
@@ -102,12 +102,12 @@ class System : public QObject
     Q_PROPERTY(bool altTabAllDesktops READ altTabAllDesktops WRITE setAltTabAllDesktops NOTIFY kwinChanged)
     Q_PROPERTY(bool dockedWindows READ dockedWindows WRITE setDockedWindows NOTIFY kwinChanged)
     Q_PROPERTY(bool dockedGaps READ dockedGaps WRITE setDockedGaps NOTIFY kwinChanged)
-    // Hot corners, as wildosrc [HotCorners] holds them for KWin's
-    // wildos_hotcorners plugin: TopLeft, TopRight, BottomLeft, BottomRight
+    // Hot corners, as featherosrc [HotCorners] holds them for KWin's
+    // featheros_hotcorners plugin: TopLeft, TopRight, BottomLeft, BottomRight
     // (an action), the same with Key after them (a key to hold), Delay (ms)
     // and SkipFullScreen.
     Q_PROPERTY(QVariantMap hotCorners READ hotCorners NOTIFY hotCornersChanged)
-    // Personalisation > Top bar (board 4.19), from wildosrc [TopBar]:
+    // Personalisation > Top bar (board 4.19), from featherosrc [TopBar]:
     // enabled, size, position, autoHide, displays, look, layout (the main
     // display's, as JSON text) and positions ({connector: position} for
     // each display with its own bar).
@@ -195,10 +195,10 @@ public:
     QVariantMap hotCorners() const;
     QVariantMap topBar() const { return m_topBar; }
 
-    // Reads where the top bars really are from Plasma and brings wildosrc
+    // Reads where the top bars really are from Plasma and brings featherosrc
     // in line with it (a bar can be gone after a Plasma reset).
     Q_INVOKABLE void readTopBar();
-    // key is one of wildosrc [TopBar]'s: Enabled, Size, Position, AutoHide,
+    // key is one of featherosrc [TopBar]'s: Enabled, Size, Position, AutoHide,
     // Displays or Look. The panels follow at once.
     Q_INVOKABLE void setTopBar(const QString &key, const QVariant &value);
     // Displays=each: where the bar sits on one display, by connector name.
@@ -227,7 +227,7 @@ public:
     Q_INVOKABLE void setWallpaper(const QString &path);
     Q_INVOKABLE void setLockWallpaper(const QString &path);
     Q_INVOKABLE void setAccent(const QColor &colour);
-    // Light or dark: WildOS or WildOSLight, once that scheme is installed.
+    // Light or dark: FeatherOS or FeatherOSLight, once that scheme is installed.
     Q_INVOKABLE bool hasColourScheme(const QString &name) const;
     Q_INVOKABLE void setColourScheme(const QString &name);
     // A scheme and an accent together (a theme), applied one after the
@@ -369,7 +369,7 @@ private:
 
     KConfigWatcher::Ptr m_globals;
 
-    KConfigWatcher::Ptr m_wildos;
+    KConfigWatcher::Ptr m_featheros;
     void readTopBarConfig();
     void applyTopBar();
     QVariantMap m_topBar;

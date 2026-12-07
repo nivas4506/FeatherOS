@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The scrolling body of a page, with the boards' padding (4px top, 44px
 // each side) and 26px between sections.

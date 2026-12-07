@@ -13,7 +13,7 @@ class IssueWatchTest : public QObject
 
 private:
     const QDateTime opened = QDateTime::fromString(QStringLiteral("2026-11-14T10:00:00Z"), Qt::ISODate);
-    const QString zip = QStringLiteral("wildos-report-1000.zip");
+    const QString zip = QStringLiteral("featheros-report-1000.zip");
 
     static QByteArray issue(int number, const QString &created, const QString &body, bool pull = false)
     {
@@ -41,7 +41,7 @@ private Q_SLOTS:
     void findsTheIssueThatNamesTheZip()
     {
         const QByteArray reply = list({issue(58, QStringLiteral("2026-11-14T10:04:10Z"), QStringLiteral("Something else")),
-                                       issue(57, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("Files froze. Drag `wildos-report-1000.zip` here."))});
+                                       issue(57, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("Files froze. Drag `featheros-report-1000.zip` here."))});
         const IssueWatch::Posted posted = IssueWatch::find(reply, zip, opened);
         QCOMPARE(posted.number, 57);
         QCOMPARE(posted.url, QStringLiteral("https://github.com/wildorigins/wildos/issues/57"));
@@ -50,31 +50,31 @@ private Q_SLOTS:
     void findsItByTheAttachedFile()
     {
         const QByteArray reply = list({issue(57, QStringLiteral("2026-11-14T10:03:00Z"),
-                                             QStringLiteral("[wildos-report-1000.zip](https://github.com/user-attachments/files/1/wildos-report-1000.zip)"))});
+                                             QStringLiteral("[featheros-report-1000.zip](https://github.com/user-attachments/files/1/featheros-report-1000.zip)"))});
         QCOMPARE(IssueWatch::find(reply, zip, opened).number, 57);
     }
 
     void ignoresAnOlderIssueWithTheSameName()
     {
-        const QByteArray reply = list({issue(40, QStringLiteral("2026-11-13T10:03:00Z"), QStringLiteral("wildos-report-1000.zip"))});
+        const QByteArray reply = list({issue(40, QStringLiteral("2026-11-13T10:03:00Z"), QStringLiteral("featheros-report-1000.zip"))});
         QCOMPARE(IssueWatch::find(reply, zip, opened).number, 0);
     }
 
     void allowsAClockSlightlyAhead()
     {
-        const QByteArray reply = list({issue(57, QStringLiteral("2026-11-14T09:59:00Z"), QStringLiteral("wildos-report-1000.zip"))});
+        const QByteArray reply = list({issue(57, QStringLiteral("2026-11-14T09:59:00Z"), QStringLiteral("featheros-report-1000.zip"))});
         QCOMPARE(IssueWatch::find(reply, zip, opened).number, 57);
     }
 
     void ignoresPullRequests()
     {
-        const QByteArray reply = list({issue(59, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("wildos-report-1000.zip"), true)});
+        const QByteArray reply = list({issue(59, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("featheros-report-1000.zip"), true)});
         QCOMPARE(IssueWatch::find(reply, zip, opened).number, 0);
     }
 
     void ignoresAnotherNumberedZip()
     {
-        const QByteArray reply = list({issue(57, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("wildos-report-1000-2.zip"))});
+        const QByteArray reply = list({issue(57, QStringLiteral("2026-11-14T10:03:00Z"), QStringLiteral("featheros-report-1000-2.zip"))});
         QCOMPARE(IssueWatch::find(reply, zip, opened).number, 0);
     }
 

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 25-character product key, in capitals with a dash after every five
 // however it is typed or pasted, as Windows' own key box does.

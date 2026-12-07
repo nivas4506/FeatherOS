@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
-// Colours: the six Wild OS accents. The choice is written as kdeglobals'
+// Colours: the six FeatherOS accents. The choice is written as kdeglobals'
 // AccentColor through plasma-apply-colorscheme, so every app follows it.
 // Light or dark is chosen in Personalisation.
 PageScroll {

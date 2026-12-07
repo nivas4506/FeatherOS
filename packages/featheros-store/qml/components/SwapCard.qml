@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // "Instead of Photoshop": the Windows app on top, the free one that replaces
 // it, and why it is a good swap, as in Store.dc.html.

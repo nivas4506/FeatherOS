@@ -17,7 +17,7 @@ class ProcessController;
 // The Processes page as Windows Task Manager lays it out: "Apps" (programs
 // started from Start, the taskbar or a file), "Background processes" (the
 // rest of this account's processes, plus the system jobs a person cares
-// about such as security updates) and "Wild OS processes" (everything the
+// about such as security updates) and "FeatherOS processes" (everything the
 // system runs for itself). Each entry can be expanded into its processes.
 //
 // Processes and their numbers come from libksysguard's ProcessDataModel.
@@ -25,7 +25,7 @@ class ProcessController;
 // a scope or service named after its launcher (app-<desktop id>-<n>.scope,
 // app-<desktop id>@<n>.service), which is the reliable way to tell which
 // app a process belongs to on Wayland. Windows mode is one entry with each
-// Windows app's session (wildos-winmode-<id>.scope) nested inside it.
+// Windows app's session (featheros-winmode-<id>.scope) nested inside it.
 //
 // The model is the flattened, visible list of rows (group headers, entries
 // and the children of expanded entries), updated in place so the view
@@ -40,7 +40,7 @@ class Processes : public QAbstractListModel
     Q_PROPERTY(QString sortColumn READ sortColumn WRITE setSortColumn NOTIFY sortChanged)
     Q_PROPERTY(bool sortDescending READ sortDescending WRITE setSortDescending NOTIFY sortChanged)
     Q_PROPERTY(bool paused READ paused WRITE setPaused NOTIFY pausedChanged)
-    // "Wild OS processes", the system's own, can be left out of the list.
+    // "FeatherOS processes", the system's own, can be left out of the list.
     Q_PROPERTY(bool showSystem READ showSystem WRITE setShowSystem NOTIFY showSystemChanged)
     Q_PROPERTY(int processCount READ processCount NOTIFY updated)
     Q_PROPERTY(int threadCount READ threadCount NOTIFY updated)

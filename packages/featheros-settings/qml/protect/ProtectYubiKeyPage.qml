@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P07 Set up your YubiKey: plug it in, give its PIN and the disk password,
 // then touch it twice when it flashes (once to link it, once to check the

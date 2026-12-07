@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Terminal
-import WildOS.UI as UI
+import FeatherOS.Terminal
+import FeatherOS.UI as UI
 
 // A text box bound to a setting. The value is handed over when editing
 // finishes, or shortly after typing stops, so a half typed name is never

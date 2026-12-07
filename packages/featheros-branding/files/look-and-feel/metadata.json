@@ -3,17 +3,17 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "dev@wildos.io",
-                "Name": "Wild OS"
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
             }
         ],
         "Category": "",
         "Description": "Dark glass, Albert Sans and a floating taskbar",
-        "Id": "org.wildos.desktop",
+        "Id": "org.featheros.desktop",
         "License": "GPL-3.0-or-later",
-        "Name": "Wild OS",
+        "Name": "FeatherOS",
         "Version": "0.1.0",
-        "Website": "https://wildos.io"
+        "Website": "https://featheros.io"
     },
     "X-Plasma-APIVersion": "2"
 }

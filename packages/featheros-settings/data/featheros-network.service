@@ -1,0 +1,15 @@
+[Unit]
+Description=FeatherOS network privacy: encrypted DNS for new networks and the VPN kill switch
+Documentation=file:///usr/libexec/featheros/settings-network
+After=NetworkManager.service dbus.service
+Wants=NetworkManager.service
+
+[Service]
+Type=dbus
+BusName=org.featheros.Network
+ExecStart=/usr/libexec/featheros/featheros-network
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

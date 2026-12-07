@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A section in the Store's sidebar: 34px, a 17px line icon, 14px name. The
 // current one gets the accent wash, an accent icon and a bolder name.
@@ -12,7 +12,7 @@ T.AbstractButton {
     property bool current: false
     property int badge: 0
     property bool working: false
-    // The Wild OS mark in place of a line icon.
+    // The FeatherOS mark in place of a line icon.
     property bool mark: false
 
     implicitHeight: Math.max(34, Math.ceil(label.implicitHeight) + 14)
@@ -52,7 +52,7 @@ T.AbstractButton {
             color: item.current ? UI.Style.accent : Metrics.inkSecondary
         }
 
-        WildOSMark {
+        FeatherOSMark {
             visible: item.mark
             x: 10
             anchors.verticalCenter: parent.verticalCenter

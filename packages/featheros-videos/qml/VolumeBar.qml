@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The volume bar beside the speaker (AppVideos.dc): 80 by 4, a white fill
 // on a faint track, with a knob only under the pointer.

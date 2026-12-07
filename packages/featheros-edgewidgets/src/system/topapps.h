@@ -8,7 +8,7 @@
 
 // The three apps using the most of the processor, each counted with all of
 // its processes, named and drawn as Start shows them. Processes are tied to
-// apps as Task Manager ties them (packages/wildos-taskmanager,
+// apps as Task Manager ties them (packages/featheros-taskmanager,
 // processes.cpp): by the systemd unit the desktop starts each app in
 // (app-<desktop id>-<n>.scope, app-<desktop id>@<n>.service), else by the
 // program a launcher runs. Only this account's processes count; the

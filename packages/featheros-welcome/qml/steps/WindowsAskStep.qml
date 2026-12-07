@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Welcome
-import WildOS.WinMode.Setup as WinMode
-import WildOS.UI as UI
+import FeatherOS.Welcome
+import FeatherOS.WinMode.Setup as WinMode
+import FeatherOS.UI as UI
 
 // Step 7, page 1, from FirstWinApps.dc.html (3.9): Windows mode, offered
 // only when Windows is on this PC. The licence card and the checks are the
@@ -48,7 +48,7 @@ StepPage {
             enabled: WinMode.Setup.requirementsMet
             title: qsTr("Set up Windows mode")
             chip: qsTr("Recommended")
-            description: qsTr("About %1. Sets itself up in the background in %2, and you can use Wild OS straight away.").arg(WinMode.Setup.needLabel).arg(page.about(WinMode.Setup.setupMinutes))
+            description: qsTr("About %1. Sets itself up in the background in %2, and you can use FeatherOS straight away.").arg(WinMode.Setup.needLabel).arg(page.about(WinMode.Setup.setupMinutes))
             reason: WinMode.Setup.requirementsMet ? "" : qsTr("This PC doesn't meet everything below yet.")
             onClicked: page.setUp = true
         }

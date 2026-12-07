@@ -18,9 +18,9 @@
 #include <pwd.h>
 #include <unistd.h>
 
-/* wildos-setup-wallet: opens the KWallet of an account that signed in
- * without typing a password (wildos-setup-wallet.service), and tells the
- * person when it could not (--notice, wildos-wallet-notice.service).
+/* featheros-setup-wallet: opens the KWallet of an account that signed in
+ * without typing a password (featheros-setup-wallet.service), and tells the
+ * person when it could not (--notice, featheros-wallet-notice.service).
  *
  * pam_kwallet opens the wallet with a key it makes from the password typed
  * at sign-in. Four sign-ins type none, and without this the first app to
@@ -32,7 +32,7 @@
  *   creates it with that key, so every later sign-in with the password
  *   opens it.
  * - Every automatic sign-in. The system keeps that account's key
- *   (wildos-wallet-keys) and hands it over once for each session SDDM
+ *   (featheros-wallet-keys) and hands it over once for each session SDDM
  *   signed in automatically, as logind lists them.
  * - A sign-in with the PIN. The system keeps the key of an account with a
  *   PIN too, and hands it over once after each sign-in with the right PIN.
@@ -53,7 +53,7 @@
  * out, in Settings, at most once per boot:
  *
  * - An account that signs in automatically with no key kept: it turned
- *   automatic sign-in on before Wild OS kept keys, and nobody would guess
+ *   automatic sign-in on before FeatherOS kept keys, and nobody would guess
  *   that turning it off and on again fixes it. The same for a PIN saved
  *   before the sign-in screen took PINs, and a finger set up before keys
  *   were kept for fingers, until the password is typed once.
@@ -147,7 +147,7 @@ bool openWithoutPassword(QDBusConnection &session, const QString &wallet)
 // folder, so it goes with the session.
 QString needsKeyMarker()
 {
-    return qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/wildos-wallet-needs-key");
+    return qEnvironmentVariable("XDG_RUNTIME_DIR") + QStringLiteral("/featheros-wallet-needs-key");
 }
 
 QString walletDir()
@@ -180,16 +180,16 @@ int openAtSignIn()
 
     QByteArray key;
     if (firstSession) {
-        key = systemKey(QStringLiteral("org.wildos.Setup1"), QStringLiteral("/org/wildos/Setup1"), QStringLiteral("TakeWalletKey"));
+        key = systemKey(QStringLiteral("org.featheros.Setup1"), QStringLiteral("/org/featheros/Setup1"), QStringLiteral("TakeWalletKey"));
     }
     if (key.isEmpty()) {
         QString error;
-        key = systemKey(QStringLiteral("org.wildos.WalletKeys1"), QStringLiteral("/org/wildos/WalletKeys1"), QStringLiteral("Key"), &error);
+        key = systemKey(QStringLiteral("org.featheros.WalletKeys1"), QStringLiteral("/org/featheros/WalletKeys1"), QStringLiteral("Key"), &error);
         // No key kept is expected on a computer that turned automatic
         // sign-in on before keys were kept, saved a PIN before the sign-in
         // screen took PINs, or set a finger up before keys were kept for
         // fingers; the notice offers the fix.
-        if (error == QLatin1String("org.wildos.WalletKeys1.Error.NoKey")) {
+        if (error == QLatin1String("org.featheros.WalletKeys1.Error.NoKey")) {
             QFile marker(needsKeyMarker());
             if (marker.open(QIODevice::WriteOnly)) {
                 marker.write(automatic ? "automatic\n" : pin ? "pin\n" : "fingerprint\n");
@@ -199,7 +199,7 @@ int openAtSignIn()
         // Not a sign-in the service hands keys for (no PIN, finger or
         // automatic sign-in behind it, or the key was already given for
         // this one): the notice says what it can.
-        if (error == QLatin1String("org.wildos.WalletKeys1.Error.NotAutoSignIn") || error == QLatin1String("org.wildos.WalletKeys1.Error.AlreadyTaken")) {
+        if (error == QLatin1String("org.featheros.WalletKeys1.Error.NotAutoSignIn") || error == QLatin1String("org.featheros.WalletKeys1.Error.AlreadyTaken")) {
             return 0;
         }
     }
@@ -261,7 +261,7 @@ int notice()
     // At most once per boot: the boot's id is kept once it has been shown.
     QFile bootIdFile(QStringLiteral("/proc/sys/kernel/random/boot_id"));
     const QByteArray bootId = bootIdFile.open(QIODevice::ReadOnly) ? bootIdFile.readAll().trimmed() : QByteArray();
-    const QString stateDir = QDir::homePath() + QStringLiteral("/.local/state/wildos");
+    const QString stateDir = QDir::homePath() + QStringLiteral("/.local/state/featheros");
     const QString shownFile = stateDir + QStringLiteral("/wallet-notice-boot");
     QFile shown(shownFile);
     if (!bootId.isEmpty() && shown.open(QIODevice::ReadOnly) && shown.readAll().trimmed() == bootId) {
@@ -384,7 +384,7 @@ int notice()
     // Critical, so it stays until answered or closed: shortly after the
     // desktop starts Plasma lets ordinary notifications expire with their
     // popup, and the button would go with it. Once per boot at most.
-    const QVariantMap hints = {{QStringLiteral("desktop-entry"), QStringLiteral("org.wildos.settings")},
+    const QVariantMap hints = {{QStringLiteral("desktop-entry"), QStringLiteral("org.featheros.settings")},
                                {QStringLiteral("urgency"), QVariant::fromValue<uchar>(2)}};
     notify << QCoreApplication::translate("Wallet", "Settings") << uint(0) << QStringLiteral("dialog-password") << summary << body
            << QStringList{QStringLiteral("password"), button} << hints << int(0);
@@ -442,15 +442,15 @@ int notice()
     // whatever is left in this unit when it ends, systemd-run included.
     return QProcess::execute(QStringLiteral("systemd-run"),
                              {QStringLiteral("--user"), QStringLiteral("--collect"), QStringLiteral("--quiet"),
-                              QStringLiteral("--unit=app-org.wildos.settings@wallet%1.service").arg(QCoreApplication::applicationPid()),
-                              QStringLiteral("/usr/bin/wildos-settings"), QStringLiteral("--page"), QStringLiteral("signin-wallet")})
+                              QStringLiteral("--unit=app-org.featheros.settings@wallet%1.service").arg(QCoreApplication::applicationPid()),
+                              QStringLiteral("/usr/bin/featheros-settings"), QStringLiteral("--page"), QStringLiteral("signin-wallet")})
             == 0
         ? 0
         : 1;
 }
 }
 
-// Running from the USB stick, as wildos-setup-boot tells it. The live
+// Running from the USB stick, as featheros-setup-boot tells it. The live
 // session signs in by itself and keeps no saved passwords, so there is
 // nothing to open and nothing to warn about.
 bool liveSession()
@@ -468,11 +468,11 @@ bool liveSession()
 int main(int argc, char *argv[])
 {
     QCoreApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-setup-wallet"));
-    // No QML here, so WildOS.UI never loads the translations; the notice
+    app.setApplicationName(QStringLiteral("featheros-setup-wallet"));
+    // No QML here, so FeatherOS.UI never loads the translations; the notice
     // loads its own, for the display language chosen in Settings.
     QTranslator translator;
-    if (translator.load(QLocale(), QStringLiteral("wildos-setup"), QStringLiteral("_"), QStringLiteral("/usr/share/wildos/translations"))) {
+    if (translator.load(QLocale(), QStringLiteral("featheros-setup"), QStringLiteral("_"), QStringLiteral("/usr/share/featheros/translations"))) {
         app.installTranslator(&translator);
     }
     if (liveSession()) {

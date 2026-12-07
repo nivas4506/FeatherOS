@@ -26,7 +26,7 @@ Accessibility::Accessibility(QObject *parent)
     m_screenReaderInstalled = AccessCore::screenReaderInstalled();
     m_highContrastInstalled =
         !QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/%1.colors").arg(AccessCore::highContrastScheme())).isEmpty();
-    m_monoAudioInstalled = QFile::exists(QStringLiteral("/usr/lib/systemd/user/wildos-mono-audio.service"));
+    m_monoAudioInstalled = QFile::exists(QStringLiteral("/usr/lib/systemd/user/featheros-mono-audio.service"));
     m_keyboardInstalled = !AccessCore::keyboardDesktopFile().isEmpty();
     m_windowEffectsInstalled = AccessCore::windowEffectsInstalled();
     m_windowEffectsSupported = m_windowEffectsInstalled && AccessCore::windowEffectsSupported();
@@ -37,7 +37,7 @@ Accessibility::Accessibility(QObject *parent)
     watch(QStringLiteral("kdeglobals"));
     watch(QStringLiteral("kcminputrc"));
     watch(QStringLiteral("kwinrc"));
-    watch(QStringLiteral("wildosrc"));
+    watch(QStringLiteral("featherosrc"));
     QDBusConnection::sessionBus().connect(QStringLiteral("org.kde.KWin"), QStringLiteral("/VirtualKeyboard"), QStringLiteral("org.kde.kwin.VirtualKeyboard"),
                                           QStringLiteral("enabledChanged"), this, SLOT(refresh()));
 
@@ -117,7 +117,7 @@ void Accessibility::readCustomPointer()
     m_customSource.clear();
     if (m_customPointer) {
         const KConfig index(dir + QStringLiteral("/index.theme"), KConfig::SimpleConfig);
-        const KConfigGroup group = index.group(QStringLiteral("Wild OS"));
+        const KConfigGroup group = index.group(QStringLiteral("FeatherOS"));
         m_customSource = group.readEntry("Source", QString());
         // The stamp changes with every new pointer, so the swatch's picture
         // is read again rather than taken from the image cache.
@@ -180,9 +180,9 @@ void Accessibility::addPointer(const QUrl &file, qreal hotX, qreal hotY)
                 setPointerColour(QStringLiteral("custom"));
             }
         } else if (status == QProcess::NormalExit && code == 1) {
-            Q_EMIT pointerFailed(tr("Wild OS couldn't save the pointer. Check there's space left on the disk."));
+            Q_EMIT pointerFailed(tr("FeatherOS couldn't save the pointer. Check there's space left on the disk."));
         } else {
-            Q_EMIT pointerFailed(tr("That file isn't a pointer Wild OS can use."));
+            Q_EMIT pointerFailed(tr("That file isn't a pointer FeatherOS can use."));
         }
     });
     connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
@@ -190,10 +190,10 @@ void Accessibility::addPointer(const QUrl &file, qreal hotX, qreal hotY)
             process->deleteLater();
             m_pointerBusy = false;
             Q_EMIT customPointerChanged();
-            Q_EMIT pointerFailed(tr("That file isn't a pointer Wild OS can use."));
+            Q_EMIT pointerFailed(tr("That file isn't a pointer FeatherOS can use."));
         }
     });
-    process->start(QStringLiteral("/usr/libexec/wildos/pointer-import"),
+    process->start(QStringLiteral("/usr/libexec/featheros/pointer-import"),
                    {QStringLiteral("convert"), file.toLocalFile(), dir, QString::number(qBound(0.0, hotX, 1.0)), QString::number(qBound(0.0, hotY, 1.0))});
     timeout->start(90000);
 }

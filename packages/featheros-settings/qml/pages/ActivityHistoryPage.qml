@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Activity history, after Windows 11: whether this computer remembers the
 // files you open, so Start and Files can offer them again, for how long,

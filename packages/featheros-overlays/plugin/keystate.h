@@ -27,7 +27,7 @@ Q_SIGNALS:
     void capsLockChanged();
     void numLockChanged();
     // Only real changes, never the state read at start-up, and none while a
-    // Steam game runs (wildos-proton's game mode marker): games use Num Lock
+    // Steam game runs (featheros-proton's game mode marker): games use Num Lock
     // and Caps Lock as keys, and the card over them took their focus.
     void toggled(bool capsLock, bool on);
 

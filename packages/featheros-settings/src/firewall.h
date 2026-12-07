@@ -10,9 +10,9 @@
 class QProcess;
 
 // Settings > Privacy and security > Firewall. Reads the choices the root
-// helper settings-firewall keeps (/etc/wildos/firewall.json, rules that last
+// helper settings-firewall keeps (/etc/featheros/firewall.json, rules that last
 // until a restart in /run), what it last loaded, and the list of blocked
-// connections wildos-network keeps; asks for every change through the
+// connections featheros-network keeps; asks for every change through the
 // helper, behind the admin password.
 class Firewall : public QObject
 {

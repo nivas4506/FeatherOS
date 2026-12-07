@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
-import WildOS.WinMode.Setup
+import FeatherOS.UI as UI
+import FeatherOS.WinMode.Setup
 import "ServiceText.js" as ServiceText
 
 // Windows mode setup, boards 9.1 to 9.7: a 1040 by 720 sheet with the steps

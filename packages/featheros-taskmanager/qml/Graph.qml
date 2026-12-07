@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
-import WildOS.TaskManager
-import WildOS.UI as UI
+import FeatherOS.TaskManager
+import FeatherOS.UI as UI
 
 // A usage graph as TaskManagerPerf.dc draws them: the last 60 seconds from
 // left to right, newest at the right edge, a line over a soft fill of the

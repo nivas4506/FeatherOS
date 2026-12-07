@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Where signing has got to (AcSign1.dc to AcSign3.dc): three numbered
 // steps joined by short lines, done ones ticked green, the current one in

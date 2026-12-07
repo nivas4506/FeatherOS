@@ -2,8 +2,8 @@ import QtQuick
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Your info, after Windows 11: the account picture large, the name and
 // account type, then changing the name and choosing a new picture. Both are
@@ -114,7 +114,7 @@ PageScroll {
                 UI.SettingRow {
                     visible: (Users.me.icon || "").length > 0
                     iconName: "restore"
-                    title: qsTr("Use the Wild OS picture")
+                    title: qsTr("Use the FeatherOS picture")
                     description: qsTr("Go back to the picture every new account starts with")
 
                     UI.Button {

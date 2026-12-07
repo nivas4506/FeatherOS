@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.bluezqt as BluezQt
 import org.kde.plasma.private.bluetooth as PlasmaBt
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Bluetooth, after Windows 11: the switch, a way to add a device, and the
 // devices this computer knows with connect and remove. Everything goes

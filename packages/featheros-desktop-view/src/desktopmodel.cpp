@@ -123,7 +123,7 @@ void DesktopModel::makeSystemEntries()
     Entry computer;
     computer.key = computerKey;
     computer.kind = QStringLiteral("computer");
-    computer.url = QUrl(QStringLiteral("wildos:computer"));
+    computer.url = QUrl(QStringLiteral("featheros:computer"));
     computer.name = QCoreApplication::translate("DesktopModel", "This computer");
     computer.type = QCoreApplication::translate("DesktopModel", "System folder");
 

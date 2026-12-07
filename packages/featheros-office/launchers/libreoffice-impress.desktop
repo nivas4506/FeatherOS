@@ -132,8 +132,8 @@ Comment[lt]=Kurkite ir rodykite pristatymus, atidarykite ir įrašykite PowerPoi
 Comment[lv]=Veidojiet un rādiet prezentācijas, atveriet un saglabājiet PowerPoint failus
 Comment[et]=Koosta ja näita esitlusi ning ava ja salvesta PowerPointi faile
 Comment[ca]=Crea i mostra presentacions, i obre i desa fitxers de PowerPoint
-Exec=wildos-slides %U
-Icon=org.wildos.slides
+Exec=featheros-slides %U
+Icon=org.featheros.slides
 Terminal=false
 StartupNotify=true
 StartupWMClass=libreoffice-impress
@@ -146,4 +146,4 @@ Actions=NewDocument;
 
 [Desktop Action NewDocument]
 Name=New presentation
-Exec=wildos-slides --new
+Exec=featheros-slides --new

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Find in the open note: a small bar at the top right of the note, in the
 // menu glass, with how many matches there are and the arrows to step

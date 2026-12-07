@@ -6,24 +6,24 @@
 #include <QString>
 
 // Where Remote keeps things, all of it on this PC: settings and hosts in
-// ~/.config/wildos-remote, snippets and history in ~/.local/share, screens
+// ~/.config/featheros-remote, snippets and history in ~/.local/share, screens
 // in the cache, sockets in the runtime folder, and keys where ssh expects
 // them.
 namespace Paths
 {
 inline QString config()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildos-remote");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featheros-remote");
 }
 
 inline QString data()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-remote");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-remote");
 }
 
 inline QString cache()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-remote");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-remote");
 }
 
 // Only this user may enter it: the askpass and connection-sharing sockets
@@ -34,7 +34,7 @@ inline QString runtime()
     if (base.isEmpty()) {
         base = QDir::tempPath();
     }
-    const QString dir = base + QStringLiteral("/wildos-remote");
+    const QString dir = base + QStringLiteral("/featheros-remote");
     QDir().mkpath(dir);
     QFile::setPermissions(dir, QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
     return dir;

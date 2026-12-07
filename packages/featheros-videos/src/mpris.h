@@ -9,7 +9,7 @@
 // Videos in the media controls (the taskbar's media flyout, the lock
 // screen, the keyboard's media keys), through MPRIS 2: org.mpris.MediaPlayer2
 // and its Player interface on /org/mpris/MediaPlayer2, under the bus name
-// org.mpris.MediaPlayer2.wildosvideos. Next and Previous move through the
+// org.mpris.MediaPlayer2.featherosvideos. Next and Previous move through the
 // folder, as the side panel lists it.
 class Mpris : public QObject
 {

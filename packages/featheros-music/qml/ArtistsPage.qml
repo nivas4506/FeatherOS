@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // Every artist as a round tile, A to Z ("The" aside).
 TileGrid {

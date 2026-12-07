@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Desktop
-import WildOS.UI as UI
+import FeatherOS.Desktop
+import FeatherOS.UI as UI
 
 // Properties (Alt+Enter): what the item is, where it lives, how big it is
 // and when it changed, on one sheet rather than Windows' tabs.

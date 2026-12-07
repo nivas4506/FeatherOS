@@ -16,8 +16,8 @@ Runs as root through pkexec and takes only these requests:
 
 What starts by default and when the manager shows live in GRUB's environment
 block, because GRUB acts on them before anything else runs. The rest is in
-/boot/wildos-startup/config, which the manager reads before the disk is
-unlocked. See /etc/grub.d/16_wildos_startup.
+/boot/featheros-startup/config, which the manager reads before the disk is
+unlocked. See /etc/grub.d/16_featheros_startup.
 """
 
 import json
@@ -26,9 +26,9 @@ import re
 import subprocess
 import sys
 
-MANAGER = "/usr/lib/wildos/startup-manager"
+MANAGER = "/usr/lib/featheros/startup-manager"
 ENV = "/boot/grub/grubenv"
-DIR = "/boot/wildos-startup"
+DIR = "/boot/featheros-startup"
 CONFIG = DIR + "/config"
 DEFAULTS = {"mode": "hold", "wait": "5", "restore": "1", "password": "0"}
 WAITS = ("3", "5", "10", "15", "30")
@@ -73,10 +73,10 @@ def write_config(config):
     os.makedirs(DIR, exist_ok=True)
     lang = re.search(r"^LANG=\"?([^.\"\n]*)", open_text("/etc/default/locale"), re.M)
     config["lang"] = lang.group(1) if lang else ""
-    # The same test 15_wildos_recovery makes before offering start-up recovery.
+    # The same test 15_featheros_recovery makes before offering start-up recovery.
     config["recovery"] = "1" if all(os.path.exists(p) for p in (
-        "/boot/wildos-recovery/vmlinuz", "/boot/wildos-recovery/initrd.img",
-        "/var/lib/wildos/reset/LiveOS/squashfs.img")) else "0"
+        "/boot/featheros-recovery/vmlinuz", "/boot/featheros-recovery/initrd.img",
+        "/var/lib/featheros/reset/LiveOS/squashfs.img")) else "0"
     tmp = CONFIG + ".new"
     with open(tmp, "w") as f:
         for key in sorted(config):
@@ -99,14 +99,14 @@ def systems():
     esp = run("findmnt", "-no", "UUID", "/boot/efi")
     found = json.loads(run(MANAGER, "--scan", "--boot-uuid", boot, "--esp-uuid", esp) or "[]")
     env = env_list()
-    default = "wildos"
+    default = "featheros"
     for s in found:
         if env.get("wsm_def_uuid") and s["fs_uuid"] == env["wsm_def_uuid"] \
                 and s["path"] == env.get("wsm_def_path"):
             default = s["id"]
     for s in found:
         s["default"] = s["id"] == default
-        s["current"] = s["id"] == "wildos"
+        s["current"] = s["id"] == "featheros"
     return found
 
 
@@ -129,7 +129,7 @@ def status():
         "restore": config["restore"] == "1",
         "restore_available": bool(points) or config.get("recovery") == "1",
         "password": env.get("wsm_lock") == "1",
-        "encrypted": os.path.exists("/etc/wildos/encrypted"),
+        "encrypted": os.path.exists("/etc/featheros/encrypted"),
         "systems": systems(),
     }))
 
@@ -138,25 +138,25 @@ def set_default(ident):
     s = find(ident)
     if s["removable"]:
         sys.exit("a USB stick cannot be the default")
-    other = s["kind"] != "wildos"
+    other = s["kind"] != "featheros"
     env_set(wsm_def_uuid=s["fs_uuid"] if other else "",
             wsm_def_path=s["path"] if other else "",
             wsm_def_kind=s["loader"] if other else "",
             # Windows with BitLocker asks for its recovery key unless the
-            # PC's firmware starts it, which only a running Wild OS can
-            # ask for (16_wildos_startup).
+            # PC's firmware starts it, which only a running FeatherOS can
+            # ask for (16_featheros_startup).
             wsm_def_linux="1" if other and s["bitlocker"] and s["boot_num"] >= 0 else "")
 
 
 def restart(ident):
     s = find(ident)
-    if s["kind"] == "wildos":
+    if s["kind"] == "featheros":
         sys.exit("already running")
     done = s["boot_num"] >= 0 and subprocess.run(
         [MANAGER, "--boot-next", str(s["boot_num"])], check=False).returncode == 0
     if not done:
         env_set(wsm_once_uuid=s["fs_uuid"], wsm_once_path=s["path"], wsm_once_kind=s["loader"],
-                next_entry="wildos-start-once")
+                next_entry="featheros-start-once")
     subprocess.run(["systemctl", "reboot"], check=True)
 
 

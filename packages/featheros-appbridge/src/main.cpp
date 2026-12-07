@@ -14,7 +14,7 @@
 int main(int argc, char *argv[])
 {
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS App Bridge: opens Windows programs"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS App Bridge: opens Windows programs"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("file"), QStringLiteral("The Windows program or installer to open."));
@@ -29,8 +29,8 @@ int main(int argc, char *argv[])
     // before a GUI application exists.
     {
         QCoreApplication core(argc, argv);
-        core.setApplicationName(QStringLiteral("wildos-appbridge"));
-        core.setApplicationVersion(QStringLiteral(WILDOS_APPBRIDGE_VERSION));
+        core.setApplicationName(QStringLiteral("featheros-appbridge"));
+        core.setApplicationVersion(QStringLiteral(FEATHEROS_APPBRIDGE_VERSION));
         parser.process(core);
         if (parser.isSet(listOption)) {
             QTextStream(stdout) << QJsonDocument(WinApps::list()).toJson();
@@ -49,12 +49,12 @@ int main(int argc, char *argv[])
     }
 
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-appbridge"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-appbridge"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Windows app"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_APPBRIDGE_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.appbridge"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-windows-app")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_APPBRIDGE_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.appbridge"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-windows-app")));
 
     QString file = parser.positionalArguments().constFirst();
     if (file.startsWith(QLatin1String("file:"))) {
@@ -71,6 +71,6 @@ int main(int argc, char *argv[])
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] {
         QCoreApplication::exit(1);
     }, Qt::QueuedConnection);
-    engine.loadFromModule("WildOS.AppBridge", "Main");
+    engine.loadFromModule("FeatherOS.AppBridge", "Main");
     return app.exec();
 }

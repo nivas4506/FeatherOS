@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // A remote desktop's window. Full screen (RemoteSession.dc), the toolbar
 // waits at the top edge: latency, the Keys, Clipboard, Sharing and Displays
@@ -132,7 +132,7 @@ UI.AppWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 18
                 height: 18
-                source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+                source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
                 sourceSize: Qt.size(36, 36)
             }
             UI.Label {
@@ -305,7 +305,7 @@ UI.AppWindow {
                 Layout.leftMargin: 4
                 Layout.preferredWidth: 18
                 Layout.preferredHeight: 18
-                source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+                source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
                 sourceSize: Qt.size(36, 36)
             }
             UI.Label {

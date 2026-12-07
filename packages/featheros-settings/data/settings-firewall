@@ -1,9 +1,9 @@
 #!/usr/bin/python3 -I
-"""Wild OS's firewall, for Settings > Privacy and security > Firewall.
+"""FeatherOS's firewall, for Settings > Privacy and security > Firewall.
 
-Runs as root: through pkexec (org.wildos.settings.policy) for the choices
+Runs as root: through pkexec (org.featheros.settings.policy) for the choices
 made in Settings, from settings-protection when the protection level
-changes or the computer starts, and from wildos-network whenever the
+changes or the computer starts, and from featheros-network whenever the
 networks this computer is on change. Takes only the requests below.
 
     apply                          load the rules for what is set now
@@ -20,23 +20,23 @@ networks this computer is on change. Takes only the requests below.
     rule ID on|off                 switch a rule you added
     remove ID                      remove it
 
-Everything is one nftables table, wildos_protection, built afresh from the
-saved choices (/etc/wildos/firewall.json) each time, so the rules can never
+Everything is one nftables table, featheros_protection, built afresh from the
+saved choices (/etc/featheros/firewall.json) each time, so the rules can never
 drift from what Settings shows. Incoming connections are refused unless
 they answer something this computer asked for, or a row in Settings lets
 them in. A public network gets none of those rows, and a network nobody has
 called Home yet gets only network discovery, as before there were rows: a
 server switched on at home must never open on the next cafe's Wi-Fi. Windows mode's bridge is
-always let through: Windows mode's own table (wildos_win) limits it, and a
+always let through: Windows mode's own table (featheros_win) limits it, and a
 drop here would be final whatever that table allows. Nothing outgoing is
 limited.
 
-The phone link (wildos-link) is let in from Home networks and from a
+The phone link (featheros-link) is let in from Home networks and from a
 phone's own USB cable network, which is only ever that phone; never from a
 public one. Its sessions take only the paired phone's key, and its
 pairing port answers only while pairing is open in Settings.
 
-Files in /etc/wildos/firewall.d/*.rules add rule lines of their own to the
+Files in /etc/featheros/firewall.d/*.rules add rule lines of their own to the
 input chain on every network (dev access lets one PC's SSH in that way).
 """
 
@@ -51,17 +51,17 @@ import subprocess
 import sys
 import time
 
-CONFIG = "/etc/wildos/firewall.json"
-SESSION = "/run/wildos/firewall-session.json"
-STATE = "/run/wildos/firewall-state.json"
-EXTRA_DIR = "/etc/wildos/firewall.d"
-LEVEL_FILE = "/etc/wildos/protection-level"
-LOCK = "/run/wildos/firewall.lock"
+CONFIG = "/etc/featheros/firewall.json"
+SESSION = "/run/featheros/firewall-session.json"
+STATE = "/run/featheros/firewall-state.json"
+EXTRA_DIR = "/etc/featheros/firewall.d"
+LEVEL_FILE = "/etc/featheros/protection-level"
+LOCK = "/run/featheros/firewall.lock"
 # security-status runs without root and cannot list the rules, so this is
 # written once nft has taken them.
-MARK = "/run/wildos/firewall"
-TABLE = "wildos_protection"
-# wildos-network listens on this netlink log group for "What the firewall
+MARK = "/run/featheros/firewall"
+TABLE = "featheros_protection"
+# featheros-network listens on this netlink log group for "What the firewall
 # blocked".
 LOG_GROUP = 47
 
@@ -92,20 +92,20 @@ SERVICES = {
     },
 }
 
-PHONE_LINK = "/usr/libexec/wildos/wildos-link"
+PHONE_LINK = "/usr/libexec/featheros/featheros-link"
 PHONE_LINK_PORTS = (("tcp", 1716), ("tcp", 1717))
 
 
 def usb_link(dev):
     """A network over a USB cable: a phone sharing its connection, or the
-    link Wild OS Mobile makes when plugged in."""
+    link FeatherOS Mobile makes when plugged in."""
     try:
         return "/usb" in os.path.realpath("/sys/class/net/%s/device" % dev)
     except OSError:
         return False
 
 
-# mDNS, as Wild OS has always let in: how printers, Chromecasts and AirPlay
+# mDNS, as FeatherOS has always let in: how printers, Chromecasts and AirPlay
 # speakers are found and announce themselves. SSDP and WS-Discovery replies
 # come back to a temporary port that no rule here can open, and Windows PCs
 # find this one through File sharing's own wsdd2 port.
@@ -244,7 +244,7 @@ def active_networks():
     the address ranges of the network it is on and its routers. VPN tunnels
     are left out: nobody on the far side of one is "on this network"."""
     # At start-up the firewall goes up before NetworkManager (or even D-Bus)
-    # runs, and nmcli would wait for them; wildos-network applies the rules
+    # runs, and nmcli would wait for them; featheros-network applies the rules
     # again once a network is up. The bus socket is checked first: at
     # start-up it is not there yet, which spares the sign-in a systemctl run.
     if not os.path.exists("/run/dbus/system_bus_socket"):
@@ -262,7 +262,7 @@ def active_networks():
         if len(f) < 5 or f[2] in skip or not f[3] or f[4] != "activated":
             continue
         uuid, name, kind, dev = f[0], f[1], f[2], f[3]
-        if not UUID_RE.match(uuid) or not IFACE_RE.match(dev) or dev.startswith(("virbr", "wildos-win", "tun", "tap", "docker")):
+        if not UUID_RE.match(uuid) or not IFACE_RE.match(dev) or dev.startswith(("virbr", "featheros-win", "tun", "tap", "docker")):
             continue
         v4, v6 = [], []
         a = run(["ip", "-j", "addr", "show", "dev", dev])
@@ -352,7 +352,7 @@ def ruleset(cfg, level, nets, session, extras):
         "ct state established,related accept",
         "ct state invalid drop",
         "iif lo accept",
-        'iifname { "virbr-wildos", "wildos-win*" } accept',
+        'iifname { "virbr-featheros", "featheros-win*" } accept',
         "meta l4proto ipv6-icmp accept",
         "icmp type { echo-reply, destination-unreachable, time-exceeded, parameter-problem } accept",
         "udp sport 67 udp dport 68 accept",
@@ -389,7 +389,7 @@ def ruleset(cfg, level, nets, session, extras):
     # what every device broadcasts to the whole network, and never more
     # than a few a minute.
     body.append("meta pkttype host ct state new meta l4proto { tcp, udp } "
-                'limit rate 12/minute burst 20 packets log prefix "wildos-blocked" group %d' % LOG_GROUP)
+                'limit rate 12/minute burst 20 packets log prefix "featheros-blocked" group %d' % LOG_GROUP)
     return ("table inet {t}\ndelete table inet {t}\ntable inet {t} {{\n"
             "    chain input {{\n"
             "        type filter hook input priority filter; policy drop;\n"
@@ -579,7 +579,7 @@ def main():
     args = sys.argv[1:]
     if not args:
         fail(__doc__.strip(), 2)
-    os.makedirs("/run/wildos", exist_ok=True)
+    os.makedirs("/run/featheros", exist_ok=True)
     lock = open(LOCK, "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
 

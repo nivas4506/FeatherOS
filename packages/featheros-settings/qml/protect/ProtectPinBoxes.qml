@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The start-up PIN as the TPM board draws it: one box per character, a
 // dot in each typed one and the accent edge on the next. Six boxes to

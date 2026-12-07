@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // Keyboard, after Windows 11's keyboard settings (Language options >
 // Keyboards, Typing, and the keyboard properties' repeat delay and rate):
@@ -111,7 +111,7 @@ PageScroll {
         title: Keyboard.downloading ? Keyboard.downloadStep : qsTr("Vietnamese typing needs a download")
         description: Keyboard.downloading ? qsTr("This takes a minute.")
             : Keyboard.downloadError.length > 0 ? Keyboard.downloadError
-            : qsTr("Wild OS downloads the typing method once, then Windows key + Space switches to it.")
+            : qsTr("FeatherOS downloads the typing method once, then Windows key + Space switches to it.")
 
         UI.Button {
             visible: !Keyboard.downloading

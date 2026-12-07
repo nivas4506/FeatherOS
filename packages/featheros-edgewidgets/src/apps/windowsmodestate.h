@@ -5,7 +5,7 @@
 #include <QVariantMap>
 
 // Windows mode for its widget, from the service Settings > Windows apps >
-// Windows mode reads, org.wildos.WindowsMode1 on the session bus: its
+// Windows mode reads, org.featheros.WindowsMode1 on the session bus: its
 // status is one JSON object, read again whenever the service says Changed.
 // Until Windows mode is set up the service is left asleep, as Settings
 // leaves it, since asking would start it.
@@ -14,7 +14,7 @@ class WindowsModeState : public QObject
     Q_OBJECT
     QML_ELEMENT
 
-    // wildos-winmode is installed.
+    // featheros-winmode is installed.
     Q_PROPERTY(bool installed READ installed CONSTANT)
     Q_PROPERTY(QVariantMap status READ status NOTIFY statusChanged)
     // none, setup, failed or ready; empty until the service answers, or

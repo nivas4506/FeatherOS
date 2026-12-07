@@ -1,10 +1,10 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
-// The newest note in Wild OS Notes: its title, then its first lines, with
+// The newest note in FeatherOS Notes: its title, then its first lines, with
 // a box before each checklist line, ticked when done (model .w-notes). A
 // click opens Notes.
 EdgeWidget {

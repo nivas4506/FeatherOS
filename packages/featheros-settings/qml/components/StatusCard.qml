@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The tinted card at the top of a page that says, in one sentence, whether
 // everything is fine. It turns sand when something needs a look.

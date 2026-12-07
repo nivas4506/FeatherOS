@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 import "timer.js" as AutoTriggerTimer
 
 // A large glass choice on the power screen: line icon over a one-line label.
 // The action the screen was opened for is the primary one and carries the
-// accent, the way a chosen card does everywhere else in Wild OS.
+// accent, the way a chosen card does everywhere else in FeatherOS.
 T.AbstractButton {
     id: control
 

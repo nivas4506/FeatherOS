@@ -19,8 +19,8 @@ QStringList Plan::mailPaths()
     return {
         inHome(".local/share/evolution"),
         inHome(".config/evolution"),
-        inHome(".local/share/wildos-mail"),
-        inHome(".config/wildos-mail"),
+        inHome(".local/share/featheros-mail"),
+        inHome(".config/featheros-mail"),
     };
 }
 
@@ -45,7 +45,7 @@ QStringList Plan::alwaysOut()
         // The file search index, rebuilt on its own.
         inHome(".local/share/baloo"),
         // Windows mode's setup media; the Windows disk has its own switch.
-        inHome(".local/share/wildos/windows-mode"),
+        inHome(".local/share/featheros/windows-mode"),
     };
 }
 

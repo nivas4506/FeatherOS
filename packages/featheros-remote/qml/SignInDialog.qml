@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // Signing in to a PC (RemoteSignIn.dc): the connection is up and checked,
 // and Windows is waiting for an account.
@@ -45,7 +45,7 @@ Panel {
             Image {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
-                source: "qrc:/qt/qml/WildOS/Remote/data/org.wildos.remote.svg"
+                source: "qrc:/qt/qml/FeatherOS/Remote/data/org.featheros.remote.svg"
                 sourceSize: Qt.size(80, 80)
             }
             ColumnLayout {
@@ -159,7 +159,7 @@ Panel {
         }
         UI.Label {
             Layout.fillWidth: true
-            text: qsTr("Your keyring is locked with your Wild OS password, so saved passwords are only readable while you're signed in. Nothing is saved until Windows accepts it.")
+            text: qsTr("Your keyring is locked with your FeatherOS password, so saved passwords are only readable while you're signed in. Nothing is saved until Windows accepts it.")
             size: 12
             color: UI.Style.inkMuted
             wrapMode: Text.Wrap

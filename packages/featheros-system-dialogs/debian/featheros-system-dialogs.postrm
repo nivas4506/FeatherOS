@@ -15,13 +15,13 @@ fi
 
 # The kernel holds the 32-bit helper open while its entry is registered.
 if [ "$1" = remove ]; then
-    [ -e /proc/sys/fs/binfmt_misc/wildos-32bit ] && echo -1 > /proc/sys/fs/binfmt_misc/wildos-32bit || true
-    rm -f /run/binfmt.d/wildos-32bit.conf
+    [ -e /proc/sys/fs/binfmt_misc/featheros-32bit ] && echo -1 > /proc/sys/fs/binfmt_misc/featheros-32bit || true
+    rm -f /run/binfmt.d/featheros-32bit.conf
 fi
 
 if [ "$1" = purge ]; then
-    rm -f /var/lib/wildos/package-sources /var/lib/wildos/package-sources.new
-    rm -rf /var/lib/wildos/pin
+    rm -f /var/lib/featheros/package-sources /var/lib/featheros/package-sources.new
+    rm -rf /var/lib/featheros/pin
 fi
 
 #DEBHELPER#

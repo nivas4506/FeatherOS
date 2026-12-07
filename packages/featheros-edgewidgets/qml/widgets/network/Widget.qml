@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.edgewidgets
+import FeatherOS.UI as UI
+import org.featheros.edgewidgets
 
 // Download and upload speed now, and the last minute of both as a
 // scrolling graph: download filled in the accent, upload as a quieter line.

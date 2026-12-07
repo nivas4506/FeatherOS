@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(wildos-rdp VERSION 0.1.0 LANGUAGES C CXX)
+project(featheros-rdp VERSION 0.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -34,7 +34,7 @@ endforeach()
 
 qt_standard_project_setup(REQUIRES 6.8)
 
-qt_add_executable(wildos-rdp
+qt_add_executable(featheros-rdp
     src/main.cpp
     src/railwindow.cpp src/railwindow.h
     src/desktopwindow.cpp src/desktopwindow.h
@@ -49,18 +49,18 @@ qt_add_executable(wildos-rdp
     src/workareas.cpp src/workareas.h
     ${PROTOCOL_SOURCES}
 )
-target_include_directories(wildos-rdp PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
-target_compile_definitions(wildos-rdp PRIVATE WILDOS_RDP_VERSION="${PROJECT_VERSION}")
+target_include_directories(featheros-rdp PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_compile_definitions(featheros-rdp PRIVATE FEATHEROS_RDP_VERSION="${PROJECT_VERSION}")
 
-target_link_libraries(wildos-rdp PRIVATE
+target_link_libraries(featheros-rdp PRIVATE
     Qt6::Gui Qt6::GuiPrivate Qt6::DBus
     KF6::ConfigCore KF6::WindowSystem
-    wildos-rdp-engine PkgConfig::WAYLAND
+    featheros-rdp-engine PkgConfig::WAYLAND
 )
 
-install(TARGETS wildos-rdp RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/wildos)
+install(TARGETS featheros-rdp RUNTIME DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/featheros)
 # Puts each Windows app where it was last time; enabled by default.
-install(DIRECTORY kwin/org.wildos.rdp.place DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
+install(DIRECTORY kwin/org.featheros.rdp.place DESTINATION ${CMAKE_INSTALL_DATADIR}/kwin/scripts)
 
 # How Windows' monitors are laid out for this desktop's screens; runs in the
 # package build, needing no display.
@@ -69,6 +69,6 @@ if(BUILD_TESTING)
     enable_testing()
     find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
     qt_add_executable(monitors-test tests/monitors-test.cpp)
-    target_link_libraries(monitors-test PRIVATE Qt6::Test wildos-rdp-engine)
+    target_link_libraries(monitors-test PRIVATE Qt6::Test featheros-rdp-engine)
     add_test(NAME monitors COMMAND monitors-test)
 endif()

@@ -1,10 +1,10 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Mail's own line icons, drawn on the same 24px grid and stroke as the
-// system set (WildOS.UI Icons), taken from the Mail and Calendar artboards.
+// system set (FeatherOS.UI Icons), taken from the Mail and Calendar artboards.
 QtObject {
     // A favourite's or an important task's star: warm gold, not the accent,
     // as the People and Tasks boards draw it in each mode.

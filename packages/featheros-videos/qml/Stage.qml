@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import WildOS.Videos
-import WildOS.UI as UI
+import FeatherOS.Videos
+import FeatherOS.UI as UI
 
 // The picture and everything over it (AppVideos.dc): the title and where
 // the file is at the top left, and along the foot the seek bar with its

@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
-// P13 All done: the strength wildos-protectd now gives this PC, and what
+// P13 All done: the strength featheros-protectd now gives this PC, and what
 // that means against each way someone might get in, read from the PC as
 // it is now rather than from the plan, including the ones no setting can
 // stop.

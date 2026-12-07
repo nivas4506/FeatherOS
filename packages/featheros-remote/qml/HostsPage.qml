@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // The hosts (RemoteHosts.dc): terminal and desktop hosts together, by
 // group, with All, Terminal and Desktop to narrow them. Above them, the

@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A setting that is on or off: the row with the state spelt out beside the
 // switch, as Settings draws it.

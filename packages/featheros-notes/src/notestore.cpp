@@ -32,7 +32,7 @@ constexpr int kMaxWatchedFiles = 2000;
 
 QString createdIndexPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/wildos-notes/created.json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/featheros-notes/created.json");
 }
 
 struct Cached {

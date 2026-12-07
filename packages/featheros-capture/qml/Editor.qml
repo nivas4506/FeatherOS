@@ -6,7 +6,7 @@ import QtQuick.Layouts
 import QtQuick.Shapes
 import QtQuick.Templates as T
 import QtQuick.Window
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The Capture editor (AppCaptureEdit.dc), opened after every screenshot:
 // the file's name in the title bar; select, pen, highlighter, arrow, box,
@@ -427,7 +427,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Capture/data/wildos-capture.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Capture/data/featheros-capture.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

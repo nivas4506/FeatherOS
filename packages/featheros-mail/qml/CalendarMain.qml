@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // Calendar in a window of its own, from right-clicking Calendar on the
 // rail and choosing Open in new window. Normally it's a tab of Mail.

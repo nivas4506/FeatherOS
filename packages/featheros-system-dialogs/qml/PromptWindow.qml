@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import WildOS.SystemDialogs
-import WildOS.SystemDialogs.Backend
+import FeatherOS.UI as UI
+import FeatherOS.SystemDialogs
+import FeatherOS.SystemDialogs.Backend
 
 // The window that holds whichever system prompt is showing. Battery,
 // restart and Windows mode float centred above every window (a layer
@@ -17,13 +17,13 @@ Window {
     color: "transparent"
     width: (loader.item ? loader.item.width : 440) + margin * 2
     height: (loader.item ? loader.item.implicitHeight : 200) + margin * 2
-    title: loader.item ? loader.item.title : "Wild OS"
+    title: loader.item ? loader.item.title : "FeatherOS"
 
     Surface {
         id: surface
         window: window
         role: Prompts.showing === "notresponding" ? "dialog" : Prompts.showing === "stickykeys" ? "question" : "prompt"
-        scope: "wildos-prompt"
+        scope: "featheros-prompt"
         blurRect: loader.item ? Qt.rect(window.margin, window.margin, loader.item.width, loader.item.implicitHeight) : Qt.rect(0, 0, 0, 0)
         blurRadius: UI.Style.radiusLg
         parentHandle: Prompts.info.handle || ""

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // An icon button in the side panel and the library (AppVideos.dc): 34 by
 // 34, radius 8, a 16px icon; follows the scheme like the panel.

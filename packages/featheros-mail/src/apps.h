@@ -22,12 +22,12 @@ public:
     Q_INVOKABLE void open(const QString &app) const
     {
         if (app == QLatin1String("calendar")) {
-            QProcess::startDetached(QStringLiteral("wildos-calendar"), {});
+            QProcess::startDetached(QStringLiteral("featheros-calendar"), {});
         } else if (app == QLatin1String("people") || app == QLatin1String("tasks")) {
             // People and Tasks are tabs of Mail's window.
-            QProcess::startDetached(QStringLiteral("wildos-mail"), {QStringLiteral("--") + app});
+            QProcess::startDetached(QStringLiteral("featheros-mail"), {QStringLiteral("--") + app});
         } else {
-            QProcess::startDetached(QStringLiteral("wildos-mail"), {});
+            QProcess::startDetached(QStringLiteral("featheros-mail"), {});
         }
     }
     // Right-clicking the rail: Calendar in a window of its own. Mail has
@@ -35,7 +35,7 @@ public:
     Q_INVOKABLE void openWindow(const QString &app) const
     {
         if (app == QLatin1String("calendar")) {
-            QProcess::startDetached(QStringLiteral("wildos-calendar"), {QStringLiteral("--new-window")});
+            QProcess::startDetached(QStringLiteral("featheros-calendar"), {QStringLiteral("--new-window")});
         } else {
             open(app);
         }

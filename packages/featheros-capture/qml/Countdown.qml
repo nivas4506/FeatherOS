@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Window
-import WildOS.UI as UI
-import org.wildos.overlays
+import FeatherOS.UI as UI
+import org.featheros.overlays
 
 // The seconds left before a delayed capture, in the centre of the main
 // screen in the same 160 by 120 square as the Caps Lock indicator. It lets
@@ -19,7 +19,7 @@ Window {
     OverlayPlacement {
         window: countdown
         layer: OverlayPlacement.Overlay
-        scope: "wildos-capture-countdown"
+        scope: "featheros-capture-countdown"
     }
 
     UI.WindowFrame {

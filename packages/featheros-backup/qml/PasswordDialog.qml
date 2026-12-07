@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Templates as T
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // The backup password, to write down: once when a drive is set up, and
 // again from Settings. Said plainly: the keyring is the only other copy,
@@ -16,7 +16,7 @@ UI.Dialog {
     signal done()
 
     title: mode === "new" ? qsTr("Write down your backup password") : qsTr("Your backup password")
-    text: qsTr("Your backups are encrypted with this password. It's saved in your keyring, so Backup never asks for it. But if your keyring is lost, for example when you move to a new PC or reinstall, you'll need this password to get your files back. Nobody can open your backups without it, not even Wild OS.")
+    text: qsTr("Your backups are encrypted with this password. It's saved in your keyring, so Backup never asks for it. But if your keyring is lost, for example when you move to a new PC or reinstall, you'll need this password to get your files back. Nobody can open your backups without it, not even FeatherOS.")
     closePolicy: mode === "new" ? T.Popup.NoAutoClose : T.Popup.CloseOnEscape
     onClosed: {
         Setup.hidePassword();

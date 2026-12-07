@@ -2,16 +2,16 @@
     "KPlugin": {
         "Authors": [
             {
-                "Email": "dev@wildos.io",
-                "Name": "Wild OS"
+                "Email": "dev@featheros.io",
+                "Name": "FeatherOS"
             }
         ],
         "Description": "Dark glass panels and popups",
-        "Id": "wildos",
+        "Id": "featheros",
         "License": "GPL-3.0-or-later",
-        "Name": "Wild OS",
+        "Name": "FeatherOS",
         "Version": "0.1.0",
-        "Website": "https://wildos.io"
+        "Website": "https://featheros.io"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

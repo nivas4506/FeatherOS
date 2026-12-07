@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Runs wildos-lighting against the stand-in OpenRGB server and checks what
+"""Runs featheros-lighting against the stand-in OpenRGB server and checks what
 it sends, what it says on the session bus and what it keeps.
 
-  dbus-run-session -- python3 lights.py WILDOS-LIGHTING FAKE-OPENRGB.py [--cpu]
+  dbus-run-session -- python3 lights.py FEATHEROS-LIGHTING FAKE-OPENRGB.py [--cpu]
 
 No hardware is touched: the only server is the stand-in, on a loopback port
 of its own. --cpu also prints how much processor time the program takes
@@ -37,10 +37,10 @@ def free_port():
 
 
 port = free_port()
-env = dict(os.environ, HOME=home, XDG_CONFIG_HOME=os.path.join(home, ".config"), WILDOS_LIGHTING_PORT=str(port),
-           WILDOS_LIGHTING_SYSFS=os.path.join(home, "sys"), QT_LOGGING_RULES="*.debug=false")
+env = dict(os.environ, HOME=home, XDG_CONFIG_HOME=os.path.join(home, ".config"), FEATHEROS_LIGHTING_PORT=str(port),
+           FEATHEROS_LIGHTING_SYSFS=os.path.join(home, "sys"), QT_LOGGING_RULES="*.debug=false")
 os.makedirs(env["XDG_CONFIG_HOME"])
-with open(os.path.join(env["XDG_CONFIG_HOME"], "wildosrc"), "w") as f:
+with open(os.path.join(env["XDG_CONFIG_HOME"], "featherosrc"), "w") as f:
     f.write("[Lighting]\nRgb=true\n\n[Underglow]\nColour=custom\nCustom=#102030\nEffect=steady\n")
 with open(os.path.join(env["XDG_CONFIG_HOME"], "kdeglobals"), "w") as f:
     f.write("[General]\nAccentColor=143,180,255\n")
@@ -67,8 +67,8 @@ temperature(40)
 
 
 def call(method, *args):
-    out = subprocess.run(["dbus-send", "--session", "--print-reply", "--dest=io.wildos.Lighting", "/io/wildos/Lighting",
-                          "io.wildos.Lighting1." + method, *args], capture_output=True, text=True, env=env)
+    out = subprocess.run(["dbus-send", "--session", "--print-reply", "--dest=io.featheros.Lighting", "/io/featheros/Lighting",
+                          "io.featheros.Lighting1." + method, *args], capture_output=True, text=True, env=env)
     return out.stdout
 
 
@@ -273,9 +273,9 @@ try:
     server.terminate()
     server.wait()
     os.remove(log_path)
-    shutil.rmtree(os.path.join(env["XDG_CONFIG_HOME"], "wildoslightingrc"), ignore_errors=True)
-    if os.path.exists(os.path.join(env["XDG_CONFIG_HOME"], "wildoslightingrc")):
-        os.remove(os.path.join(env["XDG_CONFIG_HOME"], "wildoslightingrc"))
+    shutil.rmtree(os.path.join(env["XDG_CONFIG_HOME"], "featheroslightingrc"), ignore_errors=True)
+    if os.path.exists(os.path.join(env["XDG_CONFIG_HOME"], "featheroslightingrc")):
+        os.remove(os.path.join(env["XDG_CONFIG_HOME"], "featheroslightingrc"))
     server = start_server("odd")
     daemon = start_program()
     d = wait_ready(4)

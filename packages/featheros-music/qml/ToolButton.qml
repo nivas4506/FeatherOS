@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // An icon button from the board (AppMusic.dc): 34 by 34, radius 8, a 16px
 // icon (18 for previous, next, the heart and More beside the album). `lit`

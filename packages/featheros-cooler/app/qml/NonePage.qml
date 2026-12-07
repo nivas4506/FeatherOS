@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // What the window shows when no supported cooler is found (10.13): one
 // message in the middle, the two likely reasons, and Look again.

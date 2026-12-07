@@ -21,12 +21,12 @@
 
 namespace
 {
-const QString serviceName = QStringLiteral("org.wildos.Settings");
+const QString serviceName = QStringLiteral("org.featheros.Settings");
 const QString objectPath = QStringLiteral("/Settings");
-const QString interfaceName = QStringLiteral("org.wildos.Settings");
+const QString interfaceName = QStringLiteral("org.featheros.Settings");
 }
 
-// A second "wildos-settings --page x" brings the open window forward on the
+// A second "featheros-settings --page x" brings the open window forward on the
 // requested page instead of opening another Settings, as Windows does. On
 // Wayland only the compositor can bring a window back from the taskbar, and
 // only with the activation token the launcher (the desktop menu, Start, a
@@ -34,7 +34,7 @@ const QString interfaceName = QStringLiteral("org.wildos.Settings");
 class Remote : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.wildos.Settings")
+    Q_CLASSINFO("D-Bus Interface", "org.featheros.Settings")
 
 public:
     explicit Remote(QQmlApplicationEngine *engine)
@@ -79,21 +79,21 @@ private:
 };
 
 // The KDE modules shown inside Settings draw with the colour scheme.
-// Settings always uses a Wild OS one, light or dark to match the account's
+// Settings always uses a FeatherOS one, light or dark to match the account's
 // colours, whatever scheme the account has, so a module never shows a page
 // of another look inside the window. This is what KColorSchemeManager does
 // for an app that picks its own scheme. Light or dark is judged by the
-// window colour, as every other part of Wild OS judges it.
+// window colour, as every other part of FeatherOS judges it.
 static void applyScheme(QApplication &app)
 {
     const KColorScheme window(QPalette::Active, KColorScheme::Window, KSharedConfig::openConfig(QStringLiteral("kdeglobals")));
     const bool light = window.background().color().lightness() > 127;
     QString scheme;
     if (light) {
-        scheme = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/WildOSLight.colors"));
+        scheme = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/FeatherOSLight.colors"));
     }
     if (scheme.isEmpty()) {
-        scheme = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/WildOS.colors"));
+        scheme = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("color-schemes/FeatherOS.colors"));
     }
     if (scheme.isEmpty() || app.property("KDE_COLOR_SCHEME_PATH").toString() == scheme) {
         return;
@@ -115,22 +115,22 @@ int main(int argc, char *argv[])
     // Widgets are needed for the handful of KDE modules that are still
     // QWidget based and open in their own window.
     QApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("wildos-settings"));
-    app.setOrganizationDomain(QStringLiteral("wildos.io"));
+    app.setApplicationName(QStringLiteral("featheros-settings"));
+    app.setOrganizationDomain(QStringLiteral("featheros.io"));
     app.setApplicationDisplayName(QStringLiteral("Settings"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_SETTINGS_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.settings"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.wildos.settings"), QIcon::fromTheme(QStringLiteral("preferences-system"))));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_SETTINGS_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.settings"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("org.featheros.settings"), QIcon::fromTheme(QStringLiteral("preferences-system"))));
 
     // KDE modules translate strings while their QML plugins load, which
     // happens on the QML loader thread. The first translation creates KI18n's
     // language watcher as a child of the application, so it has to happen
     // here on the main thread or Qt refuses to parent it there.
-    KLocalizedString::setApplicationDomain("wildos-settings");
+    KLocalizedString::setApplicationDomain("featheros-settings");
     (void)ki18n("Settings").toString();
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Settings"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Settings"));
     parser.addHelpOption();
     parser.addVersionOption();
     QCommandLineOption pageOption(QStringLiteral("page"), QStringLiteral("Open the page with this id, for example display or update."), QStringLiteral("id"));
@@ -170,7 +170,7 @@ int main(int argc, char *argv[])
     });
 
     // KDE's modules are written against the desktop style, which in turn
-    // follows the Wild OS Kvantum theme.
+    // follows the FeatherOS Kvantum theme.
     if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
         QQuickStyle::setStyle(QStringLiteral("org.kde.desktop"));
     }
@@ -185,7 +185,7 @@ int main(int argc, char *argv[])
     QObject::connect(engine.get(), &QQmlApplicationEngine::objectCreationFailed, &app, [] {
         QCoreApplication::exit(1);
     }, Qt::QueuedConnection);
-    engine->loadFromModule("WildOS.Settings", "Main");
+    engine->loadFromModule("FeatherOS.Settings", "Main");
 
     if (bus.isConnected()) {
         auto remote = new Remote(engine.get());

@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // A row's state at its right edge, in the set-up's three colours: green
 // with a tick for done or ready, accent with a chevron for what this set-up

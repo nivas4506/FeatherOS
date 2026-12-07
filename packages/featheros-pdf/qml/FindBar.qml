@@ -1,6 +1,6 @@
 import QtQuick
-import WildOS.PDF
-import WildOS.UI as UI
+import FeatherOS.PDF
+import FeatherOS.UI as UI
 
 // Find in the document: a small bar at the top right of the pages, in the
 // menu glass, with how many matches there are and the arrows to step

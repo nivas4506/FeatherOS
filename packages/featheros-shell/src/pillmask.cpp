@@ -29,7 +29,7 @@ QRegion PillMask::region(const QVariantList &rects, qreal radius) const
 
 QString PillMask::pillsPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/wildos-taskbar-pills.json");
+    return QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation) + QStringLiteral("/featheros-taskbar-pills.json");
 }
 
 void PillMask::publish(const QString &screen, const QVariantList &rects, qreal radius) const

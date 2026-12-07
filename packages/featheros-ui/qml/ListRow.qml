@@ -8,7 +8,7 @@ import QtQuick.Templates as T
 // a page (or the external arrow when it opens another app). 48px tall, 62
 // with a description, 18px side padding, 16px gaps (Settings.dc rows). Rows
 // after the first draw the divider above themselves, so a group never ends
-// in a stray line whichever rows are hidden. From wildos-settings
+// in a stray line whichever rows are hidden. From featheros-settings
 // SettingRow; Welcome's PrivacyRow, FilesStep and WelcomeStep rows and the
 // Security flyout's SecurityRow are the same row.
 //

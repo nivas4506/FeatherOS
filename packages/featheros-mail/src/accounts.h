@@ -9,7 +9,7 @@
 #include <functional>
 
 // A mail account as Mail keeps it: where its mail lives and how to reach
-// it. Saved in ~/.config/wildos-mail/accounts.json; the password is not in
+// it. Saved in ~/.config/featheros-mail/accounts.json; the password is not in
 // there, it is in the system's password store (KWallet) through QtKeychain.
 struct Account {
     QString id;
@@ -95,7 +95,7 @@ public:
 
     // KWallet when the account has a wallet. Asking KWallet when it has
     // none makes it ask the person to create one (the Blowfish or GPG
-    // dialog), which is what happens after Wild OS's automatic first
+    // dialog), which is what happens after FeatherOS's automatic first
     // sign-in; then the password goes in a file only this account can read.
     static bool walletExists();
 

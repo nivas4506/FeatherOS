@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Desktop
-import WildOS.UI as UI
+import FeatherOS.Desktop
+import FeatherOS.UI as UI
 
 // Questions from a copy, move or delete in progress: name clashes, files
 // that cannot be read, and confirmations before anything is lost.

@@ -1,6 +1,6 @@
 # Device access for OpenRGB, in place of the rules OpenRGB ships.
 #
-# wildos-lighting moves OpenRGB's own 60-openrgb.rules aside (to
+# featheros-lighting moves OpenRGB's own 60-openrgb.rules aside (to
 # 60-openrgb.rules.stock, which udev does not read) because they give more
 # than keyboard and mouse lighting needs:
 #
@@ -21,7 +21,7 @@
 # memory, motherboard or graphics card lighting, controllers it drives
 # through raw USB, or keyboards whose lighting shares the interface that
 # carries the keys.
-ACTION=="remove", GOTO="wildos_openrgb_end"
-SUBSYSTEM!="hidraw", GOTO="wildos_openrgb_end"
-PROGRAM="/usr/libexec/wildos/rgb-devices access %p", TAG+="uaccess"
-LABEL="wildos_openrgb_end"
+ACTION=="remove", GOTO="featheros_openrgb_end"
+SUBSYSTEM!="hidraw", GOTO="featheros_openrgb_end"
+PROGRAM="/usr/libexec/featheros/rgb-devices access %p", TAG+="uaccess"
+LABEL="featheros_openrgb_end"

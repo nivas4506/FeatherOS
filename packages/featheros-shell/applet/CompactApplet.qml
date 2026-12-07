@@ -12,8 +12,8 @@ import org.kde.ksvg 1.0 as KSvg
 import org.kde.plasma.plasmoid 2.0
 import org.kde.kquickcontrolsaddons 2.0
 import org.kde.kirigami 2.20 as Kirigami
-import org.wildos.shell as WildOS
-import WildOS.UI as UI
+import org.featheros.shell as FeatherOS
+import FeatherOS.UI as UI
 
 PlasmaCore.ToolTipArea {
     id: root
@@ -25,7 +25,7 @@ PlasmaCore.ToolTipArea {
     location: Plasmoid.location
     active: plasmoidItem ? !plasmoidItem.expanded : false
     textFormat: plasmoidItem ? plasmoidItem.toolTipTextFormat : 0
-    // Wild OS: every taskbar item's hover label is the same plain 12 px
+    // FeatherOS: every taskbar item's hover label is the same plain 12 px
     // text, as the app icons in the corner show, in place of Plasma's bold
     // heading over a second line. An item with nothing to say gets no label.
     mainItem: plasmoidItem && plasmoidItem.toolTipItem ? plasmoidItem.toolTipItem
@@ -77,9 +77,9 @@ PlasmaCore.ToolTipArea {
         maybeWarmUp();
     }
 
-    // Wild OS: an applet that preloads (Start) also draws its pop-up once
+    // FeatherOS: an applet that preloads (Start) also draws its pop-up once
     // while the sign-in splash still covers the screen, and the splash waits
-    // for that (wildos-wait-desktop). Preloading only builds the contents;
+    // for that (featheros-wait-desktop). Preloading only builds the contents;
     // the window and every image in it were still made on the first click,
     // which stuttered.
     property bool warming: false
@@ -120,7 +120,7 @@ PlasmaCore.ToolTipArea {
     function finishWarmUp() {
         warming = false;
         warmLimit.stop();
-        WildOS.Session.desktopReady();
+        FeatherOS.Session.desktopReady();
     }
     Timer {
         id: warmUp
@@ -132,7 +132,7 @@ PlasmaCore.ToolTipArea {
             root.warmedUp = true;
             // After a plasmashell restart nothing covers the screen, so the
             // pop-up would flash up: the first click does the work instead.
-            if (!WildOS.Session.splashShowing) {
+            if (!FeatherOS.Session.splashShowing) {
                 return;
             }
             // Plasma hands the preloaded contents to the pop-up only when it
@@ -276,18 +276,18 @@ PlasmaCore.ToolTipArea {
         function onContextualActionsAboutToShow() { root.hideImmediately() }
     }
 
-    // Wild OS: Plasma leaves a pop-up open while any menu has the keyboard,
+    // FeatherOS: Plasma leaves a pop-up open while any menu has the keyboard,
     // and it never hears about the keyboard leaving again once that menu
     // closes, so a right click on the taskbar left Start open until its
     // button was clicked. As on Windows, a press anywhere outside the pop-up
     // closes it, before the press opens a menu: only its own menus and its
     // own button, which opens and closes it by itself, leave it be.
     Connections {
-        target: WildOS.Session
+        target: FeatherOS.Session
         enabled: dialog.visible && !dialog.warmShown && root.plasmoidItem && root.plasmoidItem.expanded
             && root.plasmoidItem.hideOnWindowDeactivate
         function onPressed(window, x, y) {
-            if (WildOS.Session.windowWithin(window, dialog)) {
+            if (FeatherOS.Session.windowWithin(window, dialog)) {
                 return;
             }
             if (window === root.Window.window && root.contains(root.mapFromItem(null, x, y))) {
@@ -313,13 +313,13 @@ PlasmaCore.ToolTipArea {
                 return Qt.TopEdge
             }
         }
-        // Wild OS: pop-ups from the taskbar sit 14 px above the pills and
+        // FeatherOS: pop-ups from the taskbar sit 14 px above the pills and
         // 14 px in from the screen edge, as every flyout in the design does
         // (bottom 90 px over a 62 px bar that is 14 px off the edge). The
         // same beside the taskbar standing on the left or right; the top
         // bar standing there keeps its pop-ups against it.
         margin: Plasmoid.formFactor === PlasmaCore.Types.Horizontal ? 14
-            : Plasmoid.pluginName !== "org.wildos.topbar" ? 14
+            : Plasmoid.pluginName !== "org.featheros.topbar" ? 14
             : (Plasmoid.containmentDisplayHints & PlasmaCore.Types.ContainmentPrefersFloatingApplets) ? Kirigami.Units.largeSpacing : 0
 
         Behavior on margin {

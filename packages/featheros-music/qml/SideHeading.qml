@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // "Library" and "Playlists" over their rows: 12px semibold, subtle.
 UI.Label {

@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.featheros
+Exec=/usr/libexec/featheros/featheros-portal
+SystemdService=featheros-portal.service

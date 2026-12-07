@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Layouts
-import WildOS.Notes
-import WildOS.UI as UI
+import FeatherOS.Notes
+import FeatherOS.UI as UI
 
 // The quick note Super+N opens anywhere: a small window that becomes a
 // note in the default notebook with the first word typed, and saves as you
@@ -61,7 +61,7 @@ UI.AppWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     width: 20
                     height: 20
-                    source: "qrc:/qt/qml/WildOS/Notes/data/wildos-notes.svg"
+                    source: "qrc:/qt/qml/FeatherOS/Notes/data/featheros-notes.svg"
                     sourceSize.width: 40
                     sourceSize.height: 40
                 }

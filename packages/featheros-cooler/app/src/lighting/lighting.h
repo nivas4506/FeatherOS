@@ -9,17 +9,17 @@
 // The lights of this PC, for the Lighting page.
 //
 // Cooler's window never talks to a light. Everything here is asked of
-// wildos-lighting over the session bus (io.wildos.Lighting): it is the one
+// featheros-lighting over the session bus (io.featheros.Lighting): it is the one
 // program that sets lights, through OpenRGB's server on the loopback, and
 // it keeps the effect running and the names, shapes and counts saved with
-// this window closed. See packages/wildos-lighting/src/lights.h.
+// this window closed. See packages/featheros-lighting/src/lights.h.
 class Lighting : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
 
-    // "missing" (wildos-lighting is not running, which is how it is
+    // "missing" (featheros-lighting is not running, which is how it is
     // without OpenRGB installed), "off" (the lighting switch is off),
     // "starting", "ready", or "failed" (OpenRGB did not start).
     Q_PROPERTY(QString state READ state NOTIFY changed)

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A button in Mail's command bar (MailMicrosoft.dc): 34px, icon and label
 // in 13px ink, no fill until hovered. The icon is ink too: the accent is

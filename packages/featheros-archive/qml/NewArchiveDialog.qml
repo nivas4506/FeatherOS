@@ -2,8 +2,8 @@ import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Archive
-import WildOS.UI as UI
+import FeatherOS.Archive
+import FeatherOS.UI as UI
 
 // New archive: the files and folders to put in, the name, ZIP or 7z, and
 // where it goes. From Add files it starts with the open archive's

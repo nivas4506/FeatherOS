@@ -1,5 +1,5 @@
 """The host end of wild-guest (guest/wild-guest), over the virtio-serial
-channel org.wildos.guest.0 that libvirt exposes as a socket.
+channel org.featheros.guest.0 that libvirt exposes as a socket.
 
 One JSON object per line each way. Everything from the guest is untrusted:
 lines over 8 MB are dropped, and anything that is not an object with a

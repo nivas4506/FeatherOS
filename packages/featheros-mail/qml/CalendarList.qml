@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 
 // The calendars (CalendarMicrosoft.dc, under the small month): the ones on
 // this PC first, then each account's, each with a box in its own colour

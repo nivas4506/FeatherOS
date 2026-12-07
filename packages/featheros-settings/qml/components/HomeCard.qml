@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A card on Home, in the design's three parts: a header (icon, title, one
 // line, and a link or control on the right), a fixed set of 30px rows, and

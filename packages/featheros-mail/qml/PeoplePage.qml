@@ -3,8 +3,8 @@ import QtQuick
 import QtQuick.Controls as QQC
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Mail
-import WildOS.UI as UI
+import FeatherOS.Mail
+import FeatherOS.UI as UI
 import "Formats.js" as Formats
 
 // People (MailPeople.dc): the ribbon, then everyone, favourites, groups and
@@ -353,12 +353,12 @@ Item {
                     CommandButton {
                         text: qsTr("Help with People")
                         iconName: "question"
-                        onClicked: Qt.openUrlExternally("https://help.wildos.io/using/people/")
+                        onClicked: Qt.openUrlExternally("https://help.featheros.io/using/people/")
                     }
                     CommandButton {
                         text: qsTr("Report a problem")
                         iconName: "warning"
-                        onClicked: Qt.openUrlExternally("wildos-report:mail")
+                        onClicked: Qt.openUrlExternally("featheros-report:mail")
                     }
                     CommandButton {
                         text: qsTr("Send feedback")

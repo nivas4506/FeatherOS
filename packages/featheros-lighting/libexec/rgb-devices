@@ -28,8 +28,8 @@ if [ "${1:-}" = access ]; then
 else
     root=${1:-}
 fi
-# Installing OpenRGB puts its rules here: Wild OS moves them aside (see
-# wildos-lighting's preinst) and reads only its device table.
+# Installing OpenRGB puts its rules here: FeatherOS moves them aside (see
+# featheros-lighting's preinst) and reads only its device table.
 stock=$root/usr/lib/udev/rules.d/60-openrgb.rules.stock
 
 # The USB device a sysfs device belongs to, by walking up to the first

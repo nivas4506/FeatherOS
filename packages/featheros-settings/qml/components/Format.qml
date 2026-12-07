@@ -1,7 +1,7 @@
 pragma Singleton
 
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Times and counts in the house style: day-first dates, plain words for
 // recent times, and times in the regional format on the clock chosen on

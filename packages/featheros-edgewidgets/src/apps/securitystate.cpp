@@ -5,7 +5,7 @@
 
 namespace
 {
-const QString statusTool = QStringLiteral("/usr/libexec/wildos/security-status");
+const QString statusTool = QStringLiteral("/usr/libexec/featheros/security-status");
 }
 
 SecurityState::SecurityState(QObject *parent)

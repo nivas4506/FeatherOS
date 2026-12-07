@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Music
-import WildOS.UI as UI
+import FeatherOS.Music
+import FeatherOS.UI as UI
 
 // The player across the foot of the window (AppMusic.dc): the song with
 // its cover and heart on the left; shuffle, previous, the round play

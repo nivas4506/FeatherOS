@@ -389,7 +389,7 @@ bool NoteDocument::exportPdf(const QUrl &url)
     {
         QPdfWriter writer(&file);
         writer.setTitle(title());
-        writer.setCreator(QStringLiteral("Wild OS Notes"));
+        writer.setCreator(QStringLiteral("FeatherOS Notes"));
         writer.setPageSize(QPageSize(QLocale().measurementSystem() == QLocale::ImperialUSSystem ? QPageSize::Letter : QPageSize::A4));
         QTextDocument out;
         fillPrintable(out, printable(), noteDir());

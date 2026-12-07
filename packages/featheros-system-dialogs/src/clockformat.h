@@ -2,12 +2,12 @@
 
 // The clock choice from Settings > Time and language > Date and time: the
 // regional format's own clock (the default), or 12-hour or 24-hour whatever
-// the regional format. Settings writes it to wildosrc [Clock] Hours as 12,
+// the regional format. Settings writes it to featherosrc [Clock] Hours as 12,
 // 24, or 0 for the regional format.
 //
-// WildOS.UI's TimeFormat singleton uses this for every QML clock. Wild OS's
+// FeatherOS.UI's TimeFormat singleton uses this for every QML clock. FeatherOS's
 // C++ apps cannot link a QML plugin, so each one that writes times carries
-// a copy of this file. packages/wildos-ui/src/clockformat.h is the one to
+// a copy of this file. packages/featheros-ui/src/clockformat.h is the one to
 // edit; tools/check-deps.sh fails if a copy differs from it.
 
 #include <QDateTime>
@@ -123,7 +123,7 @@ inline QString withoutMarker(const QLocale &locale, const QTime &when, const QSt
 // only when it changes, so this is cheap enough to call for every row.
 inline int hours()
 {
-    static const QString path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/wildosrc");
+    static const QString path = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/featherosrc");
     static bool loaded = false;
     static QDateTime seen;
     static int cached = 0;

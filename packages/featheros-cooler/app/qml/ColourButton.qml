@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Templates as T
-import WildOS.Cooler
-import WildOS.UI as UI
+import FeatherOS.Cooler
+import FeatherOS.UI as UI
 
 // A named colour that opens the colour chooser when clicked ("From" and
 // "To" of the ring colour).

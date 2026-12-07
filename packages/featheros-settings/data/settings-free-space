@@ -64,9 +64,9 @@ DAY = 24 * 3600
 
 # Restore points: the newest this many always stay.
 KEEP_POINTS = 3
-RP_TOOL = "/usr/libexec/wildos/restore-points"
+RP_TOOL = "/usr/libexec/featheros/restore-points"
 BTRFS_STORE = "/.snapshots"
-EXT4_STORE = "/var/lib/wildos/restore-points"
+EXT4_STORE = "/var/lib/featheros/restore-points"
 # A go-back's undo point is how the person gets back again; restore-points
 # itself protects it for an hour (UNDO_GRACE), so this does too.
 UNDO_GRACE = 60 * 60
@@ -74,15 +74,15 @@ UNDO_GRACE = 60 * 60
 APT_ARCHIVES = "/var/cache/apt/archives"
 PACKAGEKIT_CACHE = "/var/cache/PackageKit"
 
-WINMODE_CONFIG = "/etc/wildos/winmode.json"
-WINMODE_DISK = "/var/lib/wildos/winmode/windows.qcow2"
-WINMODE_DOMAIN = "wildos-windows"
+WINMODE_CONFIG = "/etc/featheros/winmode.json"
+WINMODE_DISK = "/var/lib/featheros/winmode/windows.qcow2"
+WINMODE_DOMAIN = "featheros-windows"
 # Windows' own retrim can take a while on a large, long-unused disk.
 TRIM_TIMEOUT = 900
 
-HELPER = "/usr/libexec/wildos/settings-free-space"
-SYSTEM_CONFIG = "/etc/wildos/free-space.json"
-ROOT_LOCK = "/run/lock/wildos-free-space.lock"
+HELPER = "/usr/libexec/featheros/settings-free-space"
+SYSTEM_CONFIG = "/etc/featheros/free-space.json"
+ROOT_LOCK = "/run/lock/featheros-free-space.lock"
 # Tidy up automatically starts below this share of the disk free.
 LOW_SPACE = 0.10
 
@@ -98,29 +98,29 @@ LABELS = {"bin": "Recycle Bin", "restorePoints": "old restore points", "updates"
 DOWNLOADS_MIN = 100 * 1024 * 1024
 DOWNLOADS_DAYS = 90
 
-# Wild OS's own apps (Recommends of wildos-desktop, so each can be
+# FeatherOS's own apps (Recommends of featheros-desktop, so each can be
 # uninstalled) and what each keeps in the home folder, from where their
 # code puts it. Only an app's own settings, index and state: what people
 # make with them lives in Notes, Recordings, Music, Videos, Pictures and
 # Documents, which are never on this list. Only folders whose package is
-# no longer installed count. The shared wildosrc (clock and theme choices)
+# no longer installed count. The shared featherosrc (clock and theme choices)
 # belongs to the whole desktop and is never on it either. Write and Tables
 # keep their documents' settings in LibreOffice's profile, which belongs to
 # LibreOffice, so that stays out.
-WILDOS_APP_FOLDERS = {
-    "wildos-mail": [".config/wildos-mail", ".local/share/wildos-mail", ".cache/wildos-mail"],
-    "wildos-music": [".config/wildos/music.conf", ".local/share/wildos-music"],
-    "wildos-notes": [".config/wildos/notes.conf", ".local/share/wildos-notes"],
-    "wildos-videos": [".config/wildos/videos.conf", ".local/share/wildos-videos", ".cache/wildos-videos"],
-    "wildos-voice": [".config/wildos/voice.conf", ".local/share/wildos-voice"],
-    "wildos-archive": [".config/wildos/archive.conf", ".cache/wildos/archive"],
-    "wildos-backup": [".config/wildos/backup.conf", ".local/state/wildos-backup", ".cache/wildos-backup",
-                      ".config/systemd/user/wildos-backup.timer.d"],
-    "wildos-pdf": [".config/wildos-pdf.conf", ".local/share/wildos-pdf", ".cache/wildos-pdf"],
-    "wildos-remote": [".config/wildos-remote", ".local/share/wildos-remote", ".cache/wildos-remote"],
-    "wildos-capture": [".config/wildosscreenshotrc"],
-    "wildos-terminal": [".config/wildosterminalrc"],
-    "wildos-office": [".local/share/wildos-office"],
+FEATHEROS_APP_FOLDERS = {
+    "featheros-mail": [".config/featheros-mail", ".local/share/featheros-mail", ".cache/featheros-mail"],
+    "featheros-music": [".config/featheros/music.conf", ".local/share/featheros-music"],
+    "featheros-notes": [".config/featheros/notes.conf", ".local/share/featheros-notes"],
+    "featheros-videos": [".config/featheros/videos.conf", ".local/share/featheros-videos", ".cache/featheros-videos"],
+    "featheros-voice": [".config/featheros/voice.conf", ".local/share/featheros-voice"],
+    "featheros-archive": [".config/featheros/archive.conf", ".cache/featheros/archive"],
+    "featheros-backup": [".config/featheros/backup.conf", ".local/state/featheros-backup", ".cache/featheros-backup",
+                      ".config/systemd/user/featheros-backup.timer.d"],
+    "featheros-pdf": [".config/featheros-pdf.conf", ".local/share/featheros-pdf", ".cache/featheros-pdf"],
+    "featheros-remote": [".config/featheros-remote", ".local/share/featheros-remote", ".cache/featheros-remote"],
+    "featheros-capture": [".config/featherosscreenshotrc"],
+    "featheros-terminal": [".config/featherosterminalrc"],
+    "featheros-office": [".local/share/featheros-office"],
 }
 
 # Caches that look like caches but a running session needs whole: KDE's
@@ -760,13 +760,13 @@ def leftovers_home():
         else:
             targets.append({"path": p, "app": app, "kind": "flatpak", "bytes": w.size(p)})
     pkgs = installed_packages()
-    for pkg, rels in sorted(WILDOS_APP_FOLDERS.items()):
+    for pkg, rels in sorted(FEATHEROS_APP_FOLDERS.items()):
         if is_installed(pkgs, pkg):
             continue
         for rel in rels:
             p = os.path.join(home(), rel)
             if os.path.lexists(p) and not os.path.islink(p):
-                targets.append({"path": p, "app": pkg, "kind": "wildos", "bytes": w.size(p)})
+                targets.append({"path": p, "app": pkg, "kind": "featheros", "bytes": w.size(p)})
     apps = sorted({t["app"] for t in targets})
     return item(targets, kept, apps=apps)
 
@@ -827,9 +827,9 @@ def large_downloads():
                 continue
             if not stat.S_ISREG(st.st_mode) or st.st_size < DOWNLOADS_MIN:
                 continue
-            # Wild OS mounts its disk with noatime, so the file's access
+            # FeatherOS mounts its disk with noatime, so the file's access
             # time says nothing. Last opened is the later of when it was
-            # last written (downloaded) and when Wild OS's recent files
+            # last written (downloaded) and when FeatherOS's recent files
             # last saw it opened.
             last = max(st.st_mtime, opened.get(p, 0))
             if last < cutoff:
@@ -1053,7 +1053,7 @@ def asker():
 
 def open_cache_files(uid):
     """As root: the files under one person's cache folders that their
-    running programs have open or mapped. Wild OS's hardened kernel keeps
+    running programs have open or mapped. FeatherOS's hardened kernel keeps
     people from reading even their own processes' open files, so the
     person's half asks for this through the measure action. Only paths
     inside that person's caches are handed back."""
@@ -1224,7 +1224,7 @@ def word_list(words):
 
 
 def prefs_path():
-    return os.path.join(home(), ".config/wildos/free-space.json")
+    return os.path.join(home(), ".config/featheros/free-space.json")
 
 
 def read_prefs():
@@ -1238,7 +1238,7 @@ def read_prefs():
 
 def notify(title, body):
     try:
-        subprocess.run(["notify-send", "--app-name=Wild OS", "--icon=drive-harddisk", title, body],
+        subprocess.run(["notify-send", "--app-name=FeatherOS", "--icon=drive-harddisk", title, body],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
     except (OSError, subprocess.TimeoutExpired):
         pass
@@ -1246,7 +1246,7 @@ def notify(title, body):
 
 def person_run(items, downloads, auto):
     runtime = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
-    fd = hold_lock(os.path.join(runtime, "wildos-free-space.lock"))
+    fd = hold_lock(os.path.join(runtime, "featheros-free-space.lock"))
     if fd is None:
         return {"error": "busy"}
     if auto:
@@ -1294,7 +1294,7 @@ def person_run(items, downloads, auto):
             names = [LABELS[k] for k in PAGE_ITEMS if k in freed]
             names[0] = names[0][0].upper() + names[0][1:]
             notify("Space was freed up automatically",
-                   "The disk was nearly full, so Wild OS cleared %s: %s."
+                   "The disk was nearly full, so FeatherOS cleared %s: %s."
                    % (size_text(sum(freed.values())), word_list(names)))
     os.close(fd)
     return {"items": out, "freed": summary["bytes"], "auto": auto}

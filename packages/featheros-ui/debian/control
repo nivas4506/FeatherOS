@@ -26,7 +26,7 @@ Depends:
  qml6-module-qtquick-effects,
  qml6-module-qtquick-window,
  featheros-fonts,
-Description: FeatherOS controls, the shared QML module WildOS.UI
+Description: FeatherOS controls, the shared QML module FeatherOS.UI
  The buttons, switches, check boxes, fields, drop-downs, menus, tabs,
  title bars, rows, cards, dialogs and icons every FeatherOS app, panel
  widget and system screen draws, in one place so they look and behave

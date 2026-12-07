@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P10 Lockdown: Ctrl+Alt+End takes the PC from warm to cold. With Secure
 // Boot on the kernel won't hibernate, so going cold means sleeping with
@@ -14,7 +14,7 @@ import WildOS.UI as UI
 ProtectPage {
     id: page
 
-    readonly property bool passwordSet: wizard.hasToken("wildos-lockdown")
+    readonly property bool passwordSet: wizard.hasToken("featheros-lockdown")
     property bool askPassword: false
     property bool saving: false
     property string error

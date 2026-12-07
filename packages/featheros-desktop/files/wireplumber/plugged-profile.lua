@@ -1,4 +1,4 @@
--- Wild OS: the sound setup a laptop uses, judged by what is plugged in.
+-- FeatherOS: the sound setup a laptop uses, judged by what is plugged in.
 --
 -- Many laptop sound chips keep the speakers and the headphone socket in
 -- separate profiles ("HiFi (HDMI1, HDMI2, HDMI3, Headphones, ...)" and
@@ -27,7 +27,7 @@ local function external (route)
 end
 
 SimpleEventHook {
-  name = "wildos/find-plugged-profile",
+  name = "featheros/find-plugged-profile",
   before = "device/find-stored-profile",
   interests = {
     EventInterest {
@@ -96,7 +96,7 @@ SimpleEventHook {
       end
     end
     if best then
-      log:info (device, string.format ("Wild OS: profile '%s', whose own outputs are there", best.name))
+      log:info (device, string.format ("FeatherOS: profile '%s', whose own outputs are there", best.name))
       event:set_data ("selected-profile", best)
     end
   end

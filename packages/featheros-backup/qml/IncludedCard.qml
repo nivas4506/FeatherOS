@@ -2,8 +2,8 @@ import QtCore as Core
 import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // What's included (AppBackup.dc): the four parts with their sizes and
 // switches, Exclude a folder, and what is always left out. Windows mode is

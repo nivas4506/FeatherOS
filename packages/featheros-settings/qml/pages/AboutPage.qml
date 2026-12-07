@@ -1,9 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
-// About: the device and Wild OS specifications, as Windows 11 lays them out,
+// About: the device and FeatherOS specifications, as Windows 11 lays them out,
 // with renaming the PC done for real through systemd's hostnamed.
 PageScroll {
     id: page
@@ -97,7 +97,7 @@ PageScroll {
     Repeater {
         model: [
             { title: qsTr("Device specifications"), rows: page.deviceSpecs },
-            { title: qsTr("Wild OS specifications"), rows: page.osSpecs }
+            { title: qsTr("FeatherOS specifications"), rows: page.osSpecs }
         ]
 
         ColumnLayout {
@@ -233,7 +233,7 @@ PageScroll {
                 title: "Fluent UI System Icons"
                 description: qsTr("The fingerprint in fingerprint setup. By Microsoft, under the MIT licence.")
                 external: true
-                onClicked: Qt.openUrlExternally("file:///usr/share/wildos-settings/licences/fluent-ui-system-icons.txt")
+                onClicked: Qt.openUrlExternally("file:///usr/share/featheros-settings/licences/fluent-ui-system-icons.txt")
             }
         }
     }

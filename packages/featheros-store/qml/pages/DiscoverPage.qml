@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // Discover, StoreDiscover.dc.html: the big swap card with two smaller ones
 // beside it, then the essentials in three columns, and the curated lists
@@ -50,7 +50,7 @@ PageFlick {
             eyebrow: qsTr("The big swap")
             title: qsTr("Leave Windows behind.\nKeep everything you do.")
             body: qsTr("Free apps that open your Office and Photoshop files, picked by us.")
-            photo: "qrc:/qt/qml/WildOS/Store/data/photos/swap-desk.jpg"
+            photo: "qrc:/qt/qml/FeatherOS/Store/data/photos/swap-desk.jpg"
             photoY: 0.7
             keys: page.swapKeys.slice(0, 4)
             iconSize: 64
@@ -69,7 +69,7 @@ PageFlick {
                 height: 154
                 eyebrow: qsTr("Make something")
                 title: qsTr("Paint, edit and record")
-                photo: "qrc:/qt/qml/WildOS/Store/data/photos/make-krita.jpg"
+                photo: "qrc:/qt/qml/FeatherOS/Store/data/photos/make-krita.jpg"
                 photoY: 0.4
                 shadeFromLeft: true
                 body: qsTr("Free tools for pictures, video and sound.")
@@ -83,7 +83,7 @@ PageFlick {
                 height: 154
                 eyebrow: qsTr("Play")
                 title: qsTr("Games, free and on Steam")
-                photo: "qrc:/qt/qml/WildOS/Store/data/photos/play-controller.jpg"
+                photo: "qrc:/qt/qml/FeatherOS/Store/data/photos/play-controller.jpg"
                 photoY: 0.62
                 shadeFromLeft: true
                 body: qsTr("Free games to start with, and Steam for the ones you own.")

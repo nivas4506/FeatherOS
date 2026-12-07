@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // A section such as System: one row per page inside it, as Windows 11 lists
 // Display, Sound and the rest. Gaming's Anti-cheat row also says where the

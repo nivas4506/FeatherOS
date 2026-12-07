@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=FeatherOS
+Description=FeatherOS boot screen with disk unlock
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/featheros
+ScriptFile=/usr/share/plymouth/themes/featheros/featheros.script

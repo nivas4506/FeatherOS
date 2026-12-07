@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The 54px band over every page: its name in 18px weight 600 at the left,
 // the page's buttons at the right, a hairline under it.

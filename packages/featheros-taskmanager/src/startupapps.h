@@ -13,7 +13,7 @@
 // is never touched and turning it back on removes only that override.
 // Desktop parts that are not apps (the shell, agents, helpers) are left out.
 //
-// Copied from packages/wildos-settings/src/startupapps.*, which Settings >
+// Copied from packages/featheros-settings/src/startupapps.*, which Settings >
 // Apps > Startup uses: both must keep the same list and the same override
 // rule, so a change made in one place shows in the other. The copy here
 // also watches the folders, so a change made in Settings while Task

@@ -24,10 +24,10 @@
 
 namespace
 {
-// The per-user agent of Windows mode (wildos-winmode's agent.py), which
+// The per-user agent of Windows mode (featheros-winmode's agent.py), which
 // passes setup on to the system service.
-const QString agentName = QStringLiteral("org.wildos.WindowsMode1");
-const QString agentPath = QStringLiteral("/org/wildos/WindowsMode1");
+const QString agentName = QStringLiteral("org.featheros.WindowsMode1");
+const QString agentPath = QStringLiteral("/org/featheros/WindowsMode1");
 }
 
 SetupApp::SetupApp(QObject *parent)
@@ -54,7 +54,7 @@ void SetupApp::begin(const QString &use, const QString &board)
     }
     // For a test PC that isn't the boards' PC: their made-up checks, with
     // setup itself as real as ever.
-    const QString canned = qEnvironmentVariable("WILDOS_WINMODE_PREVIEW");
+    const QString canned = qEnvironmentVariable("FEATHEROS_WINMODE_PREVIEW");
     if (!canned.isEmpty()) {
         m_preview = canned;
         loadPreview();
@@ -67,7 +67,7 @@ void SetupApp::begin(const QString &use, const QString &board)
     if (use == QLatin1String("setup")) {
         m_daemon = new QDBusInterface(agentName, agentPath, agentName, QDBusConnection::sessionBus(), this);
         QDBusConnection::sessionBus().connect(agentName, agentPath,
-                                              QStringLiteral("org.wildos.WindowsMode1"), QStringLiteral("Changed"), this, SLOT(refreshStatus()));
+                                              QStringLiteral("org.featheros.WindowsMode1"), QStringLiteral("Changed"), this, SLOT(refreshStatus()));
         refreshStatus();
     }
     if (!m_canned) {
@@ -124,7 +124,7 @@ void SetupApp::loadPreview()
         };
     } else if (m_preview == QLatin1String("ready")) {
         const auto app = [](const QString &id, const QString &name) {
-            return QVariantMap{{QStringLiteral("id"), id}, {QStringLiteral("name"), name}, {QStringLiteral("icon"), QStringLiteral("wildos-winmode-") + id}};
+            return QVariantMap{{QStringLiteral("id"), id}, {QStringLiteral("name"), name}, {QStringLiteral("icon"), QStringLiteral("featheros-winmode-") + id}};
         };
         m_status = QVariantMap{
             {QStringLiteral("state"), QStringLiteral("ready")},
@@ -216,7 +216,7 @@ void SetupApp::recheck()
 
 void SetupApp::checkSpace()
 {
-    // Windows mode keeps Windows in /var/lib/wildos/winmode, which may not
+    // Windows mode keeps Windows in /var/lib/featheros/winmode, which may not
     // exist yet.
     m_free = PcCheck::freeBytes(QStringLiteral("/var/lib"));
     m_freeLabel = m_free >= 0 ? PcCheck::sizeLabel(m_free) : QString();
@@ -280,7 +280,7 @@ void SetupApp::checkLicence()
 {
     m_licence = QStringLiteral("checking");
     // For the rig and the tests: the answer from a file.
-    const QString canned = qEnvironmentVariable("WILDOS_WINMODE_FIRMWARE");
+    const QString canned = qEnvironmentVariable("FEATHEROS_WINMODE_FIRMWARE");
     const auto apply = [this](const QByteArray &json, bool ok) {
         const QJsonObject fw = QJsonDocument::fromJson(json).object();
         if (!ok || fw.isEmpty() || fw.contains(QStringLiteral("error"))) {
@@ -310,7 +310,7 @@ void SetupApp::checkLicence()
     }
     const QDBusPendingCall call = m_daemon ? m_daemon->asyncCall(QStringLiteral("Firmware"))
                                            : QDBusConnection::systemBus().asyncCall(
-                                                 QDBusMessage::createMethodCall(agentName, agentPath, QStringLiteral("org.wildos.WindowsMode1.Host"),
+                                                 QDBusMessage::createMethodCall(agentName, agentPath, QStringLiteral("org.featheros.WindowsMode1.Host"),
                                                                                 QStringLiteral("Firmware")),
                                                  120000);
     auto *watcher = new QDBusPendingCallWatcher(call, this);
@@ -343,7 +343,7 @@ bool SetupApp::coresOk() const
 }
 
 // Offered only when speed is the one thing in the way (a small processor,
-// or Wild OS in a virtual machine), so the button never looks like it gets
+// or FeatherOS in a virtual machine), so the button never looks like it gets
 // past something else.
 bool SetupApp::canAcceptSlow() const
 {
@@ -379,7 +379,7 @@ bool SetupApp::canStart() const
 }
 
 // The sizes this PC can spare: up to two fifths of the memory fitted, so
-// Wild OS and its apps keep the rest (6 GB of a 16 GB PC). 4 GB, the least
+// FeatherOS and its apps keep the rest (6 GB of a 16 GB PC). 4 GB, the least
 // Windows 11 runs in, is always offered.
 QVariantList SetupApp::memoryChoices() const
 {
@@ -417,7 +417,7 @@ void SetupApp::restartToFirmware()
 
 void SetupApp::openStorage()
 {
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), QStringLiteral("storage")});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), QStringLiteral("storage")});
 }
 
 void SetupApp::openUrl(const QString &url)
@@ -437,7 +437,7 @@ QString SetupApp::normaliseKey(const QString &typed) const
 
 namespace
 {
-const QString cpuThreadsHelper = QStringLiteral("/usr/libexec/wildos/settings-cpu-threads");
+const QString cpuThreadsHelper = QStringLiteral("/usr/libexec/featheros/settings-cpu-threads");
 
 QByteArray readSmt(const char *name)
 {
@@ -447,7 +447,7 @@ QByteArray readSmt(const char *name)
 
 QByteArray readEtc(const char *name)
 {
-    QFile file(QStringLiteral("/etc/wildos/") + QLatin1String(name));
+    QFile file(QStringLiteral("/etc/featheros/") + QLatin1String(name));
     return file.open(QIODevice::ReadOnly) ? file.readAll().trimmed() : QByteArray();
 }
 }
@@ -621,7 +621,7 @@ void SetupApp::checkIso(const QString &url)
             answer(QJsonObject());
         }
     });
-    process->start(QStringLiteral("wildos-winmode"), {QStringLiteral("check-iso"), path});
+    process->start(QStringLiteral("featheros-winmode"), {QStringLiteral("check-iso"), path});
 }
 
 void SetupApp::forgetIso()
@@ -640,5 +640,5 @@ void SetupApp::openApp(const QString &id)
     if (preview()) {
         return;
     }
-    QProcess::startDetached(QStringLiteral("wildos-winmode"), {QStringLiteral("launch"), id});
+    QProcess::startDetached(QStringLiteral("featheros-winmode"), {QStringLiteral("launch"), id});
 }

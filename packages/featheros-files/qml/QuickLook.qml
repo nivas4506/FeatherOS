@@ -6,8 +6,8 @@ import QtQuick.Layouts
 import QtQuick.Window
 import QtMultimedia
 import QtQuick.Pdf
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // Quick Look (Space on a selected item), as on a Mac or PowerToys Peek: a
 // window of its own over Files with a preview of the item. Space or Escape

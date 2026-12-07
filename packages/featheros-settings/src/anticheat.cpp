@@ -15,11 +15,11 @@
 
 namespace
 {
-const QString checker = QStringLiteral("/usr/libexec/wildos/anticheat-check");
-const QString helper = QStringLiteral("/usr/libexec/wildos/settings-anticheat");
+const QString checker = QStringLiteral("/usr/libexec/featheros/anticheat-check");
+const QString helper = QStringLiteral("/usr/libexec/featheros/settings-anticheat");
 // Named as Settings' own launcher, so the desktop starts it as Settings and
 // a password prompt it raises says it comes from Settings.
-const QString autostartName = QStringLiteral("org.wildos.settings.desktop");
+const QString autostartName = QStringLiteral("org.featheros.settings.desktop");
 
 QString stateFile()
 {
@@ -27,7 +27,7 @@ QString stateFile()
     if (base.isEmpty()) {
         base = QDir::homePath() + QStringLiteral("/.local/state");
     }
-    return base + QStringLiteral("/wildos-settings/anticheat.json");
+    return base + QStringLiteral("/featheros-settings/anticheat.json");
 }
 
 QString autostartFile()
@@ -123,7 +123,7 @@ int AntiCheat::unsignedBuilt() const
 // that one rather than approved, so signing starts from the first step.
 bool AntiCheat::signedNotApproved() const
 {
-    const bool ownKey = m_found.value(QStringLiteral("signing")).toMap().value(QStringLiteral("wildos")).toBool();
+    const bool ownKey = m_found.value(QStringLiteral("signing")).toMap().value(QStringLiteral("featheros")).toBool();
     return ownKey && !signable(m_found).isEmpty() && unsignedBuilt() == 0 && signingState(m_found) != QLatin1String("enrolled");
 }
 
@@ -261,11 +261,11 @@ void AntiCheat::runHelper(const QString &what, const QByteArray &input)
         if (exitCode == 126 || exitCode == 127) {
             m_error = tr("Nothing was changed because the password was not given.");
         } else if (exitCode == 3) {
-            m_error = tr("A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/wildos/anticheat.log.");
+            m_error = tr("A driver did not build again with the new key. The ones that did are signed; try again, or see /var/log/featheros/anticheat.log.");
         } else if (exitCode != 0 && what == QLatin1String("enrol")) {
             m_error = tr("The firmware could not be asked to trust the key. Try again after a restart.");
         } else if (exitCode != 0) {
-            m_error = tr("The drivers could not be signed. See /var/log/wildos/anticheat.log.");
+            m_error = tr("The drivers could not be signed. See /var/log/featheros/anticheat.log.");
         }
         if (exitCode == 0 && what == QLatin1String("enrol")) {
             const QString code = QString::fromLatin1(input).trimmed();
@@ -315,7 +315,7 @@ void AntiCheat::resumeAfterRestart(const QString &view)
         desktop.write("[Desktop Entry]\n"
                       "Type=Application\n"
                       "Name=Settings\n"
-                      "Exec=wildos-settings --page anticheat\n"
+                      "Exec=featheros-settings --page anticheat\n"
                       "NoDisplay=true\n"
                       "X-KDE-autostart-phase=2\n");
         desktop.commit();

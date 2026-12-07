@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // One step of the path bar: the archive (with its 16px icon) or a folder
 // in it. The step being shown is semibold.

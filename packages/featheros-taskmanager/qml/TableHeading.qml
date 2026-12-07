@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // Column names over the Startup apps, Windows apps and Services tables, in
 // the Processes table's 12px muted style, on a 40px band with the same

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Archive
-import WildOS.UI as UI
+import FeatherOS.Archive
+import FeatherOS.UI as UI
 
 // Archive opened from Start with nothing to show: open one, make one, or
 // pick up a recent one.

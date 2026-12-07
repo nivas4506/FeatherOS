@@ -140,7 +140,7 @@ class Scan(unittest.TestCase):
         self.assertEqual(dev["name"], "SafeNet Sentinel HL")
         self.assertEqual(dev["problem"], "")
         self.assertEqual(dev["key"], "0529:0001:ABC_123")
-        self.assertEqual(dev["alias"], "ua-wildos-usb-1-2")
+        self.assertEqual(dev["alias"], "ua-featheros-usb-1-2")
 
     def test_no_serial_keys_by_model(self):
         self.sys.add("1-2", vendor="04F9", product="2042")
@@ -248,7 +248,7 @@ class Disks(unittest.TestCase):
 def dev(port, key, problem="", bus=1, device=None):
     device = device or int(port.split("-")[1]) + 10
     return {"port": port, "name": port, "kind": "other", "key": key, "vendor": "0529", "product": "0001",
-            "bus": bus, "device": device, "alias": f"ua-wildos-usb-{bus}-{device}", "problem": problem}
+            "bus": bus, "device": device, "alias": f"ua-featheros-usb-{bus}-{device}", "problem": problem}
 
 
 class Plan(unittest.TestCase):
@@ -268,14 +268,14 @@ class Plan(unittest.TestCase):
         self.assertEqual((attach, detach), ([], [d["alias"]]))
 
     def test_unplugged_devices_are_cleared(self):
-        attach, detach = usb.plan([], {"a"}, {"ua-wildos-usb-1-9"}, True)
-        self.assertEqual(detach, ["ua-wildos-usb-1-9"])
+        attach, detach = usb.plan([], {"a"}, {"ua-featheros-usb-1-9"}, True)
+        self.assertEqual(detach, ["ua-featheros-usb-1-9"])
 
     def test_already_there_is_left_alone(self):
         d = dev("1-2", "a")
         self.assertEqual(usb.plan([d], {"a"}, {d["alias"]}, True), ([], []))
 
-    def test_wild_os_devices_never_go(self):
+    def test_feather_os_devices_never_go(self):
         devices = [dev("1-2", "a", "keyboard"), dev("1-3", "a", "system"), dev("1-4", "a", "blocked"),
                    dev("1-5", "a", "in-use"), dev("1-6", "a", "pointer")]
         self.assertEqual(usb.plan(devices, {"a"}, set(), True), ([], []))
@@ -300,7 +300,7 @@ class Describe(unittest.TestCase):
         states = {d["port"]: (d["state"], d["use"], d["problem"]) for d in out["devices"]}
         self.assertTrue(out["running"])
         self.assertEqual(states["1-1"], ("windows", True, ""))
-        self.assertEqual(states["1-2"], ("wildos", False, ""))
+        self.assertEqual(states["1-2"], ("featheros", False, ""))
         self.assertEqual(states["1-3"], ("blocked", False, "blocked"))
         self.assertEqual(states["1-4"], ("refused", False, "keyboard"))
         self.assertEqual(states["1-5"], ("waiting", True, "in-use"))
@@ -320,12 +320,12 @@ class Libvirt(unittest.TestCase):
         xml = usb.hostdev_xml(d)
         self.assertIn("<address bus='1' device='12'/>", xml)
         self.assertIn("<vendor id='0x0529'/>", xml)
-        self.assertIn("<alias name='ua-wildos-usb-1-12'/>", xml)
+        self.assertIn("<alias name='ua-featheros-usb-1-12'/>", xml)
         domain = (f"<domain><devices><input type='tablet' bus='usb'/>{xml}"
                   "<hostdev mode='subsystem' type='usb'><alias name='ua-mine'/></hostdev>"
-                  "<hostdev mode='subsystem' type='pci'><alias name='ua-wildos-usb-0-0'/></hostdev>"
+                  "<hostdev mode='subsystem' type='pci'><alias name='ua-featheros-usb-0-0'/></hostdev>"
                   "</devices></domain>")
-        self.assertEqual(usb.attached_aliases(domain), {"ua-wildos-usb-1-12"})
+        self.assertEqual(usb.attached_aliases(domain), {"ua-featheros-usb-1-12"})
         self.assertEqual(usb.attached_aliases("not xml"), set())
 
     def test_errors(self):
@@ -337,14 +337,14 @@ class Libvirt(unittest.TestCase):
             self.assertIn("<controller type='usb' model='qemu-xhci' ports='8'/>", f.read())
 
     def test_policy_needs_an_administrator(self):
-        with open(os.path.join(DATA, "org.wildos.winmode.policy"), encoding="utf-8") as f:
+        with open(os.path.join(DATA, "org.featheros.winmode.policy"), encoding="utf-8") as f:
             text = f.read()
-        action = text[text.index('<action id="org.wildos.winmode.usb">'):]
+        action = text[text.index('<action id="org.featheros.winmode.usb">'):]
         self.assertIn("<allow_active>auth_admin_keep</allow_active>", action[:action.index("</action>")])
 
 
 class FakeService:
-    domain = "wildos-windows"
+    domain = "featheros-windows"
 
     def __init__(self):
         self.state = {}
@@ -396,24 +396,24 @@ class Manager(unittest.TestCase):
         self.assertEqual(self.calls[0][0], "attach-device")
         self.assertIn("--live", self.calls[0])
         self.assertNotIn("--config", self.calls[0])
-        self.assertIn("ua-wildos-usb-1-12", self.attached_xml)
+        self.assertIn("ua-featheros-usb-1-12", self.attached_xml)
         states = {d["port"]: d["state"] for d in snapshot["devices"]}
-        self.assertEqual(states, {"1-2": "windows", "1-3": "wildos"})
+        self.assertEqual(states, {"1-2": "windows", "1-3": "featheros"})
         self.assertEqual(failed, {})
 
     def test_detaches_by_alias(self):
         self.live = "<domain><devices>" + usb.hostdev_xml(self.devices[0]) + "</devices></domain>"
         m = usb.UsbManager(FakeService())
         snapshot, _ = m.reconcile(set(), {}, False)
-        self.assertEqual(self.calls, [("detach-device-alias", "wildos-windows", "ua-wildos-usb-1-12", "--live")])
-        self.assertEqual(snapshot["devices"][0]["state"], "wildos")
+        self.assertEqual(self.calls, [("detach-device-alias", "featheros-windows", "ua-featheros-usb-1-12", "--live")])
+        self.assertEqual(snapshot["devices"][0]["state"], "featheros")
 
     def test_devices_come_back_before_windows_is_saved(self):
         self.live = "<domain><devices>" + usb.hostdev_xml(self.devices[0]) + "</devices></domain>"
         service = FakeService()
         m = usb.UsbManager(service)
         m.give_back_for_save()
-        self.assertEqual(self.calls, [("detach-device-alias", "wildos-windows", "ua-wildos-usb-1-12", "--live")])
+        self.assertEqual(self.calls, [("detach-device-alias", "featheros-windows", "ua-featheros-usb-1-12", "--live")])
         # Nor given again while the save is being written.
         self.calls.clear()
         self.live = "<domain><devices/></domain>"
@@ -433,7 +433,7 @@ class Manager(unittest.TestCase):
         self.fail_attach = "internal error: No free USB ports"
         m = usb.UsbManager(FakeService())
         snapshot, failed = m.reconcile({"0529:0001:x"}, {}, False)
-        self.assertEqual(failed, {"ua-wildos-usb-1-12": "full"})
+        self.assertEqual(failed, {"ua-featheros-usb-1-12": "full"})
         self.assertEqual(snapshot["devices"][0]["problem"], "full")
         self.calls.clear()
         m.reconcile({"0529:0001:x"}, failed, False)
@@ -452,7 +452,7 @@ class Manager(unittest.TestCase):
             m.choose("1-2", False, mock.Mock(done=answers.append))
         self.assertEqual(usb.UsbManager(FakeService()).remembered, {})
 
-    def test_wild_os_devices_cannot_be_chosen(self):
+    def test_feather_os_devices_cannot_be_chosen(self):
         self.devices[0]["problem"] = "keyboard"
         m = usb.UsbManager(FakeService())
         answers = []

@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Basic as C
 import QtQuick.Layouts
-import WildOS.Backup
-import WildOS.UI as UI
+import FeatherOS.Backup
+import FeatherOS.UI as UI
 
 // Drives: the drives backups go to, which is the default, how full each
 // is, and adding another. A drive that already holds backups (from this

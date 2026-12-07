@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -16,15 +16,15 @@
 
 #include <cmath>
 
-namespace WildOS
+namespace FeatherOS
 {
 
 namespace
 {
 // How far the pointer may drift between the two clicks.
 constexpr qreal slop = 4;
-// Wild OS's decoration has a 7 px resize band outside the 1 px frame
-// (wildos-shell's aurorae.qml); a little more allows for rounding at
+// FeatherOS's decoration has a 7 px resize band outside the 1 px frame
+// (featheros-shell's aurorae.qml); a little more allows for rounding at
 // fractional scales.
 constexpr qreal band = 9;
 }

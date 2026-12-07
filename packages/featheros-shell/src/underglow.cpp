@@ -25,10 +25,10 @@ const QString propertiesInterface = QStringLiteral("org.freedesktop.DBus.Propert
 
 Underglow::Underglow(QObject *parent)
     : QObject(parent)
-    , m_wildos(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("wildosrc"))))
+    , m_featheros(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("featherosrc"))))
     , m_globals(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kdeglobals"))))
 {
-    connect(m_wildos.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+    connect(m_featheros.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
         if (group.name() == QLatin1String("Underglow")) {
             readSettings();
         }
@@ -94,7 +94,7 @@ qreal Underglow::pillRadius(const QString &screen) const
 
 void Underglow::readSettings()
 {
-    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("wildosrc"));
+    KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("featherosrc"));
     config->reparseConfiguration();
     const KConfigGroup group = config->group(QStringLiteral("Underglow"));
     const UnderglowSettings::Settings settings = UnderglowSettings::parse(group.readEntry("Enabled", false),
@@ -112,7 +112,7 @@ void Underglow::readSettings()
 void Underglow::readMotion()
 {
     // Settings > Accessibility > Reduce motion sets KDE's animation speed to
-    // instant, the same key WildOS.UI's Theme follows.
+    // instant, the same key FeatherOS.UI's Theme follows.
     KSharedConfigPtr config = KSharedConfig::openConfig(QStringLiteral("kdeglobals"));
     config->reparseConfiguration();
     const bool reduced = config->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0) <= 0.0;

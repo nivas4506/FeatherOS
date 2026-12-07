@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Remote
-import WildOS.UI as UI
+import FeatherOS.Remote
+import FeatherOS.UI as UI
 
 // The server isn't the one Remote knew (RemoteHostChanged.dc). Not
 // connecting is the big button; trusting the new identity is the small red

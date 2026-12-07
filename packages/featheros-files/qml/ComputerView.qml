@@ -4,8 +4,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Templates as T
 import QtCore
-import WildOS.Files
-import WildOS.UI as UI
+import FeatherOS.Files
+import FeatherOS.UI as UI
 
 // This computer, as ThisComputer.dc.html: the Home folders as a grid of
 // tiles, then the drives as cards with how full each one is. The drives are

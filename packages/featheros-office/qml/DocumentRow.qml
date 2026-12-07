@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.Office
-import WildOS.UI as UI
+import FeatherOS.Office
+import FeatherOS.UI as UI
 
 // One document in Recent, Pinned or the search results (WriteStart.dc):
 // the app icon, the name over its folder, when it last changed, and the

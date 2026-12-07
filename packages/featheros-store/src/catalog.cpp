@@ -45,7 +45,7 @@
 
 Catalog *Catalog::s_instance = nullptr;
 
-Q_LOGGING_CATEGORY(lcStore, "wildos.store", QtWarningMsg)
+Q_LOGGING_CATEGORY(lcStore, "featheros.store", QtWarningMsg)
 
 namespace
 {
@@ -397,7 +397,7 @@ CatalogData buildCatalog(const BuildInput &in)
             aliases.insert(r.flatpakId.toLower(), it.key());
         }
         // There are no download counts in either catalogue. An app packaged
-        // both by Wild OS and on Flathub is almost always a well known one,
+        // both by FeatherOS and on Flathub is almost always a well known one,
         // so that stands in for popularity.
         if (r.apt && r.flat) {
             r.quality += 4;
@@ -442,7 +442,7 @@ CatalogData buildCatalog(const BuildInput &in)
     return out;
 }
 
-// Every file the Wild OS catalogue is read from, by path, size and time.
+// Every file the FeatherOS catalogue is read from, by path, size and time.
 QString osInputs()
 {
     QCryptographicHash hash(QCryptographicHash::Sha1);
@@ -480,7 +480,7 @@ QString flatInputs(const QString &dir)
 
 QString snapshotPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-store/catalogue.bin");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-store/catalogue.bin");
 }
 
 template<typename Work, typename Then>
@@ -522,7 +522,7 @@ Catalog::Catalog(QObject *parent)
     loadCurated();
     connect(m_sizes, &PackageSizes::changed, this, &Catalog::bumpState);
     connect(m_packagekit, &PackageKitBackend::installedChanged, this, [this] {
-        m_sizes->refresh(wildosPackages());
+        m_sizes->refresh(featherosPackages());
     });
 
     // An app installed or removed changes which launchers exist.
@@ -592,7 +592,7 @@ Catalog::Catalog(QObject *parent)
         m_autoUpdate = code == 0;
         Q_EMIT autoUpdateChanged();
     });
-    enabled->start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("is-enabled"), QStringLiteral("wildos-store-update.timer")});
+    enabled->start(QStringLiteral("systemctl"), {QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("is-enabled"), QStringLiteral("featheros-store-update.timer")});
 
     const qint64 began = storeClock();
     if (loadSnapshot()) {
@@ -656,9 +656,9 @@ void Catalog::loadCurated()
 {
     // The installed copy wins so the list can be tuned without a rebuild;
     // the one inside the binary keeps the Store whole if it goes missing.
-    QFile file(QStringLiteral(WILDOS_STORE_DATADIR "/curated.json"));
+    QFile file(QStringLiteral(FEATHEROS_STORE_DATADIR "/curated.json"));
     if (!file.exists()) {
-        file.setFileName(QStringLiteral(":/qt/qml/WildOS/Store/data/curated.json"));
+        file.setFileName(QStringLiteral(":/qt/qml/FeatherOS/Store/data/curated.json"));
     }
     if (!file.open(QIODevice::ReadOnly)) {
         return;
@@ -687,7 +687,7 @@ void Catalog::loadCurated()
         c.desktop = o.value(QStringLiteral("desktop")).toString();
         c.category = o.value(QStringLiteral("category")).toString();
         // An app from the apps repository (Ganger) is listed only where
-        // apt knows its package: a PC whose wildos-base predates that
+        // apt knows its package: a PC whose featheros-base predates that
         // repository has nothing to install it from. Where the repository
         // is there but not read yet, the app waits for the Store's refresh.
         if (o.value(QStringLiteral("onlyIfAvailable")).toBool()) {
@@ -704,7 +704,7 @@ void Catalog::loadCurated()
     m_homeSwaps = strings(root.value(QStringLiteral("homeSwaps")));
     m_homeInstalled = strings(root.value(QStringLiteral("homeInstalled")));
     m_essentials = strings(root.value(QStringLiteral("essentials")));
-    m_wildos = strings(root.value(QStringLiteral("wildos")));
+    m_featheros = strings(root.value(QStringLiteral("featheros")));
     const QJsonObject featured = root.value(QStringLiteral("featured")).toObject();
     for (auto it = featured.begin(); it != featured.end(); ++it) {
         m_featured.insert(it.key(), strings(it.value()));
@@ -757,7 +757,7 @@ void Catalog::loadOsPool()
         // PackageKit's refresh often finds nothing new; reading the same
         // files again would only rebuild the same catalogue.
         if (m_osLoaded && inputs == m_osInputs) {
-            qCInfo(lcStore) << "timing: Wild OS catalogue unchanged, not read again (checked in" << storeClock() - began << "ms)";
+            qCInfo(lcStore) << "timing: FeatherOS catalogue unchanged, not read again (checked in" << storeClock() - began << "ms)";
             return;
         }
         auto pool = new AppStream::Pool;
@@ -765,7 +765,7 @@ void Catalog::loadOsPool()
         // Flathub is read separately so each app knows where it came from.
         pool->setFlags(AppStream::Pool::Flags(AppStream::Pool::FlagLoadOsCatalog | AppStream::Pool::FlagLoadOsMetainfo));
         connect(pool, &AppStream::Pool::loadFinished, this, [this, pool, began, inputs](bool) {
-            qCInfo(lcStore) << "timing: Wild OS catalogue loaded at" << storeClock() << "ms, took" << storeClock() - began << "ms" << pool->lastError();
+            qCInfo(lcStore) << "timing: FeatherOS catalogue loaded at" << storeClock() << "ms, took" << storeClock() - began << "ms" << pool->lastError();
             m_osPool = sharedPool(pool);
             m_osInputs = inputs;
             m_osLoaded = true;
@@ -1147,10 +1147,10 @@ qint64 Catalog::appSize(const QString &key) const
     return r && !r->packages.isEmpty() ? m_sizes->size(r->packages.constFirst()) : -1;
 }
 
-QStringList Catalog::wildosApps() const
+QStringList Catalog::featherosApps() const
 {
     QStringList out;
-    for (const QString &id : m_wildos) {
+    for (const QString &id : m_featheros) {
         const QString key = keyFor(id);
         if (!key.isEmpty() && !out.contains(key)) {
             out << key;
@@ -1159,11 +1159,11 @@ QStringList Catalog::wildosApps() const
     return out;
 }
 
-QStringList Catalog::wildosPackages() const
+QStringList Catalog::featherosPackages() const
 {
     QStringList out;
     for (const Curated &c : m_curated) {
-        if (m_wildos.contains(c.key) && !c.packages.isEmpty()) {
+        if (m_featheros.contains(c.key) && !c.packages.isEmpty()) {
             out << c.packages.constFirst();
         }
     }
@@ -1176,9 +1176,9 @@ bool Catalog::isOptional(const QString &key) const
     return r && r->curated && r->curated->optional;
 }
 
-void Catalog::reinstallWildOS()
+void Catalog::reinstallFeatherOS()
 {
-    for (const QString &key : wildosApps()) {
+    for (const QString &key : featherosApps()) {
         const Record *r = record(key);
         if (r && !isInstalled(key) && !isOptional(key)) {
             install(key);
@@ -1633,7 +1633,7 @@ void Catalog::setAutoUpdate(bool on)
     Q_EMIT autoUpdateChanged();
     // The timer is switched on for every account by the package, so one
     // account turns it off for itself by masking it.
-    const QString unit = QStringLiteral("wildos-store-update.timer");
+    const QString unit = QStringLiteral("featheros-store-update.timer");
     const QString script = on ? QStringLiteral("systemctl --user unmask %1; systemctl --user start %1").arg(unit)
                               : QStringLiteral("systemctl --user stop %1; systemctl --user mask %1").arg(unit);
     QProcess::startDetached(QStringLiteral("sh"), {QStringLiteral("-c"), script});
@@ -1687,7 +1687,7 @@ namespace
 {
 QString detailsPath(const QString &flatpakId)
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/wildos-store/details/") + flatpakId + QStringLiteral(".json");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/featheros-store/details/") + flatpakId + QStringLiteral(".json");
 }
 
 // flatpak touches this file whenever the installation changes; sizes worked
@@ -1910,7 +1910,7 @@ void Catalog::checkPartDone(bool ok)
 
 void Catalog::openSettings(const QString &page)
 {
-    QProcess::startDetached(QStringLiteral("wildos-settings"), {QStringLiteral("--page"), page});
+    QProcess::startDetached(QStringLiteral("featheros-settings"), {QStringLiteral("--page"), page});
 }
 
 QVariantMap Catalog::installedOutside(const QString &text) const
@@ -1925,9 +1925,9 @@ QVariantMap Catalog::installedOutside(const QString &text) const
     });
     for (const KService::Ptr &service : services) {
         const QString id = service->desktopEntryName();
-        // Wild OS's own apps and Windows mode's are Settings' already, and
+        // FeatherOS's own apps and Windows mode's are Settings' already, and
         // Start sends those there itself.
-        if (id.startsWith(QLatin1String("org.wildos.")) || id.startsWith(QLatin1String("wildos-"))
+        if (id.startsWith(QLatin1String("org.featheros.")) || id.startsWith(QLatin1String("featheros-"))
             || !service->property<QString>(QStringLiteral("X-Flatpak")).isEmpty() || !keyFor(id).isEmpty()) {
             continue;
         }
@@ -1997,7 +1997,7 @@ void Catalog::scheduleRun()
 
 void Catalog::runNext()
 {
-    // Wild OS packages and Flathub apps go through different systems, so one
+    // FeatherOS packages and Flathub apps go through different systems, so one
     // of each can run at once.
     for (const QString &src : {QStringLiteral("flatpak"), QStringLiteral("apt")}) {
         const bool running = std::any_of(m_jobs.cbegin(), m_jobs.cend(), [&src](const Job &j) {

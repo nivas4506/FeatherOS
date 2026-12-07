@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Templates as T
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // The board's check box: 18px at radius 5, a 1.5px edge when clear, the
 // accent with a 13px tick when ticked, and 10px to its label.

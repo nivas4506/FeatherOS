@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Settings
-import WildOS.UI as UI
+import FeatherOS.Settings
+import FeatherOS.UI as UI
 
 // P11 Sleep that turns cold: once the laptop has slept for the chosen
 // time, the firmware's wake alarm brings it up for a moment and it goes

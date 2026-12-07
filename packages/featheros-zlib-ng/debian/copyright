@@ -4,7 +4,7 @@ Source: https://github.com/zlib-ng/zlib-ng
 
 Files: *
 Copyright: 1995-2024 Jean-loup Gailly and Mark Adler, and the zlib-ng
- contributors (see /usr/share/wildos-zlib-ng/LICENSE.md)
+ contributors (see /usr/share/featheros-zlib-ng/LICENSE.md)
 License: Zlib
  This software is provided 'as-is', without any express or implied
  warranty. In no event will the authors be held liable for any damages
@@ -23,7 +23,7 @@ License: Zlib
  3. This notice may not be removed or altered from any source distribution.
 
 Files: debian/* files/*
-Copyright: Wild OS Developers
+Copyright: FeatherOS Developers
 License: GPL-3
  This package is free software; you can redistribute it and/or modify it
  under the terms of the GNU General Public License as published by the Free

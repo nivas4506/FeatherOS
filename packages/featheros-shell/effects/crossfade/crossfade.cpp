@@ -1,5 +1,5 @@
 /*
-    SPDX-FileCopyrightText: 2026 Wild OS Developers <dev@wildos.io>
+    SPDX-FileCopyrightText: 2026 FeatherOS Developers <dev@featheros.io>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -30,7 +30,7 @@
 
 #include <cmath>
 
-Q_LOGGING_CATEGORY(WILDOS_CROSSFADE, "wildos.crossfade", QtWarningMsg)
+Q_LOGGING_CATEGORY(FEATHEROS_CROSSFADE, "featheros.crossfade", QtWarningMsg)
 
 static void ensureResources()
 {
@@ -45,17 +45,17 @@ static const QString s_interface = QStringLiteral("org.kde.KWin.BlendChanges");
 
 ColourFadeEffect::ColourFadeEffect()
 {
-    // Wild OS's one ease out, cubic-bezier(.22, 1, .3, 1).
+    // FeatherOS's one ease out, cubic-bezier(.22, 1, .3, 1).
     QEasingCurve curve(QEasingCurve::BezierSpline);
     curve.addCubicBezierSegment(QPointF(0.22, 1.0), QPointF(0.3, 1.0), QPointF(1.0, 1.0));
     m_timeline.setEasingCurve(curve);
 
-    // KWin's own Blend Changes holds the path while it is loaded; Wild OS
+    // KWin's own Blend Changes holds the path while it is loaded; FeatherOS
     // turns it off in /etc/xdg/kwinrc. If someone turns it back on, theirs
     // answers and this effect stays idle.
     m_registered = QDBusConnection::sessionBus().registerObject(s_path, s_interface, this, QDBusConnection::ExportAllSlots);
     if (!m_registered) {
-        qCWarning(WILDOS_CROSSFADE) << "Another effect answers" << s_path;
+        qCWarning(FEATHEROS_CROSSFADE) << "Another effect answers" << s_path;
     }
 
     connect(effects, &EffectsHandler::windowDeleted, this, [this](EffectWindow *w) {
@@ -228,16 +228,16 @@ bool ColourFadeEffect::ensureShader()
         header += QByteArrayLiteral("#define IN varying\n#define TEXTURE texture2D\n#define FRAG_COLOR gl_FragColor\n");
     }
 
-    QFile file(QStringLiteral(":/wildos/crossfade/crossfade.frag"));
+    QFile file(QStringLiteral(":/featheros/crossfade/crossfade.frag"));
     if (!file.open(QIODevice::ReadOnly)) {
-        qCWarning(WILDOS_CROSSFADE) << "Could not read the shader";
+        qCWarning(FEATHEROS_CROSSFADE) << "Could not read the shader";
         m_shaderFailed = true;
         return false;
     }
     m_shader = ShaderManager::instance()->generateCustomShader(ShaderTrait::MapTexture | ShaderTrait::Modulate | ShaderTrait::AdjustSaturation | ShaderTrait::TransformColorspace,
                                                               QByteArray(), header + file.readAll());
     if (!m_shader || !m_shader->isValid()) {
-        qCWarning(WILDOS_CROSSFADE) << "The shader failed to build";
+        qCWarning(FEATHEROS_CROSSFADE) << "The shader failed to build";
         m_shader.reset();
         m_shaderFailed = true;
         return false;

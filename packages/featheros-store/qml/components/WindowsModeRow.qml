@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.Store
-import WildOS.UI as UI
+import FeatherOS.Store
+import FeatherOS.UI as UI
 
 // The way to the Windows program itself, from StoreSearch.dc.html's
-// Windows apps row: the window tile, what Wild OS can do, and its
+// Windows apps row: the window tile, what FeatherOS can do, and its
 // settings.
 Item {
     id: row
@@ -54,7 +54,7 @@ Item {
 
         UI.Label {
             width: parent.width
-            text: qsTr("Wild OS can run many Windows programs in a sandbox. Open the .exe file from Files and Wild OS will offer to install it.")
+            text: qsTr("FeatherOS can run many Windows programs in a sandbox. Open the .exe file from Files and FeatherOS will offer to install it.")
             size: 13
             lineHeight: 1.45
             color: Metrics.inkSecondary

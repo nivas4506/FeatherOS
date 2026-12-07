@@ -1,5 +1,5 @@
 import QtQuick
-import WildOS.UI as UI
+import FeatherOS.UI as UI
 
 // A fact about the cooler (10.12 "The cooler"): 44px, what it is in the
 // muted ink in a 150px column, then the fact. Rows after the first draw the

@@ -284,7 +284,7 @@ void Restore::loadSnapshots()
             chooseSnapshot(m_snapshots.first().toMap().value(QStringLiteral("id")).toString());
         }
     });
-    restic->start({QStringLiteral("snapshots"), QStringLiteral("--json"), QStringLiteral("--tag"), QStringLiteral("wildos-files")});
+    restic->start({QStringLiteral("snapshots"), QStringLiteral("--json"), QStringLiteral("--tag"), QStringLiteral("featheros-files")});
 }
 
 void Restore::chooseSnapshot(const QString &id)
@@ -449,7 +449,7 @@ void Restore::restore(const QString &destination, bool replace)
 
     // Hidden, beside where things go, so moving them in is a rename.
     const QString base = destination.isEmpty() ? Paths::home() : QDir::cleanPath(destination);
-    m_stage = base + QStringLiteral("/.wildos-backup-restore-") + QString::number(QRandomGenerator::global()->generate(), 36);
+    m_stage = base + QStringLiteral("/.featheros-backup-restore-") + QString::number(QRandomGenerator::global()->generate(), 36);
     if (!QDir().mkpath(m_stage)) {
         Q_EMIT restoreFailed(tr("Couldn't write to %1.").arg(base), QString());
         return;

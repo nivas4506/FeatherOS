@@ -1,14 +1,14 @@
 #!/usr/bin/python3 -I
 """What happened on this PC, for Settings > System > History.
 
-Runs as root, from wildos-history.timer every hour and from
-wildos-history.socket whenever Settings opens the page, and takes no
+Runs as root, from featheros-history.timer every hour and from
+featheros-history.socket whenever Settings opens the page, and takes no
 requests: it only reads. It picks out the events a person would care about
 from the system journal, apt's history, the restore points' index and the
 firewall's list of blocked connections, and keeps them as plain records:
 
-    /var/lib/wildos/history/system.jsonl      what anyone on this PC may see
-    /var/lib/wildos/history/user-UID.jsonl    one account's own, readable
+    /var/lib/featheros/history/system.jsonl      what anyone on this PC may see
+    /var/lib/featheros/history/user-UID.jsonl    one account's own, readable
                                               by that account only
 
 Each line is one event: {id, t, kind, data, tech}, tech being the few
@@ -17,10 +17,10 @@ than 30 days are deleted on every run, and nothing is sent anywhere.
 
     settings-history collect      bring the records up to date
     settings-history serve        the same for one connection on standard
-                                  input (wildos-history@.service), answering
+                                  input (featheros-history@.service), answering
                                   "ok" or "error <why>"
     settings-history lid-closed   note what decides the lid's action as it
-                                  closes (wildos-network runs it then)
+                                  closes (featheros-network runs it then)
     settings-history lid-opened   note the lid opening (the same)
     settings-history forget firewall
                                   the firewall's Clear the list: drop
@@ -38,25 +38,25 @@ import subprocess
 import sys
 import time
 
-DIR = "/var/lib/wildos/history"
+DIR = "/var/lib/featheros/history"
 STATE = os.path.join(DIR, "state.json")
-LOCK = "/run/wildos-history.lock"
+LOCK = "/run/featheros-history.lock"
 KEEP = 30 * 24 * 3600
 # Repeats of the same thing this close together are one event.
 MERGE = 10 * 60
 
 APT_LOGS = ["/var/log/apt/history.log.1", "/var/log/apt/history.log"]
-FIREWALL_LOG = "/var/lib/wildos/firewall/blocked.log"
-RESTORE_INDEXES = ["/.snapshots/index.json", "/var/lib/wildos/restore-points/index.json"]
+FIREWALL_LOG = "/var/lib/featheros/firewall/blocked.log"
+RESTORE_INDEXES = ["/.snapshots/index.json", "/var/lib/featheros/restore-points/index.json"]
 
-RESTORE_LOGS = ["/var/log/wildos-restore-points.log.1", "/var/log/wildos-restore-points.log"]
-# What wildos-network writes when the lid closes: why nothing may happen
+RESTORE_LOGS = ["/var/log/featheros-restore-points.log.1", "/var/log/featheros-restore-points.log"]
+# What featheros-network writes when the lid closes: why nothing may happen
 # next, which the journal never says (lid-closed below).
 LID_SNAPSHOTS = os.path.join(DIR, "lid-snapshots.json")
 # The lid closed and nothing followed within this long: it stayed on.
 LID_WAIT = 90
-# The label restore-points gives the point Reset Wild OS makes first.
-RESET_LABEL = "Before resetting Wild OS"
+# The label restore-points gives the point Reset FeatherOS makes first.
+RESET_LABEL = "Before resetting FeatherOS"
 
 COREDUMP = "fc2e22bc6ee647b6b90729ab34a250b1"
 SESSION_START = "8d45620c1a4348dbb17410da57c60c66"
@@ -81,8 +81,8 @@ CHANGE_HELPERS = ("settings-firewall", "settings-protection")
 # person's own run of settings-free-space.
 FREE_SPACE = "settings-free-space"
 # The camera and microphone lights note each use, as "USE {json}", from the
-# person's own session (wildos-branding's camera-mic).
-CAMERA_MIC = "wildos-camera-mic"
+# person's own session (featheros-branding's camera-mic).
+CAMERA_MIC = "featheros-camera-mic"
 
 # Where a password is typed, by PAM service.
 PAM_PLACES = {"sddm": "signin", "sddm-autologin": "signin", "login": "signin", "kde": "lock",
@@ -386,7 +386,7 @@ def journal_entries(state):
     args += ["MESSAGE_ID=" + COREDUMP, "MESSAGE_ID=" + SESSION_START, "MESSAGE_ID=" + SESSION_STOP,
              "MESSAGE_ID=" + FLATPAK, "MESSAGE_ID=" + SLEEP_START, "MESSAGE_ID=" + SLEEP_STOP,
              "+", "_COMM=udisksd", "+", "_TRANSPORT=kernel", "+", "_COMM=systemd-logind", "+", "_COMM=fprintd", "+", "_COMM=ksmserver",
-             "+", "_AUDIT_TYPE_NAME=USER_AUTH", "+", "_SYSTEMD_UNIT=wildos-winmoded.service", "+",
+             "+", "_AUDIT_TYPE_NAME=USER_AUTH", "+", "_SYSTEMD_UNIT=featheros-winmoded.service", "+",
              "SYSLOG_IDENTIFIER=sddm-helper", "SYSLOG_IDENTIFIER=kscreenlocker_greet",
              "SYSLOG_IDENTIFIER=polkit-agent-helper-1", "SYSLOG_IDENTIFIER=sshd", "SYSLOG_IDENTIFIER=sshd-session",
              "SYSLOG_IDENTIFIER=sudo", "SYSLOG_IDENTIFIER=login", "SYSLOG_IDENTIFIER=su"]
@@ -444,7 +444,7 @@ class Journal:
         # fprintd's last verify: who it was for, and when a finger matched,
         # so the sign-in or unlock it led to says so.
         self.fp = state.setdefault("fp", {})
-        # Lid switches wildos-network noted, not yet fed in: on some laptops
+        # Lid switches featheros-network noted, not yet fed in: on some laptops
         # logind never logs the lid while KDE holds it.
         done = state.get("lid_switch_done", now() - KEEP)
         self.switches = sorted(x for x in lid_switches(done + 0.001, now()) if x[0] > done)
@@ -485,7 +485,7 @@ class Journal:
                                 lid.setdefault("ksm", t)
                 elif e.get("_AUDIT_TYPE_NAME") == "USER_AUTH":
                     self.audit_auth(t, e)
-                elif e.get("_SYSTEMD_UNIT") == "wildos-winmoded.service":
+                elif e.get("_SYSTEMD_UNIT") == "featheros-winmoded.service":
                     self.winmode(t, e)
                 elif e.get("SYSLOG_IDENTIFIER") in CHANGE_HELPERS:
                     self.change(t, e)
@@ -682,8 +682,8 @@ class Journal:
         acct = re.search(r'acct="([^"]+)"', msg)
         exe = re.search(r'exe="([^"]+)"', msg)
         # pam_fprintd for the sign-in screen and administrator prompts;
-        # sudo in a terminal takes the finger through pam_wildos_fingerprint.
-        if not grantors or not re.search(r"pam_fprintd|pam_wildos_fingerprint", grantors.group(1)) or not acct:
+        # sudo in a terminal takes the finger through pam_featheros_fingerprint.
+        if not grantors or not re.search(r"pam_fprintd|pam_featheros_fingerprint", grantors.group(1)) or not acct:
             return
         user = acct.group(1)
         program = os.path.basename(exe.group(1)) if exe else ""
@@ -750,7 +750,7 @@ class Journal:
 
     def lid_switch(self, t, closed, boot):
         """The lid closed or opened, from logind or from UPower through
-        wildos-network; the two seeing the same switch, within a second or
+        featheros-network; the two seeing the same switch, within a second or
         so of each other, count once."""
         if closed:
             if abs(t - (self.recent.get("lid") or 0)) <= 5:
@@ -1039,7 +1039,7 @@ def run_out(args, timeout=10):
 
 
 def disk_kind(device, removable):
-    """system (the disk Wild OS runs from), usb or other, for the words."""
+    """system (the disk FeatherOS runs from), usb or other, for the words."""
     base = os.path.basename(device)
     # A device-mapper device (the encrypted system, LVM) or a partition:
     # the disks under it.
@@ -1162,7 +1162,7 @@ def lid_snapshot():
 
 
 def lid_closed():
-    """Run by wildos-network as the lid closes."""
+    """Run by featheros-network as the lid closes."""
     os.makedirs(DIR, mode=0o755, exist_ok=True)
     snap = lid_snapshot()
     lock = open(LID_SNAPSHOTS + ".lock", "w")
@@ -1173,7 +1173,7 @@ def lid_closed():
 
 
 def lid_opened():
-    """Run by wildos-network as the lid opens."""
+    """Run by featheros-network as the lid opens."""
     os.makedirs(DIR, mode=0o755, exist_ok=True)
     lock = open(LID_SNAPSHOTS + ".lock", "w")
     fcntl.flock(lock, fcntl.LOCK_EX)
@@ -1183,7 +1183,7 @@ def lid_opened():
 
 
 def lid_switches(since, until):
-    """Lid closes and opens wildos-network saw through UPower, which reads
+    """Lid closes and opens featheros-network saw through UPower, which reads
     the switch itself: [(t, closed)]."""
     out = []
     for snap in read_json(LID_SNAPSHOTS, []):
@@ -1515,7 +1515,7 @@ def collect_restore(store):
             store.add("restore-point", t, {"label": p.get("label") or "", "summary": p.get("summary") or "",
                                            "kind": p.get("kind") or "", "point": p.get("id")}, tech, None,
                       event_id("restore", path, p.get("id"), t))
-            # Reset Wild OS makes this point first, from start-up recovery.
+            # Reset FeatherOS makes this point first, from start-up recovery.
             if p.get("label") == RESET_LABEL:
                 store.add("reset", t, {"point": p.get("id")}, tech, None, event_id("reset", path, p.get("id"), t))
     labels = {}

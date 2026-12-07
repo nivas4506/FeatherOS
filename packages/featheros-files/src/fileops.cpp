@@ -68,7 +68,7 @@ QVariantMap appEntry(const KService::Ptr &service)
         {QStringLiteral("icon"), service->icon()},
         // App Bridge writes a launcher like this for each Windows program
         // it installs; Open with tags them so people know which is which.
-        {QStringLiteral("windows"), service->storageId().startsWith(QLatin1String("wildos-winapp-"))},
+        {QStringLiteral("windows"), service->storageId().startsWith(QLatin1String("featheros-winapp-"))},
     };
 }
 }
@@ -82,14 +82,14 @@ void Asker::askUserRename(KJob *job, const QString &title, const QUrl &src, cons
                           KIO::filesize_t sizeSrc, KIO::filesize_t sizeDest, const QDateTime &ctimeSrc, const QDateTime &ctimeDest,
                           const QDateTime &mtimeSrc, const QDateTime &mtimeDest)
 {
-    // The clash dialog of DialogCopy.dc is the system one (wildos-portal),
-    // which every other app's copies reach through Wild OS's KIO patch, so
+    // The clash dialog of DialogCopy.dc is the system one (featheros-portal),
+    // which every other app's copies reach through FeatherOS's KIO patch, so
     // a clash looks the same whichever app copied. The same rules as that
     // patch: "Keep both" names the copy "Name (2)", for every later clash
     // too when chosen for all.
     QPointer<KJob> guard(job);
     const bool canSkip = options & (KIO::RenameDialog_Skip | KIO::RenameDialog_MultipleItems);
-    if (job->property("wildosEveryClashKeepsBoth").toBool() && !(options & KIO::RenameDialog_NoRename)) {
+    if (job->property("featherosEveryClashKeepsBoth").toBool() && !(options & KIO::RenameDialog_NoRename)) {
         Q_EMIT askUserRenameResult(KIO::Result_Rename, keepBothUrl(dest), job);
         return;
     }
@@ -125,13 +125,13 @@ void Asker::askUserRename(KJob *job, const QString &title, const QUrl &src, cons
     auto window = qobject_cast<QWindow *>(FileOps::instance()->activeWindow());
     info[QStringLiteral("parentWindow")] = window && KWindowSystem::isPlatformX11() ? QStringLiteral("x11:") + QString::number(window->winId(), 16) : QString();
 
-    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Dialogs"), QStringLiteral("/org/wildos/Dialogs"),
-                                                          QStringLiteral("org.wildos.Dialogs"), QStringLiteral("AskClash"));
+    QDBusMessage message = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Dialogs"), QStringLiteral("/org/featheros/Dialogs"),
+                                                          QStringLiteral("org.featheros.Dialogs"), QStringLiteral("AskClash"));
     message << info;
     auto watcher = new QDBusPendingCallWatcher(QDBusConnection::sessionBus().asyncCall(message, std::numeric_limits<int>::max()), this);
     const auto ended = connect(job, &KJob::finished, watcher, [token] {
-        QDBusMessage cancel = QDBusMessage::createMethodCall(QStringLiteral("org.wildos.Dialogs"), QStringLiteral("/org/wildos/Dialogs"),
-                                                             QStringLiteral("org.wildos.Dialogs"), QStringLiteral("CancelClash"));
+        QDBusMessage cancel = QDBusMessage::createMethodCall(QStringLiteral("org.featheros.Dialogs"), QStringLiteral("/org/featheros/Dialogs"),
+                                                             QStringLiteral("org.featheros.Dialogs"), QStringLiteral("CancelClash"));
         cancel << token;
         QDBusConnection::sessionBus().call(cancel, QDBus::NoBlock);
     });
@@ -156,7 +156,7 @@ void Asker::askUserRename(KJob *job, const QString &title, const QUrl &src, cons
                     Q_EMIT askUserRenameResult(!canSkip ? KIO::Result_Cancel : all ? KIO::Result_AutoSkip : KIO::Result_Skip, QUrl(), guard);
                 } else if (choice == QLatin1String("both")) {
                     if (all) {
-                        guard->setProperty("wildosEveryClashKeepsBoth", true);
+                        guard->setProperty("featherosEveryClashKeepsBoth", true);
                     }
                     const QString name = reply.argumentAt<2>();
                     QUrl renamed = dest.adjusted(QUrl::RemoveFilename);
@@ -338,7 +338,7 @@ void UntrustedAsker::showUntrustedProgramWarning(KJob *, const QString &programN
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Run %1?").arg(programName);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with Wild OS or the Store. Only run it if you know where it came from.");
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This shortcut starts a program and did not come with FeatherOS or the Store. Only run it if you know where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Run");
     FileOps::instance()->ask(prompt, [this](const QString &choice, bool) {
         Q_EMIT result(choice == QStringLiteral("primary"));
@@ -440,7 +440,7 @@ void FileOps::watchJob(KJob *job, const QString &verb)
             Q_EMIT failed(QCoreApplication::translate("FileOps", "The item is no longer there. It may have been moved or deleted."));
             break;
         default:
-            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "Wild OS could not %1.").arg(verb), job->errorString());
+            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "FeatherOS could not %1.").arg(verb), job->errorString());
             break;
         }
     });
@@ -497,7 +497,7 @@ void FileOps::askToRun(const QUrl &url)
     QVariantMap prompt;
     prompt[QStringLiteral("kind")] = QStringLiteral("confirm");
     prompt[QStringLiteral("title")] = QCoreApplication::translate("FileOps", "Run %1?").arg(name);
-    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This is a program that did not come with Wild OS or the Store, and nothing has checked it. "
+    prompt[QStringLiteral("text")] = QCoreApplication::translate("FileOps", "This is a program that did not come with FeatherOS or the Store, and nothing has checked it. "
                                                                             "It can open and change any of your files. Only run it if you trust where it came from.");
     prompt[QStringLiteral("primary")] = QCoreApplication::translate("FileOps", "Run");
     // With the safe box on, it can be tried sealed off first.
@@ -597,17 +597,17 @@ void FileOps::openWith(const QList<QUrl> &urls, const QString &appId, bool makeD
 
 void FileOps::openTerminal(const QUrl &folder)
 {
-    // The terminal chosen in kdeglobals: Wild OS sets its own, which is
+    // The terminal chosen in kdeglobals: FeatherOS sets its own, which is
     // started with --workdir. KTerminalLauncherJob only passes the folder to
     // Konsole, and falls back to Konsole whenever the TerminalService entry
-    // is not in the app cache yet, so Wild OS Terminal is started directly.
+    // is not in the app cache yet, so FeatherOS Terminal is started directly.
     const QString path = folder.toLocalFile();
     const KConfigGroup general(KSharedConfig::openConfig(QStringLiteral("kdeglobals")), QStringLiteral("General"));
-    const bool ours = general.readEntry("TerminalService") == QLatin1String("org.wildos.terminal.desktop")
-        || general.readEntry("TerminalApplication").section(QLatin1Char(' '), 0, 0).endsWith(QLatin1String("wildos-terminal"));
-    if (ours && !QStandardPaths::findExecutable(QStringLiteral("wildos-terminal")).isEmpty()) {
-        auto job = new KIO::CommandLauncherJob(QStringLiteral("wildos-terminal"), {QStringLiteral("--workdir"), path});
-        job->setDesktopName(QStringLiteral("org.wildos.terminal"));
+    const bool ours = general.readEntry("TerminalService") == QLatin1String("org.featheros.terminal.desktop")
+        || general.readEntry("TerminalApplication").section(QLatin1Char(' '), 0, 0).endsWith(QLatin1String("featheros-terminal"));
+    if (ours && !QStandardPaths::findExecutable(QStringLiteral("featheros-terminal")).isEmpty()) {
+        auto job = new KIO::CommandLauncherJob(QStringLiteral("featheros-terminal"), {QStringLiteral("--workdir"), path});
+        job->setDesktopName(QStringLiteral("org.featheros.terminal"));
         job->setWorkingDirectory(path);
         reportLaunch(job);
         job->start();
@@ -1133,7 +1133,7 @@ void FileOps::reportLaunch(KJob *job)
         if (job->error() == KIO::ERR_DOES_NOT_EXIST) {
             Q_EMIT failed(QCoreApplication::translate("FileOps", "The item is no longer there. It may have been moved or deleted."));
         } else {
-            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "Wild OS could not open this."), job->errorString());
+            Q_EMIT failedInDetail(QCoreApplication::translate("FileOps", "FeatherOS could not open this."), job->errorString());
         }
     });
 }

@@ -1,9 +1,9 @@
-// wildos-voice: Voice, the Wild OS voice recorder. Records to Opus files in
+// featheros-voice: Voice, the FeatherOS voice recorder. Records to Opus files in
 // the Recordings folder, with markers, and writes transcripts on this PC
 // with whisper.cpp once they are turned on. Nothing else goes online.
 //
-//   wildos-voice           the Voice window
-//   wildos-voice FILE      opens a recording, as Files does
+//   featheros-voice           the Voice window
+//   featheros-voice FILE      opens a recording, as Files does
 //
 // One instance: a second start hands its arguments to the running one.
 
@@ -57,10 +57,10 @@ private:
 // The launch splash (SplashDaily.dc), in the icon's green.
 QObject *makeSplash(QQmlEngine *engine)
 {
-    QQmlComponent component(engine, QStringLiteral("WildOS.UI"), QStringLiteral("LoadingSplash"));
+    QQmlComponent component(engine, QStringLiteral("FeatherOS.UI"), QStringLiteral("LoadingSplash"));
     const QVariantMap properties{
         {QStringLiteral("appName"), QStringLiteral("Voice")},
-        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/wildos-voice.svg"))},
+        {QStringLiteral("iconSource"), QUrl(QStringLiteral("file:///usr/share/icons/hicolor/scalable/apps/featheros-voice.svg"))},
         {QStringLiteral("accent"), QColor(QStringLiteral("#9edc4a"))},
         {QStringLiteral("accentDeep"), QColor(QStringLiteral("#3f8f12"))},
         {QStringLiteral("status"), QCoreApplication::translate("main", "Getting ready")},
@@ -81,20 +81,20 @@ QObject *makeSplash(QQmlEngine *engine)
 int main(int argc, char *argv[])
 {
     // A QApplication, not a QGuiApplication: only then does the KDE
-    // platform theme hand dialogs to the Wild OS ones.
+    // platform theme hand dialogs to the FeatherOS ones.
     QApplication app(argc, argv);
-    // KDBusService takes the D-Bus name org.wildos.voice from this domain
+    // KDBusService takes the D-Bus name org.featheros.voice from this domain
     // and name, the name in the desktop file.
-    app.setOrganizationDomain(QStringLiteral("wildos.org"));
-    app.setOrganizationName(QStringLiteral("wildos"));
+    app.setOrganizationDomain(QStringLiteral("featheros.org"));
+    app.setOrganizationName(QStringLiteral("featheros"));
     app.setApplicationName(QStringLiteral("voice"));
     app.setApplicationDisplayName(QStringLiteral("Voice"));
-    app.setApplicationVersion(QStringLiteral(WILDOS_VOICE_VERSION));
-    app.setDesktopFileName(QStringLiteral("org.wildos.voice"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("wildos-voice")));
+    app.setApplicationVersion(QStringLiteral(FEATHEROS_VOICE_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.featheros.voice"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("featheros-voice")));
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Wild OS Voice"));
+    parser.setApplicationDescription(QStringLiteral("FeatherOS Voice"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument(QStringLiteral("file"), QStringLiteral("A recording to open."), QStringLiteral("[file]"));
@@ -193,7 +193,7 @@ int main(int argc, char *argv[])
             create();
         }
     });
-    home.loadFromModule("WildOS.Voice", "Main", QQmlComponent::Asynchronous);
+    home.loadFromModule("FeatherOS.Voice", "Main", QQmlComponent::Asynchronous);
     if (home.status() == QQmlComponent::Ready || home.status() == QQmlComponent::Error) {
         create();
     }

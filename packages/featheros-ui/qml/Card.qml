@@ -4,7 +4,7 @@ import QtQuick.Templates as T
 
 // A raised group inside a window: radius 12, surface-raised 0.05 with a
 // 0.07 edge (Settings.dc, Store.dc tiles, WinApp status). From
-// wildos-settings Card and RowGroup. Rows inside are masked to the rounded
+// featheros-settings Card and RowGroup. Rows inside are masked to the rounded
 // shape, so the first and last row's hover no longer paints square corners
 // over the edge (RowGroup clipped to a rectangle). `padding` defaults to 0
 // for lists of rows; use 16 or 18 for content. `tinted` is the accent

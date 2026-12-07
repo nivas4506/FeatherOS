@@ -1,4 +1,4 @@
-# Wild OS Windows mode: OpenGL for programs that need more than 1.1.
+# FeatherOS Windows mode: OpenGL for programs that need more than 1.1.
 #
 # Windows here has no graphics driver of its own (the virtual PC has a plain
 # display adapter, and Remote Desktop draws the windows), so the only OpenGL
@@ -22,7 +22,7 @@ $ProgressPreference = 'SilentlyContinue'
 $version = '26.2.5'
 $url = "https://github.com/pal1000/mesa-dist-win/releases/download/$version/mesa3d-$version-release-msvc.7z"
 $sha256 = '997123EF4CE8896204AB912D5B54F19372C487FF9835BCEFAFA2FCA23B8953C2'
-$state = 'C:\ProgramData\WildOS'
+$state = 'C:\ProgramData\FeatherOS'
 $marker = "$state\opengl.json"
 
 New-Item -ItemType Directory -Force -Path $state | Out-Null
@@ -33,7 +33,7 @@ if (Test-Path $marker) { $have = (Get-Content -Raw $marker | ConvertFrom-Json).v
 $present = @($targets.Keys | Where-Object { Test-Path $_ }).Count -eq $targets.Count
 if ($have -eq $version -and $present) { 'already'; exit 0 }
 
-$work = Join-Path $env:TEMP "wildos-opengl"
+$work = Join-Path $env:TEMP "featheros-opengl"
 Remove-Item -Recurse -Force $work -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $work | Out-Null
 try {
@@ -55,9 +55,9 @@ try {
             catch {
                 $old = $target + (Get-Date -Format '.yyyyMMddHHmmss') + '.old'
                 Rename-Item -Force $target (Split-Path -Leaf $old)
-                if (-not ('WildOS.Native' -as [type])) { Add-Type -Namespace WildOS -Name Native -MemberDefinition '[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool MoveFileEx(string from, string to, int flags);' }
+                if (-not ('FeatherOS.Native' -as [type])) { Add-Type -Namespace FeatherOS -Name Native -MemberDefinition '[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] public static extern bool MoveFileEx(string from, string to, int flags);' }
                 # MOVEFILE_DELAY_UNTIL_REBOOT with no destination: delete then.
-                [WildOS.Native]::MoveFileEx($old, [NullString]::Value, 4) | Out-Null
+                [FeatherOS.Native]::MoveFileEx($old, [NullString]::Value, 4) | Out-Null
             }
         }
         Copy-Item -Force $source $target

@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
-import WildOS.UI as UI
-import WildOS.SystemDialogs.Backend
+import FeatherOS.UI as UI
+import FeatherOS.SystemDialogs.Backend
 
 // What the Ctrl+Alt+Del screen shows (CtrlAltDel.dc): the security options
 // in a 300px column with Cancel below, and the network, accessibility and
