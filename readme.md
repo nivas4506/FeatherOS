@@ -25,11 +25,12 @@
 1. [Architecture Overview](#1-architecture-overview)
 2. [Key Capabilities](#2-key-capabilities)
 3. [Quick Start — Build & Boot](#3-quick-start--build--boot)
-4. [Package Suite (`packages/`)](#4-package-suite-packages)
-5. [Repository Structure](#5-repository-structure)
-6. [Build Pipeline & Caching](#6-build-pipeline--caching)
-7. [Documentation, Security & Changelog](#7-documentation-security--changelog)
-8. [License & Attribution](#8-license--attribution)
+4. [Installation Flow (Live ISO to Installed Desktop)](#4-installation-flow-live-iso-to-installed-desktop)
+5. [Package Suite (`packages/`)](#5-package-suite-packages)
+6. [Repository Structure](#6-repository-structure)
+7. [Build Pipeline & Caching](#7-build-pipeline--caching)
+8. [Documentation, Security & Changelog](#8-documentation-security--changelog)
+9. [License & Attribution](#9-license--attribution)
 
 ---
 
@@ -138,7 +139,39 @@ feather-assistant &    # Full GTK3 AI Assistant + Safe Agent mode
 
 ---
 
-## 4. Package Suite (`packages/`)
+## 4. Installation Flow (Live ISO to Installed Desktop)
+
+FeatherOS uses a customized **Calamares 3.3** installer (`packages/featheros-installer`) designed around **LUKS2 + Argon2id encryption**, **Btrfs snapshot rollback**, and **first-boot account setup** (`featheros-setup`).
+
+```mermaid
+flowchart LR
+    Boot["1. Live ISO Boot (GRUB BIOS/UEFI)"] --> Launch["2. Launch Install FeatherOS"]
+    Launch --> Licence["3. Licence & Readiness Checks"]
+    Licence --> Keyboard["4. Keyboard & Locale"]
+    Keyboard --> Partition["5. Partitioning (EFI + /boot + Btrfs Root)"]
+    Partition --> Encrypt["6. LUKS2 Passphrase & Recovery Key"]
+    Encrypt --> Exec["7. Unpack Rootfs, Subvolumes & GRUB"]
+    Exec --> FirstBoot["8. Reboot -> featheros-setup (User, Wi-Fi, Region)"]
+```
+
+### Interactive Installer Steps
+1. **Live Boot & Launch:** Boot `out/featheros-0.1.27-amd64.iso` (USB or `tools/run_qemu_iso.bat`) and open **Install FeatherOS** (`install-featheros`).
+2. **Licence (`notesqml@licence`):** Review and accept the licence terms before any disk changes are allowed.
+3. **Before We Start (`welcomeq` & `localeq`):** Hardware/storage readiness checks; language and time zone follow the live boot selection.
+4. **Keyboard (`keyboardq`):** Select the system keyboard layout.
+5. **Where to Install (`partition`):** Choose **Erase disk**, **Install alongside**, or **Manual partitioning**. The default **GPT** layout creates:
+   - **EFI System Partition (`/boot/efi`):** `512 MiB` FAT32 on UEFI (or `1 MiB` `bios_grub` on BIOS).
+   - **Boot Partition (`/boot`):** `1 GiB` unencrypted `ext4` so `dracut` can unlock the encrypted root with Argon2id.
+   - **Root Partition (`/`):** Remaining disk space (`20 GiB` minimum) formatted as **Btrfs** inside **LUKS2** encryption, using a swap file (`/@swap`) rather than a swap partition.
+6. **Encryption (`notesqml@encryption`):** Set the disk encryption passphrase (or opt out) and generate a **recovery key** (`featherosrecovery`).
+7. **Install Execution (`summaryq` → `exec` → `finishedq`):**
+   - Mounts Btrfs subvolumes with `compress=zstd:1` (`/@`, `/@home`, `/@snapshots`, `/@log`, `/@cache`, `/@tmp`, `/@winmode`, `/@libvirt`, `/@reset`, `/@swap`) and disables Copy-on-Write (`nocow`) on `/@winmode` and `/@libvirt`.
+   - Unpacks the live squashfs rootfs, configures `fstab`, locale, keyboard, network, and installs GRUB (`bootloader`) and recovery hooks (`finalize`).
+8. **First Boot (`featheros-setup`):** Account creation, Wi-Fi, and region selection run on the **first boot** of the installed system rather than inside Calamares, followed by the KDE Plasma 6 desktop.
+
+---
+
+## 5. Package Suite (`packages/`)
 
 FeatherOS includes **47 native Debian source packages** built automatically during the ISO pipeline:
 
@@ -153,7 +186,7 @@ FeatherOS includes **47 native Debian source packages** built automatically duri
 
 ---
 
-## 5. Repository Structure
+## 6. Repository Structure
 
 ```text
 FeatherOS/
@@ -190,7 +223,7 @@ FeatherOS/
 
 ---
 
-## 6. Build Pipeline & Caching
+## 7. Build Pipeline & Caching
 
 1. **Docker Builder (`featheros-builder:latest`):** Built from `build/Dockerfile` on `debian:trixie` with Qt6, KF6, KWin, and ISO tooling.
 2. **Persistent Docker Volumes:** `build-iso.ps1` / `build-iso.sh` mount four named volumes (`featheros-work`, `featheros-cache`, `featheros-rebuilds`, `featheros-ccache`) so incremental builds reuse unchanged `.deb` packages, compiler caches, and upstream Debian rebuilds.
@@ -199,7 +232,7 @@ FeatherOS/
 
 ---
 
-## 7. Documentation, Security & Changelog
+## 8. Documentation, Security & Changelog
 
 - **Architecture Guide:** [docs/FEATHEROS_ARCHITECTURE.md](docs/FEATHEROS_ARCHITECTURE.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
@@ -209,7 +242,7 @@ FeatherOS/
 
 ---
 
-## 8. License & Attribution
+## 9. License & Attribution
 
 FeatherOS is distributed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 
