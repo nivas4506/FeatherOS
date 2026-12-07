@@ -1631,11 +1631,11 @@ mmdebstrap \
     --aptopt='Acquire::Retries "5"' \
     --skip=download/empty \
     --skip=essential/unlink \
-    --setup-hook='mkdir -p "$1/var/cache/apt/archives" "$1/usr/share/keyrings" "$1/var/lib/security-misc" "$1/etc/dpkg/dpkg.cfg.d" "$1/etc/apt/preferences.d" "$1/lib/modules/7.3.4-featheros/kernel/fs/overlayfs"' \
+    --setup-hook='mkdir -p "$1/var/cache/apt/archives" "$1/usr/share/keyrings" "$1/var/lib/security-misc" "$1/etc/dpkg/dpkg.cfg.d" "$1/etc/apt/preferences.d"' \
     --setup-hook="copy-in $SRC/packages/featheros-base/files/apt/featheros-freerdp.pref /etc/apt/preferences.d/" \
     --setup-hook="copy-in $SRC/packages/featheros-base/files/apt/featheros-newer.pref /etc/apt/preferences.d/" \
     --setup-hook="copy-in $SRC/build/90-featheros-slim /etc/dpkg/dpkg.cfg.d/" \
-    --essential-hook='APT_CONFIG="$MMDEBSTRAP_APT_CONFIG" apt-get install --yes -qq adduser >/dev/null' \
+    --essential-hook='mkdir -p "$1/usr/lib/modules/7.3.4-featheros/kernel/fs/overlayfs"; APT_CONFIG="$MMDEBSTRAP_APT_CONFIG" apt-get install --yes -qq adduser >/dev/null' \
     --setup-hook='touch "$1/var/lib/security-misc/skip_install_check"' \
     --setup-hook="sync-in $CACHE /var/cache/apt/archives/" \
     --setup-hook="copy-in $KICKSECURE_KEY $BRAVE_KEY $MULLVAD_KEY /usr/share/keyrings/" \

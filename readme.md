@@ -20,6 +20,19 @@
 
 ---
 
+## Table of Contents
+
+1. [Architecture Overview](#1-architecture-overview)
+2. [Key Capabilities](#2-key-capabilities)
+3. [Quick Start — Build & Boot](#3-quick-start--build--boot)
+4. [Package Suite (`packages/`)](#4-package-suite-packages)
+5. [Repository Structure](#5-repository-structure)
+6. [Build Pipeline & Caching](#6-build-pipeline--caching)
+7. [Documentation, Security & Changelog](#7-documentation-security--changelog)
+8. [License & Attribution](#8-license--attribution)
+
+---
+
 ## 1. Architecture Overview
 
 ```mermaid
@@ -47,7 +60,7 @@ flowchart TD
 
     subgraph Kernel_Layer ["Custom FeatherOS Linux 7.3.4 Kernel"]
         KCore["linux-image-7.3.4-featheros (x86_64)"]
-        Virt["KVM / VirtIO /VFIO + DRM/KMS + Vulkan"]
+        Virt["KVM / VirtIO / VFIO + DRM/KMS + Vulkan"]
         ZRAM["zRAM (LZ4/ZSTD) + CGroup v2 + EFI Stub"]
     end
 
@@ -68,7 +81,7 @@ flowchart TD
   - `featherd` (`systemd` service listening on `/run/feather/ai.sock`) dispatches local SLM and VLM inference with rolling multi-turn memory.
   - `feather-hud` floating prompt bar, `feather-assistant` full chat + `/run` & `/agent` step-confirmed execution, `feather-ai` streaming CLI, `feather-rag` local file search, and `/usr/include/feather/ai.h` C SDK.
 - **Custom Linux `7.3.4` Kernel (`kernel/`):**
-  - Packaged natively as `linux-image-7.3.4-featheros` with `systemd`, `dracut` (`dmsquash-live`), `KVM`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`, `DRM`/`simpledrm`, and `zRAM`.
+  - Packaged natively as `linux-image-7.3.4-featheros` with `systemd`, `dracut` (`dmsquash-live`), `KVM`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`, `DRM`/`simpledrm`, `overlayfs`, and `zRAM`.
 - **Polished KDE Plasma 6 Desktop (`packages/featheros-*`):**
   - SDDM display manager, custom KWin shell & taskbar (`featheros-shell`), Settings (`featheros-settings`), Software Store (`featheros-store`), Files (`featheros-files`), Terminal, Mail, Notes, Music, Videos, PDF, Office, Voice (`whisper.cpp`), and Calamares installer.
 - **Seamless Windows Mode & Gaming:**
@@ -82,11 +95,13 @@ flowchart TD
 ## 3. Quick Start — Build & Boot
 
 ### Prerequisites
-- **Docker Desktop** (WSL 2 backend on Windows, or Docker Engine on Linux)
-- **WSL 2 Ubuntu** (on Windows, only needed when rebuilding the custom `7.3.4` kernel `.deb`)
-- **QEMU** (optional, for boot-testing the live ISO)
+- **Host OS:** Windows 10/11 (with Docker Desktop + WSL 2) or Linux (`x86_64`, Docker Engine)
+- **Resources:** 16 GB+ RAM and ~35 GB free disk space recommended for full ISO builds
+- **Optional:**
+  - **WSL 2 Ubuntu** (on Windows, only needed when rebuilding the custom `7.3.4` kernel `.deb`)
+  - **QEMU** (for boot-testing the generated live ISO via `tools/run_qemu_iso.bat`)
 
-### Step 1: Build Custom Linux `7.3.4` Kernel `.deb` (Optional if already in `kernel/debs/`)
+### Step 1: Build Custom Linux `7.3.4` Kernel `.deb` *(Optional if already in `kernel/debs/`)*
 ```bash
 # Inside WSL Ubuntu or native Linux:
 bash kernel/build-kernel-deb.sh
@@ -123,10 +138,28 @@ feather-assistant &    # Full GTK3 AI Assistant + Safe Agent mode
 
 ---
 
-## 4. Repository Structure
+## 4. Package Suite (`packages/`)
+
+FeatherOS includes **47 native Debian source packages** built automatically during the ISO pipeline:
+
+| Category | Packages |
+| :--- | :--- |
+| **AI & Voice** | `featheros-ai`, `featheros-voice` |
+| **Desktop & Shell** | `featheros-base`, `featheros-branding`, `featheros-desktop`, `featheros-desktop-view`, `featheros-edgewidgets`, `featheros-fluent-icons`, `featheros-launch`, `featheros-overlays`, `featheros-shell`, `featheros-system-dialogs`, `featheros-ui`, `featheros-welcome` |
+| **Native Apps** | `featheros-archive`, `featheros-files`, `featheros-mail`, `featheros-music`, `featheros-notes`, `featheros-office`, `featheros-pdf`, `featheros-store`, `featheros-taskmanager`, `featheros-terminal`, `featheros-videos` |
+| **Windows & Gaming** | `featheros-appbridge`, `featheros-proton`, `featheros-rdp`, `featheros-winmode` |
+| **Security & Recovery** | `featheros-backup`, `featheros-protect`, `featheros-recovery`, `featheros-report` |
+| **System, Hardware & Installer** | `featheros-captdriver`, `featheros-capture`, `featheros-cooler`, `featheros-helpers`, `featheros-installer`, `featheros-lighting`, `featheros-link`, `featheros-live`, `featheros-portal`, `featheros-remote`, `featheros-settings`, `featheros-setup`, `featheros-startup`, `featheros-zlib-ng` |
+
+---
+
+## 5. Repository Structure
 
 ```text
 FeatherOS/
+├── .github/workflows/          # CI workflow (build.yml)
+├── benchmarks/                 # Startup & runtime benchmark scripts
+├── branding/                   # Master SVG logos, wallpapers & CREDITS.md
 ├── build/                      # Docker ISO builder, rootfs hooks, Debian patches & keys
 │   ├── Dockerfile              # Debian 13 (Trixie) builder image definition
 │   ├── build.sh                # Main end-to-end live ISO build pipeline
@@ -134,39 +167,49 @@ FeatherOS/
 │   ├── packages.list           # Base Debian + featheros-* package manifest
 │   ├── hooks/                  # Chroot customization hooks (locale, SDDM, initramfs, slimming)
 │   ├── iso/                    # GRUB live boot menu & xorriso hybrid BIOS/UEFI packer
-│   └── patches/                # Upstream patches (Calamares, KIO, Kvantum, FreeRDP3, Plasma)
-├── packages/                   # 47 native Debian source packages (featheros-*)
-│   ├── featheros-ai/           # Packaging for featherd, feather-ai, feather-hud, feather-assistant, SDK
-│   ├── featheros-base/         # OS identity (/etc/os-release), apt pins & core config
-│   ├── featheros-branding/     # Icons, Plymouth splash, GRUB theme & wallpapers
-│   ├── featheros-desktop/      # KDE Plasma 6 + SDDM session & desktop defaults
-│   ├── featheros-installer/    # Calamares installer branding & modules
-│   ├── featheros-recovery/     # Btrfs snapshot & automatic boot rollback
-│   ├── featheros-settings/     # Unified System Settings app
-│   ├── featheros-shell/        # Custom KWin effects, panel & window management
-│   ├── featheros-winmode/      # Seamless Windows 11 Pro KVM + RemoteApp integration
-│   └── ...                     # Full suite (files, store, terminal, voice, rdp, proton, etc.)
-├── src/                        # FeatherOS Native C AI Core & GTK3 Assistants (untouched)
-│   ├── ai-daemon/featherd.c    # System AI daemon (/run/feather/ai.sock)
-│   ├── desktop/                # feather-hud.c, feather-assistant.c, feather-theme.h, feather-ui.h
-│   ├── include/feather/ai.h    # Public C AI SDK header
-│   └── tools/                  # feather-ai.c, feather-rag, feather-capture.c
+│   └── patches/                # Upstream patches (Calamares, KIO, Kvantum, FreeRDP3, Plasma, etc.)
+├── docs/                       # Architecture documentation (FEATHEROS_ARCHITECTURE.md) & banner
+├── examples/feather-sdk/       # Sample C/GTK3 app built against <feather/ai.h>
 ├── kernel/                     # Custom Linux 7.3.4 kernel config fragments & .deb builder
 │   ├── build-kernel-deb.sh     # Builds linux-image-7.3.4-featheros .deb
 │   ├── kernel-featheros.config # Core hardware, VirtIO, DRM & zRAM config
 │   └── kernel-featheros-debian.config # systemd, dracut, AppArmor, Btrfs, KVM & LUKS2 config
-├── branding/                   # Master SVG logos, wallpapers & upstream CREDITS.md
-├── examples/feather-sdk/       # Sample C/GTK3 app built against <feather/ai.h>
+├── packages/                   # 47 native Debian source packages (featheros-*)
+├── src/                        # FeatherOS Native C AI Core & GTK3 Assistants
+│   ├── ai-daemon/featherd.c    # System AI daemon (/run/feather/ai.sock)
+│   ├── desktop/                # feather-hud.c, feather-assistant.c, feather-theme.h, feather-ui.h
+│   ├── include/feather/ai.h    # Public C AI SDK header
+│   └── tools/                  # feather-ai.c, feather-rag, feather-capture.c
 ├── tools/                      # Developer helpers (fetch-rebuilds.sh, run_qemu_iso.bat)
-├── benchmarks/                 # Startup & runtime benchmark scripts
-├── docs/                       # Architecture docs, banner & upstream design references
 ├── build-iso.ps1               # Windows PowerShell ISO build entrypoint
-└── build-iso.sh                # Linux/macOS Bash ISO build entrypoint
+├── build-iso.sh                # Linux/macOS Bash ISO build entrypoint
+├── CHANGELOG.md                # Release & build changelog
+├── LICENSE                     # GNU General Public License v3.0
+└── SECURITY.md                 # Security architecture & vulnerability reporting policy
 ```
 
 ---
 
-## 5. License & Attribution
+## 6. Build Pipeline & Caching
+
+1. **Docker Builder (`featheros-builder:latest`):** Built from `build/Dockerfile` on `debian:trixie` with Qt6, KF6, KWin, and ISO tooling.
+2. **Persistent Docker Volumes:** `build-iso.ps1` / `build-iso.sh` mount four named volumes (`featheros-work`, `featheros-cache`, `featheros-rebuilds`, `featheros-ccache`) so incremental builds reuse unchanged `.deb` packages, compiler caches, and upstream Debian rebuilds.
+3. **Patched Debian Rebuilds (`tools/fetch-rebuilds.sh`):** Fetches or builds patched upstream Debian packages (Calamares, FreeRDP3, KIO, Kvantum, LibreOffice, Plasma Workspace, `security-misc`, etc.) with `FEATHEROS_PATCH_COUNTS` verification.
+4. **Rootfs & Live ISO Packing:** `mmdebstrap` constructs the Debian Trixie rootfs with custom hooks (`build/hooks/`), compresses it with `mksquashfs` (`zstd`), and writes a hybrid BIOS/UEFI bootable ISO via `xorriso`.
+
+---
+
+## 7. Documentation, Security & Changelog
+
+- **Architecture Guide:** [docs/FEATHEROS_ARCHITECTURE.md](docs/FEATHEROS_ARCHITECTURE.md)
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- **Security Policy:** [SECURITY.md](SECURITY.md)
+- **CI Workflow:** [.github/workflows/build.yml](.github/workflows/build.yml)
+- **Branding Credits:** [branding/CREDITS.md](branding/CREDITS.md)
+
+---
+
+## 8. License & Attribution
 
 FeatherOS is distributed under the **GNU General Public License v3.0** — see [LICENSE](LICENSE).
 

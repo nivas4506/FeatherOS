@@ -15,7 +15,7 @@
 # build.sh in the same shape is fetched without changing this script.
 #
 # A published copy is used only when it is the same build:
-#   - its version is exactly Debian's current version plus the __PROTECT_PLUS_FEATHEROS__N
+#   - its version is exactly Debian's current version plus the +wildosN
 #     build.sh would give it, and
 #   - the stamp hashes nothing but build/patches/<name>, the folder whose
 #     commits N counts. Published packages come from main, so on main a given
@@ -30,14 +30,14 @@
 # release, and each .deb against the SHA256 and size in Packages. A failed
 # check stops the build rather than compile around it.
 #
-# FEATHEROS_REBUILDS_FROM   the repository (__PROTECT_DEB_FEATHEROS_IO__)
+# FEATHEROS_REBUILDS_FROM   the repository (https://deb.wildos.io)
 # FEATHEROS_REBUILDS_PRUNE  1 removes cache entries this checkout doesn't use
 #                        (CI's own cache folder only, never the shared one)
 set -euo pipefail
 
 SRC=/src
 REBUILDS=/rebuilds
-REPO=${FEATHEROS_REBUILDS_FROM:-__PROTECT_DEB_FEATHEROS_IO__}
+REPO=${FEATHEROS_REBUILDS_FROM:-https://deb.wildos.io}
 REPO=${REPO%/}
 SUITES="stable beta"
 KEYRING=$SRC/packages/featheros-base/files/apt/featheros-updates-keyring.asc
