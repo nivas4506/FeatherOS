@@ -109,9 +109,28 @@ flowchart TD
 
 ---
 
-## 3. Quick Start — Build & Boot
+## 3. Quick Start — Download, Build & Boot
 
-### Prerequisites
+### Download Prebuilt ISO (`v2.0.0`)
+Download the 3 release files from **[FeatherOS v2.0.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.0.0)** into the same folder (`featheros-0.1.27-amd64.iso.part.aa`, `featheros-0.1.27-amd64.iso.part.ab`, and `featheros-0.1.27-amd64.iso.sha256`), then join them into a single `.iso`:
+
+**Windows (CMD):**
+```cmd
+copy /b featheros-0.1.27-amd64.iso.part.aa + featheros-0.1.27-amd64.iso.part.ab featheros-0.1.27-amd64.iso
+```
+
+**Linux / macOS:**
+```bash
+cat featheros-0.1.27-amd64.iso.part.* > featheros-0.1.27-amd64.iso
+sha256sum -c featheros-0.1.27-amd64.iso.sha256
+```
+
+- **Real PC:** Flash `featheros-0.1.27-amd64.iso` to USB with **Rufus**, **Balena Etcher**, or **Ventoy**, disable **Secure Boot** in BIOS/UEFI, and boot from USB.
+- **Virtual Machine:** Attach `featheros-0.1.27-amd64.iso` with `4 GB` RAM (`2 GB` minimum) and a `45 GB+` virtual disk if installing.
+
+---
+
+### Build from Source — Prerequisites
 - **Host OS:** Windows 10/11 (with Docker Desktop + WSL 2) or Linux (`x86_64`, Docker Engine)
 - **Resources:** 16 GB+ RAM and ~35 GB free disk space recommended for full ISO builds
 - **Optional:**
