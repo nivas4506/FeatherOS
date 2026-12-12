@@ -1,5 +1,12 @@
 # FeatherOS Changelog
 
+## v2.1.0 (2026-12-12)
+
+- **Agentic Kernel Config (`Linux 7.3.4`)**: Enabled `CONFIG_BPF`, `CONFIG_BPF_JIT`, `CONFIG_BPF_EVENTS`, `CONFIG_IKCONFIG_PROC`, `CONFIG_SECURITY_LANDLOCK`, `CONFIG_CGROUP_PIDS`, `CONFIG_CGROUP_CPUACCT`, `CONFIG_SCHED_CLASS_EXT` (`sched_ext`), `CONFIG_FANOTIFY` / `CONFIG_FANOTIFY_ACCESS_PERMISSIONS`, `CONFIG_IO_URING`, and `CONFIG_TCG_TPM` (`TPM 2.0`) in `kernel/kernel-featheros-debian.config`, plus conditional `CONFIG_DEBUG_INFO_BTF` in `kernel/build-kernel-deb.sh`.
+- **Kernel-Enforced Capability Sandbox & Action Ledger (`feather-agent-exec`)**: Added `feather-agent-exec` to `packages/featheros-ai` enforcing `PR_SET_NO_NEW_PRIVS`, `seccomp-bpf`, `Landlock`, and `cgroups v2` limits with a SHA-256 hash-chained `agent-ledger.jsonl` audit log.
+- **Telemetry, Auto-Yield & Boot Doctor (`feather-kernel-guard`)**: Added `feather-kernel-guard.service` (monitoring PSI, thermals, battery, and gaming/KVM sessions to adjust `featherd.service` CPU quota and produce `/run/feather/boot-doctor.json`) and interactive-first cgroup weights on `featherd.service`.
+- **Complete FeatherOS Branding & Documentation**: Replaced remaining `W`-logo SVGs/PNGs across `featheros-installer`, `featheros-ui`, `featheros-store`, `featheros-welcome`, `featheros-winmode`, and `featheros-branding`; added QEMU demo video/screenshots, installation flow, download instructions, and the 11-phase `plan.md` roadmap.
+
 ## v2.0.0 (2026-12-05)
 
 - **Debian 13 (Trixie) + KDE Plasma 6 + SDDM Foundation**: Rebuilt FeatherOS on a Debian 13 + KDE Plasma 6 + SDDM architecture with `47` native `featheros-*` Debian source packages and GPL-3.0 licensing.

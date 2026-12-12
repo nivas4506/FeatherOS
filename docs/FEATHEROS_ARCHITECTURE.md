@@ -1,4 +1,4 @@
-# FeatherOS Architecture Specification (v2.0)
+# FeatherOS Architecture Specification (v2.1)
 
 ## 1. Design Philosophy
 
@@ -14,7 +14,7 @@ FeatherOS v2.0 unifies two pillars into one cohesive, production-grade desktop o
 ### Tier 1 — Custom Linux `7.3.4` Kernel (`kernel/`)
 - Built from upstream `linux-7.3.4` using `kernel/kernel-featheros.config` + `kernel/kernel-featheros-debian.config` via `kernel/build-kernel-deb.sh`.
 - Packaged as `linux-image-7.3.4-featheros` and injected directly into the `mmdebstrap` local repository by `build/build.sh` (replacing Debian's stock `6.12` `linux-image-amd64`).
-- Enables `CONFIG_MODULES=y`, `systemd` cgroup v2/autofs/bpf requirements, `dracut` `dmsquash-live` OverlayFS/SquashFS live boot, `KVM` (`kvm-intel`/`kvm-amd`), `VirtIO`, `DRM`/`simpledrm`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`/`dm-snapshot`, `EFI_STUB`, and `zRAM`.
+- Enables `CONFIG_MODULES=y`, `systemd` cgroup v2/autofs/bpf requirements, `dracut` `dmsquash-live` OverlayFS/SquashFS live boot, `KVM` (`kvm-intel`/`kvm-amd`), `VirtIO`, `DRM`/`simpledrm`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`/`dm-snapshot`, `EFI_STUB`, `zRAM`, plus **Agentic Kernel** primitives (`eBPF` + `BTF`, `PSI`, `Landlock`, `seccomp`, `cgroups v2`, `sched_ext`, `fanotify`, `io_uring`, and `TPM 2.0`).
 
 ### Tier 2 — Hardened Debian 13 Base & Recovery (`build/`, `packages/featheros-base`, `packages/featheros-recovery`)
 - Bootstrapped cleanly via `mmdebstrap` (`trixie`, `trixie-updates`, `trixie-backports`, `trixie-security`, Kicksecure, Brave, Mullvad, plus the local `featheros-*` repository).
@@ -27,6 +27,8 @@ FeatherOS v2.0 unifies two pillars into one cohesive, production-grade desktop o
 - **`feather-rag` (`src/tools/feather-rag`):** Local document chunking & ranked keyword retrieval (`feather-rag index` + query).
 - **`feather-hud` & `feather-assistant` (`src/desktop/`):** Floating AI prompt bar and full multi-turn assistant with clipboard/screen analysis and user-confirmed `/run` & `/agent` execution.
 - **`<feather/ai.h>` (`src/include/feather/ai.h`):** Public C header installed in `/usr/include/feather/ai.h` (with sample app in `examples/feather-sdk/`).
+- **`feather-agent-exec` (`packages/featheros-ai/agentic/feather-agent-exec.c`):** Kernel-enforced capability sandbox (`PR_SET_NO_NEW_PRIVS`, `seccomp-bpf`, `Landlock`, `cgroups v2` memory/CPU/PID caps) with a tamper-evident SHA-256 hash-chained audit ledger (`agent-ledger.jsonl`).
+- **`feather-kernel-guard` (`packages/featheros-ai/agentic/feather-kernel-guard`):** `systemd` service (`feather-kernel-guard.service`) monitoring `/proc/pressure/*` (PSI), thermals, battery, and active gaming/KVM sessions to throttle `featherd.service` dynamically and generate Boot Doctor diagnostics (`/run/feather/boot-doctor.json`). See [plan.md](../plan.md) for the full 11-phase Agentic Kernel roadmap.
 
 ### Tier 4 — KDE Plasma 6 Desktop, Windows Mode & Apps (`packages/featheros-*`)
 - **Login & Session:** SDDM + `systemd-logind` launching a customized KDE Plasma 6 Wayland session (`featheros-desktop`, `featheros-kde-config`, `featheros-shell`, `featheros-branding`).

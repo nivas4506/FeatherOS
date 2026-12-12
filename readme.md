@@ -94,11 +94,12 @@ flowchart TD
 
 ## 2. Key Capabilities
 
-- **Native Local AI Subsystem (`featheros-ai`):**
-  - `featherd` (`systemd` service listening on `/run/feather/ai.sock`) dispatches local SLM and VLM inference with rolling multi-turn memory.
+- **Native Local AI Subsystem & Agentic Kernel (`featheros-ai`):**
+  - `featherd` (`systemd` service listening on `/run/feather/ai.sock`) dispatches local SLM and VLM inference with rolling multi-turn memory and interactive-first CPU/IO weights.
   - `feather-hud` floating prompt bar, `feather-assistant` full chat + `/run` & `/agent` step-confirmed execution, `feather-ai` streaming CLI, `feather-rag` local file search, and `/usr/include/feather/ai.h` C SDK.
+  - `feather-agent-exec` runs agent commands inside a `Landlock` + `seccomp-bpf` + `cgroups v2` sandbox with a SHA-256 hash-chained ledger; `feather-kernel-guard` monitors PSI, thermals, battery, and gaming/VM sessions to auto-yield `featherd` and run Boot Doctor checks.
 - **Custom Linux `7.3.4` Kernel (`kernel/`):**
-  - Packaged natively as `linux-image-7.3.4-featheros` with `systemd`, `dracut` (`dmsquash-live`), `KVM`, `AppArmor`, `Btrfs`, `dm-crypt`/`dm-verity`, `DRM`/`simpledrm`, `overlayfs`, and `zRAM`.
+  - Packaged natively as `linux-image-7.3.4-featheros` with `systemd`, `dracut` (`dmsquash-live`), `KVM`, `AppArmor`, `Landlock`, `eBPF`/`sched_ext`, `fanotify`/`io_uring`, `TPM 2.0`, `Btrfs`, `dm-crypt`/`dm-verity`, `DRM`/`simpledrm`, `overlayfs`, and `zRAM`.
 - **Polished KDE Plasma 6 Desktop (`packages/featheros-*`):**
   - SDDM display manager, custom KWin shell & taskbar (`featheros-shell`), Settings (`featheros-settings`), Software Store (`featheros-store`), Files (`featheros-files`), Terminal, Mail, Notes, Music, Videos, PDF, Office, Voice (`whisper.cpp`), and Calamares installer.
 - **Seamless Windows Mode & Gaming:**
@@ -111,8 +112,8 @@ flowchart TD
 
 ## 3. Quick Start — Download, Build & Boot
 
-### Download Prebuilt ISO (`v2.0.0`)
-Download the 3 release files from **[FeatherOS v2.0.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.0.0)** into the same folder (`featheros-0.1.27-amd64.iso.part.aa`, `featheros-0.1.27-amd64.iso.part.ab`, and `featheros-0.1.27-amd64.iso.sha256`), then join them into a single `.iso`:
+### Download Prebuilt ISO (`v2.1.0`)
+Download the 3 release files from **[FeatherOS v2.1.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.1.0)** into the same folder (`featheros-0.1.27-amd64.iso.part.aa`, `featheros-0.1.27-amd64.iso.part.ab`, and `featheros-0.1.27-amd64.iso.sha256`), then join them into a single `.iso`:
 
 **Windows (CMD):**
 ```cmd
@@ -270,6 +271,7 @@ FeatherOS/
 ## 8. Documentation, Security & Changelog
 
 - **Architecture Guide:** [docs/FEATHEROS_ARCHITECTURE.md](docs/FEATHEROS_ARCHITECTURE.md)
+- **Agentic Kernel Roadmap:** [plan.md](plan.md)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - **Security Policy:** [SECURITY.md](SECURITY.md)
 - **CI Workflow:** [.github/workflows/build.yml](.github/workflows/build.yml)
