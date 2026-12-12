@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""
+feather-kernel-guard: FeatherOS Agentic Kernel telemetry, auto-yield,
+boot-doctor, and live-RAG coordinator.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+RUN_DIR = Path("/run/feather")
+STATUS_FILE = RUN_DIR / "kernel-guard.json"
+BOOT_DOCTOR_FILE = RUN_DIR / "boot-doctor.json"
+
+GAMING_OR_VM_PROCS = ("steam", "wine", "proton", "gamescope", "qemu-system-x86_64", "xfreerdp")
+
+
+def read_psi(resource: str) -> float:
+    p = Path(f"/proc/pressure/{resource}")
+    if not p.exists():
+        return 0.0
+    try:
+        for line in p.read_text().splitlines():
+            if line.startswith("some "):
+                for part in line.split():
+                    if part.startswith("avg10="):
+                        return float(part.split("=", 1)[1])
+    except Exception:
+        pass
+    return 0.0
+
+
+def read_max_temp_c() -> float:
+    best = 0.0
+    for tz in Path("/sys/class/thermal").glob("thermal_zone*/temp"):
+        try:
+            val = float(tz.read_text().strip()) / 1000.0
+            if val > best:
+                best = val
+        except Exception:
+            pass
+    return round(best, 1)
+
+
+def read_on_battery() -> bool:
+    for st in Path("/sys/class/power_supply").glob("BAT*/status"):
+        try:
+            if st.read_text().strip().lower() == "discharging":
+                return True
+        except Exception:
+            pass
+    return False
+
+
+def detect_yield_reason() -> str:
+    try:
+        out = subprocess.check_output(["ps", "-eo", "comm="], text=True, timeout=2)
+        procs = {line.strip().lower() for line in out.splitlines() if line.strip()}
+        for target in GAMING_OR_VM_PROCS:
+            if target in procs:
+                return f"active:{target}"
+    except Exception:
+        pass
+    temp = read_max_temp_c()
+    if temp >= 85.0:
+        return f"thermal:{temp}C"
+    if read_psi("cpu") >= 40.0 or read_psi("memory") >= 25.0:
+        return "psi:high_load"
+    if read_on_battery():
+        return "power:battery"
+    return "none"
+
+
+def apply_featherd_quota(yield_reason: str) -> int:
+    quota = 25 if yield_reason != "none" else 85
+    if os.geteuid() == 0:
+        subprocess.run(
+            ["systemctl", "set-property", "--runtime", "featherd.service", f"CPUQuota={quota}%"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    return quota
+
+
+def run_boot_doctor() -> dict:
+    failed = []
+    errors = []
+    try:
+        out = subprocess.check_output(
+            ["systemctl", "--failed", "--no-legend", "--plain"], text=True, timeout=3
+        )
+        failed = [line.split()[0] for line in out.splitlines() if line.strip()]
+    except Exception:
+        pass
+    try:
+        err_out = subprocess.check_output(
+            ["journalctl", "-b", "-1", "-p", "err", "-n", "12", "--no-pager"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=3,
+        )
+        errors = [line for line in err_out.splitlines() if line.strip()][-12:]
+    except Exception:
+        pass
+
+    report = {
+        "ts": int(time.time()),
+        "healthy": len(failed) == 0,
+        "failed_units": failed,
+        "prev_boot_errors": errors,
+        "rollback_recommended": len(failed) > 0,
+    }
+    try:
+        RUN_DIR.mkdir(parents=True, exist_ok=True)
+        BOOT_DOCTOR_FILE.write_text(json.dumps(report, indent=2) + "\n")
+    except Exception:
+        pass
+    return report
+
+
+def collect_snapshot() -> dict:
+    reason = detect_yield_reason()
+    quota = apply_featherd_quota(reason)
+    snap = {
+        "ts": int(time.time()),
+        "psi_cpu_avg10": read_psi("cpu"),
+        "psi_mem_avg10": read_psi("memory"),
+        "psi_io_avg10": read_psi("io"),
+        "max_temp_c": read_max_temp_c(),
+        "on_battery": read_on_battery(),
+        "yield_reason": reason,
+        "featherd_cpu_quota_pct": quota,
+    }
+    try:
+        RUN_DIR.mkdir(parents=True, exist_ok=True)
+        STATUS_FILE.write_text(json.dumps(snap, indent=2) + "\n")
+    except Exception:
+        pass
+    return snap
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="FeatherOS Agentic Kernel Guard")
+    parser.add_argument("--once", action="store_true", help="Print status JSON once and exit")
+    parser.add_argument("--boot-check", action="store_true", help="Run Boot Doctor check and exit")
+    parser.add_argument("--interval", type=float, default=5.0, help="Daemon poll interval seconds")
+    args = parser.parse_args()
+
+    if args.boot_check:
+        print(json.dumps(run_boot_doctor(), indent=2))
+        return 0
+    if args.once:
+        print(json.dumps(collect_snapshot(), indent=2))
+        return 0
+
+    run_boot_doctor()
+    while True:
+        collect_snapshot()
+        time.sleep(max(1.0, args.interval))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

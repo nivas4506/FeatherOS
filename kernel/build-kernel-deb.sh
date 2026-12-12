@@ -45,8 +45,12 @@ make x86_64_defconfig
     "${SCRIPT_DIR}/kernel-featheros.config" \
     "${SCRIPT_DIR}/kernel-featheros-debian.config"
 scripts/config --set-str CONFIG_LOCALVERSION "${LOCALVER}"
-# Keep .deb build fast and clean without debug symbols package
-scripts/config --disable CONFIG_DEBUG_INFO --enable CONFIG_DEBUG_INFO_NONE
+# Enable BTF for CO-RE eBPF when pahole is available; otherwise keep build fast
+if command -v pahole >/dev/null 2>&1; then
+    scripts/config --enable CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT --enable CONFIG_DEBUG_INFO_REDUCED --enable CONFIG_DEBUG_INFO_BTF
+else
+    scripts/config --disable CONFIG_DEBUG_INFO --enable CONFIG_DEBUG_INFO_NONE
+fi
 make olddefconfig
 
 NPROC="$(nproc 2>/dev/null || echo 4)"
