@@ -1,5 +1,10 @@
 # FeatherOS Changelog
 
+## v2.2.0 (2026-12-13)
+
+- **Bundled Offline SLM & VLM (`packages/featheros-llama`)**: Compiled `llama.cpp` (`b13171`: `llama-server`, `llama-cli`, `llama-mtmd-cli`) and bundled **`Qwen2.5-0.5B-Instruct-Q4_K_M.gguf`** (~469 MiB SLM) + **`SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj`** (~266 MiB VLM) directly into `amd64.iso` under `/usr/share/feather/models/` for 100% offline neural inference out of the box.
+- **Model Manager & Screen Capture (`feather-model`, `feather-capture`)**: Added `feather-model` CLI (`list` / `install` for `qwen2.5-1.5b`, `smollm2-1.7b`, `qwen2.5-3b`, `smolvlm-256m`) and wired `feather-capture` into `packages/featheros-ai` for VLM screen inspection.
+
 ## v2.1.0 (2026-12-12)
 
 - **Agentic Kernel Config (`Linux 7.3.4`)**: Enabled `CONFIG_BPF`, `CONFIG_BPF_JIT`, `CONFIG_BPF_EVENTS`, `CONFIG_IKCONFIG_PROC`, `CONFIG_SECURITY_LANDLOCK`, `CONFIG_CGROUP_PIDS`, `CONFIG_CGROUP_CPUACCT`, `CONFIG_SCHED_CLASS_EXT` (`sched_ext`), `CONFIG_FANOTIFY` / `CONFIG_FANOTIFY_ACCESS_PERMISSIONS`, `CONFIG_IO_URING`, and `CONFIG_TCG_TPM` (`TPM 2.0`) in `kernel/kernel-featheros-debian.config`, plus conditional `CONFIG_DEBUG_INFO_BTF` in `kernel/build-kernel-deb.sh`.

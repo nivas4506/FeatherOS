@@ -1,0 +1,6 @@
+featheros-llama (0.1.0-1) trixie; urgency=medium
+
+  * Package llama.cpp b13171 runtime (llama-server, llama-cli, llama-mtmd-cli)
+    with bundled offline Qwen2.5-0.5B-Instruct SLM and SmolVLM-256M-Instruct VLM.
+
+ -- FeatherOS Developers <dev@featheros.org>  Sun, 13 Dec 2026 16:10:00 +0530

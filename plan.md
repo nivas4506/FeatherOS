@@ -103,7 +103,9 @@ Protect system-modifying agent operations (`apt`, `/etc` edits, service restarts
 ---
 
 ### Phase 6: Live Incremental RAG (`fanotify` + `io_uring` + `memfd`)
+
 Eliminate manual `feather-rag index` runs by keeping local context continuously up to date:
+
 - **Kernel File Events (`fanotify` / `inotify`):** Watch `~/Documents` and active workspace directories for file writes, renames, and deletions.
 - **Async Batch Reads (`io_uring`):** Ingest modified files asynchronously without blocking UI or `featherd` inference threads.
 - **Zero-Copy Context Sharing (`memfd_create`):** Pass prompt context and document chunks between `feather-rag`, `feather-assistant`, and `featherd` via sealed shared memory descriptors instead of copying large JSON payloads over UNIX sockets.
@@ -111,35 +113,100 @@ Eliminate manual `feather-rag index` runs by keeping local context continuously 
 ---
 
 ### Phase 7: Per-Task Network Egress Firewall (`eBPF cgroup_skb` / `nftables`)
+
 Make **offline-first** the kernel default for every `/agent` and `/run` task:
+
 - **Default-Deny Egress:** Attach an `eBPF cgroup_skb` filter (or ephemeral `nftables` cgroup rule) to `/sys/fs/cgroup/featheros-agent/<task-id>` that drops outbound packets unless network access was explicitly granted.
 - **Scoped Allowlists:** When a task needs network access, restrict egress to approved destination IPs/ports and log blocked connection attempts to the telemetry ring buffer.
 
 ---
 
 ### Phase 8: Gaming & Windows-Mode Auto-Yield (`DRM fdinfo` + Thermal Guard)
+
 Ensure local AI never steals GPU/CPU headroom from games or VMs:
+
 - **Session Detection:** Monitor `DRM` `fdinfo`, `gamemoded`/Steam (`featheros-proton`), and KVM Windows Mode (`featheros-winmode`) state.
 - **Dynamic Yielding:** Automatically pause background `feather-rag` indexing and downshift/throttle `featherd` inference whenever a fullscreen 3D app or Windows VM is active, or when thermal/battery thresholds are crossed.
 
 ---
 
 ### Phase 9: TPM 2.0 Key Sealing & Tamper-Evident Action Ledger
+
 Add hardware-backed trust and full auditability for autonomous actions:
+
 - **TPM 2.0 Integration (`/dev/tpmrm0`):** Support sealing LUKS2/recovery keys (`systemd-cryptenroll` / `tss2`) and signing `featheros-recovery` policy state.
 - **Hash-Chained Action Ledger:** Record every `/run`, `/agent`, and `system-tx` execution (command, capability tier, timestamp, exit status, pre/post snapshot ID) in an append-only, hash-chained audit log inspectable from `feather-assistant`.
 
 ---
 
 ### Phase 10: Agentic Boot Doctor (`systemd` + `featheros-recovery`)
+
 Turn failed updates or broken configs into self-diagnosing recovery:
+
 - **Boot Health Watchdog:** Track whether `sddm.service` and the desktop session reach `graphical.target` cleanly.
 - **Automated Diagnosis & 1-Click Rollback:** If a boot fails or falls back, analyze `journalctl -b -1` and present a plain-language root cause + 1-click Btrfs `/@` rollback via `featheros-recovery` / `feather-assistant`.
 
 ---
 
 ### Phase 11: Liquid Glass UI Polish (`KWin` Blur + `Qt6` Shaders)
+
 Unify the Agentic Kernel experience with a modern KDE Plasma 6 visual layer:
+
+- **Shell & Overlays:** Apply KWin blur/contrast, specular rim highlights, and `SpringAnimation` physics across `featheros-shell`, `feather-hud`, and `feather-assistant`.
+- **Capability & Telemetry Indicators:** Surface live sandbox tier badges (`read-only`, `workspace-write`, `offline`, `system-tx`) and thermal/yield status directly in the `feather-hud` and `feather-assistant` UI.
+
+---
+
+### Phase 6: Live Incremental RAG (`fanotify` + `io_uring` + `memfd`)
+
+Eliminate manual `feather-rag index` runs by keeping local context continuously up to date:
+
+- **Kernel File Events (`fanotify` / `inotify`):** Watch `~/Documents` and active workspace directories for file writes, renames, and deletions.
+- **Async Batch Reads (`io_uring`):** Ingest modified files asynchronously without blocking UI or `featherd` inference threads.
+- **Zero-Copy Context Sharing (`memfd_create`):** Pass prompt context and document chunks between `feather-rag`, `feather-assistant`, and `featherd` via sealed shared memory descriptors instead of copying large JSON payloads over UNIX sockets.
+
+---
+
+### Phase 7: Per-Task Network Egress Firewall (`eBPF cgroup_skb` / `nftables`)
+
+Make **offline-first** the kernel default for every `/agent` and `/run` task:
+
+- **Default-Deny Egress:** Attach an `eBPF cgroup_skb` filter (or ephemeral `nftables` cgroup rule) to `/sys/fs/cgroup/featheros-agent/<task-id>` that drops outbound packets unless network access was explicitly granted.
+- **Scoped Allowlists:** When a task needs network access, restrict egress to approved destination IPs/ports and log blocked connection attempts to the telemetry ring buffer.
+
+---
+
+### Phase 8: Gaming & Windows-Mode Auto-Yield (`DRM fdinfo` + Thermal Guard)
+
+Ensure local AI never steals GPU/CPU headroom from games or VMs:
+
+- **Session Detection:** Monitor `DRM` `fdinfo`, `gamemoded`/Steam (`featheros-proton`), and KVM Windows Mode (`featheros-winmode`) state.
+- **Dynamic Yielding:** Automatically pause background `feather-rag` indexing and downshift/throttle `featherd` inference whenever a fullscreen 3D app or Windows VM is active, or when thermal/battery thresholds are crossed.
+
+---
+
+### Phase 9: TPM 2.0 Key Sealing & Tamper-Evident Action Ledger
+
+Add hardware-backed trust and full auditability for autonomous actions:
+
+- **TPM 2.0 Integration (`/dev/tpmrm0`):** Support sealing LUKS2/recovery keys (`systemd-cryptenroll` / `tss2`) and signing `featheros-recovery` policy state.
+- **Hash-Chained Action Ledger:** Record every `/run`, `/agent`, and `system-tx` execution (command, capability tier, timestamp, exit status, pre/post snapshot ID) in an append-only, hash-chained audit log inspectable from `feather-assistant`.
+
+---
+
+### Phase 10: Agentic Boot Doctor (`systemd` + `featheros-recovery`)
+
+Turn failed updates or broken configs into self-diagnosing recovery:
+
+- **Boot Health Watchdog:** Track whether `sddm.service` and the desktop session reach `graphical.target` cleanly.
+- **Automated Diagnosis & 1-Click Rollback:** If a boot fails or falls back, analyze `journalctl -b -1` and present a plain-language root cause + 1-click Btrfs `/@` rollback via `featheros-recovery` / `feather-assistant`.
+
+---
+
+### Phase 11: Liquid Glass UI Polish (`KWin` Blur + `Qt6` Shaders)
+
+Unify the Agentic Kernel experience with a modern KDE Plasma 6 visual layer:
+
 - **Shell & Overlays:** Apply KWin blur/contrast, specular rim highlights, and `SpringAnimation` physics across `featheros-shell`, `feather-hud`, and `feather-assistant`.
 - **Capability & Telemetry Indicators:** Surface live sandbox tier badges (`read-only`, `workspace-write`, `offline`, `system-tx`) and thermal/yield status directly in the `feather-hud` and `feather-assistant` UI.
 
@@ -155,3 +222,34 @@ Unify the Agentic Kernel experience with a modern KDE Plasma 6 visual layer:
 | **Scheduler & Auto-Yield** | Run local SLM inference alongside fullscreen `glxgears`/audio playback; verify zero audio underruns, stable frame pacing, and automatic inference yield. |
 | **Live RAG & Ledger** | Modify a file in `~/Documents`, verify automatic incremental re-index, and confirm `/agent` actions appear in the hash-chained ledger. |
 | **Rollback & Boot Doctor** | Intentionally break a test config in a `system-tx` task; confirm automatic Btrfs snapshot rollback and `journalctl -b -1` diagnosis restore a clean boot. |
+
+---
+
+## 5. Part II — Real Local SLMs & VLMs Bundled in `amd64.iso` (`v2.2.0`)
+
+Goal: Deliver real, 100% offline neural SLM + VLM inference out of the box inside `featheros-0.1.27-amd64.iso` (`~3.0 GB` total, ~4.5–5.0 GB installed on Btrfs, `4 GB+` RAM minimum).
+
+### 5.1 `llama.cpp` Runtime Packaging (`packages/featheros-ai` or `packages/featheros-llama`)
+- Compile `llama-server`, `llama-cli`, and `llama-mtmd-cli` inside the `debian:trixie` Docker builder (`CPU` + optional `Vulkan` GPU backend, with safe CPU fallback in VMs).
+- Install binaries into `/usr/bin/` so `featherd` (`/run/feather/ai.sock`, port `8089`, `300s` idle auto-unload) dispatches real GGUF inference automatically without breaking the C/JSON-RPC contract.
+
+### 5.2 Bundled Offline GGUF Models (`/usr/share/feather/models/`)
+- **Built-in SLM (~390 MB):** `Qwen2.5-0.5B-Instruct-Q4_K_M.gguf` (fast chat, `/run` POSIX command synthesis, and `feather-rag` Q&A).
+- **Built-in VLM (~350–450 MB):** `SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj` (offline screen inspection & image understanding).
+- **Upgrade Manager (`feather-model`):** CLI + `feather-assistant` picker to download SHA-256-verified larger models on `8 GB–16 GB+` PCs (`SmolLM2-1.7B`, `Qwen2.5-3B`, `SmolVLM-Instruct`, `Qwen2.5-VL-3B`).
+
+### 5.3 Wayland Screen Inspection & Agentic Guardrail Wiring
+- Connect `feather-hud` (**Inspect Screen**) and `feather-assistant` (**Attach Image**) to KDE Plasma 6 Wayland capture (`spectacle -b -n -o ...` / portal) → `llama-mtmd-cli`.
+- Route `/run` and `/agent` executions through `feather-agent-exec` (`Landlock` + `seccomp-bpf` + `cgroups v2` + `agent-ledger.jsonl`) and pause/throttle `llama-server` when `/run/feather/kernel-guard.json` signals active gaming (`featheros-proton`), `featheros-winmode`, or thermal/PSI pressure.
+
+---
+
+## 6. Part III — Industry & Distribution Scalability (`v2.3+`)
+
+Goal: Scale FeatherOS from a standalone ISO into an enterprise- and OEM-ready Linux distribution:
+
+1. **Signed APT Repository & OTA Updates:** Host a GPG-signed Debian repo (`apt.featheros.io`) for incremental `linux-image-7.3.4-featheros` and `featheros-*` updates without re-downloading full ISOs.
+2. **Secure Boot Signing (`shim` + MOK/OEM Keys):** Sign the custom `7.3.4` kernel and GRUB stages so FeatherOS boots seamlessly on consumer/enterprise laptops with Secure Boot enabled.
+3. **Hardware-Aware First-Boot Provisioning (`featheros-setup`):** Auto-detect RAM, VRAM, and NPU/GPU backends (Vulkan, ROCm, CUDA, CPU) to tune `featherd` concurrency and suggest optimal `feather-model` profiles.
+4. **Enterprise Policy & SIEM Export:** Add `/etc/feather/policy.json` (allowed `/agent` capability tiers, approved GGUF hashes, offline-only mode) and export `agent-ledger.jsonl` + `feather-kernel-guard` telemetry to fleet management / SIEM tools.
+5. **Automated CI Hardware & Installer QA:** Boot-test Calamares disk installs (`-boot c`), LUKS2/Btrfs rollback, Wayland sessions, and `featherd` SLM/VLM smoke tests automatically in CI before every release tag.

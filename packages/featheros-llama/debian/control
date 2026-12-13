@@ -1,0 +1,23 @@
+Source: featheros-llama
+Section: utils
+Priority: optional
+Maintainer: FeatherOS Developers <dev@featheros.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ g++,
+ libcurl4-openssl-dev,
+ python3,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: featheros-llama
+Architecture: amd64
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ featheros-ai,
+Description: FeatherOS Local SLM and VLM Runtime with Bundled Offline GGUF Models
+ Provides llama.cpp (llama-server, llama-cli, llama-mtmd-cli) and pre-bundled
+ offline GGUF models for FeatherOS: Qwen2.5-0.5B-Instruct (SLM) and
+ SmolVLM-256M-Instruct (multimodal VLM) in /usr/share/feather/models.

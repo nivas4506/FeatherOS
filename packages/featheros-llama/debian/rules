@@ -1,0 +1,50 @@
+#!/usr/bin/make -f
+
+LLAMA_TAG := b13171
+PKG_DIR   := $(CURDIR)/debian/featheros-llama
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	python3 -c "\
+import os, tarfile, urllib.request; \
+os.makedirs('/tmp/feather_llama', exist_ok=True); \
+cache = '/cache/llama' if os.path.isdir('/cache') else '/tmp/feather_llama'; \
+os.makedirs(cache, exist_ok=True); \
+src_tar = os.path.join(cache, 'llama-$(LLAMA_TAG).tar.gz'); \
+url = 'https://github.com/ggml-org/llama.cpp/archive/refs/tags/$(LLAMA_TAG).tar.gz'; \
+(urllib.request.urlretrieve(url, src_tar) if not os.path.exists(src_tar) or os.path.getsize(src_tar) < 1000000 else None); \
+tf = tarfile.open(src_tar, 'r:gz'); tf.extractall('/tmp/feather_llama'); tf.close()"
+	cmake -S /tmp/feather_llama/llama.cpp-$(LLAMA_TAG) -B /tmp/feather_llama/build \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DBUILD_SHARED_LIBS=OFF \
+		-DGGML_NATIVE=OFF \
+		-DLLAMA_CURL=ON \
+		-DLLAMA_BUILD_TESTS=OFF \
+		-DLLAMA_BUILD_EXAMPLES=ON
+
+override_dh_auto_build:
+	cmake --build /tmp/feather_llama/build --target llama-server llama-cli llama-mtmd-cli -j$$(nproc)
+
+override_dh_auto_install:
+	install -d $(PKG_DIR)/usr/bin $(PKG_DIR)/usr/share/feather/models $(PKG_DIR)/usr/share/feather/models/vlm
+	install -m 0755 /tmp/feather_llama/build/bin/llama-server $(PKG_DIR)/usr/bin/llama-server
+	install -m 0755 /tmp/feather_llama/build/bin/llama-cli $(PKG_DIR)/usr/bin/llama-cli
+	install -m 0755 /tmp/feather_llama/build/bin/llama-mtmd-cli $(PKG_DIR)/usr/bin/llama-mtmd-cli
+	python3 -c "\
+import os, shutil, urllib.request; \
+cache = '/cache/llama' if os.path.isdir('/cache') else '/tmp/feather_llama'; \
+os.makedirs(cache, exist_ok=True); \
+files = [ \
+  ('https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf', '$(PKG_DIR)/usr/share/feather/models/qwen2.5-0.5b-instruct-q4_k_m.gguf', 400000000), \
+  ('https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/main/SmolVLM-256M-Instruct-Q8_0.gguf', '$(PKG_DIR)/usr/share/feather/models/vlm/SmolVLM-256M-Instruct-Q8_0.gguf', 150000000), \
+  ('https://huggingface.co/ggml-org/SmolVLM-256M-Instruct-GGUF/resolve/main/mmproj-SmolVLM-256M-Instruct-Q8_0.gguf', '$(PKG_DIR)/usr/share/feather/models/vlm/mmproj-SmolVLM-256M-Instruct-Q8_0.gguf', 90000000), \
+]; \
+[ (urllib.request.urlretrieve(u, os.path.join(cache, os.path.basename(dst))) if (not os.path.exists(os.path.join(cache, os.path.basename(dst))) or os.path.getsize(os.path.join(cache, os.path.basename(dst))) < minsz) else None, shutil.copy2(os.path.join(cache, os.path.basename(dst)), dst)) for (u, dst, minsz) in files ]"
+
+override_dh_strip:
+	dh_strip --no-automatic-dbgsym
+
+override_dh_dwz:
+	@true

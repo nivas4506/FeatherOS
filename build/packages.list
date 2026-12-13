@@ -5,6 +5,7 @@
 featheros-base
 featheros-desktop
 featheros-ai
+featheros-llama
 
 # Kernel and firmware. dracut is listed explicitly so apt never falls back to
 # initramfs-tools, which Kicksecure's boot setup does not support.
