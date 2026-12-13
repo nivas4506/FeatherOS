@@ -285,8 +285,8 @@ Item {
             Scale { xScale: handoff.pose.s * handoff.s / handoff.dpr; yScale: xScale },
             Translate { x: handoff.markX(0); y: handoff.markY(0) },
             Scale {
-                origin.x: handoff.markX(92.5)
-                origin.y: handoff.markY(42)
+                origin.x: handoff.markX(102)
+                origin.y: handoff.markY(62)
                 xScale: cover.zoomFactor
                 yScale: cover.zoomFactor
             }
@@ -297,7 +297,7 @@ Item {
             strokeColor: "transparent"
             fillRule: ShapePath.OddEvenFill
             PathSvg {
-                path: "M-3000 -3000 H4000 V4000 H-3000Z M37 17 L50.34 40 L64.75 64.84 L79.16 40 L92.5 17 L105.84 40 L134.26 89 L120.76 112.28 L92.5 63.55 L64.91 111.12 L23.66 40Z"
+                path: "M-3000 -3000 H4000 V4000 H-3000Z M142 18C109 20 82 39 71 71C80 66 92 64 101 64C85 72 72 85 66 101L56 118L63 120L74 102C98 102 122 86 133 59C123 61 115 62 109 62C125 51 138 35 142 18Z"
             }
         }
     }
@@ -377,8 +377,8 @@ Item {
         visible: handoff.f >= 0
         width: size
         height: size
-        x: handoff.markX(148.5) - size / 2
-        y: handoff.markY(40) - size / 2
+        x: handoff.markX(44) - size / 2
+        y: handoff.markY(40.5) - size / 2
         opacity: handoff.f < t0 ? 0 : handoff.f < peak ? 0.95 * handoff.segment(handoff.f, t0, peak)
                                                        : 0.95 * (1 - handoff.segment(handoff.f, peak, t1))
     }
@@ -398,8 +398,8 @@ Item {
         opacity: 1 - away
         transform: [
             Scale {
-                origin.x: handoff.markX(148.5) - spark.x
-                origin.y: handoff.markY(40) - spark.y
+                origin.x: handoff.markX(44) - spark.x
+                origin.y: handoff.markY(40.5) - spark.y
                 xScale: spark.grow
                 yScale: spark.grow
             },

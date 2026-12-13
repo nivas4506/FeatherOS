@@ -10,7 +10,7 @@ Item {
         anchors.fill: parent
         anchors.margins: 1.3
         radius: 15
-        color: "#1b1d22"
+        color: "#0b131e"
     }
 
     Shape {
@@ -31,11 +31,18 @@ Item {
             strokeColor: "transparent"
             fillGradient: LinearGradient {
                 x1: 0; y1: 17; x2: 0; y2: 113
-                GradientStop { position: 0; color: "#b4caff" }
-                GradientStop { position: 0.5; color: "#7d97ec" }
-                GradientStop { position: 1; color: "#f0a3ae" }
+                GradientStop { position: 0; color: "#5eead4" }
+                GradientStop { position: 0.55; color: "#14b8a6" }
+                GradientStop { position: 1; color: "#059669" }
             }
-            PathSvg { path: "M37 17 L50.34 40 L64.75 64.84 L79.16 40 L92.5 17 L105.84 40 L134.26 89 L120.76 112.28 L92.5 63.55 L64.91 111.12 L23.66 40Z M148.5 17 L162 40 L148.5 63 L135 40Z" }
+            PathSvg { path: "M142 18C109 20 82 39 71 71C80 66 92 64 101 64C85 72 72 85 66 101L56 118L63 120L74 102C98 102 122 86 133 59C123 61 115 62 109 62C125 51 138 35 142 18Z" }
+        }
+
+        ShapePath {
+            strokeWidth: 0
+            strokeColor: "transparent"
+            fillColor: "#fbbf24"
+            PathSvg { path: "M44 26L48.5 36.2L58.5 40.5L48.5 44.8L44 55L39.5 44.8L29.5 40.5L39.5 36.2Z" }
         }
     }
 }

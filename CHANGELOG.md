@@ -1,5 +1,11 @@
 # FeatherOS Changelog
 
+## v2.3.0 (2026-12-14)
+
+- **Real-Hardware Laptop Wi-Fi, Bluetooth, Audio & Touchpad Drivers (`Linux 7.3.4`)**: Enabled compressed `.zst`/`.xz` firmware loading (`CONFIG_FW_LOADER_COMPRESS_ZSTD`, `CONFIG_FW_LOADER_COMPRESS_XZ`), `rtw89` (`8852be`/`8852ae`/`8852ce`/`8922ae`), `rtw88`, `iwlwifi`/`iwlmvm`, `mt7921e`/`mt7925e`, `ath10k`/`ath11k`/`ath12k`, `btusb`/`btrtl`, Intel SOF audio, and `i2c-hid-acpi` + `hid-multitouch` in `kernel/kernel-featheros-debian.config`.
+- **Intel Iris Xe & Modern GPU Graphics Fix**: Built `i915`, `xe`, `amdgpu`, `radeon`, and `nouveau` as loadable modules (`=m`) so GPU firmware loads cleanly from rootfs/initrd, and added `i915.enable_psr=0` to `build/iso/grub.cfg` to prevent Wayland flicker/tearing on Intel Iris Xe laptops.
+- **Final Boot Splash & QML Logo Cleanup**: Replaced the last 6 hardcoded `W` paths in `BootHandoff.qml` (splash fly-through mask & spark), `Mark.qml`, `Logo.qml`, `SystemTile.qml`, `Outline.qml`, and `FeatherOSMark.qml` with the FeatherOS Feather + Spark vector paths.
+
 ## v2.2.0 (2026-12-13)
 
 - **Bundled Offline SLM & VLM (`packages/featheros-llama`)**: Compiled `llama.cpp` (`b13171`: `llama-server`, `llama-cli`, `llama-mtmd-cli`) and bundled **`Qwen2.5-0.5B-Instruct-Q4_K_M.gguf`** (~469 MiB SLM) + **`SmolVLM-256M-Instruct-Q8_0.gguf` + `mmproj`** (~266 MiB VLM) directly into `amd64.iso` under `/usr/share/feather/models/` for 100% offline neural inference out of the box.
