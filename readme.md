@@ -112,8 +112,8 @@ flowchart TD
 
 ## 3. Quick Start — Download, Build & Boot
 
-### Download Prebuilt ISO (`v2.3.0`)
-Download the 3 release files from **[FeatherOS v2.3.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.3.0)** into the same folder (`featheros-0.1.27-amd64.iso.part.aa`, `featheros-0.1.27-amd64.iso.part.ab`, and `featheros-0.1.27-amd64.iso.sha256`), then join them into a single `.iso`:
+### Download Prebuilt ISO (`v2.4.0`)
+Download the 3 release files from **[FeatherOS v2.4.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.4.0)** into the same folder (`featheros-0.1.27-amd64.iso.part.aa`, `featheros-0.1.27-amd64.iso.part.ab`, and `featheros-0.1.27-amd64.iso.sha256`), then join them into a single `.iso`:
 
 **Windows (CMD):**
 ```cmd

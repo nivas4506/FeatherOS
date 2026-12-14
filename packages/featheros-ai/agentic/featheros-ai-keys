@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MARKER="$HOME/.config/featheros-ai-keys.done"
+[ -f "$MARKER" ] && exit 0
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file kglobalshortcutsrc --group "services" --group "feather-hud.desktop" --key "_launch" "Meta+Space,none,Feather HUD" || true
+    kwriteconfig6 --file kglobalshortcutsrc --group "services" --group "feather-assistant.desktop" --key "_launch" "Meta+A,none,Feather AI Assistant" || true
+fi
+
+mkdir -p "$(dirname "$MARKER")"
+: > "$MARKER"

@@ -133,6 +133,78 @@ fi
 # The boot loader step's grub-install wrapper (install-bootloader-packages).
 rm -rf "$root/usr/libexec/featheros-installer"
 
+# Hardware-adaptive provisioning: detect host GPU, RAM, CPU, and laptop vs desktop
+# chassis and tailor kernel cmdline, featherd limits, and recommended local SLM tier.
+gpu_vendor="generic"
+for dev in /sys/bus/pci/devices/*; do
+    [ -r "$dev/class" ] && [ -r "$dev/vendor" ] || continue
+    case "$(cat "$dev/class" 2>/dev/null || true)" in
+        0x03*)
+            case "$(cat "$dev/vendor" 2>/dev/null || true)" in
+                0x8086) gpu_vendor="intel"; break ;;
+                0x1002) gpu_vendor="amd"; break ;;
+                0x10de) gpu_vendor="nvidia"; break ;;
+                0x1af4) gpu_vendor="virtio"; break ;;
+            esac
+            ;;
+    esac
+done
+
+if [ "$gpu_vendor" = "intel" ]; then
+    install -d "$root/etc/default/grub.d"
+    cat > "$root/etc/default/grub.d/60-featheros-gpu.cfg" <<'EOF'
+GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT i915.enable_psr=0"
+EOF
+fi
+
+ram_kb=$(awk '/^MemTotal:/ {print $2; exit}' /proc/meminfo 2>/dev/null || echo 4194304)
+ram_mb=$((ram_kb / 1024))
+cpu_cores=$(nproc 2>/dev/null || echo 2)
+if ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+    form_factor="laptop"
+    guard_interval=5
+else
+    form_factor="desktop"
+    guard_interval=10
+fi
+
+if [ "$ram_mb" -lt 6144 ]; then
+    recommended_slm="qwen2.5-0.5b"
+    mem_high="1024M"
+    cpu_weight="40"
+elif [ "$ram_mb" -lt 12288 ]; then
+    recommended_slm="qwen2.5-1.5b"
+    mem_high="2048M"
+    cpu_weight="60"
+else
+    recommended_slm="qwen2.5-3b"
+    mem_high="4096M"
+    cpu_weight="80"
+fi
+
+install -d "$root/etc/featheros" "$root/etc/systemd/system/featherd.service.d" "$root/etc/systemd/system/feather-kernel-guard.service.d"
+cat > "$root/etc/featheros/hardware-profile.json" <<EOF || true
+{
+  "gpu_vendor": "$gpu_vendor",
+  "ram_mb": $ram_mb,
+  "cpu_cores": $cpu_cores,
+  "form_factor": "$form_factor",
+  "recommended_slm": "$recommended_slm"
+}
+EOF
+
+cat > "$root/etc/systemd/system/featherd.service.d/10-hardware.conf" <<EOF || true
+[Service]
+MemoryHigh=$mem_high
+CPUWeight=$cpu_weight
+EOF
+
+cat > "$root/etc/systemd/system/feather-kernel-guard.service.d/10-hardware.conf" <<EOF || true
+[Service]
+ExecStart=
+ExecStart=/usr/bin/feather-kernel-guard --interval $guard_interval
+EOF
+
 # The initramfs copied from the image was generated in the build container and
 # knows nothing about this machine's disks or encryption. Regenerate it now
 # that crypttab exists and the live packages are gone.

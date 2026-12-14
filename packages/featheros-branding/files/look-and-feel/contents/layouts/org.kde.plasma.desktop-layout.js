@@ -62,6 +62,8 @@ appsDivider.writeConfig("sideMargin", "6");
 var tasks = bar.addWidget("org.featheros.tasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", [
+    "applications:feather-assistant.desktop",
+    "applications:feather-hud.desktop",
     "applications:org.featheros.files.desktop",
     "applications:brave-browser.desktop",
     "applications:org.featheros.mail.desktop",

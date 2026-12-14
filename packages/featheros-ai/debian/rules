@@ -15,7 +15,8 @@ execute_after_dh_fixperms:
 		debian/featheros-ai/usr/bin/feather-agent-exec \
 		debian/featheros-ai/usr/bin/feather-kernel-guard \
 		debian/featheros-ai/usr/bin/feather-model \
-		debian/featheros-ai/usr/bin/feather-rag
+		debian/featheros-ai/usr/bin/feather-rag \
+		debian/featheros-ai/usr/libexec/featheros/ai-keys
 
 override_dh_installsystemd:
 	dh_installsystemd --name=featherd

@@ -40,6 +40,9 @@ install: all
 	install -Dm644 src/desktop/feather-ui.h $(DESTDIR)$(PREFIX)/include/feather/ui.h
 	install -Dm644 feather-hud.desktop $(DESTDIR)$(PREFIX)/share/applications/feather-hud.desktop
 	install -Dm644 feather-assistant.desktop $(DESTDIR)$(PREFIX)/share/applications/feather-assistant.desktop
+	install -Dm644 featheros-ai.svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/featheros-ai.svg
+	install -Dm755 agentic/featheros-ai-keys $(DESTDIR)$(PREFIX)/libexec/featheros/ai-keys
+	install -Dm644 featheros-ai-keys.desktop $(DESTDIR)/etc/xdg/autostart/featheros-ai-keys.desktop
 	install -Dm644 featherd.service $(DESTDIR)$(PREFIX)/lib/systemd/system/featherd.service
 	install -Dm644 feather-kernel-guard.service $(DESTDIR)$(PREFIX)/lib/systemd/system/feather-kernel-guard.service
 	install -d $(DESTDIR)$(PREFIX)/share/feather/models
