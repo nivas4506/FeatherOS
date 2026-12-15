@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <em>Boot-to-desktop walkthrough captured from <code>featheros-0.1.27-amd64.iso</code> in QEMU — <a href="docs/featheros-demo.mp4">Download MP4 Video (docs/featheros-demo.mp4)</a></em>
+  <em>Boot-to-desktop walkthrough captured from FeatherOS in QEMU — <a href="docs/featheros-demo.mp4">Download MP4 Video (docs/featheros-demo.mp4)</a></em>
 </p>
 
 | GRUB Boot Menu | Live KDE Plasma 6 Desktop | FeatherOS App Launcher |
@@ -112,21 +112,22 @@ flowchart TD
 
 ## 3. Quick Start — Download, Build & Boot
 
-### Download Prebuilt ISO (`v2.4.0`)
-Download the 3 release files from **[FeatherOS v2.4.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.4.0)** into the same folder (`featheros-0.1.27-amd64.iso.part.aa`, `featheros-0.1.27-amd64.iso.part.ab`, and `featheros-0.1.27-amd64.iso.sha256`), then join them into a single `.iso`:
+### Download Prebuilt ISO (`v2.5.0`)
+Download the 3 release files from **[FeatherOS v2.5.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.5.0)** into the same folder (`featheros-0.1.28-amd64.iso.part.aa`, `featheros-0.1.28-amd64.iso.part.ab`, and `featheros-0.1.28-amd64.iso.sha256`), then join them into a single `.iso`:
 
 **Windows (CMD):**
 ```cmd
-copy /b featheros-0.1.27-amd64.iso.part.aa + featheros-0.1.27-amd64.iso.part.ab featheros-0.1.27-amd64.iso
+copy /b featheros-0.1.28-amd64.iso.part.aa + featheros-0.1.28-amd64.iso.part.ab featheros-0.1.28-amd64.iso
 ```
 
 **Linux / macOS:**
 ```bash
-cat featheros-0.1.27-amd64.iso.part.* > featheros-0.1.27-amd64.iso
-sha256sum -c featheros-0.1.27-amd64.iso.sha256
+cat featheros-0.1.28-amd64.iso.part.* > featheros-0.1.28-amd64.iso
+sha256sum -c featheros-0.1.28-amd64.iso.sha256
 ```
 
-- **Real PC:** Flash `featheros-0.1.27-amd64.iso` to USB with **Rufus**, **Balena Etcher**, or **Ventoy**, disable **Secure Boot** in BIOS/UEFI, and boot from USB.
+- **What's new in `v2.5.0`:** Pre-seeded offline-ready FeatherOS Store (Debian AppStream + Flathub catalog + Wi-Fi/Retry banner), clean APT sources for instant PackageKit refresh, clickable multi-row pagination dots in the Start menu, AppStream metainfo for Feather AI apps, and exposed **Welcome to FeatherOS** launcher.
+- **Real PC:** Flash `featheros-0.1.28-amd64.iso` to USB with **Rufus** (**DD Image mode**), **Balena Etcher**, or **Ventoy**, disable **Secure Boot** in BIOS/UEFI, and boot from USB.
 - **Virtual Machine:** Attach `featheros-0.1.27-amd64.iso` with `4 GB` RAM (`2 GB` minimum) and a `45 GB+` virtual disk if installing.
 
 ---
@@ -156,7 +157,7 @@ Outputs `kernel/debs/linux-image-7.3.4-featheros_7.3.4-featheros1_amd64.deb`, wh
 ```bash
 ./build-iso.sh --incremental
 ```
-Outputs `out/featheros-0.1.27-amd64.iso` and `out/featheros-0.1.27-amd64.iso.sha256`.
+Outputs `out/featheros-0.1.28-amd64.iso` and `out/featheros-0.1.28-amd64.iso.sha256`.
 
 ### Step 3: Boot-Test in QEMU
 ```powershell
@@ -191,7 +192,7 @@ flowchart LR
 ```
 
 ### Interactive Installer Steps
-1. **Live Boot & Launch:** Boot `out/featheros-0.1.27-amd64.iso` (USB or `tools/run_qemu_iso.bat`) and open **Install FeatherOS** (`install-featheros`).
+1. **Live Boot & Launch:** Boot `out/featheros-0.1.28-amd64.iso` (USB or `tools/run_qemu_iso.bat`) and open **Install FeatherOS** (`install-featheros`).
 2. **Licence (`notesqml@licence`):** Review and accept the licence terms before any disk changes are allowed.
 3. **Before We Start (`welcomeq` & `localeq`):** Hardware/storage readiness checks; language and time zone follow the live boot selection.
 4. **Keyboard (`keyboardq`):** Select the system keyboard layout.
@@ -209,11 +210,11 @@ flowchart LR
 
 ## 5. Package Suite (`packages/`)
 
-FeatherOS includes **47 native Debian source packages** built automatically during the ISO pipeline:
+FeatherOS includes **48 native Debian source packages** built automatically during the ISO pipeline:
 
 | Category | Packages |
 | :--- | :--- |
-| **AI & Voice** | `featheros-ai`, `featheros-voice` |
+| **AI & Voice** | `featheros-ai`, `featheros-llama`, `featheros-voice` |
 | **Desktop & Shell** | `featheros-base`, `featheros-branding`, `featheros-desktop`, `featheros-desktop-view`, `featheros-edgewidgets`, `featheros-fluent-icons`, `featheros-launch`, `featheros-overlays`, `featheros-shell`, `featheros-system-dialogs`, `featheros-ui`, `featheros-welcome` |
 | **Native Apps** | `featheros-archive`, `featheros-files`, `featheros-mail`, `featheros-music`, `featheros-notes`, `featheros-office`, `featheros-pdf`, `featheros-store`, `featheros-taskmanager`, `featheros-terminal`, `featheros-videos` |
 | **Windows & Gaming** | `featheros-appbridge`, `featheros-proton`, `featheros-rdp`, `featheros-winmode` |
@@ -243,7 +244,7 @@ FeatherOS/
 │   ├── build-kernel-deb.sh     # Builds linux-image-7.3.4-featheros .deb
 │   ├── kernel-featheros.config # Core hardware, VirtIO, DRM & zRAM config
 │   └── kernel-featheros-debian.config # systemd, dracut, AppArmor, Btrfs, KVM & LUKS2 config
-├── packages/                   # 47 native Debian source packages (featheros-*)
+├── packages/                   # 48 native Debian source packages (featheros-*)
 ├── src/                        # FeatherOS Native C AI Core & GTK3 Assistants
 │   ├── ai-daemon/featherd.c    # System AI daemon (/run/feather/ai.sock)
 │   ├── desktop/                # feather-hud.c, feather-assistant.c, feather-theme.h, feather-ui.h

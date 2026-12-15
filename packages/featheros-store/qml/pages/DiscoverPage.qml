@@ -37,6 +37,10 @@ PageFlick {
         title: qsTr("Discover")
     }
 
+    OfflineBanner {
+        Layout.fillWidth: true
+    }
+
     Item {
         id: heroes
         Layout.fillWidth: true

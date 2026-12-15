@@ -1,3 +1,10 @@
+featheros-base (0.1.28) trixie; urgency=medium
+
+  * Disable unhosted FeatherOS APT repositories by default and remove legacy
+    upstream origin references so PackageKit and apt updates succeed cleanly.
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 00:40:00 +0530
+
 featheros-base (0.1.27) trixie; urgency=medium
 
   * The firmware update service stops when it has nothing to do instead of

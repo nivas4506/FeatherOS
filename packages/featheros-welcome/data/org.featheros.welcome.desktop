@@ -5,6 +5,5 @@ Comment=Set up your taskbar, colours, privacy and apps, and bring your files acr
 Exec=featheros-welcome
 Icon=featheros
 Categories=System;
-NoDisplay=true
 StartupNotify=false
 X-KDE-StartupNotify=false

@@ -57,10 +57,14 @@
         "org.featheros.store"
     ],
     "featheros": [
+        "feather-assistant",
+        "feather-hud",
+        "org.featheros.files",
         "org.featheros.write",
         "org.featheros.tables",
         "org.featheros.slides",
         "org.featheros.mail",
+        "org.featheros.calendar",
         "org.featheros.pdf",
         "org.featheros.screenshot",
         "org.featheros.notes",
@@ -70,12 +74,98 @@
         "org.featheros.voice",
         "org.featheros.backup",
         "org.featheros.archive",
+        "org.featheros.taskmanager",
+        "org.featheros.winmode",
         "org.kde.kcalc",
         "org.featheros.terminal",
         "org.featheros.cooler",
         "io.featheros.ganger"
     ],
     "apps": [
+        {
+            "key": "feather-assistant",
+            "ids": [
+                "feather-assistant"
+            ],
+            "packages": [
+                "featheros-ai"
+            ],
+            "desktop": "feather-assistant",
+            "name": "Feather AI Assistant",
+            "tagline": "Local offline SLM/VLM chat, screen inspector and system help.",
+            "icon": "featheros-ai",
+            "category": "utilities"
+        },
+        {
+            "key": "feather-hud",
+            "ids": [
+                "feather-hud"
+            ],
+            "packages": [
+                "featheros-ai"
+            ],
+            "desktop": "feather-hud",
+            "name": "Feather HUD",
+            "tagline": "Instant local AI prompt bar (Meta+Space).",
+            "icon": "featheros-ai",
+            "category": "utilities"
+        },
+        {
+            "key": "org.featheros.files",
+            "ids": [
+                "org.featheros.files"
+            ],
+            "packages": [
+                "featheros-files"
+            ],
+            "desktop": "org.featheros.files",
+            "name": "Files",
+            "tagline": "Browse, open and organise your files.",
+            "icon": "system-file-manager",
+            "category": "system"
+        },
+        {
+            "key": "org.featheros.calendar",
+            "ids": [
+                "org.featheros.calendar"
+            ],
+            "packages": [
+                "featheros-mail"
+            ],
+            "desktop": "org.featheros.calendar",
+            "name": "Calendar",
+            "tagline": "Your events, with Google, iCloud and CalDAV calendars.",
+            "icon": "org.featheros.calendar",
+            "category": "office"
+        },
+        {
+            "key": "org.featheros.taskmanager",
+            "ids": [
+                "org.featheros.taskmanager"
+            ],
+            "packages": [
+                "featheros-taskmanager"
+            ],
+            "desktop": "org.featheros.taskmanager",
+            "name": "Task Manager",
+            "tagline": "See running apps, CPU and memory use.",
+            "icon": "org.featheros.taskmanager",
+            "category": "system"
+        },
+        {
+            "key": "org.featheros.winmode",
+            "ids": [
+                "org.featheros.winmode"
+            ],
+            "packages": [
+                "featheros-winmode"
+            ],
+            "desktop": "org.featheros.winmode",
+            "name": "Windows mode",
+            "tagline": "Run Windows apps alongside FeatherOS.",
+            "icon": "featheros-windows-mode",
+            "category": "system"
+        },
         {
             "key": "krita",
             "name": "Krita",
@@ -746,6 +836,7 @@
             "name": "Cooler",
             "tagline": "The screen, pump and fans of an NZXT Kraken.",
             "icon": "featheros-cooler",
+            "onlyIfAvailable": true,
             "optional": true
         }
     ]

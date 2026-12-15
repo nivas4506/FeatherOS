@@ -21,9 +21,9 @@
 INC=$WORK/inc
 DEB_CACHE=/cache/debs
 # Hooks that would fail or waste time on a finished image: the installer pool
-# needs apt's package lists, which the clean-up removed. The pool from the
-# last full bootstrap is reused.
-INC_SKIP_HOOKS="85-installer-pool.sh"
+# and initial store catalog prefetch need online apt lists or heavy downloads.
+# The outputs from the last full bootstrap are reused.
+INC_SKIP_HOOKS="85-installer-pool.sh 86-store-catalog.sh"
 # zstd level 19 takes several minutes over the whole image; previews trade a
 # somewhat larger ISO for a much quicker one.
 SQUASH_LEVEL=${FEATHEROS_SQUASH_LEVEL:-6}

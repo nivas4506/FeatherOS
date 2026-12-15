@@ -1,3 +1,11 @@
+featheros-store (0.1.28) trixie; urgency=medium
+
+  * Seed fallback FreeDesktop categories for curated apps when offline,
+    add Feather AI Assistant/HUD, Files, Calendar, Task Manager, and Windows
+    mode to the FeatherOS catalogue, and surface an offline/Wi-Fi Retry banner.
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 00:40:00 +0530
+
 featheros-store (0.1.27) trixie; urgency=medium
 
   * Animations use one ease out and settle on their target without

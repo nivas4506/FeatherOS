@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>feather-hud</id>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Feather HUD</name>
+  <summary>Instant local AI command and prompt bar (Meta+Space)</summary>
+  <description>
+    <p>
+      Feather HUD is a lightweight system-wide AI prompt bar bound to Meta+Space
+      that queries your local SLM and VLM runtime without sending data to the cloud.
+    </p>
+  </description>
+  <launchable type="desktop-id">feather-hud.desktop</launchable>
+  <icon type="stock">featheros-ai</icon>
+  <categories>
+    <category>Utility</category>
+    <category>System</category>
+  </categories>
+</component>

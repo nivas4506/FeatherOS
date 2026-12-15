@@ -113,6 +113,38 @@ QStringList strings(const QJsonValue &value)
     return out;
 }
 
+QStringList fallbackCategoriesFor(const Curated &c)
+{
+    if (c.key == QLatin1String("steam") || c.category.startsWith(QLatin1String("game"))) {
+        return {QStringLiteral("Game")};
+    }
+    if (c.category == QLatin1String("graphics")) {
+        return {QStringLiteral("Graphics"), QStringLiteral("2DGraphics"), QStringLiteral("RasterGraphics"), QStringLiteral("VectorGraphics"), QStringLiteral("Photography"), QStringLiteral("3DGraphics")};
+    }
+    if (c.category == QLatin1String("media")) {
+        return {QStringLiteral("AudioVideo"), QStringLiteral("Audio"), QStringLiteral("Video"), QStringLiteral("AudioVideoEditing")};
+    }
+    if (c.category == QLatin1String("office")) {
+        return {QStringLiteral("Office"), QStringLiteral("WordProcessor"), QStringLiteral("Spreadsheet"), QStringLiteral("Presentation"), QStringLiteral("Calendar")};
+    }
+    if (c.category == QLatin1String("internet")) {
+        return {QStringLiteral("Network"), QStringLiteral("Email")};
+    }
+    if (c.category == QLatin1String("development")) {
+        return {QStringLiteral("Development"), QStringLiteral("IDE"), QStringLiteral("TextEditor")};
+    }
+    if (c.category == QLatin1String("education")) {
+        return {QStringLiteral("Education"), QStringLiteral("Science")};
+    }
+    if (c.category == QLatin1String("utilities")) {
+        return {QStringLiteral("Utility")};
+    }
+    if (c.category == QLatin1String("system")) {
+        return {QStringLiteral("System"), QStringLiteral("Settings")};
+    }
+    return {};
+}
+
 int qualityOf(const AppStream::Component &c)
 {
     int score = 0;
@@ -368,6 +400,13 @@ CatalogData buildCatalog(const BuildInput &in)
             // Flathub data is not loaded yet; the ref is still known.
             r.flatpakId = c.flatpak;
             r.flatpakRef = QStringLiteral("app/%1/x86_64/stable").arg(c.flatpak);
+        }
+        if (r.categories.isEmpty()) {
+            for (const QString &cat : fallbackCategoriesFor(c)) {
+                if (!r.categories.contains(cat)) {
+                    r.categories << cat;
+                }
+            }
         }
         r.quality += 10;
         aliases.insert(c.key, home);

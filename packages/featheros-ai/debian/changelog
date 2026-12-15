@@ -1,3 +1,10 @@
+featheros-ai (1.0.1) trixie; urgency=medium
+
+  * Install AppStream metainfo files for Feather AI Assistant and Feather HUD
+    so the Store lists them in Library and FeatherOS sections.
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 00:40:00 +0530
+
 featheros-ai (1.0.0) trixie; urgency=medium
 
   * Package untouched FeatherOS local AI daemon, HUD, Assistant, RAG CLI,

@@ -29,6 +29,10 @@ AppGrid {
                 : page.keys.length === 1 ? (page.games ? qsTr("1 game") : qsTr("1 app")) : (page.games ? qsTr("%1 games") : qsTr("%1 apps")).arg(page.keys.length)
         }
 
+        OfflineBanner {
+            width: parent.width
+        }
+
         Flow {
             width: parent.width
             spacing: 8

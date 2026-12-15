@@ -131,8 +131,16 @@ for f in "$SRC"/okularApplication_*.desktop; do
 done
 rename org.kde.gwenview "Pictures" "Picture viewer"
 rename org.keepassxc.KeePassXC "Password manager" "Password manager"
-rename org.kde.ark "Archives" "Archive manager"
-rename org.kde.spectacle "Screenshot" "Screenshot tool"
+if [ -f "$SRC/org.featheros.archive.desktop" ]; then
+    hide org.kde.ark
+else
+    rename org.kde.ark "Archives" "Archive manager"
+fi
+if [ -f "$SRC/org.featheros.screenshot.desktop" ]; then
+    hide org.kde.spectacle
+else
+    rename org.kde.spectacle "Screenshot" "Screenshot tool"
+fi
 # FeatherOS Task Manager replaces KDE's System Monitor, which may still be
 # installed. Its launcher also asks for Ctrl+Shift+Esc, so that goes too.
 if [ -f "$SRC/org.featheros.taskmanager.desktop" ]; then

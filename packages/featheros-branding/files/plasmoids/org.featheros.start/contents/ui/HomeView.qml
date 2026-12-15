@@ -215,6 +215,38 @@ FocusScope {
                     text: qsTr("Pin apps from All apps to keep them here")
                 }
             }
+
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 6
+                visible: pinnedGrid.lastFirstRow > 0 && !home.folderOpen
+
+                Repeater {
+                    model: pinnedGrid.lastFirstRow + 1
+
+                    Rectangle {
+                        id: dot
+                        required property int index
+                        readonly property bool active: pinnedGrid.firstRow === index
+                        width: active ? 18 : 6
+                        height: 6
+                        radius: 3
+                        color: active ? UI.Style.accent : UI.Style.inkMuted
+                        opacity: active ? 1.0 : 0.45
+
+                        Behavior on width {
+                            NumberAnimation { duration: 160; easing: UI.Style.easeOut }
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            anchors.margins: -4
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: pinnedGrid.firstRow = dot.index
+                        }
+                    }
+                }
+            }
         }
 
         WindowsSetupSection {

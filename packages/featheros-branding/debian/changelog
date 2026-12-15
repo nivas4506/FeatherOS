@@ -1,3 +1,11 @@
+featheros-branding (0.1.166) trixie; urgency=medium
+
+  * Add clickable row pagination dots beneath Start's pinned grid and clean
+    default pinned apps (removing uninstalled mullvad-browser, surfacing
+    PDF, Capture, Task Manager, Archive, Voice, Backup, and Welcome).
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 00:40:00 +0530
+
 featheros-branding (0.1.165) trixie; urgency=medium
 
   * The resize arrows at window edges and corners are white with a thin

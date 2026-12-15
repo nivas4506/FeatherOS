@@ -157,6 +157,10 @@ AppGrid {
             }
         }
 
+        OfflineBanner {
+            width: parent.width
+        }
+
         HeroCard {
             width: parent.width
             height: 220

@@ -1,8 +1,9 @@
 # FeatherOS's own packages and the Debian packages it rebuilds with its
-# changes. Built and signed by CI from the featheros repository. Testers
-# switch Suites to beta.
+# changes. Disabled by default until a hosted FeatherOS APT mirror is live, so
+# offline/PackageKit refreshes never fail on an unreachable domain.
+Enabled: no
 Types: deb
-URIs: https://deb.wildos.io
+URIs: https://packages.featheros.org/debian
 Suites: stable
 Components: main
 Architectures: amd64

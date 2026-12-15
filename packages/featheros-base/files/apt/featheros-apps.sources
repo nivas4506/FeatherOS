@@ -1,8 +1,8 @@
-# FeatherOS apps that do not come with FeatherOS (Ganger). Signed with the
-# same key as updates. Nothing here is installed unless you choose it in
-# the Store.
+# Optional FeatherOS apps repository. Disabled by default until hosted, so
+# apt update and Store refreshes succeed cleanly against Debian and Flathub.
+Enabled: no
 Types: deb
-URIs: https://dl.featheros.io/apps
+URIs: https://packages.featheros.org/apps
 Suites: stable
 Components: main
 Architectures: amd64

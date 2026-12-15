@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>feather-assistant</id>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Feather AI Assistant</name>
+  <summary>Local offline SLM and VLM assistant, screen inspector, and system diagnostics</summary>
+  <description>
+    <p>
+      Feather AI Assistant gives you fast, local, privacy-preserving AI chat and
+      screen inspection powered by the on-device featherd service and bundled
+      Qwen2.5-0.5B and SmolVLM models.
+    </p>
+  </description>
+  <launchable type="desktop-id">feather-assistant.desktop</launchable>
+  <icon type="stock">featheros-ai</icon>
+  <categories>
+    <category>Utility</category>
+    <category>System</category>
+  </categories>
+</component>

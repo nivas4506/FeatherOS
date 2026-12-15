@@ -5,5 +5,5 @@
 # until CI rebuilds them), and so publishing an older version rolls a bad
 # update back on every computer.
 Package: *
-Pin: origin deb.wildos.io
+Pin: origin packages.featheros.org
 Pin-Priority: 1001
