@@ -17,8 +17,10 @@ Item {
     signal later()
     property var steps: [qsTr("Welcome"), qsTr("Make it feel like home"), qsTr("Bring your files across"), qsTr("Your privacy"), qsTr("Apps to get started")]
 
+    readonly property bool compact: sidebar.steps.length > 8
+
     implicitWidth: Metrics.sidebarWidth
-    implicitHeight: steps.implicitHeight + 32 + 26
+    implicitHeight: steps.implicitHeight + (compact ? 40 : 58)
 
     // Clipped so only the left corners take the sheet's radius.
     Item {
@@ -45,9 +47,9 @@ Item {
         anchors.fill: parent
         anchors.leftMargin: 22
         anchors.rightMargin: 22
-        anchors.topMargin: 32
-        anchors.bottomMargin: 26
-        spacing: 28
+        anchors.topMargin: sidebar.compact ? 22 : 32
+        anchors.bottomMargin: sidebar.compact ? 18 : 26
+        spacing: sidebar.compact ? 16 : 28
 
         Row {
             spacing: 12
@@ -64,82 +66,88 @@ Item {
             }
         }
 
-        Column {
+        Flickable {
             Layout.fillWidth: true
-            spacing: 4
-            Accessible.role: Accessible.List
-            Accessible.name: qsTr("Setup steps")
+            Layout.fillHeight: true
+            contentHeight: stepColumn.implicitHeight
+            clip: true
+            boundsBehavior: Flickable.StopAtBounds
 
-            Repeater {
-                model: sidebar.steps
+            Column {
+                id: stepColumn
+                width: parent.width
+                spacing: sidebar.compact ? 2 : 4
+                Accessible.role: Accessible.List
+                Accessible.name: qsTr("Setup steps")
 
-                Rectangle {
-                    id: row
+                Repeater {
+                    model: sidebar.steps
 
-                    required property int index
-                    required property string modelData
-                    readonly property int number: index + 1
-                    readonly property bool done: number < sidebar.current
-                    readonly property bool active: number === sidebar.current
+                    Rectangle {
+                        id: row
 
-                    width: parent.width
-                    height: Math.max(40, Math.ceil(stepLabel.implicitHeight) + 16)
-                    radius: UI.Style.radiusSm
-                    color: active ? UI.Style.surfaceSelected : "transparent"
-                    Accessible.role: Accessible.ListItem
-                    Accessible.name: done ? qsTr("%1, done").arg(modelData) : active ? qsTr("%1, current step").arg(modelData) : modelData
+                        required property int index
+                        required property string modelData
+                        readonly property int number: index + 1
+                        readonly property bool done: number < sidebar.current
+                        readonly property bool active: number === sidebar.current
 
-                    Row {
-                        anchors.left: parent.left
-                        anchors.leftMargin: 10
-                        anchors.verticalCenter: parent.verticalCenter
-                        spacing: 12
+                        width: parent.width
+                        height: Math.max(sidebar.compact ? 30 : 40, Math.ceil(stepLabel.implicitHeight) + (sidebar.compact ? 10 : 16))
+                        radius: UI.Style.radiusSm
+                        color: active ? UI.Style.surfaceSelected : "transparent"
+                        Accessible.role: Accessible.ListItem
+                        Accessible.name: done ? qsTr("%1, done").arg(modelData) : active ? qsTr("%1, current step").arg(modelData) : modelData
 
-                        Rectangle {
-                            width: 22
-                            height: 22
-                            radius: 11
+                        Row {
+                            anchors.left: parent.left
+                            anchors.leftMargin: 10
                             anchors.verticalCenter: parent.verticalCenter
-                            color: row.done ? UI.Style.accentAlpha(0.25, 0.19) : row.active ? UI.Style.accent : "transparent"
-                            border.width: row.done || row.active ? 0 : 1.5
-                            border.color: UI.Style.inkAlpha(0.45, 0.40)
+                            spacing: sidebar.compact ? 10 : 12
 
-                            UI.Icon {
-                                anchors.centerIn: parent
-                                visible: row.done
-                                name: "checkmark"
-                                size: 12
-                                strokeWidth: 3
-                                color: UI.Style.accentText
+                            Rectangle {
+                                width: sidebar.compact ? 18 : 22
+                                height: sidebar.compact ? 18 : 22
+                                radius: width / 2
+                                anchors.verticalCenter: parent.verticalCenter
+                                color: row.done ? UI.Style.accentAlpha(0.25, 0.19) : row.active ? UI.Style.accent : "transparent"
+                                border.width: row.done || row.active ? 0 : 1.5
+                                border.color: UI.Style.inkAlpha(0.45, 0.40)
+
+                                UI.Icon {
+                                    anchors.centerIn: parent
+                                    visible: row.done
+                                    name: "checkmark"
+                                    size: sidebar.compact ? 10 : 12
+                                    strokeWidth: 3
+                                    color: UI.Style.accentText
+                                }
+
+                                UI.Label {
+                                    anchors.centerIn: parent
+                                    visible: !row.done
+                                    text: row.number
+                                    size: sidebar.compact ? 10 : 11
+                                    font.weight: row.active ? UI.Style.weightBold : UI.Style.weightRegular
+                                    color: row.active ? UI.Style.textOnAccent : UI.Style.ink
+                                }
                             }
 
                             UI.Label {
-                                anchors.centerIn: parent
-                                visible: !row.done
-                                text: row.number
-                                size: 11
-                                font.weight: row.active ? UI.Style.weightBold : UI.Style.weightRegular
-                                color: row.active ? UI.Style.textOnAccent : UI.Style.ink
+                                id: stepLabel
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: row.width - 10 - (sidebar.compact ? 18 : 22) - (sidebar.compact ? 10 : 12) - 8
+                                size: sidebar.compact ? 12 : 13
+                                wrapMode: Text.WordWrap
+                                elide: Text.ElideNone
+                                text: row.modelData
+                                font.weight: row.active ? UI.Style.weightSemiBold : UI.Style.weightRegular
+                                color: row.done ? UI.Style.inkStatus : row.active ? UI.Style.ink : UI.Style.inkMuted
                             }
-                        }
-
-                        UI.Label {
-                            id: stepLabel
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: row.width - 10 - 22 - 12 - 8
-                            wrapMode: Text.WordWrap
-                            elide: Text.ElideNone
-                            text: row.modelData
-                            font.weight: row.active ? UI.Style.weightSemiBold : UI.Style.weightRegular
-                            color: row.done ? UI.Style.inkStatus : row.active ? UI.Style.ink : UI.Style.inkMuted
                         }
                     }
                 }
             }
-        }
-
-        Item {
-            Layout.fillHeight: true
         }
 
         UI.Label {

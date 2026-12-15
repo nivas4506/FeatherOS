@@ -1,3 +1,10 @@
+featheros-setup (0.1.12) trixie; urgency=medium
+
+  * Add SetKeyboard D-Bus method and allow timedate1.set-ntp in polkit rules
+    for the 13-step first-boot OOBE flow.
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 09:40:00 +0530
+
 featheros-setup (0.1.11) trixie; urgency=medium
 
   * Saved passwords open after a fingerprint sign-in on the sign-in screen,

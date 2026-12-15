@@ -81,12 +81,12 @@ Window {
         },
         "space": {
             title: qsTr("Making room in Windows"),
-            intro: qsTr("FeatherOS needs 40 GB, taken from the free space on the Windows drive. Windows keeps what it already uses."),
+            intro: qsTr("FeatherOS needs 20 GB, taken from the free space on the Windows drive. Windows keeps what it already uses."),
             sections: [],
             steps: [
                 qsTr("Start Windows and open Settings, then System, then Storage."),
                 qsTr("Use Cleanup recommendations, empty the Recycle Bin, and move big files such as videos to another drive."),
-                qsTr("When there is at least 45 GB free, start this installer again and press Check again.")
+                qsTr("When there is at least 23 GB free, start this installer again and press Check again.")
             ]
         },
         "encryption": {

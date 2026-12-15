@@ -30,18 +30,25 @@ QString readText(const QString &path)
     return file.open(QIODevice::ReadOnly) ? QString::fromUtf8(file.readAll()) : QString();
 }
 
-// /etc/default/locale, as the installer (or SetLocale) wrote it.
-QString localeSetting(const QString &key)
+// /etc/default/locale or /etc/default/keyboard setting helper.
+QString envSetting(const QString &path, const QString &key)
 {
-    const auto lines = readText(QStringLiteral("/etc/default/locale")).split(QLatin1Char('\n'));
+    const auto lines = readText(path).split(QLatin1Char('\n'));
     for (const QString &line : lines) {
         if (line.startsWith(key + QLatin1Char('='))) {
             QString value = line.mid(key.size() + 1).trimmed();
             value.remove(QLatin1Char('"'));
+            value.remove(QLatin1Char('\''));
             return value;
         }
     }
     return {};
+}
+
+// /etc/default/locale, as the installer (or SetLocale) wrote it.
+QString localeSetting(const QString &key)
+{
+    return envSetting(QStringLiteral("/etc/default/locale"), key);
 }
 
 QLocale localeOf(const QString &name)
@@ -99,7 +106,9 @@ FirstBoot::FirstBoot(QObject *parent)
 {
     readLocales();
     readZones();
+    readKeyboards();
     pickDefaults();
+    readNtp();
 
     static const char alphabet[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     m_computerName = QStringLiteral("DESKTOP-");
@@ -215,6 +224,104 @@ void FirstBoot::pickDefaults()
         m_timeZone = QStringLiteral("Europe/London");
     }
     m_zoneSource = QStringLiteral("language");
+}
+
+void FirstBoot::readKeyboards()
+{
+    QList<QPair<QString, QString>> entries;
+    const auto lines = readText(QStringLiteral("/usr/share/X11/xkb/rules/base.lst")).split(QLatin1Char('\n'));
+    bool inLayouts = false;
+    for (const QString &raw : lines) {
+        const QString line = raw.trimmed();
+        if (line.startsWith(QLatin1String("! "))) {
+            inLayouts = (line == QLatin1String("! layout"));
+            continue;
+        }
+        if (!inLayouts || line.isEmpty()) {
+            continue;
+        }
+        const int sep = line.indexOf(QRegularExpression(QStringLiteral("\\s+")));
+        if (sep <= 0) {
+            continue;
+        }
+        const QString code = line.left(sep).trimmed();
+        const QString desc = line.mid(sep).trimmed();
+        if (!code.isEmpty() && !desc.isEmpty()) {
+            entries.append({desc, code});
+        }
+    }
+    if (entries.isEmpty()) {
+        entries = {
+            {QStringLiteral("English (US)"), QStringLiteral("us")},
+            {QStringLiteral("English (UK)"), QStringLiteral("gb")},
+            {QStringLiteral("Indian"), QStringLiteral("in")},
+            {QStringLiteral("German"), QStringLiteral("de")},
+            {QStringLiteral("French"), QStringLiteral("fr")},
+            {QStringLiteral("Spanish"), QStringLiteral("es")},
+            {QStringLiteral("Italian"), QStringLiteral("it")},
+            {QStringLiteral("Portuguese"), QStringLiteral("pt")},
+            {QStringLiteral("Portuguese (Brazil)"), QStringLiteral("br")},
+            {QStringLiteral("Russian"), QStringLiteral("ru")},
+            {QStringLiteral("Japanese"), QStringLiteral("jp")},
+            {QStringLiteral("Korean"), QStringLiteral("kr")},
+        };
+    } else {
+        std::sort(entries.begin(), entries.end(), [](const auto &a, const auto &b) {
+            return QString::localeAwareCompare(a.first, b.first) < 0;
+        });
+    }
+    for (const auto &e : std::as_const(entries)) {
+        m_keyboards.append(QVariantMap{
+            {QStringLiteral("value"), e.second},
+            {QStringLiteral("variant"), QString()},
+            {QStringLiteral("text"), QStringLiteral("%1 (%2)").arg(e.first, e.second)},
+            {QStringLiteral("search"), e.first + QLatin1Char(' ') + e.second},
+        });
+    }
+
+    const QString configured = envSetting(QStringLiteral("/etc/default/keyboard"), QStringLiteral("XKBLAYOUT"));
+    if (!configured.isEmpty()) {
+        m_keyboardLayout = configured.section(QLatin1Char(','), 0, 0);
+    }
+    m_keyboardVariant = envSetting(QStringLiteral("/etc/default/keyboard"), QStringLiteral("XKBVARIANT")).section(QLatin1Char(','), 0, 0);
+}
+
+void FirstBoot::readNtp()
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.timedate1"), QStringLiteral("/org/freedesktop/timedate1"),
+                                                       QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+    call << QStringLiteral("org.freedesktop.timedate1") << QStringLiteral("NTP");
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 5000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        const QDBusPendingReply<QDBusVariant> reply = *watcher;
+        if (!reply.isError()) {
+            const bool val = reply.value().variant().toBool();
+            if (val != m_ntpEnabled) {
+                m_ntpEnabled = val;
+                Q_EMIT ntpChanged();
+            }
+        }
+    });
+}
+
+void FirstBoot::setKeyboardLayout(const QString &layout)
+{
+    if (layout == m_keyboardLayout || layout.isEmpty()) {
+        return;
+    }
+    m_keyboardLayout = layout;
+    m_keyboardVariant.clear();
+    Q_EMIT keyboardChanged();
+}
+
+void FirstBoot::setKeyboardVariant(const QString &variant)
+{
+    if (variant == m_keyboardVariant) {
+        return;
+    }
+    m_keyboardVariant = variant;
+    Q_EMIT keyboardChanged();
 }
 
 void FirstBoot::setLanguage(const QString &language)
@@ -348,6 +455,78 @@ void FirstBoot::applyZone()
     });
 }
 
+void FirstBoot::applyLocale()
+{
+    if (m_language == m_installedLanguage && m_formats == m_installedFormats) {
+        Q_EMIT localeApplied(true, QString());
+        return;
+    }
+    QDBusMessage call = setupCall(QStringLiteral("SetLocale"));
+    call << m_language << m_formats;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 120000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        const QDBusPendingReply<bool> reply = *watcher;
+        if (reply.isError()) {
+            Q_EMIT localeApplied(false, errorText(reply.error()));
+            return;
+        }
+        m_installedLanguage = m_language;
+        m_installedFormats = m_formats;
+        Q_EMIT localeApplied(true, QString());
+    });
+}
+
+void FirstBoot::applyKeyboard()
+{
+    QDBusMessage call = setupCall(QStringLiteral("SetKeyboard"));
+    call << m_keyboardLayout << m_keyboardVariant;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 30000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        const QDBusPendingReply<bool> reply = *watcher;
+        if (reply.isError()) {
+            Q_EMIT keyboardApplied(false, errorText(reply.error()));
+            return;
+        }
+        Q_EMIT keyboardApplied(true, QString());
+    });
+}
+
+void FirstBoot::applyTimeZone()
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.timedate1"), QStringLiteral("/org/freedesktop/timedate1"),
+                                                       QStringLiteral("org.freedesktop.timedate1"), QStringLiteral("SetTimezone"));
+    call << m_timeZone << false;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 30000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher] {
+        watcher->deleteLater();
+        const QDBusPendingReply<> reply = *watcher;
+        if (reply.isError()) {
+            qWarning("could not set the time zone: %s", qPrintable(reply.error().message()));
+            Q_EMIT zoneApplied(false, tr("FeatherOS could not set the time zone. You can set it later in Settings > Time and language."));
+        } else {
+            Q_EMIT zoneApplied(true, QString());
+        }
+    });
+}
+
+void FirstBoot::setNtp(bool enabled)
+{
+    QDBusMessage call = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.timedate1"), QStringLiteral("/org/freedesktop/timedate1"),
+                                                       QStringLiteral("org.freedesktop.timedate1"), QStringLiteral("SetNTP"));
+    call << enabled << false;
+    auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 15000), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, enabled] {
+        watcher->deleteLater();
+        const QDBusPendingReply<> reply = *watcher;
+        if (!reply.isError()) {
+            m_ntpEnabled = enabled;
+            Q_EMIT ntpChanged();
+        }
+    });
+}
+
 bool FirstBoot::encrypted() const
 {
     return QFile::exists(QStringLiteral("/etc/featheros/encrypted"));
@@ -391,8 +570,9 @@ void FirstBoot::createAccount(const QString &realName, const QString &computerNa
     QDBusMessage call = setupCall(QStringLiteral("CreateAccount"));
     call << realName.simplified() << password << computerName << autoLogin << hint.trimmed() << picture;
     auto *watcher = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(call, 120000), this);
-    const QString first = realName.simplified().section(QLatin1Char(' '), 0, 0);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, first] {
+    const QString cleaned = realName.simplified();
+    const QString first = cleaned.section(QLatin1Char(' '), 0, 0);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, first, cleaned, computerName] {
         watcher->deleteLater();
         const QDBusPendingReply<QString> reply = *watcher;
         if (reply.isError()) {
@@ -400,6 +580,8 @@ void FirstBoot::createAccount(const QString &realName, const QString &computerNa
             return;
         }
         m_firstName = first;
+        m_accountName = cleaned;
+        m_computerName = computerName;
         setState(QStringLiteral("created"));
         Q_EMIT accountCreated();
     });

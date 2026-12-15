@@ -751,6 +751,33 @@ bool SetupService::SetLocale(const QString &language, const QString &formats)
     return true;
 }
 
+bool SetupService::SetKeyboard(const QString &layout, const QString &variant)
+{
+    touch();
+    if (m_finishing || !QFile::exists(marker)) {
+        return refuse(QStringLiteral("Finished"), QStringLiteral("Setup has already finished."));
+    }
+    if (!authorised(QStringLiteral("org.featheros.setup.create-account"))) {
+        return refuse(QStringLiteral("NotAllowed"), QStringLiteral("Only the setup screen can change the keyboard layout here."));
+    }
+    static const QRegularExpression layoutShape(QStringLiteral("^[a-z]{2,3}(,[a-z]{2,3})*$"));
+    static const QRegularExpression variantShape(QStringLiteral("^[a-zA-Z0-9_-]{0,32}(,[a-zA-Z0-9_-]{0,32})*$"));
+    if (!layoutShape.match(layout).hasMatch() || !variantShape.match(variant).hasMatch()) {
+        return refuse(QStringLiteral("InvalidKeyboard"), QStringLiteral("FeatherOS doesn't recognize that keyboard layout."));
+    }
+
+    QByteArray text = "XKBMODEL=\"pc105\"\n"
+                      "XKBLAYOUT=\"" + layout.toUtf8() + "\"\n"
+                      "XKBVARIANT=\"" + variant.toUtf8() + "\"\n"
+                      "XKBOPTIONS=\"\"\n"
+                      "BACKSPACE=\"guess\"\n";
+    if (!writeAtomically(QStringLiteral("/etc/default/keyboard"), text, 0644)) {
+        return refuse(QStringLiteral("Failed"), QStringLiteral("The keyboard layout could not be saved."));
+    }
+    ::sync();
+    return true;
+}
+
 QString SetupService::FirmwareLicence()
 {
     touch();

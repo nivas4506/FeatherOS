@@ -1,3 +1,11 @@
+featheros-ai (1.0.2) trixie; urgency=medium
+
+  * Wait up to 30s for llama-server /health HTTP 200 (handling slow USB model
+    loading), reuse an active server, log real HTTP errors, and update
+    llama-cli invocation flags for llama.cpp b13171.
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 09:40:00 +0530
+
 featheros-ai (1.0.1) trixie; urgency=medium
 
   * Install AppStream metainfo files for Feather AI Assistant and Feather HUD

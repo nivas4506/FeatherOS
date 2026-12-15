@@ -30,9 +30,19 @@ Window {
     property bool windowsChosen: false
     property string windowsError
 
-    readonly property var stepNames: (setupMode ? [qsTr("Region and language"), qsTr("Wi-Fi"), qsTr("Your account")] : [])
-        .concat([qsTr("Make it feel like home"), qsTr("Bring your files across"), qsTr("Your privacy")])
-        .concat(windowsStep ? [qsTr("Your Windows programs")] : [])
+    property string accountRealName: ""
+    property string accountComputerName: FirstBoot.suggestedComputerName
+    property string accountPicture: FirstBoot.pictures.length > 0 ? FirstBoot.pictures[0] : ""
+    property string accountMadeWith: ""
+    property bool licenseAccepted: false
+
+    readonly property var stepNames: setupMode
+        ? [qsTr("Welcome"), qsTr("Language"), qsTr("Country & region"), qsTr("Keyboard"),
+           qsTr("Network"), qsTr("License"), qsTr("User account"), qsTr("Password or PIN"),
+           qsTr("Privacy & security"), qsTr("Date & time"), qsTr("System updates"),
+           qsTr("Personalisation"), qsTr("Launch desktop")]
+        : [qsTr("Make it feel like home"), qsTr("Bring your files across"), qsTr("Your privacy")]
+            .concat(windowsStep ? [qsTr("Your Windows programs")] : [])
 
     width: 1440
     height: 900
@@ -50,12 +60,9 @@ Window {
         }
     }
 
-    // Wi-Fi has nothing to do on a computer a cable already has online.
-    readonly property bool skipWifi: setupMode && FirstBoot.wifi.wiredOnline && FirstBoot.wifi.online
-
     function next() {
         if (step < stepNames.length) {
-            step += setupMode && step === 1 && skipWifi ? 2 : 1;
+            step += 1;
             windowsPage = 1;
         } else {
             finish();
@@ -98,10 +105,10 @@ Window {
     }
 
     function back() {
-        if (stepNames[step - 1] === qsTr("Your Windows programs") && windowsPage === 2) {
+        if (!setupMode && stepNames[step - 1] === qsTr("Your Windows programs") && windowsPage === 2) {
             windowsPage = 1;
         } else if (step > 1) {
-            step -= setupMode && step === 3 && skipWifi ? 2 : 1;
+            step -= 1;
             windowsPage = 1;
         }
     }
@@ -238,15 +245,42 @@ Window {
                 directional: true
                 dx: UI.Style.travelMedium
             }
-            sourceComponent: (root.setupMode ? [regionStep, wifiStep, accountStep] : [])
-                .concat([homeStep, filesStep, privacyStep, root.windowsPage === 1 ? windowsAskStep : windowsOptionsStep])[root.step - 1]
+            sourceComponent: (root.setupMode
+                ? [welcomeStep, languageStep, countryStep, keyboardStep, wifiStep, licenseStep,
+                   accountIdentityStep, securityAuthStep, privacyStep, dateTimeStep, updatesStep,
+                   homeStep, launchStep]
+                : [homeStep, filesStep, privacyStep, root.windowsPage === 1 ? windowsAskStep : windowsOptionsStep])[root.step - 1]
         }
     }
 
     Component {
-        id: regionStep
-        RegionStep {
+        id: welcomeStep
+        WelcomeStep {
             onNext: root.next()
+        }
+    }
+
+    Component {
+        id: languageStep
+        LanguageStep {
+            onNext: root.next()
+            onBack: root.back()
+        }
+    }
+
+    Component {
+        id: countryStep
+        CountryStep {
+            onNext: root.next()
+            onBack: root.back()
+        }
+    }
+
+    Component {
+        id: keyboardStep
+        KeyboardStep {
+            onNext: root.next()
+            onBack: root.back()
         }
     }
 
@@ -259,8 +293,55 @@ Window {
     }
 
     Component {
-        id: accountStep
-        AccountStep {
+        id: licenseStep
+        LicenseStep {
+            accepted: root.licenseAccepted
+            onAcceptanceChanged: accepted => { root.licenseAccepted = accepted; }
+            onNext: root.next()
+            onBack: root.back()
+        }
+    }
+
+    Component {
+        id: accountIdentityStep
+        AccountIdentityStep {
+            realName: root.accountRealName
+            computerName: root.accountComputerName
+            picture: root.accountPicture
+            onSaved: (realName, computerName, picture) => {
+                root.accountRealName = realName;
+                root.accountComputerName = computerName;
+                root.accountPicture = picture;
+            }
+            onNext: root.next()
+            onBack: root.back()
+        }
+    }
+
+    Component {
+        id: securityAuthStep
+        SecurityAuthStep {
+            realName: root.accountRealName
+            computerName: root.accountComputerName
+            picture: root.accountPicture
+            madeWith: root.accountMadeWith
+            onAccountSaved: sig => { root.accountMadeWith = sig; }
+            onNext: root.next()
+            onBack: root.back()
+        }
+    }
+
+    Component {
+        id: dateTimeStep
+        DateTimeStep {
+            onNext: root.next()
+            onBack: root.back()
+        }
+    }
+
+    Component {
+        id: updatesStep
+        UpdatesStep {
             onNext: root.next()
             onBack: root.back()
         }
@@ -286,12 +367,23 @@ Window {
     Component {
         id: privacyStep
         PrivacyStep {
+            setupMode: root.setupMode
             // The last step when step 7 isn't there; its checks are still
             // running if this is reached quickly, and Continue waits for them.
-            last: !root.windowsStep && !(windowsMode.item && windowsMode.item.checking)
-            waiting: windowsMode.item !== null && windowsMode.item.checking
+            last: !root.setupMode && !root.windowsStep && !(windowsMode.item && windowsMode.item.checking)
+            waiting: !root.setupMode && windowsMode.item !== null && windowsMode.item.checking
             onNext: root.next()
             onBack: root.back()
+        }
+    }
+
+    Component {
+        id: launchStep
+        LaunchStep {
+            accountRealName: root.accountRealName
+            accountComputerName: root.accountComputerName
+            onBack: root.back()
+            onLaunch: root.finish()
         }
     }
 

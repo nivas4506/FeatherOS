@@ -59,6 +59,22 @@ StepPage {
         return qsTr("FeatherOS couldn't connect to this network.");
     }
 
+    // Shown above the Wi-Fi card when Ethernet is plugged in and online.
+    UI.Card {
+        Layout.fillWidth: true
+        tinted: true
+        visible: page.wifi.wiredOnline
+
+        UI.ListRow {
+            minHeight: 60
+            iconName: "ethernet"
+            title: qsTr("Connected with Ethernet")
+            description: qsTr("Your wired network connection is active. Press Continue or also join a Wi-Fi network below.")
+            status: qsTr("Connected")
+            statusColor: UI.Style.accentText
+        }
+    }
+
     // Where the list would be, when there is nothing to list.
     UI.Card {
         Layout.fillWidth: true

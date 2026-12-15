@@ -1,3 +1,11 @@
+featheros-installer (0.1.15) trixie; urgency=medium
+
+  * Lower minimum required disk space to 20 GB (23 GB free on Windows).
+  * Recompile English translation files from featheros-overrides.ts and replace
+    remaining legacy OS wording in HelpWindow and check-computer.
+
+ -- FeatherOS Developers <dev@featheros.org>  Tue, 15 Dec 2026 09:40:00 +0530
+
 featheros-installer (0.1.14) trixie; urgency=medium
 
   * New installs mount the EFI partition with nofail.

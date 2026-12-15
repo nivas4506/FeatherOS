@@ -112,23 +112,23 @@ flowchart TD
 
 ## 3. Quick Start — Download, Build & Boot
 
-### Download Prebuilt ISO (`v2.5.0`)
-Download the 3 release files from **[FeatherOS v2.5.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.5.0)** into the same folder (`featheros-0.1.28-amd64.iso.part.aa`, `featheros-0.1.28-amd64.iso.part.ab`, and `featheros-0.1.28-amd64.iso.sha256`), then join them into a single `.iso`:
+### Download Prebuilt ISO (`v2.6.0`)
+Download the 3 release files from **[FeatherOS v2.6.0](https://github.com/nivas4506/FeatherOS/releases/tag/v2.6.0)** into the same folder (`featheros-0.1.29-amd64.iso.part.aa`, `featheros-0.1.29-amd64.iso.part.ab`, and `featheros-0.1.29-amd64.iso.sha256`), then join them into a single `.iso`:
 
 **Windows (CMD):**
 ```cmd
-copy /b featheros-0.1.28-amd64.iso.part.aa + featheros-0.1.28-amd64.iso.part.ab featheros-0.1.28-amd64.iso
+copy /b featheros-0.1.29-amd64.iso.part.aa + featheros-0.1.29-amd64.iso.part.ab featheros-0.1.29-amd64.iso
 ```
 
 **Linux / macOS:**
 ```bash
-cat featheros-0.1.28-amd64.iso.part.* > featheros-0.1.28-amd64.iso
-sha256sum -c featheros-0.1.28-amd64.iso.sha256
+cat featheros-0.1.29-amd64.iso.part.* > featheros-0.1.29-amd64.iso
+sha256sum -c featheros-0.1.29-amd64.iso.sha256
 ```
 
-- **What's new in `v2.5.0`:** Pre-seeded offline-ready FeatherOS Store (Debian AppStream + Flathub catalog + Wi-Fi/Retry banner), clean APT sources for instant PackageKit refresh, clickable multi-row pagination dots in the Start menu, AppStream metainfo for Feather AI apps, and exposed **Welcome to FeatherOS** launcher.
-- **Real PC:** Flash `featheros-0.1.28-amd64.iso` to USB with **Rufus** (**DD Image mode**), **Balena Etcher**, or **Ventoy**, disable **Secure Boot** in BIOS/UEFI, and boot from USB.
-- **Virtual Machine:** Attach `featheros-0.1.27-amd64.iso` with `4 GB` RAM (`2 GB` minimum) and a `45 GB+` virtual disk if installing.
+- **What's new in `v2.6.0`:** Built-in **NVMe + Intel VMD + eMMC/SD + USB UAS** storage drivers in Linux `7.3.4`, fixed local `Qwen2.5-0.5B` SLM inference (`featherd` waits up to 30s for `llama-server /health` HTTP `200` and uses updated `llama.cpp b13171` CLI flags), **20 GB** minimum install disk threshold (`23 GB` free on Windows for dual boot), and a complete **13-step first-boot OOBE onboarding wizard** (Welcome → Language → Country & Region → Keyboard → Network → License → User Account → Password/PIN → Privacy & Security → Date & Time → System Updates → Personalisation → Desktop Launch).
+- **Real PC:** Flash `featheros-0.1.29-amd64.iso` to USB with **Rufus** (**DD Image mode**), **Balena Etcher**, or **Ventoy**, disable **Secure Boot** in BIOS/UEFI, and boot from USB.
+- **Virtual Machine:** Attach `featheros-0.1.29-amd64.iso` with `4 GB` RAM (`2 GB` minimum) and a `25 GB+` virtual disk (`20 GB` minimum) if installing.
 
 ---
 
@@ -157,7 +157,7 @@ Outputs `kernel/debs/linux-image-7.3.4-featheros_7.3.4-featheros1_amd64.deb`, wh
 ```bash
 ./build-iso.sh --incremental
 ```
-Outputs `out/featheros-0.1.28-amd64.iso` and `out/featheros-0.1.28-amd64.iso.sha256`.
+Outputs `out/featheros-0.1.29-amd64.iso` and `out/featheros-0.1.29-amd64.iso.sha256`.
 
 ### Step 3: Boot-Test in QEMU
 ```powershell
@@ -188,11 +188,11 @@ flowchart LR
     Keyboard --> Partition["5. Partitioning (EFI + /boot + Btrfs Root)"]
     Partition --> Encrypt["6. LUKS2 Passphrase & Recovery Key"]
     Encrypt --> Exec["7. Unpack Rootfs, Subvolumes & GRUB"]
-    Exec --> FirstBoot["8. Reboot -> featheros-setup (User, Wi-Fi, Region)"]
+    Exec --> FirstBoot["8. Reboot -> featheros-setup (13-Step OOBE Onboarding)"]
 ```
 
 ### Interactive Installer Steps
-1. **Live Boot & Launch:** Boot `out/featheros-0.1.28-amd64.iso` (USB or `tools/run_qemu_iso.bat`) and open **Install FeatherOS** (`install-featheros`).
+1. **Live Boot & Launch:** Boot `out/featheros-0.1.29-amd64.iso` (USB or `tools/run_qemu_iso.bat`) and open **Install FeatherOS** (`install-featheros`).
 2. **Licence (`notesqml@licence`):** Review and accept the licence terms before any disk changes are allowed.
 3. **Before We Start (`welcomeq` & `localeq`):** Hardware/storage readiness checks; language and time zone follow the live boot selection.
 4. **Keyboard (`keyboardq`):** Select the system keyboard layout.
@@ -204,7 +204,7 @@ flowchart LR
 7. **Install Execution (`summaryq` → `exec` → `finishedq`):**
    - Mounts Btrfs subvolumes with `compress=zstd:1` (`/@`, `/@home`, `/@snapshots`, `/@log`, `/@cache`, `/@tmp`, `/@winmode`, `/@libvirt`, `/@reset`, `/@swap`) and disables Copy-on-Write (`nocow`) on `/@winmode` and `/@libvirt`.
    - Unpacks the live squashfs rootfs, configures `fstab`, locale, keyboard, network, and installs GRUB (`bootloader`) and recovery hooks (`finalize`).
-8. **First Boot (`featheros-setup`):** Account creation, Wi-Fi, and region selection run on the **first boot** of the installed system rather than inside Calamares, followed by the KDE Plasma 6 desktop.
+8. **First Boot (`featheros-setup`):** Full 13-step onboarding (Welcome, Language, Country & Region, Keyboard, Wi-Fi/Ethernet, License, User Account, Password/PIN, Privacy & Security, Date & Time, System Updates, Personalisation, Desktop Launch) runs on the **first boot** of the installed system rather than inside Calamares, followed by the KDE Plasma 6 desktop.
 
 ---
 

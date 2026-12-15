@@ -39,6 +39,14 @@ class FirstBoot : public QObject
     // "", "busy", "done" or "failed".
     Q_PROPERTY(QString lookupState READ lookupState NOTIFY lookupChanged)
 
+    // Country/region formats and keyboard layout for the 13-step OOBE flow.
+    Q_PROPERTY(QVariantList keyboards READ keyboards CONSTANT)
+    Q_PROPERTY(QString keyboardLayout READ keyboardLayout WRITE setKeyboardLayout NOTIFY keyboardChanged)
+    Q_PROPERTY(QString keyboardVariant READ keyboardVariant WRITE setKeyboardVariant NOTIFY keyboardChanged)
+    Q_PROPERTY(bool ntpEnabled READ ntpEnabled NOTIFY ntpChanged)
+    Q_PROPERTY(QString computerName READ computerName NOTIFY stateChanged)
+    Q_PROPERTY(QString accountName READ accountName NOTIFY stateChanged)
+
     // DESKTOP- and seven random capital letters and digits, as Windows
     // names a new computer: never taken from the person's name, because
     // every network the computer joins sees it.
@@ -66,6 +74,14 @@ public:
     QVariantList zones() const { return m_zoneList; }
     QString timeZone() const { return m_timeZone; }
     void setTimeZone(const QString &zone);
+    QVariantList keyboards() const { return m_keyboards; }
+    QString keyboardLayout() const { return m_keyboardLayout; }
+    void setKeyboardLayout(const QString &layout);
+    QString keyboardVariant() const { return m_keyboardVariant; }
+    void setKeyboardVariant(const QString &variant);
+    bool ntpEnabled() const { return m_ntpEnabled; }
+    QString computerName() const { return m_computerName; }
+    QString accountName() const { return m_accountName; }
     QString zoneSource() const { return m_zoneSource; }
     QVariantMap preview() const;
     QString lookupState() const { return m_lookupState; }
@@ -81,6 +97,10 @@ public:
     Q_INVOKABLE void findTimeZone();
     /* Saves the language, formats and time zone; regionApplied says how. */
     Q_INVOKABLE void applyRegion();
+    Q_INVOKABLE void applyLocale();
+    Q_INVOKABLE void applyKeyboard();
+    Q_INVOKABLE void applyTimeZone();
+    Q_INVOKABLE void setNtp(bool enabled);
     Q_INVOKABLE bool validComputerName(const QString &name) const;
     Q_INVOKABLE void createAccount(const QString &realName, const QString &computerName, const QString &password, bool autoLogin, const QString &hint,
                                    const QString &picture);
@@ -95,13 +115,20 @@ Q_SIGNALS:
     void regionChanged();
     void previewChanged();
     void lookupChanged();
+    void keyboardChanged();
+    void ntpChanged();
     void stateChanged();
     void regionApplied(bool ok, const QString &message);
+    void localeApplied(bool ok, const QString &message);
+    void keyboardApplied(bool ok, const QString &message);
+    void zoneApplied(bool ok, const QString &message);
     void accountCreated();
 
 private:
     void readLocales();
     void readZones();
+    void readKeyboards();
+    void readNtp();
     void pickDefaults();
     void setState(const QString &state, const QString &error = {});
     void applyZone();
@@ -109,17 +136,22 @@ private:
     Wifi *m_wifi;
     QVariantList m_languages;
     QVariantList m_zoneList;
+    QVariantList m_keyboards;
     QHash<QString, QString> m_countryOfZone;
     QString m_installedLanguage;
     QString m_installedFormats;
     QString m_language;
     QString m_formats;
     QString m_timeZone;
+    QString m_keyboardLayout = QStringLiteral("us");
+    QString m_keyboardVariant;
+    bool m_ntpEnabled = true;
     QString m_zoneSource;
     QString m_lookupState;
     QString m_state;
     QString m_error;
     QString m_firstName;
+    QString m_accountName;
     QString m_computerName;
     QTimer m_clock;
 };

@@ -38,6 +38,10 @@ public Q_SLOTS:
      * computer does not have it yet. */
     bool SetLocale(const QString &language, const QString &formats);
 
+    /* Saves the system XKB keyboard layout/variant to /etc/default/keyboard
+     * so CreateAccount writes ~/.config/kxkbrc for the new user. */
+    bool SetKeyboard(const QString &layout, const QString &variant);
+
     /* The last five characters of the Windows licence key built into the
      * computer's firmware, or empty when it has none. */
     QString FirmwareLicence();

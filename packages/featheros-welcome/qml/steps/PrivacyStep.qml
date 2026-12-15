@@ -16,6 +16,8 @@ StepPage {
 
     // The last step (no step 7 on this PC): Continue reads Finish.
     property bool last: false
+    // In 13-step first-boot setup, System Updates has its own dedicated step.
+    property bool setupMode: false
     // Step 7's checks are still running, so whether there is one isn't
     // known yet.
     property bool waiting: false
@@ -78,6 +80,7 @@ StepPage {
             width: parent.width
 
             UI.SettingRow {
+                visible: !page.setupMode
                 title: qsTr("Check for security updates")
                 description: qsTr("Checks for fixes once a day. Nothing about you is sent.")
 
@@ -128,7 +131,7 @@ StepPage {
         },
         UI.Button {
             id: continueButton
-            text: page.last ? qsTr("Finish") : qsTr("Continue")
+            text: !page.setupMode && page.last ? qsTr("Finish") : qsTr("Continue")
             kind: "primary"
             busy: page.waiting || page.finishing
             enabled: !page.waiting && !page.finishing

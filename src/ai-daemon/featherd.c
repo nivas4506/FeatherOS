@@ -23,6 +23,7 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/time.h>
 #include <sys/types.h>
 #include <sys/un.h>
 #include <sys/wait.h>
@@ -191,6 +192,31 @@ static int connect_llama_server(void) {
   return sock;
 }
 
+static int llama_server_is_ready(void) {
+  int sock = connect_llama_server();
+  if (sock < 0)
+    return 0;
+
+  struct timeval tv = {.tv_sec = 2, .tv_usec = 0};
+  setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+  setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
+
+  static const char req[] =
+      "GET /health HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n";
+  if (write(sock, req, sizeof(req) - 1) < 0) {
+    close(sock);
+    return 0;
+  }
+
+  char resp[256];
+  ssize_t n = read(sock, resp, sizeof(resp) - 1);
+  close(sock);
+  if (n <= 0)
+    return 0;
+  resp[n] = '\0';
+  return strstr(resp, " 200 ") != NULL;
+}
+
 static void stop_llama_server(void) {
   if (g_server_pid > 0) {
     kill(g_server_pid, SIGTERM);
@@ -205,49 +231,65 @@ static int ensure_llama_server(const char *model_path) {
   if (access("/usr/bin/llama-server", X_OK) != 0)
     return 0;
 
+  /* Reuse an already-running warm server (inside this process or external) */
+  if (llama_server_is_ready() &&
+      (g_server_pid <= 0 || strcmp(g_server_model, model_path) == 0)) {
+    g_last_infer_time = time(NULL);
+    return 1;
+  }
+
   if (g_server_pid > 0) {
     if (kill(g_server_pid, 0) == 0 && strcmp(g_server_model, model_path) == 0) {
-      int probe = connect_llama_server();
-      if (probe >= 0) {
-        close(probe);
-        return 1;
-      }
+      /* Child is still loading model; wait for /health 200 below */
     } else {
       stop_llama_server();
     }
   }
 
-  pid_t pid = fork();
-  if (pid == 0) {
-    char port_str[16];
-    snprintf(port_str, sizeof(port_str), "%d", LLAMA_SERVER_PORT);
-    execl("/usr/bin/llama-server", "llama-server", "-m", model_path,
-          "--host", "127.0.0.1", "--port", port_str, "-t", "2", "-c", "512",
-          "--log-disable", (char *)NULL);
-    _exit(127);
+  if (g_server_pid <= 0) {
+    pid_t pid = fork();
+    if (pid == 0) {
+      char port_str[16];
+      char threads_str[16];
+      long cpus = sysconf(_SC_NPROCESSORS_ONLN);
+      if (cpus < 2)
+        cpus = 2;
+      else if (cpus > 4)
+        cpus = 4;
+      snprintf(port_str, sizeof(port_str), "%d", LLAMA_SERVER_PORT);
+      snprintf(threads_str, sizeof(threads_str), "%ld", cpus);
+      execl("/usr/bin/llama-server", "llama-server", "-m", model_path,
+            "--host", "127.0.0.1", "--port", port_str, "-t", threads_str,
+            "-c", "1024", "--log-disable", (char *)NULL);
+      _exit(127);
+    }
+    if (pid < 0)
+      return 0;
+
+    g_server_pid = pid;
+    snprintf(g_server_model, sizeof(g_server_model), "%s", model_path);
   }
-  if (pid < 0)
-    return 0;
 
-  g_server_pid = pid;
-  snprintf(g_server_model, sizeof(g_server_model), "%s", model_path);
-
-  /* Wait up to 8s for llama-server TCP port to accept connections */
-  for (int i = 0; i < 80; i++) {
-    usleep(100000);
-    if (waitpid(g_server_pid, NULL, WNOHANG) != 0) {
+  /* Wait up to 30s for GET /health to return HTTP 200 (not 503 Loading model) */
+  for (int i = 0; i < 150; i++) {
+    usleep(200000);
+    int status = 0;
+    if (g_server_pid > 0 && waitpid(g_server_pid, &status, WNOHANG) != 0) {
+      fprintf(stderr,
+              "[featherd] llama-server exited early (status=%d)\n", status);
       g_server_pid = -1;
+      g_server_model[0] = '\0';
       return 0;
     }
-    int probe = connect_llama_server();
-    if (probe >= 0) {
-      close(probe);
+    if (llama_server_is_ready()) {
       g_last_infer_time = time(NULL);
       fprintf(stderr, "[featherd] Warm llama-server ready (PID %d)\n",
               (int)g_server_pid);
       return 1;
     }
   }
+  fprintf(stderr,
+          "[featherd] llama-server timed out waiting for HTTP 200 /health\n");
   return 0;
 }
 
@@ -274,7 +316,7 @@ static int run_llama_server_stream(int client_fd, const char *model_path,
       "{\"messages\":[{\"role\":\"system\",\"content\":\"%s\"},"
       "{\"role\":\"user\",\"content\":\"%s\"}],"
       "\"max_tokens\":%d,\"temperature\":%.1f,\"stream\":true}",
-      sys_msg, esc_prompt, command_only ? 32 : 128, command_only ? 0.1 : 0.3);
+      sys_msg, esc_prompt, command_only ? 48 : 256, command_only ? 0.1 : 0.3);
 
   char req[4608];
   int rlen = snprintf(
@@ -300,6 +342,17 @@ static int run_llama_server_stream(int client_fd, const char *model_path,
   char line[BUF_SIZE];
   int got_output = 0;
   int in_body = 0;
+  if (!fgets(line, sizeof(line), fp)) {
+    fprintf(stderr, "[featherd] llama-server closed connection before status line\n");
+    fclose(fp);
+    return 0;
+  }
+  if (strstr(line, " 200 ") == NULL) {
+    line[strcspn(line, "\r\n")] = '\0';
+    fprintf(stderr, "[featherd] llama-server HTTP error: %s\n", line);
+    fclose(fp);
+    return 0;
+  }
   while (fgets(line, sizeof(line), fp)) {
     if (!in_body) {
       if (strcmp(line, "\r\n") == 0 || strcmp(line, "\n") == 0)
@@ -347,21 +400,17 @@ static int run_llama_cli(int client_fd, const char *model_path,
 
   if (command_only) {
     snprintf(cmd, sizeof(cmd),
-             "%s -m '%s' -no-cnv --simple-io -t 2 -c 512 -n 32 --temp 0.1 "
-             "--no-display-prompt "
-             "-p '<|im_start|>system\nOutput ONLY a single POSIX shell command "
-             "with no explanation or backticks.<|im_end|>\n"
-             "<|im_start|>user\n%s<|im_end|>\n<|im_start|>assistant\n' "
-             "</dev/null 2>/dev/null",
+             "%s -m '%s' --single-turn --simple-io --no-display-prompt "
+             "-t 4 -c 1024 -n 48 --temp 0.1 "
+             "-sys 'Output ONLY a single POSIX shell command with no explanation or backticks.' "
+             "-p '%s' </dev/null 2>/dev/null",
              bin, model_path, safe_prompt);
   } else {
     snprintf(cmd, sizeof(cmd),
-             "%s -m '%s' -no-cnv --simple-io -t 2 -c 512 -n 96 --temp 0.3 "
-             "--no-display-prompt "
-             "-p '<|im_start|>system\nYou are FeatherOS AI assistant. Be "
-             "concise and helpful.<|im_end|>\n"
-             "<|im_start|>user\n%s<|im_end|>\n<|im_start|>assistant\n' "
-             "</dev/null 2>/dev/null",
+             "%s -m '%s' --single-turn --simple-io --no-display-prompt "
+             "-t 4 -c 1024 -n 160 --temp 0.3 "
+             "-sys 'You are FeatherOS AI assistant. Be concise and helpful.' "
+             "-p '%s' </dev/null 2>/dev/null",
              bin, model_path, safe_prompt);
   }
 

@@ -19,8 +19,8 @@ import re
 import subprocess
 
 GB = 1000 ** 3
-NEEDED = 40 * GB
-# Room the alongside layout takes on top of the 40 GB: the new start-up
+NEEDED = 20 * GB
+# Room the alongside layout takes on top of the 20 GB: the new start-up
 # partition and some slack, as the partition module reckons it.
 MARGIN = 3 * GB
 
@@ -197,24 +197,24 @@ def main():
         free = ntfs_free(windows["name"])
         if free is not None and free >= NEEDED + MARGIN:
             checks.append({"id": "space", "status": "ok", "title": "Enough space",
-                           "detail": "%s free on Windows (C:). FeatherOS needs 40 GB." % gb(free)})
+                           "detail": "%s free on Windows (C:). FeatherOS needs 20 GB." % gb(free)})
         elif free is not None:
             blocked = blocked or "space"
             checks.append({
                 "id": "space", "status": "warn", "title": "Windows (C:) is nearly full",
-                "detail": "Windows has %s free. FeatherOS needs 40 GB of it to sit alongside Windows." % gb(free),
+                "detail": "Windows has %s free. FeatherOS needs 20 GB of it to sit alongside Windows." % gb(free),
                 "steps": ["In Windows, open Settings, then System, then Storage",
                           "Use Cleanup recommendations, or move big files to another drive",
-                          "Restart into this installer when there is 45 GB free"],
+                          "Restart into this installer when there is 23 GB free"],
                 "help": "space"})
     elif windows is None:
         biggest = max((int(d.get("size") or 0) for d in disks), default=0)
         if biggest >= NEEDED:
             checks.append({"id": "space", "status": "ok", "title": "Enough space",
-                           "detail": "Your %s disk has room. FeatherOS needs 40 GB." % gb(biggest)})
+                           "detail": "Your %s disk has room. FeatherOS needs 20 GB." % gb(biggest)})
         else:
             checks.append({"id": "space", "status": "warn", "title": "Not enough space",
-                           "detail": "FeatherOS needs a disk of at least 40 GB. The biggest one here has %s."
+                           "detail": "FeatherOS needs a disk of at least 20 GB. The biggest one here has %s."
                                      % gb(biggest),
                            "steps": [], "help": "space"})
 
