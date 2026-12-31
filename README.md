@@ -8,6 +8,11 @@
 [![CI](https://github.com/nivas4506/FeatherOS/actions/workflows/build.yml/badge.svg)](https://github.com/nivas4506/FeatherOS/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/nivas4506/FeatherOS)](https://github.com/nivas4506/FeatherOS/releases)
 
+[![Base: Debian 13 Trixie](https://img.shields.io/badge/Base-Debian%2013%20Trixie-D70A53?logo=debian&logoColor=white)](https://www.debian.org/)
+[![Kernel target: Linux 7.3.4](https://img.shields.io/badge/Kernel%20target-Linux%207.3.4-green?logo=linux&logoColor=white)](kernel/)
+[![Desktop: KDE Plasma 6](https://img.shields.io/badge/Desktop-KDE%20Plasma%206-1D99F3?logo=kde&logoColor=white)](https://kde.org/plasma-desktop/)
+[![Architecture: x86_64](https://img.shields.io/badge/Arch-x86__64-orange)](kernel/)
+
 FeatherOS explores a Debian 13 (Trixie) and KDE Plasma 6 desktop with a custom Linux kernel configuration, local AI tooling, system recovery and Windows guest application integration. The goal is a useful, responsive desktop where AI can assist users while respecting their control and privacy.
 
 **Development status:** Experimental distribution under active development. The repository contains code, packaging, configuration and release artifacts; hardware compatibility, installer safety, AI behavior and security guarantees require further validation. Do not use it as your only operating system or on important data.
