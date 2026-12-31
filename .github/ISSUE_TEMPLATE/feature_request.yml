@@ -1,0 +1,28 @@
+name: Feature proposal
+description: Propose a focused improvement
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem or contributor need
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach and affected components
+      description: Include alternatives considered and clearly distinguish ideas from current behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Acceptance criteria and validation plan
+    validations:
+      required: true
+  - type: textarea
+    id: contribution
+    attributes:
+      label: Will you help implement or test this? (optional)

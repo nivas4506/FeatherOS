@@ -1,0 +1,32 @@
+name: Contributor task
+description: Suggest a scoped task that someone can pick up
+title: "[Contributor]: "
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and starting file paths
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Suggested difficulty
+      options:
+        - Beginner
+        - Intermediate
+        - Advanced
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Scope and non-goals
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Acceptance criteria and checks
+    validations:
+      required: true
