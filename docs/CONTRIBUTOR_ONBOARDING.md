@@ -40,7 +40,7 @@ bash -n build-iso.sh
 bash -n kernel/build-kernel-deb.sh
 bash -n tools/fetch-rebuilds.sh
 for hook in build/hooks/*.sh; do
-    bash -n "$hook" || break
+    bash -n "$hook" || exit 1
 done
 git diff --check
 ```
